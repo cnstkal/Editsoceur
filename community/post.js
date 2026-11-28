@@ -24,7 +24,7 @@
       +'<span>'+ico(24,24,'<path fill="#9a9ba5" d="M1 5a2 2 0 012-2h6l3 3h9a2 2 0 012 2v11a2 2 0 01-2 2H3a2 2 0 01-2-2z"/><path d="M12 9v8M8 13h8" stroke="#fff" stroke-width="2.4"/>')+'스크랩</span>'
       +'<span>'+ico(24,24,'<path fill="#c72f2f" d="M7 19v-6a5 5 0 0110 0v6zM3 20h18v3H3zM11 1h2v5h-2zM3 5l1.600-1.600 3.500 3.500-1.600 1.600zM21 5l-1.600-1.600-3.500 3.500 1.600 1.600z"/>')+'신고</span></div>';
     h+='<div class="dc-btns"><span>목록보기</span><span class="on">글쓰기</span><span>수정</span><span>삭제</span></div>';
-    h+='<div class="dc-ch"><div class="l">댓글 <em>['+esc(S.cmt)+']</em><svg width="18" height="18" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-3-6" fill="none" stroke="#8c8d96" stroke-width="3"/><path fill="#8c8d96" d="M14 1.500l8.500 1-2.500 8.500z"/></svg></div>'
+    h+='<div class="dc-ch"><div class="l">댓글 <em>['+esc(S.cmt)+']</em></div>'
       +'<div class="r"><span>본문</span><i></i><span>등록순<svg width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" fill="none" stroke="#555" stroke-width="1.5"/></svg></span></div></div>';
     h+='<ul class="dc-cl">'+S.comments.map(function(c){
       return '<li'+(c.reply?' class="re"':'')+'><div class="who"><b>'+esc(c.name)+'</b>'+(c.ip?'<span>('+esc(c.ip)+')</span>':'')+'</div>'
