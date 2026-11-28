@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)},STORE='editsoceur-community-post-v1',S;
-  var DEF={tabs:['DC','마이너갤','미니갤','인물갤'],act:1,gal:'임시게시판',nick:'ㅇㅇ',ip:'112.164',title:'임시 제목입니다',date:'2026.01.01 12:00',view:'1234',rec:'56',fixed:'3',cmt:'8',body:'임시 내용입니다\n임시 내용입니다',note:'',imgs:[],wide:false,comments:[
+  var DEF={tabs:['DC','마이너갤','미니갤','인물갤'],act:1,gal:'임시게시판',nick:'ㅇㅇ',ip:'112.164',title:'임시 제목입니다',date:'2026.01.01 12:00',view:'1234',rec:'56',fixed:'3',down:'0',cmt:'8',body:'임시 내용입니다\n임시 내용입니다',note:'',imgs:[],wide:false,comments:[
     {name:'감귤장수',ip:'121.88',time:'01.01 12:04',text:'오 이거 나만 궁금한 거 아니었네'},
     {reply:true,name:'ㅇㅇ',ip:'39.7',time:'01.01 12:06',to:'감귤장수(121.88)',text:'나도 어제부터 계속 찾아봤음'},
     {reply:true,name:'감귤장수',ip:'121.88',time:'01.01 12:09',to:'ㅇㅇ(39.7)',text:'뭐 좀 나온 거 있음? - dc App'},
@@ -15,7 +15,8 @@
   function ico(w,h,body){return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 24 24">'+body+'</svg>'}
   function lower(){
     var h='<div class="dc-vote"><div class="dc-num"><b>'+esc(S.rec)+'</b><span><svg width="13" height="13" viewBox="0 0 13 13"><rect x=".7" y=".7" width="10" height="10" rx="1.5" fill="#ddd" stroke="#888" stroke-width="1.4"/><path d="M3.5 3.5h4.5M3.5 6h3M3.5 8.5h2" stroke="#888"/><rect x="8.5" y="8.5" width="4" height="4" fill="#ffe62e" stroke="#777" stroke-width=".8"/></svg>'+esc(S.fixed)+'</span></div>'
-      +'<div class="dc-star">'+ico(32,32,'<path fill="#fff" d="M12 1.8l3.1 6.5 7 .9-5.1 4.9 1.3 7-6.3-3.5-6.3 3.5 1.3-7L1.9 9.2l7-.9z"/>')+'<span>개념</span></div></div>';
+      +'<div class="dc-star">'+ico(32,32,'<path fill="#fff" d="M12 1.8l3.1 6.5 7 .9-5.1 4.9 1.3 7-6.3-3.5-6.3 3.5 1.3-7L1.9 9.2l7-.9z"/>')+'<span>개념</span></div>'
+      +'<div class="dc-star dc-down">'+ico(32,32,'<path fill="#fff" d="M9.500 2h5v10h4.500L12 21 5 12h4.500z"/>')+'<span>비추</span></div><b class="dc-dn">'+esc(S.down)+'</b></div>';
     h+='<div class="dc-share">'
       +'<span><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#9a9ba5"/><path d="M8 6h5.5a3 3 0 011.6 5.5A3.4 3.4 0 0113.8 18H8zm3 2.4v2.4h2a1.2 1.2 0 000-2.4zm0 4.6v2.6h2.4a1.3 1.3 0 000-2.6z" fill="#fff"/></svg>실베추</span>'
       +'<span>'+ico(24,24,'<path d="M6 19V5h12v13M2.500 9L6 4.500 9.500 9M14.500 15l3.500 4.500 3.500-4.500M6 19h6M12 5h6" fill="none" stroke="#3d8ef0" stroke-width="2.6"/>')+'펌 0</span>'
@@ -51,7 +52,7 @@
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   var F={t0:0,t1:1,t2:2,t3:3};
   function renderImgs(){$('imgList').innerHTML=S.imgs.map(function(s,i){return '<div class="ps-imgrow"><img src="'+s+'" alt=""><span>사진 '+(i+1)+'</span><button type="button" class="ps-ghost" data-img="'+i+'">삭제</button></div>'}).join('')}
-  function set(){$('wide').checked=!!S.wide;['gal','nick','ip','title','date','view','rec','fixed','cmt','body','note'].forEach(function(k){$(k).value=S[k]});renderImgs()}
+  function set(){$('wide').checked=!!S.wide;['gal','nick','ip','title','date','view','rec','fixed','down','cmt','body','note'].forEach(function(k){$(k).value=S[k]});renderImgs()}
   function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.tabs))throw 0;
     /* 이전에 저장한 내용에는 없는 항목을 기본값으로 채움 */
     Object.keys(DEF).forEach(function(k){if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]))});if(S.img&&!S.imgs.length)S.imgs=[S.img];delete S.img;delete S.showImg}catch(e){S=JSON.parse(JSON.stringify(DEF))}set();cmEditor();render()}
@@ -61,7 +62,7 @@
   $('cmList').addEventListener('input',onCm);
   $('cmList').addEventListener('click',function(e){var d=e.target.dataset.del;if(d==null)return;S.comments.splice(+d,1);count(-1);persist();cmEditor();render()});
   $('addCm').onclick=function(){S.comments.push({name:'ㅇㅇ',ip:'123.45',time:'01.01 13:00',text:'내용',to:'',reply:false});count(1);persist();cmEditor();render()};
-  ['gal','nick','ip','title','date','view','rec','fixed','cmt','body','note'].forEach(function(k){$(k).addEventListener('input',function(){S[k]=this.value;persist();render()})});
+  ['gal','nick','ip','title','date','view','rec','fixed','down','cmt','body','note'].forEach(function(k){$(k).addEventListener('input',function(){S[k]=this.value;persist();render()})});
   $('img').addEventListener('change',function(){var inp=this,fs=[].slice.call(inp.files||[]);if(!fs.length)return;
     Promise.all(fs.map(function(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})})).then(function(urls){S.imgs=S.imgs.concat(urls);inp.value='';persist();renderImgs();render()})});
   $('wide').addEventListener('change',function(){S.wide=this.checked;persist();render()});
