@@ -39,7 +39,7 @@
         +'<button type="button" class="ps-ghost" data-del="'+i+'">삭제</button>'}).join('');
   }
   function render(){
-    var h='<div class="nv">'+S.tabs.map(function(t,i){return '<span'+(i===S.act?' class="on"':'')+'>'+esc(i?t:'갤러리')+'</span>'}).join('')+'<svg viewBox="0 0 24 24"><path d="M3 5h18L12 20z"/></svg></div>';
+    var h='<div class="nv">'+S.tabs.map(function(t,i){return '<span'+(i===0?' class="on"':'')+'>'+esc(i?t:'갤러리')+'</span>'}).join('')+'<svg viewBox="0 0 24 24"><path d="M3 5h18L12 20z"/></svg></div>';
     h+='<div class="gh"><div class="g">'+esc(S.gal)+'</div><div class="r"><span class="ic">i</span><i></i><span>설정<span class="n">N</span></span><i></i><span>연관</span><span class="wr">글쓰기</span></div></div>';
     h+='<div class="ti"><h1>'+esc(S.title)+'</h1><div class="au"><div class="l"><b>'+esc(S.nick)+'</b>'+(S.ip?'<span>('+esc(S.ip)+')</span>':'')+'<i></i><span>'+esc(S.date)+'</span></div><div class="r"><span class="gl">갤로그가기</span></div></div></div>';
     h+='<div class="st"><span>조회수 '+esc(S.view)+'</span><i></i><span>추천 '+esc(S.rec)+'</span><i></i><span class="cm">댓글 <b>'+esc(S.cmt)+'</b></span></div>';
