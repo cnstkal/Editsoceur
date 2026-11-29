@@ -82,9 +82,20 @@
 
   // ----- 그리기 -----
   // 큐브의 한 면: angle 0 = 정면, +90° = 왼쪽으로 넘어감. 세로 띠로 나눠 원근을 표현
+  function proj(W, u, angle, push) {
+    var R = W / 2, D = W * 2.2, c = Math.cos(angle), s = Math.sin(angle);
+    var x = u * c - R * s, z = -R * c - u * s + push, k = D / (D + z + R);
+    return { x: R + x * k, k: k };
+  }
+  // 큐브가 화면 밖으로 튀어나가 머리 아이콘이 잘리지 않도록 가로 기준으로 살짝 줄임
+  function cubeFit(W, a, push) {
+    var R = W / 2, ext = 0;
+    [a, a - Math.PI / 2].forEach(function (ang) { [-R, R].forEach(function (u) { ext = Math.max(ext, Math.abs(proj(W, u, ang, push).x - R)); }); });
+    return ext > W * 0.5 ? W * 0.5 / ext : 1;
+  }
   function face(g, img, angle, push) {
-    var W = g.canvas.width, H = g.canvas.height, R = W / 2, D = W * 2.2, N = 240, c = Math.cos(angle), s = Math.sin(angle);
-    function pt(u) { var x = u * c - R * s, z = -R * c - u * s + push, k = D / (D + z + R); return { x: R + x * k, k: k }; }
+    var W = g.canvas.width, H = g.canvas.height, R = W / 2, N = 240, s = Math.sin(angle);
+    function pt(u) { var q = proj(W, u, angle, push); return { x: q.x, k: q.k }; }
     for (var i = 0; i < N; i++) {
       var u0 = -R + W * i / N, u1 = -R + W * (i + 1) / N, a = pt(u0), b = pt(u1), k = (a.k + b.k) / 2;
       if (b.x <= a.x) continue;
@@ -128,8 +139,10 @@
     var slide = A.slide && A.chrome && A.bars && (!B || (B.slide && B.chrome && B.bars));
     if (o.cube) {   // 큐브: 면은 입체로 돌고, 막대는 화면 위에 평면으로 고정
       if (p <= 0) { g.drawImage(A.full, 0, 0, W, H); return A.bars && drawBars(g, A.bars, local); }
-      var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1);
+      var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1), f = cubeFit(W, a, push);
+      g.save(); g.translate(W / 2, 0); g.scale(f, f); g.translate(-W / 2, 0);
       face(g, A.full, a, push); face(g, B.full, a - Math.PI / 2, push);
+      g.restore();
       if (A.bars && B.bars) { g.globalAlpha = 1 - p; drawBars(g, A.bars, 1); g.globalAlpha = p; drawBars(g, B.bars, null); g.globalAlpha = 1; }
       return;
     }
