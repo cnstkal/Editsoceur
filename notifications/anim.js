@@ -3,7 +3,7 @@
   var $ = function (i) { return document.getElementById(i); };
   var FPS = 30, OUT = 0.3;   // 초
   // 등장 속도(30fps 프레임 수). 퇴장 속도는 고정
-  var SPEEDS = [["느리게", 20], ["보통", 15], ["빠르게", 11]], IN = 15 / FPS;
+  var SPEEDS = [["느리게", 30], ["보통", 22], ["빠르게", 15]], IN = 22 / FPS;
   // w,h: 출력 해상도 / card: 알림 가로폭 / top: 위 여백
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
@@ -56,7 +56,7 @@
 
   // 0 = 숨김, 1 = 제자리. u는 진행률(0~1)
   // 등장: 처음에 가장 빠르고 길게 감속(프리미어 속도 그래프 모양), 퇴장: 튕김 없는 response 0.24 스프링으로 위로
-  function ease(u) { return (1 - Math.exp(-8 * u)) / (1 - Math.exp(-8)); }
+  function ease(u) { return 1 - Math.pow(1 - u, 3); }
   function leave(t) { var w = 2 * Math.PI / 0.24; return 1 - (1 + w * t) * Math.exp(-w * t); }
   function position(t, m) {
     t -= m.lead;
@@ -70,17 +70,21 @@
     return t >= OUT ? 0 : 1 - leave(t) / leave(OUT);
   }
 
-  function draw(g, size, sp, p) {
+  // 지금이 퇴장 구간인지
+  function leaving(t, m) { return m.exit && t > m.lead + (m.enter ? IN : 0) + m.rest; }
+
+  function draw(g, size, sp, p, out) {
     var W = g.canvas.width, H = g.canvas.height;
     g.clearRect(0, 0, W, H);
     if (p <= 0) return;
-    // 화면 밖에서 들어오면 가장자리에서 잘리므로, 화면 안에서 살짝 내려오며 커지고 나타남
-    var travel = Math.min(size.top, sp.h * 0.5), y = size.top - travel * (1 - p);
-    var k = 0.85 + 0.15 * p;
+    // 등장: 크기 0 → 100%로 커지며 위에서 내려옴. 퇴장: 살짝 올라가며 작아지고 사라짐. 둘 다 화면 가장자리에 잘리지 않음
+    var k = out ? 0.85 + 0.15 * p : p;
+    // y: 그려지는 카드의 윗변
+    var y = out ? size.top - Math.min(size.top, sp.h * 0.5) * (1 - p) + sp.h * (1 - k) / 2 : size.top * p;
     g.save();
-    g.globalAlpha = Math.min(1, p * 1.6);
+    g.globalAlpha = out ? Math.min(1, p * 1.6) : 1;
     g.imageSmoothingQuality = "high";
-    g.drawImage(sp.img, W / 2 - (sp.w / 2 + sp.pad) * k, y + sp.h * (1 - k) / 2 - sp.pad * k, sp.img.width * k, sp.img.height * k);
+    g.drawImage(sp.img, W / 2 - (sp.w / 2 + sp.pad) * k, y - sp.pad * k, sp.img.width * k, sp.img.height * k);
     g.restore();
   }
 
@@ -135,10 +139,10 @@
       (function step() {
         if (!alive()) return no(new Error("cancel"));
         if (i >= n) return ok(mov(blobs, frames, cv.width, cv.height));
-        var p = position(i / FPS, mode), key = p.toFixed(5);
+        var p = position(i / FPS, mode), out = leaving(i / FPS, mode), key = p.toFixed(5) + (out && p < 1 ? "o" : "");
         onP(i / n); i++;
         if (key in seen) { frames.push(seen[key]); return step(); }
-        draw(g, size, sp, p);
+        draw(g, size, sp, p, out);
         cv.toBlob(function (b) {
           if (!b) return no(new Error("png"));
           frames.push(seen[key] = blobs.push(b) - 1); step();
@@ -178,8 +182,8 @@
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;
         var t = (now - t0) / 1000;
-        draw(g, size, sp, position(t, mode));
-        if (t < total) raf = requestAnimationFrame(step); else draw(g, size, sp, position(total, mode));
+        draw(g, size, sp, position(t, mode), leaving(t, mode));
+        if (t < total) raf = requestAnimationFrame(step); else draw(g, size, sp, position(total, mode), leaving(total, mode));
       });
     }
     function prepare() {
