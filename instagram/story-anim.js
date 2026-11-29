@@ -1,6 +1,6 @@
 /* 스토리 목록 + 옆으로 넘기는 애니메이션(MP4) */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, FPS = 30, MOVE = 0.5, list = [];
+  var $ = function (i) { return document.getElementById(i); }, FPS = 30, list = [];
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
 
   // ----- 저장소(사진이 커서 IndexedDB 사용, 안 되면 새로고침 전까지만 유지) -----
@@ -54,7 +54,7 @@
     }
   }
   function draw(g, imgs, o, t) {
-    var W = g.canvas.width, H = g.canvas.height, step = o.hold + MOVE;
+    var W = g.canvas.width, H = g.canvas.height, MOVE = o.move, step = o.hold + MOVE;
     var i = Math.min(imgs.length - 1, Math.floor(t / step)), p = i < imgs.length - 1 ? Math.max(0, (t - i * step - o.hold) / MOVE) : 0;
     p = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
@@ -100,15 +100,15 @@
   function open(imgs) {
     var box = document.createElement("div"); box.className = "st-an";
     var opt = function (k, items) { return '<div class="st-row" data-k="' + k + '">' + items.map(function (v, i) { return '<button type="button" data-v="' + v[1] + '"' + (v[2] ? ' class="on"' : "") + ">" + v[0] + "</button>"; }).join("") + "</div>"; };
-    box.innerHTML = '<div class="st-box"><canvas></canvas>' + opt("cube", [["큐브", 1, 1], ["슬라이드", 0]]) + opt("hold", [["1초", 1], ["2초", 2, 1], ["3초", 3]]) +
+    box.innerHTML = '<div class="st-box"><canvas></canvas>' + opt("cube", [["큐브", 1, 1], ["슬라이드", 0]]) + opt("move", [["0.5초", 0.5], ["1초", 1], ["2초", 2, 1]]) + opt("hold", [["1초", 1], ["2초", 2, 1], ["3초", 3]]) +
       '<p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
-    var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { cube: 1, hold: 2 }, raf, alive = true, total;
+    var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { cube: 1, hold: 2, move: 2 }, raf, alive = true, total;
     cv.width = 1080; cv.height = Math.round(1080 * imgs[0].height / imgs[0].width / 2) * 2;
     var frame = function (t) { draw(g, imgs, o, t); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = on; }); }
     function play() {
-      cancelAnimationFrame(raf); total = imgs.length * o.hold + (imgs.length - 1) * MOVE;
+      cancelAnimationFrame(raf); total = imgs.length * o.hold + (imgs.length - 1) * o.move;
       q(".st-info").textContent = "영상 길이 " + total.toFixed(1) + "초";
       var t0; raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = (now - t0) / 1000; frame(Math.min(t, total)); if (t < total) raf = requestAnimationFrame(step); });
     }
