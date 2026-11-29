@@ -17,16 +17,34 @@
   }
   function persist() { db("readwrite", function (s) { return s.put(list, "list"); }).catch(function () { $("stMsg").textContent = "브라우저에 보관하지 못했어요. 새로고침하면 목록이 사라져요."; }); }
 
+  function full(src) { return typeof src === "string" ? src : src.full; }
+  // 한 번 담을 때 3장 저장: full(큐브·전체), slide(사진만, 위·아래 고정 영역 제외), chrome(위 상단바·아래 입력창만 투명 배경)
+  function capLayers(el) {
+    var fr = $("frame"), frBg = fr.style.background, s = 1080 / el.offsetWidth, sets = [], out = {};
+    function hide(list) { list.forEach(function (n) { if (n) { sets.push([n, n.style.visibility]); n.style.visibility = "hidden"; } }); }
+    function restore() { sets.forEach(function (p) { p[0].style.visibility = p[1]; }); sets = []; fr.style.background = frBg; }
+    var cap = function (bg) { return IGImg.capture(el, { scale: s, backgroundColor: bg, logging: false }); };
+    return cap("#000").then(function (c) {
+      out.full = c.toDataURL("image/jpeg", 0.95);
+      hide([el.querySelector(".head"), el.querySelector(".foot"), $("bars")]);
+      return cap("#000");
+    }).then(function (c) {
+      out.slide = c.toDataURL("image/jpeg", 0.95); restore();
+      hide([$("photo"), $("empty"), el.querySelector(".scrim")]); fr.style.background = "none";
+      return cap(null);
+    }).then(function (c) { out.chrome = c.toDataURL("image/png"); return out; }).finally(restore);
+  }
+
   function render() {
     $("stList").innerHTML = list.map(function (src, i) {
-      return '<div class="st-item" data-i="' + i + '"><img src="' + src + '" alt="스토리 ' + (i + 1) + '"><b>' + (i + 1) + '</b><div><button type="button" data-a="l">←</button><button type="button" data-a="r">→</button><button type="button" data-a="x">✕</button></div></div>';
+      return '<div class="st-item" data-i="' + i + '"><img src="' + full(src) + '" alt="스토리 ' + (i + 1) + '"><b>' + (i + 1) + '</b><div><button type="button" data-a="l">←</button><button type="button" data-a="r">→</button><button type="button" data-a="x">✕</button></div></div>';
     }).join("") || '<p class="hint">아직 담은 스토리가 없어요.</p>';
     $("stPlay").disabled = list.length < 2;
   }
   $("stAdd").onclick = function () {
     var b = this, el = $("story"); b.disabled = true; $("stMsg").textContent = "담는 중...";
-    document.fonts.ready.then(function () { return IGImg.capture(el, { scale: 1080 / el.offsetWidth, backgroundColor: "#000", logging: false }); })
-      .then(function (c) { list.push(c.toDataURL("image/jpeg", 0.95)); persist(); render(); $("stMsg").textContent = list.length + "번 스토리로 담았어요."; })
+    document.fonts.ready.then(function () { return capLayers(el); })
+      .then(function (o) { list.push(o); persist(); render(); $("stMsg").textContent = list.length + "번 스토리로 담았어요."; })
       .catch(function (e) { console.error(e); $("stMsg").textContent = "담지 못했어요."; })
       .then(function () { b.disabled = false; });
   };
@@ -57,12 +75,18 @@
     var W = g.canvas.width, H = g.canvas.height, MOVE = o.move, step = o.hold + MOVE;
     var i = Math.min(imgs.length - 1, Math.floor(t / step)), p = i < imgs.length - 1 ? Math.max(0, (t - i * step - o.hold) / MOVE) : 0;
     p = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    var A = imgs[i], B = imgs[i + 1];
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-    if (p <= 0) return g.drawImage(imgs[i], 0, 0, W, H);
+    if (p <= 0) return g.drawImage(A.full, 0, 0, W, H);
     if (o.cube) {
       var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1);
-      face(g, imgs[i], a, push); face(g, imgs[i + 1], a - Math.PI / 2, push);
-    } else { g.drawImage(imgs[i], -p * W, 0, W, H); g.drawImage(imgs[i + 1], (1 - p) * W, 0, W, H); }
+      face(g, A.full, a, push); face(g, B.full, a - Math.PI / 2, push);
+    } else if (A.slide && B.slide && A.chrome && B.chrome) {
+      // 사진만 밀려 나가고, 상단바·입력창은 제자리에서 바뀜
+      g.drawImage(A.slide, -p * W, 0, W, H); g.drawImage(B.slide, (1 - p) * W, 0, W, H);
+      g.globalAlpha = 1 - p; g.drawImage(A.chrome, 0, 0, W, H);
+      g.globalAlpha = p; g.drawImage(B.chrome, 0, 0, W, H); g.globalAlpha = 1;
+    } else { g.drawImage(A.full, -p * W, 0, W, H); g.drawImage(B.full, (1 - p) * W, 0, W, H); }
   }
 
   // ----- MP4 저장 -----
@@ -104,7 +128,7 @@
       '<p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { cube: 1, hold: 2, move: 2 }, raf, alive = true, total;
-    cv.width = 1080; cv.height = Math.round(1080 * imgs[0].height / imgs[0].width / 2) * 2;
+    cv.width = 1080; cv.height = Math.round(1080 * imgs[0].full.height / imgs[0].full.width / 2) * 2;
     var frame = function (t) { draw(g, imgs, o, t); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = on; }); }
     function play() {
@@ -125,7 +149,11 @@
     play();
   }
   $("stPlay").onclick = function () {
-    Promise.all(list.map(function (src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); })).then(open);
+    var load = function (src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); };
+    Promise.all(list.map(function (src) {
+      var o = typeof src === "string" ? { full: src } : src, keys = Object.keys(o);
+      return Promise.all(keys.map(function (k) { return load(o[k]); })).then(function (arr) { var r = {}; keys.forEach(function (k, j) { r[k] = arr[j]; }); return r; });
+    })).then(open);
   };
 
   render();
