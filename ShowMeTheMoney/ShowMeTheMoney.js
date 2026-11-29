@@ -56,6 +56,7 @@ ed.parentNode.insertBefore(bar,ed)})();
 function r2(){
 // 좌표는 방송 원본 캡처의 픽셀 기준 (20px = 1em)
 var U=.05,H=Math.round(69*$('h2').value/100),Wm=+$('w2').value,Nm=+$('nw').value,W=Wm/U,N=Nm/U,op=$('o2').value/100,m=$('md').value==='1',o2=$('ov2');
+['n1','d1','fs2','w2','nw','o2'].forEach(function(id){$(id).closest('label').style.display=m?'':'none'});
 ov.style.position=m?'absolute':'';ov.style.left=ov.style.top=m?'0':'';ov.style.visibility=m?'hidden':'';o2.style.visibility=m?'':'hidden';
 o2.style.fontSize=16+'px';
 $('bn2').style.width=Wm+'em';$('bn2').style.height=(H+1)*U+'em';
