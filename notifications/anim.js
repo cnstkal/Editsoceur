@@ -1,7 +1,7 @@
 /* 알림 애니메이션: 아이폰처럼 위에서 내려오는 미리보기 + 투명 배경 MOV(PNG 코덱) 저장 */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var FPS = 30, IN = 0.7, OUT = 0.5;   // 초
+  var FPS = 30, IN = 0.5, OUT = 0.3;   // 초
   // w,h: 출력 해상도 / card: 알림 가로폭 / top: 위 여백
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
@@ -10,9 +10,9 @@
   ];
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
-    { name: "등장+퇴장", lead: 0.2, enter: true, rest: 2, exit: true, tail: 0.2 },
-    { name: "등장만", lead: 0.2, enter: true, rest: 1, exit: false, tail: 0 },
-    { name: "퇴장만", lead: 0, enter: false, rest: 0.5, exit: true, tail: 0.2 }
+    { name: "등장+퇴장", lead: 0, enter: true, rest: 0.45, exit: true, tail: 0.04 },
+    { name: "등장만", lead: 0, enter: true, rest: 0.2, exit: false, tail: 0 },
+    { name: "퇴장만", lead: 0, enter: false, rest: 0.2, exit: true, tail: 0.04 }
   ];
   function length(m) { return m.lead + (m.enter ? IN : 0) + m.rest + (m.exit ? OUT : 0) + m.tail; }
 
@@ -53,12 +53,12 @@
   }
 
   // 0 = 화면 밖, 1 = 제자리. 아이폰 느낌의 스프링(애플 공개값이 아닌 근사치)
-  // 등장: response 0.5 / damping 0.82 로 살짝 넘쳤다가 정착, 퇴장: 튕김 없는 response 0.4 스프링으로 위로
+  // 등장: response 0.36 / damping 0.82 로 살짝 넘쳤다가 정착, 퇴장: 튕김 없는 response 0.24 스프링으로 위로
   function spring(t) {
-    var z = 0.82, w = 2 * Math.PI / 0.5, wd = w * Math.sqrt(1 - z * z);
+    var z = 0.82, w = 2 * Math.PI / 0.36, wd = w * Math.sqrt(1 - z * z);
     return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
   }
-  function leave(t) { var w = 2 * Math.PI / 0.4; return 1 - (1 + w * t) * Math.exp(-w * t); }
+  function leave(t) { var w = 2 * Math.PI / 0.24; return 1 - (1 + w * t) * Math.exp(-w * t); }
   function position(t, m) {
     t -= m.lead;
     if (m.enter) {
