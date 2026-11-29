@@ -5,6 +5,7 @@
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var GAP = 23;                                    // 상단바와 첫 말풍선 사이 간격(960x540 기준)
+  var MINGAP = 8, MINPAD = 10;                     // 짧은 대화를 상단바째 담을 때 줄일 수 있는 위·아래 여백
   var OPT = window.CHAT_ANIM || { bg: "#9dbfd5", file: "kakao-chat" };   // 아이메시지도 같이 씀
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
@@ -137,6 +138,9 @@
     s.items.forEach(function (m, i) {
       if (t < tl.at[i]) return;
       var target = base - m.bottom;
+      // 아래 여백을 줄여서 상단바가 안 잘리고 다 들어가면 그렇게 배치
+      var top = s.head - s.items[0].top, limit = H / K - MINPAD - m.bottom;
+      if (target < top + GAP && limit >= top + MINGAP) target = Math.min(top + GAP, limit);
       if (shift === null) shift = target + (m.bottom - m.top);
       shift += (target - shift) * ease((t - tl.at[i]) / RISE);
     });
@@ -150,7 +154,7 @@
     });
     g.globalAlpha = 1;
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
-    var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - GAP - s.head);
+    var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
     if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
   }
 
