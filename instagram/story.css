@@ -41,3 +41,5 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .sw i{position:absolute;inset:0;border-radius:15px;background:#c7c7c7;transition:.2s}
 .sw i::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .sw input:checked+i{background:#0095f6}.sw input:checked+i::after{left:23px}
+#vAv{overflow:hidden;background-size:cover}
+#vAv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}

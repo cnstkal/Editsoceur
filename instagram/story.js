@@ -10,7 +10,7 @@
   function render(){
     $('vNm').textContent=S.user;$('vTm').textContent=S.time;$('vPh').textContent=S.ph;
     $('vBadge').style.display=S.badge?'':'none';
-    $('vAv').style.backgroundImage=av?'url('+av+')':'';
+    var va=$('vAv');if(av){var ai=va.querySelector('img');if(!ai){ai=document.createElement('img');ai.alt='';va.innerHTML='';va.appendChild(ai)}if(ai.getAttribute('src')!==av)ai.src=av;va.style.backgroundImage='none'}else{va.innerHTML='';va.style.backgroundImage=''}  // 프로필은 <img>로 그려야 저장 때 원본 화질이 유지됨
     var b='';for(var i=0;i<S.seg;i++)b+='<span><i style="width:'+(i<S.cur-1?100:i===S.cur-1?S.pct:0)+'%"></i></span>';
     $('bars').innerHTML=b;
     var f=$('frame'),p=$('photo');
