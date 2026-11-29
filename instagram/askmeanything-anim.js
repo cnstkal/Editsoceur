@@ -9,14 +9,14 @@
   function snap() {
     var zs = $("zoom"), t = zs.style.transform; zs.style.transform = "none";
     return document.fonts.ready.then(function () {
-      return IGImg.capture(zs, { width: S, height: S, scale: 1080 / S, backgroundColor: $("iBg").value, logging: false });
+      return IGImg.capture(zs, { width: S, height: S, scale: 1080 / S, backgroundColor: null, logging: false });
     }).finally(function () { zs.style.transform = t; });
   }
 
   // t초 시점의 프레임: 카드가 아래에서 올라와 멈춤
-  function frame(g, img, t) {
+  function frame(g, img, t, bg) {
     var W = g.canvas.width, H = g.canvas.height, p = Math.min(1, t / DUR), y = (1 - ease(p)) * H;
-    g.fillStyle = $("iBg").value; g.fillRect(0, 0, W, H);
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.drawImage(img, 0, Math.round(y), W, img.height * W / img.width > 0 ? img.height * W / img.width : H);
   }
 
@@ -52,13 +52,13 @@
 
   $("upPlay").onclick = function () {
     var box = document.createElement("div"); box.className = "st-an";
-    box.innerHTML = '<div class="st-box"><canvas></canvas><p class="st-info">준비 중...</p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re" disabled>다시 보기</button><button type="button" class="st-save" disabled>영상 저장</button></div></div>';
+    box.innerHTML = '<div class="st-box"><canvas></canvas><p class="st-info">준비 중...</p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re" disabled>다시 보기</button><button type="button" class="st-save" disabled>MP4 저장 (그린스크린)</button></div></div>';
     document.body.appendChild(box);
     var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), raf, alive = true, img, total = DUR + HOLD;
     q(".st-close").onclick = function () { alive = false; cancelAnimationFrame(raf); box.remove(); };
     function play() {
       cancelAnimationFrame(raf); var t0;
-      raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = Math.min((now - t0) / 1000, total); frame(g, img, t); if (t < total) raf = requestAnimationFrame(step); });
+      raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = Math.min((now - t0) / 1000, total); frame(g, img, t, $("iBg").value); if (t < total) raf = requestAnimationFrame(step); });
     }
     snap().then(function (c) {
       if (!alive) return;
@@ -69,8 +69,8 @@
       q(".st-save").onclick = function () {
         cancelAnimationFrame(raf);
         [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = true; });
-        encode(cv, function (t) { frame(g, img, t); }, total, function (p) { q(".st-info").textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
-          .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "ask-anything-" + Date.now() + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); q(".st-info").textContent = "저장 완료!"; })
+        encode(cv, function (t) { frame(g, img, t, "#00ff00"); }, total, function (p) { q(".st-info").textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
+          .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "ask-anything-greenscreen-" + Date.now() + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); q(".st-info").textContent = "저장 완료!"; })
           .catch(function (e) { console.error(e); q(".st-info").textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
           .then(function () { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = false; }); });
       };
