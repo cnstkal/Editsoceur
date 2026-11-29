@@ -7,6 +7,7 @@
     XL='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>',
     ic=function(d){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="'+G+'" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'},
     P=['<path d="M12 3a9 9 0 1 0 4.500 16.800L21 21l-1.200-4.500A9 9 0 0 0 12 3z"/>','<path d="m17 2.500 3.500 3.500-3.500 3.500M4 11V9.500A3.500 3.500 0 0 1 7.500 6h13M7 21.500 3.500 18 7 14.500M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500h-13"/>','<path d="M12 21s-8.500-5.200-8.500-11A4.800 4.800 0 0 1 12 7.200 4.800 4.800 0 0 1 20.500 10c0 5.800-8.500 11-8.500 11z"/>','<path d="M5 20V11M10 20V4M15 20V13M20 20V8"/>','<path d="M6 3h12v18l-6-4.500L6 21z"/>','<path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'];
+  var MO='<svg width="18" height="18" viewBox="0 0 24 24" fill="#536471" style="margin-left:auto;flex:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
   function ac(x){var v=[x.r,x.rt,x.lk,x.vw,'',''],h='<div class="xac">';P.forEach(function(p,i){var on=i===2&&x.liked,c=on?'#f91880':G;h+='<span'+(i===2?' data-lk="1" style="cursor:pointer"':'')+'>'+'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?c:'none')+'" stroke="'+c+'" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'+(v[i]?'<em'+(on?' style="color:#f91880"':'')+'>'+esc(v[i])+'</em>':'')+'</span>'});return h+'</div>'}
   var S, STORE='editsoceur-twitter-timeline-v2';
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('트위터 데이터 저장 실패',e)}}
@@ -15,7 +16,7 @@
   function bgi(u){return u?"background-image:url('"+u+"')":''}
   function render(){
     for(var i=0;i<2;i++){var e=$('xT'+i);e.innerHTML=esc(S.tabs[i])+(i===0&&S.act==='0'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>':'');e.className='xtab'+(String(i)===S.act?' on':'')}
-    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'"><i class="xa" style="'+bgi(x.av)+'"></i><div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span></div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+ac(x)+'</div></div>'});
+    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'"><i class="xa" style="'+bgi(x.av)+'"></i><div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span>'+MO+'</div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+ac(x)+'</div></div>'});
     $('xL').innerHTML=h}
   function list(){var h='';S.t.forEach(function(x,i){
     h+='<div class="xc" data-i="'+i+'"><div class="row"><label>이름<input data-f="n" value="'+esc(x.n)+'"></label><label>아이디<input data-f="h" value="'+esc(x.h)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label></div>'+
