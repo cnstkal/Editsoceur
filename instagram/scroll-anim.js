@@ -69,14 +69,16 @@
 
     // 화면 전체를 한 번 캡처하고, 상단바 높이를 기억 (상단바는 고정, 아래만 스크롤)
     function snap() {
+      var z = root.style.zoom; root.style.zoom = 1;   // 화면 맞춤용 zoom을 풀고 원래 크기로 캡처
       var r = root.getBoundingClientRect(), head = root.querySelector(headSel);
       var headH = head.getBoundingClientRect().bottom - r.top, w = root.offsetWidth;
       return IGImg.capture(root, { scale: W / w, backgroundColor: "#ffffff", logging: false }).then(function (c) {
+        root.style.zoom = z;
         var k = W / w, hh = Math.round(headH * k), ch = Math.round(c.height * W / c.width);
         var full = document.createElement("canvas"); full.width = W; full.height = ch;
         full.getContext("2d").drawImage(c, 0, 0, W, ch);
         return { img: full, head: hh, max: Math.max(0, ch - H) };
-      });
+      }, function (e) { root.style.zoom = z; throw e; });
     }
 
     function open(s) {
