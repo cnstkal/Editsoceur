@@ -1,7 +1,7 @@
 /* 카카오톡 16:9 애니메이션: 채팅이 아래에서 하나씩 올라오는 미리보기 + 영상 저장 */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var W = 1920, H = 1080, K = W / 960, FPS = 30;   // 960x540 논리 화면을 2배(1080p)로 출력
+  var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var GAP = 23;                                    // 상단바와 첫 말풍선 사이 간격(960x540 기준)
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
@@ -47,7 +47,7 @@
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
   function draw(g, s, tl, t) {
-    var base = 540 - s.pad, q = s.ratio;
+    var base = H / K - s.pad, q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = "#9dbfd5"; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
@@ -77,16 +77,28 @@
       sc.onerror = function () { sc.remove(); no(new Error("muxer")); }; document.head.appendChild(sc);
     });
   }
+  // 4K를 먼저 시도하고, 기기가 지원하지 않으면 1080p 고비트레이트로 저장
+  var TIERS = [
+    { w: 3840, h: 2160, br: 30000000, codecs: ["avc1.640034", "avc1.640033"] },
+    { w: 1920, h: 1080, br: 16000000, codecs: ["avc1.640028", "avc1.4d0028"] }
+  ];
   function encodeMp4(cv, frame, total, onP, alive) {
     if (!window.VideoEncoder || !window.VideoFrame) return Promise.reject(new Error("no webcodecs"));
-    var base = { width: W, height: H, bitrate: 8000000, framerate: FPS };
-    var list = ["avc1.640028", "avc1.4d0028", "avc1.420028"].map(function (c) { return Object.assign({ codec: c, avc: { format: "avc" } }, base); });
-    return list.reduce(function (p, cfg) {
-      return p.then(function (found) { return found || VideoEncoder.isConfigSupported(cfg).then(function (r) { return r.supported ? cfg : null; }); });
-    }, Promise.resolve(null)).then(function (cfg) {
-      if (!cfg) throw new Error("no h264");
+    return TIERS.reduce(function (p, t) {
+      return p.then(function (found) {
+        if (found) return found;
+        return Promise.all(t.codecs.map(function (c) {
+          var want = { codec: c, width: t.w, height: t.h, bitrate: t.br, framerate: FPS, avc: { format: "avc" }, latencyMode: "quality" };
+          return VideoEncoder.isConfigSupported(want).then(function (r) { return r.supported ? { t: t, cfg: r.config } : null; }, function () { return null; });
+        })).then(function (rs) { return rs.filter(Boolean)[0] || null; });
+      });
+    }, Promise.resolve(null)).then(function (found) {
+      if (!found) throw new Error("no h264");
+      var cfg = found.cfg, w = found.t.w, h = found.t.h;
+      var small = null;
+      if (w !== cv.width) { small = document.createElement("canvas"); small.width = w; small.height = h; }
       return loadMuxer().then(function () {
-        var mux = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: "avc", width: W, height: H, frameRate: FPS }, fastStart: "in-memory" });
+        var mux = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: "avc", width: w, height: h, frameRate: FPS }, fastStart: "in-memory" });
         var err = null, enc = new VideoEncoder({ output: function (c, m) { mux.addVideoChunk(c, m); }, error: function (e) { err = e; } });
         enc.configure(cfg);
         var n = Math.ceil(total * FPS), i = 0;
@@ -97,7 +109,8 @@
               if (!alive()) { enc.close(); return no(new Error("cancel")); }
               while (i < n && enc.encodeQueueSize < 8) {
                 frame(i / FPS);
-                var f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+                if (small) small.getContext("2d").drawImage(cv, 0, 0, w, h);
+                var f = new VideoFrame(small || cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
                 enc.encode(f, { keyFrame: i % (FPS * 2) === 0 }); f.close(); i++;
               }
               onP(i / n);
@@ -115,7 +128,7 @@
     if (!type) return Promise.reject(new Error("unsupported"));
     return new Promise(function (ok, no) {
       frame(0);
-      var stream = cv.captureStream(FPS), rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8000000 }), parts = [];
+      var stream = cv.captureStream(FPS), rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 30000000 }), parts = [];
       rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
       rec.onerror = function (e) { no(e.error || e); };
       rec.onstop = function () { stream.getTracks().forEach(function (k) { k.stop(); }); alive() ? ok(new Blob(parts, { type: type.split(";")[0] })) : no(new Error("cancel")); };
@@ -147,7 +160,7 @@
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
     var speed = 1, tl, raf = 0, alive = true, busy = false;
     var frame = function (t) { draw(g, s, tl, t); };
-    var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · 1920×1080"; };
+    var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · 3840×2160 (4K)"; };
     function play() {
       cancelAnimationFrame(raf); tl = timeline(s.items, speed); length();
       var t0 = null;
