@@ -1,8 +1,8 @@
 .st-btns{display:flex;gap:8px;margin-bottom:10px}.st-btns button,#stPlay{flex:1;height:44px;border:0;border-radius:10px;background:#f2f3f5;font:inherit;font-weight:700;cursor:pointer}
 #stPlay{width:100%;background:#0095f6;color:#fff}#stPlay:disabled{opacity:.4;cursor:default}
-#stList{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.st-item{position:relative;width:96px}.st-item img{display:block;width:100%;border-radius:8px}
+#stList{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.st-item{position:relative;width:120px}.st-item img{display:block;width:100%;border-radius:8px}
 .st-item b{position:absolute;top:4px;left:4px;padding:1px 7px;border-radius:9px;background:rgba(0,0,0,.7);color:#fff;font-size:12px}
-.st-item div{display:flex;gap:3px;margin-top:4px}.st-item button{flex:1;height:28px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer}
+.st-item .st-btn{display:flex;gap:3px;margin-top:4px}.st-item label{display:block;margin-top:4px;font-size:11px;color:#555;font-weight:600}.st-item select{display:block;width:100%;height:26px;margin-top:2px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:12px;background:#fff}.st-item button{flex:1;height:28px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer}
 .st-an{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75)}
 .st-box{width:min(380px,100%);max-height:100%;overflow:auto;padding:14px;border-radius:18px;background:#fff}
 .st-box canvas{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:10px}
