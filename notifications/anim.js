@@ -1,7 +1,7 @@
 /* 알림 애니메이션: 아이폰처럼 위에서 내려오는 미리보기 + 투명 배경 MOV(PNG 코덱) 저장 */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var FPS = 30, IN = 0.2, OUT = 0.3;   // 초
+  var FPS = 30, IN = 20 / 30, OUT = 0.3;   // 초
   // w,h: 출력 해상도 / card: 알림 가로폭 / top: 위 여백
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
@@ -11,7 +11,7 @@
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
     { name: "등장+퇴장", lead: 0, enter: true, rest: 0.45, exit: true, tail: 0.04 },
-    { name: "등장만", lead: 0, enter: true, rest: 1.8, exit: false, tail: 0 },
+    { name: "등장만", lead: 0, enter: true, rest: 2 - 20 / 30, exit: false, tail: 0 },
     { name: "퇴장만", lead: 0, enter: false, rest: 1.66, exit: true, tail: 0.04 }
   ];
   function length(m) { return m.lead + (m.enter ? IN : 0) + m.rest + (m.exit ? OUT : 0) + m.tail; }
