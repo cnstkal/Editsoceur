@@ -1,7 +1,9 @@
 /* 알림 애니메이션: 아이폰처럼 위에서 내려오는 미리보기 + 투명 배경 MOV(PNG 코덱) 저장 */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var FPS = 30, IN = 20 / 30, OUT = 0.3;   // 초
+  var FPS = 30, OUT = 0.3;   // 초
+  // 등장 속도(30fps 프레임 수). 퇴장 속도는 고정
+  var SPEEDS = [["느리게", 20], ["보통", 15], ["빠르게", 11]], IN = 15 / FPS;
   // w,h: 출력 해상도 / card: 알림 가로폭 / top: 위 여백
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
@@ -11,7 +13,7 @@
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
     { name: "등장+퇴장", lead: 0, enter: true, rest: 0.45, exit: true, tail: 0.04 },
-    { name: "등장만", lead: 0, enter: true, rest: 2 - 20 / 30, exit: false, tail: 0 },
+    { name: "등장만", lead: 0, enter: true, rest: 2 - IN, exit: false, tail: 0 },
     { name: "퇴장만", lead: 0, enter: false, rest: 1.66, exit: true, tail: 0.04 }
   ];
   function length(m) { return m.lead + (m.enter ? IN : 0) + m.rest + (m.exit ? OUT : 0) + m.tail; }
@@ -165,6 +167,7 @@
     box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas></canvas>' +
       group("size", SIZES.map(function (s) { return s.name; }), 0) +
       group("mode", MODES.map(function (m) { return m.name; }), 0) +
+      group("speed", SPEEDS.map(function (v) { return v[0]; }), SPEEDS.findIndex(function (v) { return v[1] / FPS === IN; })) +
       '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">투명 영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
@@ -201,7 +204,11 @@
       var b = e.target.closest(".an-opt button"); if (!b) return;
       [].forEach.call(b.parentNode.children, function (c) { c.classList.toggle("on", c === b); });
       if (b.parentNode.dataset.k === "size") { pick = +b.dataset.i; prepare(); }
-      else { mode = MODES[+b.dataset.i]; play(); }
+      else {
+        if (b.parentNode.dataset.k === "speed") { IN = SPEEDS[+b.dataset.i][1] / FPS; MODES[1].rest = 2 - IN; }   // 등장만은 항상 2초
+        else mode = MODES[+b.dataset.i];
+        play();
+      }
     });
     q(".an-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
