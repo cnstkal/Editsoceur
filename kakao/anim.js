@@ -36,8 +36,54 @@
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
       return shot(base, r.ratio);
     }).then(function (full) { r.full = full; return shot(base + " tp", r.ratio); })
-      .then(function (layer) { r.layer = layer; return r; })
+      .then(function (layer) { r.layer = layer; return snapshotBar(r, cap, base, shot); })
       .finally(function () { cap.className = had; cap.style.transform = prev; });
+  }
+
+  // ----- 입력창: 빈 상태와 입력 중(보내기 버튼) 상태를 찍어두고 글자는 캔버스에 직접 씀 -----
+  function snapshotBar(r, cap, base, shot) {
+    var bar = cap.querySelector(".ibar");
+    if (!bar || bar.hidden) return r;
+    var had = bar.className, box = bar.querySelector(".itext"), span = box.firstChild, text = span.textContent, long = box.className;
+    function restore() { bar.className = had; span.textContent = text; box.className = long; }
+    cap.className = base; cap.style.transform = "none";
+    var C = cap.getBoundingClientRect(), B = bar.getBoundingClientRect(), T = box.getBoundingClientRect(), css = getComputedStyle(box);
+    r.bar = { top: B.top - C.top, h: B.height, x: T.left - C.left, w: T.width, mid: T.top - C.top + T.height / 2 - (B.top - C.top),
+      size: parseFloat(css.fontSize), font: css.fontWeight + " ", family: css.fontFamily, text: bar.dataset.text || "" };
+    box.className = "itext"; bar.className = "ibar empty";
+    return shot(base, r.ratio).then(function (c) {
+      r.bar.empty = c;
+      if (!r.bar.text) { r.bar.holder = null; return r; }
+      span.textContent = ""; bar.className = "ibar typing";
+      return shot(base, r.ratio).then(function (d) { r.bar.typing = d; return r; });
+    }).finally(restore);
+  }
+  // 한글은 자판처럼 ㄱ → 가 → 각 순서로 조합
+  function keystrokes(text) {
+    var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", done = "", out = [""];
+    Array.from(text).forEach(function (c) {
+      var i = c.charCodeAt(0) - 0xac00;
+      if (i >= 0 && i < 11172) {
+        out.push(done + CHO[Math.floor(i / 588)]);
+        if (i % 28) out.push(done + String.fromCharCode(0xac00 + i - i % 28));
+      }
+      done += c; out.push(done);
+    });
+    return out;
+  }
+  function drawBar(g, s, tl, t) {
+    var b = s.bar, q = s.ratio, y = H / K - b.h, n = 0;
+    if (tl.keys && t >= tl.typeAt) n = Math.min(tl.keys.length - 1, Math.floor((t - tl.typeAt) / tl.step) + 1);
+    var str = tl.keys ? tl.keys[n] : "", img = str ? b.typing : b.empty;
+    g.drawImage(img, 0, b.top * q, img.width, b.h * q, 0, y * K, W, b.h * K);
+    if (!str) return;
+    g.save(); g.beginPath(); g.rect(b.x * K, y * K, b.w * K, b.h * K); g.clip();
+    g.font = b.font + b.size * K + "px " + b.family; g.textBaseline = "middle"; g.fillStyle = "#111";
+    var tw = g.measureText(str).width / K, x = b.x - Math.max(0, tw + 3 - b.w);
+    g.fillText(str, x * K, (y + b.mid) * K);
+    var typing = t < tl.typeAt + (tl.keys.length - 1) * tl.step;
+    if (typing || Math.floor(t * 2) % 2 === 0) g.fillRect((x + tw + 1) * K, (y + b.mid - b.size * .6) * K, 1.5 * K, b.size * 1.2 * K);
+    g.restore();
   }
 
   // ----- 일반 채팅 화면: 배경(상단바·입력창 포함)과 말풍선 레이어를 따로 캡처 -----
@@ -119,19 +165,25 @@
   }
 
   // ----- 타임라인: 직전 말풍선 길이만큼 읽을 시간을 준다 -----
-  function timeline(items, speed) {
+  function timeline(items, speed, text) {
     var t = LEAD, at = items.map(function (m) {
       var now = t;
       t += (m.date ? 0.8 : Math.min(2.2, 0.95 + m.len * 0.035)) * speed;
       return now;
     });
-    return { at: at, total: (items.length ? at[at.length - 1] : 0) + RISE + TAIL };
+    var tl = { at: at, total: (items.length ? at[at.length - 1] : 0) + RISE + TAIL };
+    if (text) {   // 말풍선이 다 나온 뒤 입력창에 타이핑
+      tl.keys = keystrokes(text); tl.step = 0.09 * speed;
+      tl.typeAt = (items.length ? at[at.length - 1] + RISE : LEAD) + 0.6 * speed;
+      tl.total = tl.typeAt + (tl.keys.length - 1) * tl.step + TAIL;
+    }
+    return tl;
   }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
-    var base = H / K - s.pad, q = s.ratio;
+    var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - s.pad, q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
@@ -139,7 +191,7 @@
       if (t < tl.at[i]) return;
       var target = base - m.bottom;
       // 아래 여백을 줄여서 상단바가 안 잘리고 다 들어가면 그렇게 배치
-      var top = s.head - s.items[0].top, limit = H / K - MINPAD - m.bottom;
+      var top = s.head - s.items[0].top, limit = floor - Math.min(MINPAD, s.pad) - m.bottom;
       if (target < top + GAP && limit >= top + MINGAP) target = Math.min(top + GAP, limit);
       if (shift === null) shift = target + (m.bottom - m.top);
       shift += (target - shift) * ease((t - tl.at[i]) / RISE);
@@ -156,6 +208,7 @@
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
     var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
     if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
+    if (s.bar) drawBar(g, s, tl, t);
   }
 
   // ----- 저장: WebCodecs(MP4, 빠르고 끊김 없음) 우선, 안 되면 화면 녹화 방식 -----
@@ -257,7 +310,7 @@
     var frame = function (t) { draw(g, s, tl, t); };
     var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · " + cv.width + "×" + cv.height; };
     function play() {
-      cancelAnimationFrame(raf); tl = timeline(s.items, speed); length();
+      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text); length();
       var t0 = null;
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;

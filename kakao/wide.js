@@ -40,6 +40,12 @@
     if (S.mem.length) $("title").append(el("span", "cnt", String(S.mem.length + 2)));   // 단톡 인원 = 상대 + 추가 프로필 + 나
     $("tools").innerHTML = IC.search + IC.menu;
     $("cap").classList.toggle("sq", S.avShape === "sq");
+    var typed = String(S.typing || "").replace(/\s*\n\s*/g, " "), bar = $("ibar");
+    bar.hidden = !S.bar; bar.dataset.text = typed; bar.classList.toggle("has", !!typed);
+    $("cap").classList.toggle("withbar", !!S.bar);
+    $("iPlus").innerHTML = IC.plus; $("iSmile").innerHTML = IC.smile; $("iHash").innerHTML = IC.hash;
+    var box = $("iText"); box.firstChild.textContent = typed || "메시지 입력"; box.classList.remove("long");
+    box.classList.toggle("long", box.firstChild.offsetWidth > box.clientWidth);   // 길면 끝부분이 보이게
     fit();
     var chat = $("chat"); chat.innerHTML = ""; var prev = null;
     S.items.forEach(function (m) {
@@ -94,10 +100,12 @@
     if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
     if (!Array.isArray(S.mem)) S.mem = [];
-    $("iGname").value = S.gname || ""; members(); $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
+    $("iBar").value = S.bar ? "1" : "0"; $("iType").value = S.typing || ""; $("iGname").value = S.gname || ""; members(); $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); list(); render(); };
+  $("iBar").onchange = function () { S.bar = +this.value; persist(); render(); };
+  $("iType").oninput = function () { S.typing = this.value; persist(); render(); };
   $("iGname").oninput = function () { S.gname = this.value; persist(); render(); };
   $("addMem").onclick = function () { S.mem.push({ name: "친구" + (S.mem.length + 1), av: "" }); persist(); members(); list(); render(); };
   $("mems").addEventListener("input", function (e) {

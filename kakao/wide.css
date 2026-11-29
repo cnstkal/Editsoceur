@@ -92,3 +92,19 @@ body.studio{max-width:none;padding:0;margin:0}
 
 /* 단톡 인원 수 */
 .title .cnt{margin-left:calc(var(--u)*1);font-weight:500;color:rgba(0,0,0,.4)}
+
+/* 입력창 */
+.ibar{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.8);height:calc(var(--u)*9);padding:0 calc(var(--u)*2.2);background:#fff}
+.ibar[hidden]{display:none}
+.stage.withbar #chat{padding-bottom:calc(var(--u)*2.4)}
+.ibar svg{width:100%;height:100%}
+.iplus,.ihash,.ismile{flex:none;width:calc(var(--u)*4);height:calc(var(--u)*4)}
+.ipill{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*1);height:calc(var(--u)*6.4);padding:0 calc(var(--u)*1.4) 0 calc(var(--u)*2.4);border-radius:calc(var(--u)*3.2);background:#f2f3f5}
+.itext{flex:1;min-width:0;display:flex;overflow:hidden;white-space:pre;font-size:calc(var(--u)*2.85);line-height:1.4;font-weight:500;color:#999}
+.itext span{flex:none}.itext.long{justify-content:flex-end}
+.ibar.has .itext{color:#111}
+.isend{display:none;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);padding:calc(var(--u)*1.3);border-radius:50%;background:#fee500}
+.ibar.has .isend,.ibar.typing .isend{display:block}.ibar.has .ihash,.ibar.typing .ihash{display:none}
+.ibar.empty .isend{display:none}.ibar.empty .ihash{display:block}
+.ibar.typing .itext,.ibar.empty.typing .itext{visibility:hidden}
+.stage.tp .ibar{visibility:hidden}
