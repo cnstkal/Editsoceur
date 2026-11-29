@@ -1,14 +1,20 @@
 /* 알림 애니메이션: 아이폰처럼 위에서 내려오는 미리보기 + 투명 배경 MOV(PNG 코덱) 저장 */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var FPS = 30, LEAD = 0.2, IN = 0.7, OUT = 0.35, TAIL = 0.2;   // 초
+  var FPS = 30, IN = 0.7, OUT = 0.5;   // 초
   // w,h: 출력 해상도 / card: 알림 가로폭 / top: 위 여백
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
     { name: "세로 9:16", w: 2160, h: 3840, card: 2000, top: 200 },
     { name: "알림만", w: 2160, h: 0, card: 2000, top: 80 }   // h는 카드 높이에 맞춤
   ];
-  var HOLDS = [2, 3, 5];
+  // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
+  var MODES = [
+    { name: "등장+퇴장", lead: 0.2, enter: true, rest: 2, exit: true, tail: 0.2 },
+    { name: "등장만", lead: 0.2, enter: true, rest: 1, exit: false, tail: 0 },
+    { name: "퇴장만", lead: 0, enter: false, rest: 0.5, exit: true, tail: 0.2 }
+  ];
+  function length(m) { return m.lead + (m.enter ? IN : 0) + m.rest + (m.exit ? OUT : 0) + m.tail; }
 
   // 알림 카드를 한 번만 캡처(그림자는 빼고, 아래에서 직접 그림)
   function snapshot(width) {
@@ -46,18 +52,23 @@
     return { img: c, pad: pad, w: w, h: h };
   }
 
-  // 0 = 화면 밖, 1 = 제자리. 내려올 때는 살짝 튕기는 스프링, 올라갈 때는 가속
-  function position(t, hold) {
-    t -= LEAD;
-    if (t <= 0) return 0;
-    if (t < IN) {
-      var z = 0.76, w = 13, wd = w * Math.sqrt(1 - z * z);
-      return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+  // 0 = 화면 밖, 1 = 제자리. 아이폰 느낌의 스프링(애플 공개값이 아닌 근사치)
+  // 등장: response 0.5 / damping 0.82 로 살짝 넘쳤다가 정착, 퇴장: 튕김 없는 response 0.4 스프링으로 위로
+  function spring(t) {
+    var z = 0.82, w = 2 * Math.PI / 0.5, wd = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+  }
+  function leave(t) { var w = 2 * Math.PI / 0.4; return 1 - (1 + w * t) * Math.exp(-w * t); }
+  function position(t, m) {
+    t -= m.lead;
+    if (m.enter) {
+      if (t <= 0) return 0;
+      if (t < IN) return spring(t);
+      t -= IN;
     }
-    t -= IN + hold;
-    if (t <= 0) return 1;
-    var x = Math.min(1, t / OUT);
-    return 1 - x * x * x;
+    t -= m.rest;
+    if (!m.exit || t <= 0) return 1;
+    return t >= OUT ? 0 : 1 - leave(t) / leave(OUT);
   }
 
   function draw(g, size, sp, p) {
@@ -114,14 +125,14 @@
   }
 
   // 움직임이 없는 구간은 PNG를 한 번만 만들어서 빠름
-  function encode(cv, size, sp, hold, onP, alive) {
-    var g = cv.getContext("2d"), n = Math.ceil((LEAD + IN + hold + OUT + TAIL) * FPS);
+  function encode(cv, size, sp, mode, onP, alive) {
+    var g = cv.getContext("2d"), n = Math.ceil(length(mode) * FPS);
     var blobs = [], frames = [], seen = {}, i = 0;
     return new Promise(function (ok, no) {
       (function step() {
         if (!alive()) return no(new Error("cancel"));
         if (i >= n) return ok(mov(blobs, frames, cv.width, cv.height));
-        var p = position(i / FPS, hold), key = p.toFixed(5);
+        var p = position(i / FPS, mode), key = p.toFixed(5);
         onP(i / n); i++;
         if (key in seen) { frames.push(seen[key]); return step(); }
         draw(g, size, sp, p);
@@ -149,22 +160,22 @@
     };
     box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas></canvas>' +
       group("size", SIZES.map(function (s) { return s.name; }), 0) +
-      group("hold", HOLDS.map(function (h) { return h + "초 머물기"; }), 1) +
+      group("mode", MODES.map(function (m) { return m.name; }), 0) +
       '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">투명 영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
-    var size, sp, hold = HOLDS[1], pick = 0, raf = 0, alive = true;
+    var size, sp, mode = MODES[0], pick = 0, raf = 0, alive = true;
     function info(t) { q(".an-info").textContent = t; }
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.an-close)"), function (b) { b.disabled = on; }); }
     function play() {
       cancelAnimationFrame(raf);
-      var total = LEAD + IN + hold + OUT + TAIL, t0 = null;
+      var total = length(mode), t0 = null;
       info(total.toFixed(1) + "초 · " + cv.width + "×" + cv.height + " · 투명 MOV");
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;
         var t = (now - t0) / 1000;
-        draw(g, size, sp, position(t, hold));
-        if (t < total) raf = requestAnimationFrame(step); else draw(g, size, sp, 1);
+        draw(g, size, sp, position(t, mode));
+        if (t < total) raf = requestAnimationFrame(step); else draw(g, size, sp, position(total, mode));
       });
     }
     function prepare() {
@@ -186,11 +197,11 @@
       var b = e.target.closest(".an-opt button"); if (!b) return;
       [].forEach.call(b.parentNode.children, function (c) { c.classList.toggle("on", c === b); });
       if (b.parentNode.dataset.k === "size") { pick = +b.dataset.i; prepare(); }
-      else { hold = HOLDS[+b.dataset.i]; play(); }
+      else { mode = MODES[+b.dataset.i]; play(); }
     });
     q(".an-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
-      encode(cv, size, sp, hold, function (p) { info("영상 만드는 중... " + Math.floor(p * 100) + "% (창을 닫지 마세요)"); }, function () { return alive; })
+      encode(cv, size, sp, mode, function (p) { info("영상 만드는 중... " + Math.floor(p * 100) + "% (창을 닫지 마세요)"); }, function () { return alive; })
         .then(function (bl) { if (alive) { download(bl); info("저장 완료!"); } })
         .catch(function (e) { if (alive) { console.error(e); info("영상 저장에 실패했어요."); } })
         .then(function () { if (alive) { lock(false); draw(g, size, sp, 1); } });

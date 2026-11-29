@@ -4,6 +4,7 @@
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var GAP = 23;                                    // 상단바와 첫 말풍선 사이 간격(960x540 기준)
+  var OPT = window.CHAT_ANIM || { bg: "#9dbfd5", file: "kakao-chat" };   // 아이메시지도 같이 씀
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
 
@@ -12,6 +13,8 @@
     var cap = $("cap"), had = cap.className, prev = cap.style.transform;
     var imgs = [].slice.call(cap.querySelectorAll("img"));
     var ready = Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })));
+    // 테마 클래스(초록, 둥근 프로필 등)는 유지하고 저장 모드 클래스만 뺌
+    var base = had.replace(/\s*\b(tp|bgonly)\b/g, "");
     function shot(cls, ratio) {
       cap.className = cls; cap.style.transform = "none";
       var o = { pixelRatio: ratio, cacheBust: true };
@@ -21,16 +24,16 @@
     }
     var r = {};
     return ready.then(function () {
-      cap.className = "stage"; cap.style.transform = "none";
+      cap.className = base; cap.style.transform = "none";
       var top = cap.getBoundingClientRect().top, chat = $("chat");
       r.height = cap.offsetHeight;
       r.head = cap.querySelector(".head").offsetHeight;
       r.pad = parseFloat(getComputedStyle(chat).paddingBottom);
-      r.items = [].map.call(chat.children, function (n) { var b = n.getBoundingClientRect(); return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date") }; });
+      r.items = [].map.call(chat.children, function (n) { var b = n.getBoundingClientRect(); return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
       // 대화가 아주 길면 브라우저 캔버스 한계를 넘지 않도록 배율을 낮춤
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
-      return shot("stage", r.ratio);
-    }).then(function (full) { r.full = full; return shot("stage tp", r.ratio); })
+      return shot(base, r.ratio);
+    }).then(function (full) { r.full = full; return shot(base + " tp", r.ratio); })
       .then(function (layer) { r.layer = layer; return r; })
       .finally(function () { cap.className = had; cap.style.transform = prev; });
   }
@@ -48,7 +51,7 @@
 
   function draw(g, s, tl, t) {
     var base = H / K - s.pad, q = s.ratio;
-    g.globalAlpha = 1; g.fillStyle = "#9dbfd5"; g.fillRect(0, 0, W, H);
+    g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
     s.items.forEach(function (m, i) {
@@ -59,7 +62,7 @@
     });
     s.items.forEach(function (m, i) {
       if (t < tl.at[i]) return;
-      var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, h = m.bottom - m.top + 4;
+      var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, h = m.bottom - m.top + 2 + m.extra;
       g.globalAlpha = p;
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
     });
@@ -145,7 +148,7 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     var d = new Date(), p2 = function (n) { return String(n).padStart(2, "0"); };
     var stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
-    a.download = "kakao-chat-16x9-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
+    a.download = OPT.file + "-16x9-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
@@ -158,6 +161,7 @@
       '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
+    cv.style.background = OPT.bg;
     var speed = 1, tl, raf = 0, alive = true, busy = false;
     var frame = function (t) { draw(g, s, tl, t); };
     var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · 3840×2160 (4K)"; };
