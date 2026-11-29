@@ -39,11 +39,11 @@
     hide([$("bars")]);
     return cap("#000").then(function (c) {
       out.full = c.toDataURL("image/jpeg", 0.95);
-      hide([el.querySelector(".head"), el.querySelector(".foot")]);
+      hide([el.querySelector(".head"), el.querySelector(".foot")].concat([].slice.call(el.querySelectorAll(".scrim"))));
       return cap("#000");
     }).then(function (c) {
       out.slide = c.toDataURL("image/jpeg", 0.95); restore();
-      hide([$("photo"), $("empty"), el.querySelector(".scrim"), $("bars")]); fr.style.background = "none";   // 막대는 restore 뒤 다시 숨김
+      hide([$("photo"), $("empty"), $("bars")]); fr.style.background = "none";   // 막대는 restore 뒤 다시 숨김
       return cap(null);
     }).then(function (c) { out.chrome = c.toDataURL("image/png"); return out; }).finally(restore);
   }
