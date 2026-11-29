@@ -71,8 +71,8 @@
     });
     return out;
   }
-  function drawBar(g, s, tl, t) {
-    var b = s.bar, q = s.ratio, y = H / K - b.h, n = 0;
+  function drawBar(g, s, tl, t, height) {
+    var b = s.bar, q = s.ratio, y = (height || H / K) - b.h, n = 0;
     if (tl.keys && t >= tl.typeAt) n = Math.min(tl.keys.length - 1, Math.floor((t - tl.typeAt) / tl.step) + 1);
     var str = tl.keys ? tl.keys[n] : "", img = str ? b.typing : b.empty;
     g.drawImage(img, 0, b.top * q, img.width, b.h * q, 0, y * K, W, b.h * K);
@@ -181,8 +181,34 @@
   }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
+  // ----- 길게: 세로를 고정하지 않고 위에서부터 대화 길이만큼 쌓음 -----
+  function longLayout(s) {
+    var offset = Math.min(0, s.head + GAP - s.items[0].top);   // 짧은 대화의 위쪽 빈칸 제거
+    var h = Math.max(H / K, s.items[s.items.length - 1].bottom + offset + s.pad + (s.bar ? s.bar.h : 0));
+    // 동영상 인코더 한계(세로 4096px)에 맞춰 배율 조정
+    var k = Math.min(K, 4096 / h);
+    return { offset: offset, h: h, k: k, W: Math.round(960 * k / 2) * 2, H: Math.round(h * k / 2) * 2 };
+  }
+  function drawLong(g, s, tl, t) {
+    var L = s.long, q = s.ratio;
+    g.save(); g.setTransform(L.k / K, 0, 0, L.k / K, 0, 0);
+    g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, Math.ceil(L.h * K) + K);
+    g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, 0, W, s.head * K);
+    s.items.forEach(function (m, i) {
+      if (t < tl.at[i]) return;
+      var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, next = s.items[i + 1];
+      var h = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity) - y;
+      g.globalAlpha = p;
+      g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + L.offset + (1 - p) * 14) * K, W, h * K);
+    });
+    g.globalAlpha = 1;
+    if (s.bar) drawBar(g, s, tl, t, L.h);
+    g.restore();
+  }
+
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
+    if (s.long) return drawLong(g, s, tl, t);
     var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - s.pad, q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
@@ -227,7 +253,7 @@
   function encodeMp4(cv, frame, total, onP, alive) {
     if (!window.VideoEncoder || !window.VideoFrame) return Promise.reject(new Error("no webcodecs"));
     var W0 = cv.width, H0 = cv.height, half = function (v) { return Math.round(v / 4) * 2; };
-    var tiers = OPT.root ? [
+    var tiers = OPT.root || cv.dataset.long ? [
       { w: W0, h: H0, br: 24000000, codecs: ["avc1.640034", "avc1.640033"] },
       { w: half(W0), h: half(H0), br: 12000000, codecs: ["avc1.640028", "avc1.4d0028"] }
     ] : TIERS;
@@ -288,11 +314,11 @@
       })();
     });
   }
-  function download(blob) {
+  function download(blob, long) {
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     var d = new Date(), p2 = function (n) { return String(n).padStart(2, "0"); };
     var stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
-    a.download = OPT.file + (OPT.root ? "" : "-16x9") + "-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
+    a.download = OPT.file + (OPT.root ? "" : long ? "-long" : "-16x9") + "-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
@@ -302,6 +328,7 @@
     var box = document.createElement("div"); box.className = "an";
     box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas width="' + (s.W || W) + '" height="' + (s.H || H) + '"></canvas>' +
       '<div class="an-speed">' + SPEEDS.map(function (v, i) { return '<button type="button" data-s="' + i + '"' + (v[1] === 1 ? ' class="on"' : "") + ">" + v[0] + "</button>"; }).join("") + "</div>" +
+      (s.phone ? "" : '<div class="an-speed an-ratio"><button type="button" data-m="0" class="on">16:9 고정</button><button type="button" data-m="1">길게 (대화 길이만큼)</button></div>') +
       '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
@@ -329,6 +356,16 @@
       speed = SPEEDS[+b.dataset.s][1];
       [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); play();
     };
+    s.long = null;
+    if (!s.phone) q(".an-ratio").onclick = function (e) {
+      var b = e.target.closest("[data-m]"); if (!b || busy) return;
+      s.long = +b.dataset.m ? longLayout(s) : null;
+      cv.width = s.long ? s.long.W : W; cv.height = s.long ? s.long.H : H;
+      if (s.long) cv.dataset.long = "1"; else delete cv.dataset.long;
+      // 긴 영상도 미리보기 창 안에 전체가 보이게
+      cv.style.aspectRatio = cv.width + "/" + cv.height; cv.style.maxHeight = "55vh"; cv.style.objectFit = "contain";
+      [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); play();
+    };
     q(".an-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
       var live = function () { return alive; };
@@ -336,7 +373,7 @@
       prog(0);
       encodeMp4(cv, frame, tl.total, prog, live)
         .catch(function (e) { if (!alive) throw e; return record(cv, frame, tl.total, prog, live); })
-        .then(function (bl) { if (!alive) return; download(bl); q(".an-info").textContent = "저장 완료!"; })
+        .then(function (bl) { if (!alive) return; download(bl, !!s.long); q(".an-info").textContent = "저장 완료!"; })
         .catch(function () { if (alive) q(".an-info").textContent = "이 브라우저에서는 영상 저장에 실패했어요. 최신 크롬이나 사파리에서 다시 시도해 주세요."; })
         .then(function () { if (alive) lock(false); });
     };
