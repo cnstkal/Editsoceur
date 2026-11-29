@@ -77,3 +77,6 @@ body.studio .picker button{flex:1 1 calc(25% - 8px);min-width:0;height:42px}
 .an button.on,.an .an-save{background:#222;color:#fff}
 .an button:disabled{opacity:.5;cursor:default}
 .an-info{margin-top:10px;text-align:center;font-size:13px;color:#555}
+
+/* 기본 가로폭이 100%보다 좁으므로 가운데 정렬 */
+.banner,body.studio .banner{margin-left:auto;margin-right:auto}

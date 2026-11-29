@@ -1,5 +1,6 @@
-/* 카카오톡 16:9 애니메이션: 채팅이 아래에서 하나씩 올라오는 미리보기 + 영상 저장 */
+/* 채팅 애니메이션(카카오톡 16:9 방식): 채팅이 아래에서 하나씩 올라오는 미리보기 + 영상 저장 */
 (function () {
+  var SELF = document.currentScript.src;
   var $ = function (i) { return document.getElementById(i); };
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
@@ -38,6 +39,84 @@
       .finally(function () { cap.className = had; cap.style.transform = prev; });
   }
 
+  // ----- 일반 채팅 화면: 배경(상단바·입력창 포함)과 말풍선 레이어를 따로 캡처 -----
+  var H2I = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+  function loadScript(src) {
+    return new Promise(function (ok, no) {
+      var sc = document.createElement("script"); sc.src = src; sc.onload = ok;
+      sc.onerror = function () { sc.remove(); no(new Error(src)); }; document.head.appendChild(sc);
+    });
+  }
+  function snapshotPhone() {
+    var root = document.querySelector(OPT.root), list = document.querySelector(OPT.list);
+    var items = [].filter.call(list.children, function (n) { return n.offsetHeight > 0; });
+    if (!items.length) return Promise.reject(new Error("empty"));
+    var keep = [root, list].concat(items).map(function (n) { return [n, n.getAttribute("style")]; });
+    function restore() { keep.forEach(function (k) { k[1] === null ? k[0].removeAttribute("style") : k[0].setAttribute("style", k[1]); }); }
+    var r = { phone: true }, w, h;
+    var imgs = [].slice.call(root.querySelectorAll("img"));
+    return (window.htmlToImage ? Promise.resolve() : loadScript(H2I))
+      .then(function () { return Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i.decode().catch(function () {}); }))); })
+      .then(function () {
+        root.style.transform = "none";
+        // 화면에서 폭이 0에 가깝게 접혀 있으면 휴대폰 기본 폭으로 펼쳐서 캡처
+        if (root.offsetWidth < 200) { root.style.width = root.style.minWidth = "405px"; root.style.maxWidth = "none"; }
+        w = root.offsetWidth; h = root.offsetHeight;
+        var R = root.getBoundingClientRect(), z = R.width / w, a = list.getBoundingClientRect();
+        r.area = { x: (a.left - R.left) / z, y: Math.max(0, (a.top - R.top) / z), w: a.width / z, bottom: Math.min(h, (a.bottom - R.top) / z) };
+        r.pad = Math.max(12, parseFloat(getComputedStyle(list).paddingBottom) || 0);
+        // 말풍선이 보이는 영역: 부모에서 잘리는 부분, 위에 겹친 상단바(over), 아래 입력창(under)은 제외
+        var edge = function (sel, side) { var n = sel && document.querySelector(sel); return n && n.offsetHeight ? (n.getBoundingClientRect()[side] - R.top) / z : null; };
+        var P = list.parentNode.getBoundingClientRect(), over = edge(OPT.over, "bottom"), under = edge(OPT.under, "top");
+        r.area.bottom = Math.min(r.area.bottom, (P.bottom - R.top) / z, under === null ? h : under);
+        if (over !== null) r.area.y = Math.max(r.area.y, over);
+        // 가장 긴 변이 약 2560px이 되도록 확대 (H.264용 짝수 크기)
+        var k = Math.min(2560 / Math.max(w, h), 4);
+        r.k = k; r.W = Math.round(w * k / 2) * 2; r.H = Math.round(h * k / 2) * 2;
+        var c = getComputedStyle(root).backgroundColor;
+        r.bg = c === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.documentElement).getPropertyValue("--none") || "#fff" : c;
+        items.forEach(function (n) { n.style.visibility = "hidden"; });
+        var o = { pixelRatio: k, cacheBust: true, style: { transform: "none", margin: "0" } };
+        return htmlToImage.toCanvas(root, o).then(function () { return htmlToImage.toCanvas(root, o); });   // 첫 캡처는 이미지 예열
+      }).then(function (back) {
+        r.back = back;
+        items.forEach(function (n) { n.style.visibility = ""; });
+        // 목록을 끝까지 펼쳐서 모든 말풍선을 담음
+        var s = list.style, width = list.offsetWidth;
+        s.width = width + "px"; s.height = "auto"; s.maxHeight = "none"; s.minHeight = "0"; s.overflow = "visible"; s.flex = "none";
+        var L = list.getBoundingClientRect(), z = L.width / width;
+        var box = items.map(function (n) { var b = n.getBoundingClientRect(); return { top: (b.top - L.top) / z, bottom: (b.bottom - L.top) / z, len: n.textContent.length, date: !n.textContent.trim() && !n.querySelector("img") }; });
+        box.forEach(function (m, i) {
+          m.from = m.top - (i ? Math.max(0, Math.min(2, m.top - box[i - 1].bottom)) : 2);
+          if (i) box[i - 1].to = m.from;
+        });
+        box[box.length - 1].to = box[box.length - 1].bottom + 12;
+        r.items = box;
+        var height = Math.max(list.offsetHeight, Math.ceil(box[box.length - 1].to));
+        r.q = Math.min(r.k, Math.sqrt(16000000 / (width * height)));
+        return htmlToImage.toCanvas(list, { pixelRatio: r.q, cacheBust: true, width: width, height: height,
+          style: { position: "static", margin: "0", transform: "none", background: "transparent" } });
+      }).then(function (layer) { r.layer = layer; return r; }).finally(restore);
+  }
+  function drawPhone(g, s, tl, t) {
+    var k = s.k, q = s.q, a = s.area, base = a.bottom - s.pad, shift = null;
+    g.globalAlpha = 1; g.fillStyle = s.bg; g.fillRect(0, 0, s.W, s.H); g.drawImage(s.back, 0, 0, s.W, s.H);
+    s.items.forEach(function (m, i) {
+      if (t < tl.at[i]) return;
+      var target = base - m.bottom;
+      if (shift === null) shift = target + (m.bottom - m.top);
+      shift += (target - shift) * ease((t - tl.at[i]) / RISE);
+    });
+    g.save(); g.beginPath(); g.rect(a.x * k, a.y * k, a.w * k, (a.bottom - a.y) * k); g.clip();
+    s.items.forEach(function (m, i) {
+      if (t < tl.at[i]) return;
+      var p = ease((t - tl.at[i]) / RISE), h = m.to - m.from;
+      g.globalAlpha = p;
+      g.drawImage(s.layer, 0, m.from * q, s.layer.width, h * q, a.x * k, (m.from + shift + (1 - p) * 14) * k, s.layer.width * k / q, h * k);
+    });
+    g.restore();
+  }
+
   // ----- 타임라인: 직전 말풍선 길이만큼 읽을 시간을 준다 -----
   function timeline(items, speed) {
     var t = LEAD, at = items.map(function (m) {
@@ -50,6 +129,7 @@
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
   function draw(g, s, tl, t) {
+    if (s.phone) return drawPhone(g, s, tl, t);
     var base = H / K - s.pad, q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
@@ -87,7 +167,12 @@
   ];
   function encodeMp4(cv, frame, total, onP, alive) {
     if (!window.VideoEncoder || !window.VideoFrame) return Promise.reject(new Error("no webcodecs"));
-    return TIERS.reduce(function (p, t) {
+    var W0 = cv.width, H0 = cv.height, half = function (v) { return Math.round(v / 4) * 2; };
+    var tiers = OPT.root ? [
+      { w: W0, h: H0, br: 24000000, codecs: ["avc1.640034", "avc1.640033"] },
+      { w: half(W0), h: half(H0), br: 12000000, codecs: ["avc1.640028", "avc1.4d0028"] }
+    ] : TIERS;
+    return tiers.reduce(function (p, t) {
       return p.then(function (found) {
         if (found) return found;
         return Promise.all(t.codecs.map(function (c) {
@@ -148,7 +233,7 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     var d = new Date(), p2 = function (n) { return String(n).padStart(2, "0"); };
     var stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
-    a.download = OPT.file + "-16x9-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
+    a.download = OPT.file + (OPT.root ? "" : "-16x9") + "-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
@@ -156,15 +241,15 @@
   // ----- 미리보기 창 -----
   function open(s) {
     var box = document.createElement("div"); box.className = "an";
-    box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas width="' + W + '" height="' + H + '"></canvas>' +
+    box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas width="' + (s.W || W) + '" height="' + (s.H || H) + '"></canvas>' +
       '<div class="an-speed">' + SPEEDS.map(function (v, i) { return '<button type="button" data-s="' + i + '"' + (v[1] === 1 ? ' class="on"' : "") + ">" + v[0] + "</button>"; }).join("") + "</div>" +
       '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (c) { return box.querySelector(c); }, cv = q("canvas"), g = cv.getContext("2d");
-    cv.style.background = OPT.bg;
+    if (s.phone) box.classList.add("an-phone"); else cv.style.background = OPT.bg;
     var speed = 1, tl, raf = 0, alive = true, busy = false;
     var frame = function (t) { draw(g, s, tl, t); };
-    var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · 3840×2160 (4K)"; };
+    var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · " + cv.width + "×" + cv.height; };
     function play() {
       cancelAnimationFrame(raf); tl = timeline(s.items, speed); length();
       var t0 = null;
@@ -199,11 +284,17 @@
     play();
   }
 
-  $("anim").onclick = function () {
+  // 버튼이 없는 화면에는 PNG 저장 버튼 옆에 추가
+  var btn = $("anim"), save = $("savePng") || $("save");
+  if (OPT.root) {
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("anim.css?v=1", SELF).href; document.head.appendChild(css);
+    if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.id = "anim"; btn.className = "an-open"; btn.textContent = "애니메이션 모드"; save.parentNode.parentNode.insertBefore(btn, save.parentNode); }
+  }
+  btn.onclick = function () {
     var b = this, label = b.textContent;
-    if (!$("chat").children.length) { alert("먼저 말풍선을 추가해 주세요."); return; }
     b.disabled = true; b.textContent = "준비 중...";
-    snapshot().then(open).catch(function () { alert("애니메이션을 준비하지 못했습니다."); })
+    (OPT.root ? snapshotPhone() : $("chat").children.length ? snapshot() : Promise.reject(new Error("empty"))).then(open)
+      .catch(function (e) { console.error(e); alert(e.message === "empty" ? "먼저 말풍선을 추가해 주세요." : "애니메이션을 준비하지 못했습니다."); })
       .then(function () { b.disabled = false; b.textContent = label; });
   };
 })();

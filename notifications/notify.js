@@ -20,7 +20,7 @@ var data=[
 {id:'everytime',label:'에브리타임',app:'에브리타임',title:'새 댓글',body:'내 글에 새 댓글이 달렸어요',time:'지금',icon:'everytime',img:'images/everytime/IMG_0672.png'}
 ];
 data.forEach(function(n){n.noSmall=false;n.style='normal';n.appImg='';n.avatar=''});
-var selected=0,color='#efefef',opacity=96,cardW=100,cardH=100;
+var selected=0,color='#efefef',opacity=96,cardW=90,cardH=100;
 function rgba(hex,a){var n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+(a/100)+')'}
 function appIcon(n){var u=n.appImg||n.img;return u?'<img src="'+u+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:22%;display:block">':icons[n.icon]}
 function icoHtml(n){
@@ -53,7 +53,7 @@ readFile('appImgFile','appImg');readFile('avatarFile','avatar');
 $('appImgClear').onclick=function(){data[selected].appImg='';render()};
 $('bgColor').oninput=function(){color=this.value;renderKeepFocus()};
 $('opacity').oninput=function(){opacity=+this.value;$('opacityValue').textContent=opacity+'%';renderKeepFocus()};
-$('reset').onclick=function(){data[selected].app=data[selected].label;data[selected].title='알림 제목';data[selected].body='알림 내용을 입력하세요';data[selected].time='지금';data[selected].style='normal';data[selected].appImg='';data[selected].avatar='';color='#efefef';opacity=96;cardW=100;cardH=100;render()};
+$('reset').onclick=function(){data[selected].app=data[selected].label;data[selected].title='알림 제목';data[selected].body='알림 내용을 입력하세요';data[selected].time='지금';data[selected].style='normal';data[selected].appImg='';data[selected].avatar='';color='#efefef';opacity=96;cardW=90;cardH=100;render()};
 // html2canvas는 SVG 아이콘을 잘라 그리므로, 캡처 전에 화면 크기에 맞춘 고화질 PNG로 바꿔 넣음
 window.sharpIcons=function(el,scale){
  var urls=Array.prototype.map.call(el.querySelectorAll('img'),function(im){

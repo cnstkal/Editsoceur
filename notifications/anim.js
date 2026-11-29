@@ -21,7 +21,7 @@
     var el = $("banner");
     var imgs = [].map.call(el.querySelectorAll("img"), function (i) { return i.decode().catch(function () {}); });
     return Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs)).then(function () {
-      var radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, scale = width / el.offsetWidth;
+      var radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, scale = width / $("stage").clientWidth;
       var icons = sharpIcons(el, scale);
       return html2canvas(el, {
         scale: scale, useCORS: true, backgroundColor: null, logging: false,
