@@ -38,6 +38,7 @@
   function render() {
     $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = S.room;
     $("tools").innerHTML = IC.search + IC.menu;
+    $("cap").classList.toggle("sq", S.avShape === "sq");
     fit();
     var chat = $("chat"); chat.innerHTML = ""; var prev = null;
     S.items.forEach(function (m) {
@@ -85,11 +86,12 @@
   function load(reset) {
     if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
-    $("iRoom").value = S.room; $("iUn").value = S.un; list(); render();
+    $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
+  $("iAvShape").onchange = function () { S.avShape = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cropSq(r.result, function (u) { S.av = u; S.avSq = 1; persist(); render(); }); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
     var pe = e.target.closest(".pe"), f = e.target.dataset.f; if (!pe || !f) return;
