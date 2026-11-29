@@ -89,3 +89,6 @@ body.studio{max-width:none;padding:0;margin:0}
 
 /* 프로필 모양: 원형 / 둥근 네모 */
 .stage.sq .av{border-radius:calc(var(--u)*2.4)}
+
+/* 단톡 인원 수 */
+.title .cnt{margin-left:calc(var(--u)*1);font-weight:500;color:rgba(0,0,0,.4)}

@@ -36,17 +36,19 @@
 
   // ===== 미리보기 렌더링 =====
   function render() {
-    $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = S.room;
+    $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = (S.mem.length && S.gname) || S.room;
+    if (S.mem.length) $("title").append(el("span", "cnt", String(S.mem.length + 2)));   // 단톡 인원 = 상대 + 추가 프로필 + 나
     $("tools").innerHTML = IC.search + IC.menu;
     $("cap").classList.toggle("sq", S.avShape === "sq");
     fit();
     var chat = $("chat"); chat.innerHTML = ""; var prev = null;
     S.items.forEach(function (m) {
       if (m.k === "d") { var d = el("div", "date", m.t); d.insertAdjacentHTML("beforeend", IC.chev); chat.append(d); prev = null; return; }
-      var me = !!m.me, first = me !== prev; prev = me;
+      var me = !!m.me, who = S.mem[m.who - 1] ? m.who : 0, key = me ? "me" : who, first = key !== prev; prev = key;
+      var p = who ? S.mem[who - 1] : { name: S.room, av: S.av };
       var row = el("div", "row" + (me ? " me" : "") + (first ? " first tail" : "")), col = el("div", "col");
       if (!me) {
-        if (first) { var av = el("div", "av"); if (S.av) { var ai = document.createElement("img"); ai.src = S.av; ai.alt = ""; av.append(ai); } else av.innerHTML = AVATAR; row.append(av); col.append(el("div", "name", S.room)); }
+        if (first) { var av = el("div", "av"); if (p.av) { var ai = document.createElement("img"); ai.src = p.av; ai.alt = ""; av.append(ai); } else av.innerHTML = AVATAR; row.append(av); col.append(el("div", "name", p.name)); }
         else row.append(el("div", "sp"));
       }
       var line = el("div", "line"), bb = el("div", "b" + (m.img ? " img" : ""), m.img ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
@@ -76,20 +78,44 @@
     $("list").innerHTML = S.items.map(function (m, i) {
       var ops = '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>날짜 구분선<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
-      return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"' + (m.me ? "" : " selected") + '>상대</option><option value="1"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
+      return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음 1</label>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
         '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>' +
         (m.img ? '<button type="button" class="xb sm" data-a="ri">사진 빼기</button>' : "") + ops + "</div>";
     }).join("");
   }
+  function members() {
+    $("mems").innerHTML = S.mem.map(function (p, i) {
+      return '<div class="pe" data-i="' + i + '"><label>이름<input data-f="name" value="' + esc(p.name) + '"></label><label class="file">프로필 사진' + (p.av ? " (등록됨)" : "") + '<input type="file" accept="image/*" data-f="av"></label><div class="ops"><button type="button" class="xb">✕ 삭제</button></div></div>';
+    }).join("");
+  }
   function load(reset) {
     if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
-    $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
+    if (!Array.isArray(S.mem)) S.mem = [];
+    $("iGname").value = S.gname || ""; members(); $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
-  $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
+  $("iRoom").oninput = function () { S.room = this.value; persist(); list(); render(); };
+  $("iGname").oninput = function () { S.gname = this.value; persist(); render(); };
+  $("addMem").onclick = function () { S.mem.push({ name: "친구" + (S.mem.length + 1), av: "" }); persist(); members(); list(); render(); };
+  $("mems").addEventListener("input", function (e) {
+    if (e.target.dataset.f !== "name") return;
+    S.mem[+e.target.closest(".pe").dataset.i].name = e.target.value; persist(); list(); render();
+  });
+  $("mems").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var p = S.mem[+e.target.closest(".pe").dataset.i], r = new FileReader();
+    r.onload = function () { cropSq(r.result, function (u) { p.av = u; persist(); members(); render(); }); }; r.readAsDataURL(f);
+  });
+  $("mems").addEventListener("click", function (e) {
+    if (!e.target.closest("button")) return;
+    var i = +e.target.closest(".pe").dataset.i; S.mem.splice(i, 1);
+    // 지운 사람의 말풍선은 첫 번째 상대에게, 뒤 번호는 한 칸씩 당김
+    S.items.forEach(function (m) { if (m.who === i + 1) m.who = 0; else if (m.who > i + 1) m.who--; });
+    persist(); members(); list(); render();
+  });
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
   $("iAvShape").onchange = function () { S.avShape = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cropSq(r.result, function (u) { S.av = u; S.avSq = 1; persist(); render(); }); }; r.readAsDataURL(f); };
@@ -97,7 +123,8 @@
     var pe = e.target.closest(".pe"), f = e.target.dataset.f; if (!pe || !f) return;
     if (f === "img") return;
     var m = S.items[+pe.dataset.i];
-    m[f] = f === "me" ? +e.target.value : f === "rd" ? (e.target.checked ? 1 : 0) : e.target.value;
+    if (f === "who") { m.me = e.target.value === "me" ? 1 : 0; m.who = +e.target.value || 0; }
+    else m[f] = f === "rd" ? (e.target.checked ? 1 : 0) : e.target.value;
     persist(); render();
   });
   $("list").addEventListener("click", function (e) {
