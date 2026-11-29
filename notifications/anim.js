@@ -12,7 +12,7 @@
   ];
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
-    { name: "등장+퇴장", lead: 0, enter: true, rest: 0.45, exit: true, tail: 0.04 },
+    { name: "등장+퇴장", lead: 0, enter: true, rest: 2.66 - IN, exit: true, tail: 0.04 },
     { name: "등장만", lead: 0, enter: true, rest: 2 - IN, exit: false, tail: 0 },
     { name: "퇴장만", lead: 0, enter: false, rest: 1.66, exit: true, tail: 0.04 }
   ];
@@ -206,7 +206,7 @@
       [].forEach.call(b.parentNode.children, function (c) { c.classList.toggle("on", c === b); });
       if (b.parentNode.dataset.k === "size") { pick = +b.dataset.i; prepare(); }
       else {
-        if (b.parentNode.dataset.k === "speed") { IN = SPEEDS[+b.dataset.i][1] / FPS; MODES[1].rest = 2 - IN; }   // 등장만은 항상 2초
+        if (b.parentNode.dataset.k === "speed") { IN = SPEEDS[+b.dataset.i][1] / FPS; MODES[0].rest = 2.66 - IN; MODES[1].rest = 2 - IN; }   // 등장+퇴장은 3초, 등장만은 2초
         else mode = MODES[+b.dataset.i];
         play();
       }
