@@ -15,7 +15,7 @@
   function bgi(u){return u?"background-image:url('"+u+"')":''}
   function render(){
     for(var i=0;i<2;i++){var e=$('xT'+i);e.innerHTML=esc(S.tabs[i])+(i===0&&S.act==='0'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>':'');e.className='xtab'+(String(i)===S.act?' on':'')}
-    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'"><i class="xa" style="'+bgi(x.av)+'"></i><div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span>'+XL+'</div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+ac(x)+'</div></div>'});
+    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'"><i class="xa" style="'+bgi(x.av)+'"></i><div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span></div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+ac(x)+'</div></div>'});
     $('xL').innerHTML=h}
   function list(){var h='';S.t.forEach(function(x,i){
     h+='<div class="xc" data-i="'+i+'"><div class="row"><label>이름<input data-f="n" value="'+esc(x.n)+'"></label><label>아이디<input data-f="h" value="'+esc(x.h)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label></div>'+
