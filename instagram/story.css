@@ -14,7 +14,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .bars{position:absolute;top:11px;left:8px;right:8px;display:flex;gap:4px}
 .bars span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .bars i{display:block;height:100%;background:#fff}
-.head{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:8px;color:#fff}
+.head{position:absolute;top:22px;left:12px;right:40px;display:flex;align-items:center;gap:8px;color:#fff}
 .av{flex:none;width:32px;height:32px;border-radius:50%;background:#555 center/cover}
 .nm{font-size:15px;font-weight:600}
 .tm{font-size:15px;font-weight:500;color:rgba(255,255,255,.75);margin-left:4px}
