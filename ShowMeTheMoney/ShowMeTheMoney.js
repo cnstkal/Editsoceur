@@ -3,6 +3,7 @@ var $=function(i){return document.getElementById(i)},ov=$('ov'),
 P=[['무반주 랩 미션',''],['[본선] 제이통 X 허키','나우아임영 & Royal 44 〈KISS KISS KISS〉'],['[세미파이널] 제이통 X 허키','나우아임영 〈Animal〉']];
 function cur(){return $('md').value==='1'?$('ov2'):ov}
 function fit(){var st=$('st'),o=cur(),k=Math.min(1,(st.clientWidth-24)/o.offsetWidth);$('fit').style.transform='scale('+k+')';st.style.minHeight=cur()===$('ov2')?'0px':'';st.style.height=o.offsetHeight*k+24+'px'}
+function stk(el,on,w){if(!on||!(w>0)){el.style.textShadow='none';return}var r=w*.012,s=[];for(var i=0;i<8;i++){var t=i*Math.PI/4;s.push((Math.cos(t)*r).toFixed(3)+'em '+(Math.sin(t)*r).toFixed(3)+'em 0 #000')}el.style.textShadow=s.join(',')}
 function render(){
 // 좌표는 방송 원본 캡처의 픽셀 기준 (로고 폭 156.7px = 20em)
 var t=+$('ty').value,f=$('fs').value/100,op=$('op').value/100,px=16,U=20/156.7,
@@ -10,7 +11,7 @@ X=function(x){return .5+(x-6.3)*U},Y=function(y){return .5+(y-19.7)*U};
 ov.className='ov';ov.style.fontSize=px+'px';
 var a=$('x1'),b=$('x2'),mw=0,hs=$('bh').value/100,d=(hs-1)*17,T=function(y){return +(y-d).toFixed(2)},L=function(y){return +(y+d).toFixed(2)};
 a.textContent=$('t1').value;b.textContent=t?$('t2').value:'';
-a.style.color=$('c1').value;b.style.color=$('c2').value;b.style.display=t?'':'none';
+a.style.color=$('c1').value;b.style.color=$('c2').value;stk(a,$('sk1').checked,+$('sw1').value);stk(b,$('sk1').checked,+$('sw1').value);b.style.display=t?'':'none';
 [[a,t?10*Math.min(1,hs):19.05*Math.min(1,hs+.1)],[b,10*Math.min(1,hs)]].forEach(function(q){q[0].style.fontSize=q[1]*U*f+'em';if(q[0].style.display!=='none')mw=Math.max(mw,q[0].offsetWidth/px/U)});
 var R=Math.max(215,180.5+mw+22+($('bw').value-46.7)*3);
 var tw=R-202.5,tx=$('tx');
@@ -56,7 +57,7 @@ ed.parentNode.insertBefore(bar,ed)})();
 function r2(){
 // 좌표는 방송 원본 캡처의 픽셀 기준 (20px = 1em)
 var U=.05,H=Math.round(69*$('h2').value/100),Wm=+$('w2').value,Nm=+$('nw').value,W=Wm/U,N=Nm/U,op=$('o2').value/100,m=$('md').value==='1',o2=$('ov2');
-['n1','d1','fs2','w2','nw','o2'].forEach(function(id){$(id).closest('label').style.display=m?'':'none'});
+['n1','d1','fs2','w2','nw','o2','sk2','sw2'].forEach(function(id){$(id).closest('label').style.display=m?'':'none'});
 ov.style.position=m?'absolute':'';ov.style.left=ov.style.top=m?'0':'';ov.style.visibility=m?'hidden':'';o2.style.visibility=m?'':'hidden';
 o2.style.fontSize=16+'px';
 $('bn2').style.width=Wm+'em';$('bn2').style.height=(H+1)*U+'em';
@@ -89,11 +90,11 @@ $('bs2').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*5+'" heig
 var s=$('bs2').firstChild;s.style.width=Wm+'em';s.style.height=(H+1)*U+'em';
 var nm=$('nm'),dl=$('dl');
 nm.style.left=20*U+'em';nm.style.width=Nm+'em';dl.style.left=Nm+'em';dl.style.width=Wm-Nm+'em';
-$('y1').textContent=$('n1').value;$('y2').textContent=$('d1').value;
+$('y1').textContent=$('n1').value;$('y2').textContent=$('d1').value;stk($('y1'),$('sk2').checked,+$('sw2').value);stk($('y2'),$('sk2').checked,+$('sw2').value);
 [[$('y1'),nm,Nm-2,1.9],[$('y2'),dl,Wm-Nm-5,2]].forEach(function(x){var k=$('fs2').value/100;x[0].style.fontSize=x[3]*k+'em';while(x[0].offsetWidth>x[2]*16&&k>.3){k-=.03;x[0].style.fontSize=x[3]*k+'em'}});
 fit();
 }
-[].forEach.call(document.querySelectorAll('#md,#n1,#d1,#fs2,#w2,#h2,#nw,#o2'),function(e){var f=e.oninput;e.oninput=e.onchange=function(){if(f)f();r2()}});
+[].forEach.call(document.querySelectorAll('#md,#n1,#d1,#fs2,#w2,#h2,#nw,#o2,#sk2,#sw2'),function(e){var f=e.oninput;e.oninput=e.onchange=function(){if(f)f();r2()}});
 window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,300);
 render();r2();
 if(document.fonts)document.fonts.ready.then(function(){render();r2()});
