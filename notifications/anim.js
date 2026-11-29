@@ -11,8 +11,8 @@
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
     { name: "등장+퇴장", lead: 0, enter: true, rest: 0.45, exit: true, tail: 0.04 },
-    { name: "등장만", lead: 0, enter: true, rest: 0.2, exit: false, tail: 0 },
-    { name: "퇴장만", lead: 0, enter: false, rest: 0.2, exit: true, tail: 0.04 }
+    { name: "등장만", lead: 0, enter: true, rest: 1.5, exit: false, tail: 0 },
+    { name: "퇴장만", lead: 0, enter: false, rest: 1.66, exit: true, tail: 0.04 }
   ];
   function length(m) { return m.lead + (m.enter ? IN : 0) + m.rest + (m.exit ? OUT : 0) + m.tail; }
 
