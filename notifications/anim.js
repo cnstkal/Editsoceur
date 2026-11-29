@@ -54,18 +54,15 @@
     return { img: c, pad: pad, w: w, h: h };
   }
 
-  // 0 = 숨김, 1 = 제자리. 아이폰 느낌의 스프링(애플 공개값이 아닌 근사치)
-  // 등장: response 0.36 / damping 0.82 로 살짝 넘쳤다가 정착, 퇴장: 튕김 없는 response 0.24 스프링으로 위로
-  function spring(t) {
-    var z = 0.82, w = 2 * Math.PI / 0.36, wd = w * Math.sqrt(1 - z * z);
-    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
-  }
+  // 0 = 숨김, 1 = 제자리. u는 진행률(0~1)
+  // 등장: 처음에 가장 빠르고 길게 감속(프리미어 속도 그래프 모양), 퇴장: 튕김 없는 response 0.24 스프링으로 위로
+  function ease(u) { return (1 - Math.exp(-8 * u)) / (1 - Math.exp(-8)); }
   function leave(t) { var w = 2 * Math.PI / 0.24; return 1 - (1 + w * t) * Math.exp(-w * t); }
   function position(t, m) {
     t -= m.lead;
     if (m.enter) {
       if (t <= 0) return 0;
-      if (t < IN) return spring(t * 0.5 / IN);   // 0.5초짜리 스프링을 IN 길이로 압축
+      if (t < IN) return ease(t / IN);
       t -= IN;
     }
     t -= m.rest;
