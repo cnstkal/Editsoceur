@@ -30,11 +30,13 @@ function applyWidth(){var b=$('banner');if(b)b.style.width='calc(1412px*var(--u)
 $('cardWidth').oninput=function(){cardW=+this.value;applyWidth()};
 function applyHeight(){var b=$('banner');if(b)b.style.height='calc(248px*var(--u)*'+cardH/100+')';$('cardHeight').value=cardH;$('heightValue').textContent=cardH+'%'}
 $('cardHeight').oninput=function(){cardH=+this.value;applyHeight()};
+function applyShadow(){var b=$('banner');if(b)b.style.boxShadow=$('shadowToggle').checked?'':'none'}
+$('shadowToggle').onchange=applyShadow;
 function fit(){var st=$('stage');if(st)st.style.setProperty('--u',st.clientWidth/1412)}
 function render(){
  var n=data[selected],stage=$('stage');
  stage.innerHTML='<div class="banner" id="banner">'+icoHtml(n)+'<div class="txt"><b></b><p></p></div><span class="time"></span></div>';
- $('banner').style.background=rgba(color,opacity);applyWidth();applyHeight();
+ $('banner').style.background=rgba(color,opacity);applyWidth();applyHeight();applyShadow();
  $('banner').querySelector('b').textContent=n.title;$('banner').querySelector('p').textContent=n.body;$('banner').querySelector('.time').textContent=n.time;
  $('iconStyle').value=n.style;$('iconStyle').parentNode.style.display=n.noSmall?'none':'block';$('avatarRow').style.display=n.style==='small'?'block':'none';$('appName').value=n.app;$('title').value=n.title;$('bodyText').value=n.body;$('timeText').value=n.time;
  $('bgColor').value=color;$('opacity').value=opacity;$('opacityValue').textContent=opacity+'%';
@@ -52,11 +54,20 @@ $('appImgClear').onclick=function(){data[selected].appImg='';render()};
 $('bgColor').oninput=function(){color=this.value;renderKeepFocus()};
 $('opacity').oninput=function(){opacity=+this.value;$('opacityValue').textContent=opacity+'%';renderKeepFocus()};
 $('reset').onclick=function(){data[selected].app=data[selected].label;data[selected].title='알림 제목';data[selected].body='알림 내용을 입력하세요';data[selected].time='지금';data[selected].style='normal';data[selected].appImg='';data[selected].avatar='';color='#efefef';opacity=96;cardW=100;cardH=100;render()};
+// html2canvas는 SVG 아이콘을 잘라 그리므로, 캡처 전에 화면 크기에 맞춘 고화질 PNG로 바꿔 넣음
+window.sharpIcons=function(el,scale){
+ var urls=Array.prototype.map.call(el.querySelectorAll('img'),function(im){
+  var w=Math.ceil(im.offsetWidth*scale),h=Math.ceil(im.offsetHeight*scale),nw=im.naturalWidth||w,nh=im.naturalHeight||h,k=Math.max(w/nw,h/nh);
+  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingQuality='high';
+  try{g.drawImage(im,(w-nw*k)/2,(h-nh*k)/2,nw*k,nh*k);return c.toDataURL('image/png')}catch(e){return im.src}
+ });
+ return function(doc){return Promise.all(Array.prototype.map.call(doc.getElementById('banner').querySelectorAll('img'),function(im,i){im.src=urls[i];return im.decode().catch(function(){})}))};
+};
 $('savePng').onclick=async function(){var b=this,t=b.textContent,el=$('banner');b.disabled=true;b.textContent='고화질 저장 중...';try{
  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
  var waits=[];Array.prototype.forEach.call(el.querySelectorAll('img'),function(im){if(im.decode)waits.push(im.decode().catch(function(){}));else if(!im.complete)waits.push(new Promise(function(ok){im.onload=im.onerror=ok}))});
  await Promise.all(waits);await new Promise(function(ok){requestAnimationFrame(function(){requestAnimationFrame(ok)})});
- var c=await html2canvas(el,{scale:4*(parseFloat(getComputedStyle($('stage')).getPropertyValue('--u'))||1),useCORS:true,allowTaint:false,backgroundColor:null,logging:false,imageTimeout:20000});
+ var sc=4*(parseFloat(getComputedStyle($('stage')).getPropertyValue('--u'))||1);var c=await html2canvas(el,{onclone:sharpIcons(el,sc),scale:sc,useCORS:true,allowTaint:false,backgroundColor:null,logging:false,imageTimeout:20000});
  var blob=await new Promise(function(ok){c.toBlob(ok,'image/png')});if(!blob)throw new Error('PNG encode failed');
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);var __d=new Date(),__p=function(n){return String(n).padStart(2,'0')};a.download='notification-'+__d.getFullYear()+__p(__d.getMonth()+1)+__p(__d.getDate())+'-'+__p(__d.getHours())+__p(__d.getMinutes())+__p(__d.getSeconds())+'-'+Math.random().toString(36).slice(2,8)+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
  }catch(err){console.error(err);alert('PNG 저장에 실패했습니다.');}finally{b.disabled=false;b.textContent=t}};
