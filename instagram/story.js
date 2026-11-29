@@ -58,6 +58,8 @@
     e.addEventListener('input',function(){read();render()});e.addEventListener('change',function(){read();render()})});
 
   $('reset').onclick=load;
+  // 프로필·아이디는 두고 사진만 비움(스토리 목록의 "새 스토리")
+  window.storyNew=function(){photo=grad=null;T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';rotSet(0,false);render()};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
       return IGImg.capture($('story'),{scale:8,backgroundColor:null,logging:false})}).then(function(c){
