@@ -2,7 +2,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, FPS = 30, list = [];
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
-  var HOLDS = [1, 2, 3], GAPS = [0.5, 1, 2];
+  var GAPS = [0.5, 1, 2];
 
   // ----- 저장소(사진이 커서 IndexedDB 사용) -----
   function db(mode, run) {
@@ -18,7 +18,7 @@
   }
   function persist() { db("readwrite", function (s) { return s.put(list, "list"); }).catch(function () { $("stMsg").textContent = "브라우저에 보관하지 못했어요. 새로고침하면 목록이 사라져요."; }); }
   // 예전 형식(문자열 한 장)도 새 형식으로 맞춤
-  function normalize(x) { return typeof x === "string" ? { full: x, hold: 2, gap: 2 } : Object.assign({ hold: 2, gap: 1 }, x); }
+  function normalize(x) { return typeof x === "string" ? { full: x, hold: 11, gap: 2 } : Object.assign({ hold: 11, gap: 1 }, x); }
   function full(x) { return typeof x === "string" ? x : x.full; }
 
   // 한 번 담을 때 저장: full(큐브·전체), slide(사진만), chrome(상단바·입력창, 막대 제외), bars(막대 위치·상태: 막대는 따로 그려서 차오르게 함)
@@ -36,13 +36,14 @@
     function hide(list) { list.forEach(function (n) { if (n) { sets.push([n, n.style.visibility]); n.style.visibility = "hidden"; } }); }
     function restore() { sets.forEach(function (p) { p[0].style.visibility = p[1]; }); sets = []; fr.style.background = frBg; }
     var cap = function (bg) { return IGImg.capture(el, { scale: s, backgroundColor: bg, logging: false }); };
+    hide([$("bars")]);
     return cap("#000").then(function (c) {
       out.full = c.toDataURL("image/jpeg", 0.95);
-      hide([el.querySelector(".head"), el.querySelector(".foot"), $("bars")]);
+      hide([el.querySelector(".head"), el.querySelector(".foot")]);
       return cap("#000");
     }).then(function (c) {
       out.slide = c.toDataURL("image/jpeg", 0.95); restore();
-      hide([$("photo"), $("empty"), el.querySelector(".scrim"), $("bars")]); fr.style.background = "none";
+      hide([$("photo"), $("empty"), el.querySelector(".scrim"), $("bars")]); fr.style.background = "none";   // 막대는 restore 뒤 다시 숨김
       return cap(null);
     }).then(function (c) { out.chrome = c.toDataURL("image/png"); return out; }).finally(restore);
   }
@@ -50,9 +51,10 @@
   function render() {
     $("stList").innerHTML = list.map(function (it, i) {
       var opts = function (vals, cur) { return vals.map(function (v) { return '<option value="' + v + '"' + (+cur === v ? " selected" : "") + ">" + v + "초</option>"; }).join(""); };
+      // 머무름: 직접 입력(기본 11초). 이 시간 동안 막대가 0에서 끝까지 차오름
       return '<div class="st-item" data-i="' + i + '"><img src="' + full(it) + '" alt=""><b>' + (i + 1) + '</b>' +
         '<div class="st-btn"><button type="button" data-a="l">←</button><button type="button" data-a="r">→</button><button type="button" data-a="x">✕</button></div>' +
-        '<label>머무름<select data-f="hold">' + opts(HOLDS, it.hold) + "</select></label>" +
+        '<label>머무름<input type="number" data-f="hold" min="1" max="30" step="0.5" value="' + it.hold + '">초</label>' +
         (i < list.length - 1 ? '<label>다음까지<select data-f="gap">' + opts(GAPS, it.gap) + "</select></label>" : "") + "</div>";
     }).join("") || '<p class="hint">아직 담은 스토리가 없어요.</p>';
     $("stPlay").disabled = list.length < 2;
@@ -74,7 +76,8 @@
   };
   $("stList").onchange = function (e) {
     var f = e.target.dataset.f; if (!f) return;
-    list[+e.target.closest(".st-item").dataset.i][f] = +e.target.value; persist();
+    var v = +e.target.value; if (f === "hold") v = Math.max(1, Math.min(30, v || 11));
+    list[+e.target.closest(".st-item").dataset.i][f] = v; persist(); render();
   };
 
   // ----- 그리기 -----
@@ -99,7 +102,7 @@
   // 막대: frac이 있으면 지금 차오르는 막대를 그 비율만큼 채움(null이면 저장된 모습 그대로)
   function drawBars(g, bars, frac) {
     bars.list.forEach(function (b, k) {
-      var fw = frac != null && k === bars.cur ? b.fw + (1 - b.fw) * frac : b.fw;
+      var fw = k === bars.cur ? (frac != null ? frac : 0) : b.fw;   // 진행률과 상관없이 0%에서 시작
       g.fillStyle = b.t; rr(g, b.x, b.y, b.w, b.h, b.r);
       g.fillStyle = b.f; rr(g, b.x, b.y, b.w * fw, b.h, b.r);
     });
@@ -122,13 +125,17 @@
     p = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     var local = Math.max(0, Math.min(1, (t - T.starts[i]) / A.hold));
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-    var slide = !o.cube && A.slide && A.chrome && A.bars && (!B || (B.slide && B.chrome && B.bars));
-    if (!slide) {   // 큐브, 또는 예전 저장본: 전체 그림으로 넘김
+    var slide = A.slide && A.chrome && A.bars && (!B || (B.slide && B.chrome && B.bars));
+    if (o.cube) {   // 큐브: 면은 입체로 돌고, 막대는 화면 위에 평면으로 고정
+      if (p <= 0) { g.drawImage(A.full, 0, 0, W, H); return A.bars && drawBars(g, A.bars, local); }
+      var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1);
+      face(g, A.full, a, push); face(g, B.full, a - Math.PI / 2, push);
+      if (A.bars && B.bars) { g.globalAlpha = 1 - p; drawBars(g, A.bars, 1); g.globalAlpha = p; drawBars(g, B.bars, null); g.globalAlpha = 1; }
+      return;
+    }
+    if (!slide) {   // 예전 저장본: 전체 그림으로 넘김
       if (p <= 0) return g.drawImage(A.full, 0, 0, W, H);
-      if (o.cube) {
-        var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1);
-        face(g, A.full, a, push); face(g, B.full, a - Math.PI / 2, push);
-      } else { g.drawImage(A.full, -p * W, 0, W, H); g.drawImage(B.full, (1 - p) * W, 0, W, H); }
+      g.drawImage(A.full, -p * W, 0, W, H); g.drawImage(B.full, (1 - p) * W, 0, W, H);
       return;
     }
     if (p <= 0) { g.drawImage(A.slide, 0, 0, W, H); return drawChrome(g, A, local); }
