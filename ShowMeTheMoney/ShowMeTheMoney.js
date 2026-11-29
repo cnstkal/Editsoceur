@@ -23,26 +23,18 @@ function G(id,x1,y1,x2,y2,st){return '<linearGradient id="'+id+'" gradientUnits=
 function P(p,fill,ex){return '<polygon points="'+p+'" fill="'+fill+'" '+(ex||'')+'/>'}
 var at=function(x){return (x-150)/(R-150)},B=R-15.5;
 bs.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*12+'" height="960" viewBox="0 0 '+W+' 80" preserveAspectRatio="none"><defs>'
-+G('smm-f',0,34,0,60,[[0,'#343b44'],[.2,'#2b2c33'],[.65,'#18181e'],[1,'#0b0e13']])
 +G('smm-t',150,0,R,0,[[0,'#050101'],[at(170),'#0b0501'],[at(183),'#a96c00'],[at(197),'#ff8c00'],[at(209),'#ff9430'],[at(228),'#f4581a'],[at(256),'#d23826'],[1,'#c42c1f']])
-+G('smm-th',150,0,R,0,[[0,'#fff',0],[at(185),'#ffd25a',.25],[at(212),'#ffb57a',.8],[at(245),'#ff7a55',.35],[1,'#ff6a55',.15]])
 +G('smm-b',150,0,B,0,[[0,'#c9301c'],[at(165)*(R-150)/(B-150),'#f2703f'],[.3,'#ff9a58'],[.55,'#ffd17b'],[.8,'#ffcf70'],[1,'#ffe6b0']])
-+G('smm-r',R,36,B,64,[[0,'#a8641f'],[.35,'#8a4a18'],[.65,'#ffe2ac'],[1,'#ffc766']])
++G('smm-r',R,30,B,64,[[0,'#d8461f'],[.5,'#f08a2a'],[1,'#ffcf70']])
 +'</defs>'
-// 본체
-+P('140,30 '+(R-.6)+',30 '+(R+.4)+',31.4 '+(R+.2)+',37.6 '+B+',64.6 140,64.6','url(#smm-f)','fill-opacity="'+op+'"')
+// 본체(입체 효과 없이 평면)
++P('140,30 '+(R-.2)+',30 '+B+',64 140,64','#1c1c22','fill-opacity="'+op+'"')
 // 윗선(왼쪽이 두껍고 207px에서 꺾임)
-+P('140,29.6 '+(R-.6)+',29.6 '+(R+.2)+',30.8 '+(R-.8)+',33.7 208.2,33.7 206,35.8 140,35.8','url(#smm-t)')
-+P('150,31.3 '+(R-1)+',31.3 '+(R-1)+',32.5 150,32.5','url(#smm-th)')
-+'<polyline points="150,36.3 206.2,36.3 208.5,34.2 '+(R-1.2)+',34.2" fill="none" stroke="#050302" stroke-opacity=".75" stroke-width=".8"/>'
-+'<line x1="150" y1="35.3" x2="204" y2="35.3" stroke="#d8b98a" stroke-opacity=".4" stroke-width=".5"/>'
++P('140,29.8 '+(R-.1)+',29.8 '+(R-1.6)+',33 208.2,33 206,35.3 140,35.3','url(#smm-t)')
 // 아랫선
-+P('140,59.2 '+(B+1.8)+',59.2 '+B+',60.7 140,60.7','#2c0b00')
-+P('140,60.7 '+(B+1.6)+',60.7 '+(B-.1)+',63.1 140,63.1','url(#smm-b)')
-+P('140,63.1 '+(B-.1)+',63.1 '+(B-1)+',64.8 140,64.8','#541700','fill-opacity=".95"')
-// 오른쪽 사선
-+'<polyline points="'+(R-3)+',34 '+(R-2.4)+',37.2 '+(B-1.3)+',60.8" fill="none" stroke="#2a0e03" stroke-width="2.2"/>'
-+'<polyline points="'+(R-.9)+',31.5 '+(R-.4)+',37.5 '+(B-.1)+',63.2" fill="none" stroke="url(#smm-r)" stroke-width="1.7" stroke-linejoin="round"/>'
++P('140,61.2 '+(B+1.2)+',61.2 '+(B-.2)+',63.9 140,63.9','url(#smm-b)')
+// 오른쪽 사선(얇게)
++'<line x1="'+(R-.5)+'" y1="30.2" x2="'+(B-.1)+'" y2="63.7" stroke="url(#smm-r)" stroke-width=".7"/>'
 +'</svg>';
 var s=bs.firstChild;s.style.width=w+'em';s.style.height=h+'em';
 ov.style.width=X(R)+.8+'em';ov.style.height=.5+85.5*U+.5+'em';
