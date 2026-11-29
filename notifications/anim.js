@@ -77,12 +77,12 @@
     var W = g.canvas.width, H = g.canvas.height;
     g.clearRect(0, 0, W, H);
     if (p <= 0) return;
-    // 등장: 크기 0 → 100%로 커지며 위에서 내려옴. 퇴장: 살짝 올라가며 작아지고 사라짐. 둘 다 화면 가장자리에 잘리지 않음
+    // 등장: 크기·불투명도 0 → 100%로 커지며 위에서 내려옴. 퇴장: 살짝 올라가며 작아지고 사라짐. 둘 다 화면 가장자리에 잘리지 않음
     var k = out ? 0.85 + 0.15 * p : p;
     // y: 그려지는 카드의 윗변
     var y = out ? size.top - Math.min(size.top, sp.h * 0.5) * (1 - p) + sp.h * (1 - k) / 2 : size.top * p;
     g.save();
-    g.globalAlpha = out ? Math.min(1, p * 1.6) : 1;
+    g.globalAlpha = Math.min(1, out ? p * 1.6 : p);   // 등장: 불투명도 0 → 100%
     g.imageSmoothingQuality = "high";
     g.drawImage(sp.img, W / 2 - (sp.w / 2 + sp.pad) * k, y - sp.pad * k, sp.img.width * k, sp.img.height * k);
     g.restore();
