@@ -6,7 +6,7 @@
   var SIZES = [
     { name: "가로 16:9", w: 3840, h: 2160, card: 1920, top: 96 },
     { name: "세로 9:16", w: 2160, h: 3840, card: 2000, top: 200 },
-    { name: "알림만", w: 2160, h: 0, card: 2000, top: 80 }   // h는 카드 높이에 맞춤
+    { name: "알림만", w: 2160, h: 0, card: 2000, top: 200 }   // h는 카드 높이에 맞춤
   ];
   // lead: 시작 전 빈 화면, rest: 제자리에 있는 시간, tail: 끝난 뒤
   var MODES = [
@@ -52,7 +52,7 @@
     return { img: c, pad: pad, w: w, h: h };
   }
 
-  // 0 = 화면 밖, 1 = 제자리. 아이폰 느낌의 스프링(애플 공개값이 아닌 근사치)
+  // 0 = 숨김, 1 = 제자리. 아이폰 느낌의 스프링(애플 공개값이 아닌 근사치)
   // 등장: response 0.36 / damping 0.82 로 살짝 넘쳤다가 정착, 퇴장: 튕김 없는 response 0.24 스프링으로 위로
   function spring(t) {
     var z = 0.82, w = 2 * Math.PI / 0.36, wd = w * Math.sqrt(1 - z * z);
@@ -75,10 +75,14 @@
     var W = g.canvas.width, H = g.canvas.height;
     g.clearRect(0, 0, W, H);
     if (p <= 0) return;
-    var hidden = -(sp.h + sp.pad), y = hidden + (size.top - hidden) * p;
-    var k = 0.94 + 0.06 * Math.min(1, p);
+    // 화면 밖에서 들어오면 가장자리에서 잘리므로, 화면 안에서 살짝 내려오며 커지고 나타남
+    var travel = Math.min(size.top, sp.h * 0.5), y = size.top - travel * (1 - p);
+    var k = 0.85 + 0.15 * p;
+    g.save();
+    g.globalAlpha = Math.min(1, p * 1.6);
     g.imageSmoothingQuality = "high";
-    g.drawImage(sp.img, W / 2 - (sp.w / 2 + sp.pad) * k, y - sp.pad * k, sp.img.width * k, sp.img.height * k);
+    g.drawImage(sp.img, W / 2 - (sp.w / 2 + sp.pad) * k, y + sp.h * (1 - k) / 2 - sp.pad * k, sp.img.width * k, sp.img.height * k);
+    g.restore();
   }
 
   // ----- MOV 파일 만들기 (PNG 코덱, 투명 유지) -----
