@@ -51,7 +51,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .mini.a{background:radial-gradient(circle,#999,#222)}
 .mini.b{background:radial-gradient(circle at 50% 38%,#e7c9b0 0 30%,#222 32%)}
 .likedby span:last-child{margin-left:14px}
-.tag{display:block;color:#3347e8;text-decoration:none}
+.tag{display:inline;color:#3347e8;text-decoration:none}
 .ago{color:#737373;font-size:13px;margin-top:6px}
 /* 아이콘 줄: 어떤 폭에서도 절대 두 줄이 되지 않도록 고정 */
 .actions{flex-wrap:nowrap;gap:clamp(8px,3.2vw,13px);padding:10px clamp(10px,3.1vw,13px) 0}
@@ -102,3 +102,14 @@ input,textarea,select{font-size:16px!important}
 .navbar{height:44px;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid #efefef}
 .navbar a{color:#0095f6;font-weight:600;font-size:16px;text-decoration:none}
 .minis .mini{position:relative}.minis .mini:nth-child(1){z-index:3}.minis .mini:nth-child(2){z-index:2}.minis .mini:nth-child(3){z-index:1}
+
+/* 게시물 댓글 */
+.cm{display:flex;align-items:flex-start;gap:12px;margin-top:6px}
+.cm-t{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.cm svg{flex:none;margin-top:2px}
+.tag-in{color:#3347e8}
+body.studio .cm-ed{display:flex;gap:6px;margin-bottom:8px}
+body.studio .cm-ed input{height:44px;min-width:0;margin:0;padding:0 10px;border:1px solid #e9eaee;border-radius:12px;background:#fff;font:inherit;font-size:16px}
+body.studio .cm-ed input:first-child{flex:0 0 34%;width:34%}
+body.studio .cm-ed input:nth-child(2){flex:1;width:auto}
+body.studio .cm-ed button{flex:none;padding:0 10px;border:0;border-radius:12px;background:#f2f3f5;font-size:13px;font-weight:600;white-space:nowrap}

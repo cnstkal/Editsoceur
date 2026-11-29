@@ -4,9 +4,21 @@
     cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:8,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:2};
   var S={},bimg=[null,null,null],avatar=null,photos=[],idx=0;
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;
+  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;cmts=[];drawCmtEditor();
     ['user','liker','like','cmt','rep','shr','cap','date','count','artist','song'].forEach(function(k){$('i'+k.charAt(0).toUpperCase()+k.slice(1)).value=S[k]});
     $('iMusicOn').checked=S.musicOn;$('iAvatar').value='';$('iPhotos').value='';render()}
+  // 댓글: 개수 제한 없음, 아이디와 내용만 입력
+  var cmts=[];
+  var HEART='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#8e8e8e" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4 2.5 5.6 4.7 3.500 7.400 3.500c1.900 0 3.600 1.100 4.600 2.700 1-1.600 2.700-2.700 4.600-2.700 2.700 0 4.900 2.100 4.900 4.900 0 3.600-2.500 7.100-9.500 12.100z"/></svg>';
+  function renderCmts(){$('vCmts').innerHTML=cmts.filter(function(c){return c.id.trim()||c.text.trim()}).map(function(c){
+    return '<div class="cm"><div class="cm-t"><b>'+esc(c.id)+'</b> '+esc(c.text).replace(/([#@][^\s#@<]+)/g,'<span class="tag-in">$1</span>')+'</div>'+HEART+'</div>'}).join('')}
+  function drawCmtEditor(){var l=$('cmtList');l.innerHTML='';cmts.forEach(function(c,i){
+    var row=document.createElement('div');row.className='cm-ed';
+    [['id','아이디'],['text','내용']].forEach(function(f){var n=document.createElement('input');n.placeholder=f[1];n.setAttribute('aria-label','댓글 '+(i+1)+' '+f[1]);n.value=c[f[0]];
+      n.addEventListener('input',function(){c[f[0]]=n.value;renderCmts()});row.appendChild(n)});
+    var x=document.createElement('button');x.type='button';x.textContent='삭제';x.onclick=function(){cmts.splice(i,1);drawCmtEditor();renderCmts()};
+    row.appendChild(x);l.appendChild(row)})}
+  $('addCmt').onclick=function(){cmts.push({id:'',text:''});drawCmtEditor();$('cmtList').lastChild.firstChild.focus()};
   function read(){
     S.user=$('iUser').value;S.liker=$('iLiker').value;S.like=$('iLike').value;S.cmt=$('iCmt').value;
     S.rep=$('iRep').value;S.shr=$('iShr').value;S.cap=$('iCap').value;S.date=$('iDate').value;
@@ -21,7 +33,7 @@
     $('vLikedRow').style.display=S.liker.trim()?'':'none';
     $('vLiked').innerHTML='<b>'+esc(S.liker)+'</b>님 외 <b>여러 명</b>이 좋아합니다';
     $('vCap').innerHTML='<b>'+esc(S.user)+'</b> '+esc(S.cap).replace(/([#@][^\s#@<]+)/g,'<span class="tag">$1</span>');
-    $('vDate').textContent=S.date;
+    $('vDate').textContent=S.date;renderCmts();
     if(idx>=S.count)idx=S.count-1;
     var h='';for(var i=0;i<S.count;i++)h+=photos[i]?'<div class="slide" style="background-image:url('+photos[i]+')"></div>':'<div class="slide ph'+(i%5)+'"></div>';
     $('slides').innerHTML=h;go(idx)}
