@@ -142,7 +142,9 @@
     });
     s.items.forEach(function (m, i) {
       if (t < tl.at[i]) return;
-      var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, h = m.bottom - m.top + 2 + m.extra;
+      var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, next = s.items[i + 1];
+      // 아직 안 나온 아래 말풍선의 윗부분이 같이 잘려 찍히지 않도록 다음 말풍선 시작 전까지만 그림
+      var h = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity) - y;
       g.globalAlpha = p;
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
     });
