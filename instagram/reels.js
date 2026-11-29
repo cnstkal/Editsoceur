@@ -20,7 +20,12 @@
   Object.keys(FI).forEach(function(f){$(f).onchange=function(){var x=this.files[0];if(!x)return;var fn=function(d){G[FI[f]]=d;render()};if(f==='iPhoto'){var r=new FileReader();r.onload=function(){fn(r.result)};r.readAsDataURL(x)}else IGImg.read(x,fn)}});
   document.querySelectorAll('.editor input:not([type=file])').forEach(function(e){
     e.addEventListener('input',function(){read();render()});e.addEventListener('change',function(){read();render()})});
-  $('reset').onclick=load;
+  // 애니메이션용: 다음 릴스 내용으로 잠깐 바꿔 그린 뒤 작업하고 원래대로 돌림
+  window.ReelsState={with:function(over,fn){var s=S,g=G;
+    function back(){S=s;G=g;render()}
+    S=Object.assign({},s,over.s);G=Object.assign({},g,over.g);render();
+    return Promise.resolve().then(fn).then(function(v){back();return v},function(e){back();throw e})}};
+  $('reset').onclick=function(){load();if(window.resetNextReels)window.resetNextReels()};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
       return IGImg.capture($('rl'),{scale:8,backgroundColor:null,logging:false})}).then(function(c){
