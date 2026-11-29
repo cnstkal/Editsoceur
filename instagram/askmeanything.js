@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={name:'moonlight_day',q:'오늘 뭐 먹었어?',btn:'답글 달기',bar:'#000000',bg:'#ffffff'};
+var DEF={name:'moonlight_day',q:'오늘 뭐 먹었어?',btn:'답글 보기',bar:'#000000',bg:'#ffffff'};
 var zs=$('zoom'),zw=$('zw'),fr=$('frame'),S=1932,av=null;
 
 function fit(){var s=fr.clientWidth/S;zs.style.transform='scale('+s+')';zw.style.height=(S*s)+'px'}
@@ -8,7 +8,7 @@ if(window.ResizeObserver)new ResizeObserver(fit).observe(fr);window.addEventList
 
 function render(){
  $('vName').textContent=$('iName').value;$('vQ').textContent=$('iQ').value;
- $('vBtn').style.background=$('iBar').value;zs.style.background=zw.style.background='transparent';
+ $('vBtn').style.background=$('iBar').value;$('vBtn').textContent=DEF.btn;zs.style.background=zw.style.background='transparent';
  $('vAv').style.backgroundImage=av?'url('+av+')':'';
 }
 function setDefaults(){

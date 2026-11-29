@@ -2,6 +2,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, FPS = 60, S = 1932, MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
   var W = 1080, H = 1350, CW = 860;               // 4:5 화면, 카드 폭
+  var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
   var LEAD = 0.2, DUR = 1.2, HOLD = 1.8;          // 시작 전 / 올라오는 시간 / 마지막 정지(초)
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { s.remove(); no(new Error("load")); }; document.head.appendChild(s); }); }
   // 부드럽게 출발해서 부드럽게 멈추는 감속 곡선 (튕김 없음)
@@ -27,7 +28,10 @@
   function frame(g, img, t, bg) {
     var p = Math.max(0, Math.min(1, (t - LEAD) / DUR)), end = (H - img.height) / 2;
     g.clearRect(0, 0, W, H); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); }
+    // 아래 화면 끝에서 잘린 채 밀려 올라오지 않도록, 올라오는 동안 서서히 나타나게 함
+    g.globalAlpha = Math.min(1, ease(p) * 1.4);
     g.drawImage(img, (W - img.width) / 2, H + (end - H) * ease(p));
+    g.globalAlpha = 1;
   }
 
   // ----- 투명 MOV (PNG 코덱, 알파 유지): 알림 애니메이션과 같은 방식 -----
@@ -128,27 +132,33 @@
   $("upPlay").onclick = function () {
     var box = document.createElement("div"); box.className = "an an-phone an-ask";
     box.innerHTML = '<div class="an-box" role="dialog" aria-modal="true" aria-label="애니메이션 미리보기"><canvas width="' + W + '" height="' + H + '"></canvas>' +
-      '<div class="an-speed"><button type="button" data-m="green" class="on">그린스크린 (MP4)</button><button type="button" data-m="alpha">투명 배경 (MOV)</button></div>' +
+      '<div class="an-speed an-modes"><button type="button" data-m="green" class="on">그린스크린 (MP4)</button><button type="button" data-m="alpha">투명 배경 (MOV)</button></div>' +
+      '<div class="an-speed an-speeds">' + SPEEDS.map(function (v, i) { return '<button type="button" data-s="' + i + '"' + (v[1] === 1 ? ' class="on"' : "") + ">" + v[0] + "</button>"; }).join("") + "</div>" +
       '<div class="an-info" aria-live="polite">준비 중...</div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay" disabled>다시 보기</button><button type="button" class="an-save" disabled>영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d");
-    var raf = 0, alive = true, img, mode = "green", total = LEAD + DUR + HOLD;
+    var raf = 0, alive = true, img, mode = "green", speed = 1, total = LEAD + DUR + HOLD;
     var info = function (t) { q(".an-info").textContent = t; };
-    var length = function () { info("영상 길이 " + total.toFixed(1) + "초 · " + W + "×" + H); };
+    var length = function () { total = (LEAD + DUR + HOLD) * speed; info("영상 길이 " + total.toFixed(1) + "초 · " + W + "×" + H); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.an-close)"), function (b) { b.disabled = on; }); }
     function close() { alive = false; cancelAnimationFrame(raf); document.removeEventListener("keydown", key); box.remove(); }
     function key(e) { if (e.key === "Escape") close(); }
     document.addEventListener("keydown", key);
     q(".an-close").onclick = close;
-    function draw(t) { frame(g, img, t, mode === "green" ? GREEN : null); }
+    function draw(t) { frame(g, img, t / speed, mode === "green" ? GREEN : null); }
     function play() {
       cancelAnimationFrame(raf); length(); var t0 = null;
       raf = requestAnimationFrame(function step(now) { if (t0 === null) t0 = now; var t = Math.min((now - t0) / 1000, total); draw(t); if (t < total) raf = requestAnimationFrame(step); });
     }
     q(".an-replay").onclick = play;
-    q(".an-speed").onclick = function (e) {
+    q(".an-modes").onclick = function (e) {
       var b = e.target.closest("[data-m]"); if (!b || !img) return;
       mode = b.dataset.m; cv.dataset.m = mode;
+      [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); play();
+    };
+    q(".an-speeds").onclick = function (e) {
+      var b = e.target.closest("[data-s]"); if (!b || !img) return;
+      speed = SPEEDS[+b.dataset.s][1];
       [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); play();
     };
     q(".an-save").onclick = function () {

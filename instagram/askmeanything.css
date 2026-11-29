@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer}
 .av{width:170px;height:170px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 38%,#e9d3c0 0 22%,#3a2a2a 24% 52%,#d8d8d8 54%);background-size:cover;background-position:center}
 .nm{margin-left:44px;font-size:72px;font-weight:600;line-height:1.2;white-space:nowrap}
 .q{margin:96px 72px 0 84px;font-size:75px;font-weight:600;line-height:1.3;white-space:pre-wrap;word-break:break-word;min-height:98px}
-.rb{margin-top:118px;height:180px;background:#000;color:#fff;border-radius:0;padding:0 84px;display:flex;align-items:center;font-size:60px;font-weight:400}
+.rb{margin-top:118px;height:112px;background:#000;color:#fff;border-radius:0 0 56px 56px;padding:0 84px;display:flex;align-items:center;font-size:52px;font-weight:500}
 /* 편집 패널 */
 .ps-side{display:flex;flex-direction:column;--pk:#e8457a;--pk-bg:#fde8ef;--ln:#e9eaee}
 .ps-seg{display:flex;gap:4px;margin:18px 0 14px;padding:5px;background:#fff;border:1px solid var(--ln);border-radius:16px}
@@ -75,3 +75,6 @@ body.studio .ps-main .ps-stage{background:none!important}
 .an-ask .an-speed{margin-top:12px}
 .an-ask.an-phone .an-box canvas{max-height:52vh;background:#0f0}
 .an-ask.an-phone .an-box canvas[data-m=alpha]{background:repeating-conic-gradient(#d9dbe0 0 25%,#f2f3f5 0 50%) 0 0/20px 20px}
+
+/* 프리뷰 배경: 흰 카드와 구분되도록 회색 */
+.ps-main .zw{background:#dfe2e8!important}
