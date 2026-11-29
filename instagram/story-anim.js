@@ -123,9 +123,9 @@
     drawBars(g, X.bars, frac);
   }
   // 각 스토리가 시작하는 시각과 전체 길이
-  function timeline(imgs) {
+  function timeline(imgs, cube) {
     var starts = [], t = 0;
-    imgs.forEach(function (m, i) { starts.push(t); t += m.hold + (i < imgs.length - 1 ? m.gap : 0); });
+    imgs.forEach(function (m, i) { starts.push(t); t += m.hold + (cube && i < imgs.length - 1 ? m.gap : 0); });   // 슬라이드는 전환 시간 없이 바로 넘어감
     return { starts: starts, total: t };
   }
   function draw(g, imgs, o, t) {
@@ -146,16 +146,9 @@
       if (A.bars && B.bars) { g.globalAlpha = 1 - p; drawBars(g, A.bars, 1); g.globalAlpha = p; drawBars(g, B.bars, null); g.globalAlpha = 1; }
       return;
     }
-    if (!slide) {   // 예전 저장본: 전체 그림으로 넘김
-      if (p <= 0) return g.drawImage(A.full, 0, 0, W, H);
-      g.drawImage(A.full, -p * W, 0, W, H); g.drawImage(B.full, (1 - p) * W, 0, W, H);
-      return;
-    }
-    if (p <= 0) { g.drawImage(A.slide, 0, 0, W, H); return drawChrome(g, A, local); }
-    // 사진만 밀려 나가고, 상단바·입력창은 제자리. 나가는 스토리 막대는 다 찬 상태, 들어오는 스토리 막대는 저장된 상태에서 시작
-    g.drawImage(A.slide, -p * W, 0, W, H); g.drawImage(B.slide, (1 - p) * W, 0, W, H);
-    g.globalAlpha = 1 - p; drawChrome(g, A, 1);
-    g.globalAlpha = p; drawChrome(g, B, null); g.globalAlpha = 1;
+    // 슬라이드: 효과·페이드 없이 한 장씩 바로 전환
+    if (!slide) return g.drawImage(A.full, 0, 0, W, H);   // 예전 저장본
+    g.drawImage(A.slide, 0, 0, W, H); drawChrome(g, A, local);
   }
 
   // ----- MP4 저장 -----
@@ -201,7 +194,7 @@
     var frame = function (t) { draw(g, imgs, o, t); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = on; }); }
     function play() {
-      cancelAnimationFrame(raf); o.T = timeline(imgs); total = o.T.total;
+      cancelAnimationFrame(raf); o.T = timeline(imgs, o.cube); total = o.T.total;
       q(".st-info").textContent = "영상 길이 " + total.toFixed(1) + "초";
       var t0; raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = (now - t0) / 1000; frame(Math.min(t, total)); if (t < total) raf = requestAnimationFrame(step); });
     }

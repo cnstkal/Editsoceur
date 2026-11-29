@@ -19,7 +19,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .nm{font-size:15px;font-weight:600}
 .tm{font-size:15px;font-weight:500;color:rgba(255,255,255,.75);margin-left:4px}
 .sp{flex:1}
-.head svg{flex:none}.head svg+svg{margin-left:12px}
+.head svg{flex:none}.head .hx{display:flex;flex:none;margin-left:12px}
 .foot{display:flex;align-items:center;gap:16px;padding:12px 16px 24px}
 .pill{flex:1;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:23px;color:#fff;font-size:16px;line-height:44px;padding:0 18px;white-space:nowrap;overflow:hidden}
 .navbar{height:44px;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid #efefef}
