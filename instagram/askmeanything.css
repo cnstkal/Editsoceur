@@ -67,3 +67,11 @@ body.pvmode .ps-grid{grid-template-columns:1fr}
 .zw,.zs{background:transparent!important}
 label:has(#iBg){display:none!important}
 body.studio .ps-main .ps-stage{background:none!important}
+
+/* 애니메이션 버튼·미리보기 창 (다른 화면과 같은 모양) */
+.ps-side .an-open{flex:none;height:52px;margin:16px 0 0;background:var(--pk);font-size:15px}
+.ps-side .an-open+.ps-acts{margin-top:10px}
+@media(max-width:1099px){.ps-side .an-open{background:var(--pk-bg);color:var(--pk)}}
+.an-ask .an-speed{margin-top:12px}
+.an-ask.an-phone .an-box canvas{max-height:52vh;background:#0f0}
+.an-ask.an-phone .an-box canvas[data-m=alpha]{background:repeating-conic-gradient(#d9dbe0 0 25%,#f2f3f5 0 50%) 0 0/20px 20px}
