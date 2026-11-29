@@ -1,5 +1,5 @@
 /* 레이아웃 전용 스타일 (ps- 접두사). 프리뷰 영역 스타일은 건드리지 않음 */
-body.studio{display:block;margin:0;background:#f2f3f5;color:#111;min-height:100vh}
+body.studio{display:block;margin:0;max-width:none;padding:0;background:#f2f3f5;color:#111;min-height:100vh}
 .ps-wrap{max-width:1480px;margin:0 auto;padding:40px 48px 56px;box-sizing:border-box}
 .ps-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
 .ps-back{display:inline-block;color:#0095f6;font-weight:600;font-size:15px;text-decoration:none;margin-bottom:12px}
