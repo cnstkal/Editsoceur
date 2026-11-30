@@ -50,14 +50,17 @@
     var chat = $("chat"); chat.innerHTML = ""; var prev = null;
     S.items.forEach(function (m) {
       if (m.k === "d") { var d = el("div", "date", m.t); d.insertAdjacentHTML("beforeend", IC.chev); chat.append(d); prev = null; return; }
-      var me = !!m.me, who = S.mem[m.who - 1] ? m.who : 0, key = me ? "me" : who, first = key !== prev; prev = key;
+      var me = !!m.me, who = S.mem[m.who - 1] ? m.who : 0, key = me ? "me" : who, first = key !== prev;
+      if (m.k !== "t") prev = key;   // 입력중 행은 앞뒤 말풍선 묶음에 영향 없음
       var p = who ? S.mem[who - 1] : { name: S.room, av: S.av };
       var row = el("div", "row" + (me ? " me" : "") + (first ? " first tail" : "")), col = el("div", "col");
       if (!me) {
         if (first) { var av = el("div", "av"); if (p.av) { var ai = document.createElement("img"); ai.src = p.av; ai.alt = ""; av.append(ai); } else av.innerHTML = AVATAR; row.append(av); col.append(el("div", "name", p.name)); }
         else row.append(el("div", "sp"));
       }
-      var line = el("div", "line"), bb = el("div", "b" + (m.img ? " img" : ""), m.img ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
+      if (m.k === "t") { row.classList.add("typ"); row.dataset.sec = m.sec || 1.5; }
+      var line = el("div", "line"), bb = el("div", "b" + (m.k === "t" ? " tb" : m.img ? " img" : ""), m.img || m.k === "t" ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
+      if (m.k === "t") bb.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); }
       if (first && !m.img) bb.insertAdjacentHTML("beforeend", '<i class="tl">' + (me ? TR : TL) + "</i>");
       line.append(bb);
@@ -82,7 +85,9 @@
   // ===== 편집기 =====
   function list() {
     $("list").innerHTML = S.items.map(function (m, i) {
+      var who = function () { return '<label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>'; };
       var ops = '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
+      if (m.k === "t") return '<div class="pe" data-i="' + i + '"><div class="r2">' + who() + '<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="' + esc(m.sec || 1.5) + '"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">💬 입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>' + ops + "</div>";
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>날짜 구분선<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음 1</label>' +
@@ -132,7 +137,7 @@
     if (f === "img") return;
     var m = S.items[+pe.dataset.i];
     if (f === "who") { m.me = e.target.value === "me" ? 1 : 0; m.who = +e.target.value || 0; }
-    else m[f] = f === "rd" ? (e.target.checked ? 1 : 0) : e.target.value;
+    else m[f] = f === "rd" ? (e.target.checked ? 1 : 0) : f === "sec" ? Math.max(0.5, Math.min(10, +e.target.value || 1.5)) : e.target.value;
     persist(); render();
   });
   $("list").addEventListener("click", function (e) {
@@ -158,7 +163,7 @@
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.add;
-      S.items.push(k === "d" ? { k: "d", t: "2026년 1월 1일 목요일" } : { k: "m", me: 0, t: "", tm: "" });
+      S.items.push(k === "d" ? { k: "d", t: "2026년 1월 1일 목요일" } : k === "t" ? { k: "t", me: 0, who: 0, sec: 1.5 } : { k: "m", me: 0, t: "", tm: "" });
       persist(); list(); render(); window.scrollTo(0, document.body.scrollHeight);
     };
   });

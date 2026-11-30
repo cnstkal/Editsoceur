@@ -108,3 +108,10 @@ body.studio{max-width:none;padding:0;margin:0}
 .ibar.empty .isend{display:none}.ibar.empty .ihash{display:block}
 .ibar.typing .itext,.ibar.empty.typing .itext{visibility:hidden}
 .stage.tp .ibar{visibility:hidden}
+
+/* 입력중 효과: 화면·PNG에서는 숨기고, 애니메이션 캡처 때만 잠깐 보임 */
+.row.typ{display:none}
+.row.typ.show{display:flex}
+.b.tb{display:flex;align-items:center;justify-content:center;min-width:calc(var(--u)*9)}
+.b.tb .dots{display:flex;gap:calc(var(--u)*.9)}
+.b.tb .dots i{display:block;width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);border-radius:50%;opacity:0}

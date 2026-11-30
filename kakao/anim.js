@@ -31,15 +31,53 @@
       r.height = cap.offsetHeight;
       r.head = cap.querySelector(".head").offsetHeight;
       r.pad = parseFloat(getComputedStyle(chat).paddingBottom);
-      r.items = [].map.call(chat.children, function (n) { var b = n.getBoundingClientRect(); return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
+      r.items = [].filter.call(chat.children, function (n) { return !n.classList.contains("typ"); }).map(function (n) { var b = n.getBoundingClientRect(); return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
       // 대화가 아주 길면 브라우저 캔버스 한계를 넘지 않도록 배율을 낮춤
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
       return shot(base, r.ratio);
     }).then(function (full) { r.full = full; return shot(base + " tp", r.ratio); })
-      .then(function (layer) { r.layer = layer; return snapshotBar(r, cap, base, shot); })
+      .then(function (layer) { r.layer = layer; return snapshotTyp(r, cap, base); })
+      .then(function () { return snapshotBar(r, cap, base, shot); })
       .finally(function () { cap.className = had; cap.style.transform = prev; });
   }
 
+  // ----- 입력중 효과: 숨겨둔 입력중 행을 잠깐 보이게 해서 말풍선만 따로 찍고, 점은 캔버스에서 움직임 -----
+  function snapshotTyp(r, cap, base) {
+    var rows = [].slice.call($("chat").querySelectorAll(".typ"));
+    r.typs = [];
+    if (!rows.length) return Promise.resolve(r);
+    cap.className = base; cap.style.transform = "none";
+    var C = cap.getBoundingClientRect();
+    return rows.reduce(function (p, row) {
+      return p.then(function () {
+        var idx = 0, n = row; while ((n = n.previousElementSibling)) if (!n.classList.contains("typ")) idx++;
+        row.classList.add("show");
+        var R = row.getBoundingClientRect();
+        var dots = [].map.call(row.querySelectorAll(".dots i"), function (d) { var b = d.getBoundingClientRect(); return { x: b.left + b.width / 2 - R.left, y: b.top + b.height / 2 - R.top, r: b.width / 2 }; });
+        var o = { pixelRatio: r.ratio, cacheBust: true };
+        return htmlToImage.toCanvas(row, o).then(function (cv) {
+          var next = r.items[idx], last = r.items[r.items.length - 1];
+          r.typs.push({ cv: cv, x: R.left - C.left, w: R.width, h: R.height, idx: idx, dots: dots, sec: +row.dataset.sec || 1.5,
+            top: next ? next.top : last.bottom + 8, me: row.classList.contains("me") });
+        }).finally(function () { row.classList.remove("show"); });
+      });
+    }, Promise.resolve()).then(function () { return r; });
+  }
+  // 입력중 말풍선(점 세 개가 차례로 튀어오름)
+  function drawTyp(g, s, tl, t, shift, dy) {
+    (tl.typ || []).forEach(function (e) {
+      var x = e.x, end = e.b + 0.18; if (t < e.a || t > end) return;
+      var p = ease((t - e.a) / RISE), a = p * (1 - Math.max(0, Math.min(1, (t - e.b) / 0.18))), y = x.top + shift + dy + (1 - p) * 14;
+      g.save(); g.globalAlpha = a;
+      g.drawImage(x.cv, 0, 0, x.cv.width, x.cv.height, x.x * K, y * K, x.w * K, x.h * K);
+      x.dots.forEach(function (d, k) {
+        var ph = ((t - e.a) * 1.5 - k * 0.16) % 1, v = ph < 0 ? 0 : Math.sin(ph * Math.PI), bump = ph < 0.5 ? v : v * 0.5;
+        g.globalAlpha = a * (0.35 + 0.65 * v); g.fillStyle = x.me ? "#6b5d00" : "#7d8793";
+        g.beginPath(); g.arc((x.x + d.x) * K, (y + d.y - bump * 2.2) * K, d.r * K * (0.85 + 0.25 * v), 0, 7); g.fill();
+      });
+      g.restore();
+    });
+  }
   // ----- 입력창: 빈 상태와 입력 중(보내기 버튼) 상태를 찍어두고 글자는 캔버스에 직접 씀 -----
   function snapshotBar(r, cap, base, shot) {
     var bar = cap.querySelector(".ibar");
@@ -170,13 +208,15 @@
   }
 
   // ----- 타임라인: 직전 말풍선 길이만큼 읽을 시간을 준다 -----
-  function timeline(items, speed, text) {
-    var t = LEAD, at = items.map(function (m) {
-      var now = t;
+  function timeline(items, speed, text, typs) {
+    var t = LEAD, typ = [], at = [], end = 0;
+    var put = function (i) { (typs || []).forEach(function (x) { if (x.idx === i) { typ.push({ x: x, a: t, b: t + x.sec * speed }); t += x.sec * speed; end = Math.max(end, t); } }); };
+    items.forEach(function (m, i) {
+      put(i); at.push(t); end = Math.max(end, t + RISE);
       t += (m.date ? 0.8 : Math.min(2.2, 0.95 + m.len * 0.035)) * speed;
-      return now;
     });
-    var tl = { at: at, total: (items.length ? at[at.length - 1] : 0) + RISE + TAIL };
+    put(items.length);
+    var tl = { at: at, typ: typ, total: Math.max(end, items.length ? at[at.length - 1] + RISE : 0) + TAIL };
     if (text) {   // 말풍선이 다 나온 뒤 입력창에 타이핑
       tl.keys = keystrokes(text); tl.step = 0.09 * speed;
       tl.typeAt = (items.length ? at[at.length - 1] + RISE : LEAD) + 0.6 * speed;
@@ -206,11 +246,21 @@
       g.globalAlpha = p;
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + L.offset + (1 - p) * 14) * K, W, h * K);
     });
-    g.globalAlpha = 1;
+    g.globalAlpha = 1; drawTyp(g, s, tl, t, 0, L.offset);
     if (s.bar) drawBar(g, s, tl, t, L.h);
     g.restore();
   }
 
+  // 말풍선과 입력중 말풍선을 시간순으로 합침(올라오는 위치 계산용)
+  function evs(s, tl) {
+    var out = [];
+    s.items.forEach(function (m, i) {
+      (tl.typ || []).forEach(function (e) { if (e.x.idx === i) out.push({ top: e.x.top, bottom: e.x.top + e.x.h, at: e.a }); });
+      out.push({ top: m.top, bottom: m.bottom, at: tl.at[i] });
+    });
+    (tl.typ || []).forEach(function (e) { if (e.x.idx === s.items.length) out.push({ top: e.x.top, bottom: e.x.top + e.x.h, at: e.a }); });
+    return out;
+  }
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
     if (s.long) return drawLong(g, s, tl, t);
@@ -218,14 +268,14 @@
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
-    s.items.forEach(function (m, i) {
-      if (t < tl.at[i]) return;
+    evs(s, tl).forEach(function (m) {
+      if (t < m.at) return;
       var target = base - m.bottom;
       // 아래 여백을 줄여서 상단바가 안 잘리고 다 들어가면 그렇게 배치
       var top = s.head - s.items[0].top, limit = floor - Math.min(MINPAD, s.pad) - m.bottom;
       if (target < top + GAP && limit >= top + MINGAP) target = Math.min(top + GAP, limit);
       if (shift === null) shift = target + (m.bottom - m.top);
-      shift += (target - shift) * ease((t - tl.at[i]) / RISE);
+      shift += (target - shift) * ease((t - m.at) / RISE);
     });
     s.items.forEach(function (m, i) {
       if (t < tl.at[i]) return;
@@ -235,7 +285,7 @@
       g.globalAlpha = p;
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
     });
-    g.globalAlpha = 1;
+    g.globalAlpha = 1; drawTyp(g, s, tl, t, shift || 0, 0);
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
     var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
     if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
@@ -342,7 +392,7 @@
     var frame = function (t) { draw(g, s, tl, t); };
     var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · " + cv.width + "×" + cv.height; };
     function play() {
-      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text); length();
+      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text, s.typs); length();
       var t0 = null;
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;
