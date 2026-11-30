@@ -47,6 +47,9 @@
     r.typs = [];
     if (!rows.length) return Promise.resolve(r);
     cap.className = base; cap.style.transform = "none";
+    // 다른 말풍선은 잠깐 숨겨서 입력중 행이 맨 위(항상 화면 안)에 오게 함: 대화가 길어도 엉뚱한 곳이 찍히지 않음
+    var others = [].filter.call($("chat").children, function (n) { return !n.classList.contains("typ"); });
+    others.forEach(function (n) { n.dataset.sd = n.style.display; n.style.display = "none"; });
     rows.forEach(function (row) { row.classList.add("show"); });
     var C = cap.getBoundingClientRect();
     var info = rows.map(function (row) {
@@ -67,7 +70,7 @@
           top: next ? next.top : last.bottom + 8, me: o.row.classList.contains("me") });
       });
       return r;
-    }).finally(function () { rows.forEach(function (row) { row.classList.remove("show"); }); });
+    }).finally(function () { rows.forEach(function (row) { row.classList.remove("show"); }); others.forEach(function (n) { n.style.display = n.dataset.sd || ""; delete n.dataset.sd; }); });
   }
   // 입력중 말풍선(점 세 개가 차례로 튀어오름)
   function drawTyp(g, s, tl, t, shift, dy) {
