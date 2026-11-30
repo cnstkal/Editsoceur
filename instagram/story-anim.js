@@ -23,8 +23,8 @@
 
   // 한 번 담을 때 저장: full(큐브·전체), slide(사진만), chrome(상단바·입력창, 막대 제외), bars(막대 위치·상태: 막대는 따로 그려서 차오르게 함)
   function capLayers(el) {
-    var fr = $("frame"), frBg = fr.style.background, s = 1080 / el.offsetWidth, sets = [], out = {};
-    var R = el.getBoundingClientRect(), k = 1080 / R.width;
+    var fr = $("frame"), frBg = fr.style.background, W = el.classList.contains("wide") ? 1920 : 1080, s = W / el.offsetWidth, sets = [], out = {};
+    var R = el.getBoundingClientRect(), k = W / R.width;
     out.bars = {
       list: [].map.call($("bars").children, function (sp) {
         var b = sp.getBoundingClientRect(), i = sp.firstElementChild, cs = getComputedStyle(sp), fb = i ? parseFloat(i.style.width) / 100 : 0;
@@ -210,6 +210,26 @@
     };
     play();
   }
+  // 기본 탭: 지금 화면에서 현재 막대만 0%부터 끝까지 차오르는 영상
+  $("barSave").onclick = function () {
+    var b = this, msg = $("barMsg"), sec = Math.max(1, Math.min(30, +$("barSec").value || 11));
+    b.disabled = true; msg.textContent = "준비 중...";
+    document.fonts.ready.then(function () { return capLayers($("story")); }).then(function (o) {
+      var im = new Image(); im.src = o.full;
+      return im.decode().then(function () {
+        var cv = document.createElement("canvas"), g = cv.getContext("2d");
+        cv.width = im.width - im.width % 2; cv.height = im.height - im.height % 2;
+        o.bars.cur = Math.max(0, Math.min(o.bars.list.length, +$("iCur").value || 1) - 1);
+        var n = Math.ceil(sec * FPS);
+        return encode(cv, function (t) { g.drawImage(im, 0, 0); drawBars(g, o.bars, Math.min(1, t * FPS / (n - 1))); }, sec,
+          function (p) { msg.textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return true; });
+      });
+    }).then(function (bl) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4";
+      document.body.appendChild(a); a.click(); a.remove(); msg.textContent = "저장 완료!";
+    }).catch(function (e) { console.error(e); msg.textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
+      .then(function () { b.disabled = false; });
+  };
   $("stPlay").onclick = function () {
     var loadImg = function (src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); };
     Promise.all(list.map(function (it) {
