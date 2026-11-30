@@ -36,40 +36,47 @@
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
       return shot(base, r.ratio);
     }).then(function (full) { r.full = full; return shot(base + " tp", r.ratio); })
-      .then(function (layer) { r.layer = layer; return snapshotTyp(r, cap, base); })
+      .then(function (layer) { r.layer = layer; return snapshotTyp(r, cap, base, shot); })
       .then(function () { return snapshotBar(r, cap, base, shot); })
       .finally(function () { cap.className = had; cap.style.transform = prev; });
   }
 
   // ----- 입력중 효과: 숨겨둔 입력중 행을 잠깐 보이게 해서 말풍선만 따로 찍고, 점은 캔버스에서 움직임 -----
-  function snapshotTyp(r, cap, base) {
+  function snapshotTyp(r, cap, base, shot) {
     var rows = [].slice.call($("chat").querySelectorAll(".typ"));
     r.typs = [];
     if (!rows.length) return Promise.resolve(r);
     cap.className = base; cap.style.transform = "none";
+    rows.forEach(function (row) { row.classList.add("show"); });
     var C = cap.getBoundingClientRect();
-    return rows.reduce(function (p, row) {
-      return p.then(function () {
-        var idx = 0, n = row; while ((n = n.previousElementSibling)) if (!n.classList.contains("typ")) idx++;
-        row.classList.add("show");
-        var R = row.getBoundingClientRect();
-        var dots = [].map.call(row.querySelectorAll(".dots i"), function (d) { var b = d.getBoundingClientRect(); return { x: b.left + b.width / 2 - R.left, y: b.top + b.height / 2 - R.top, r: b.width / 2 }; });
-        var o = { pixelRatio: r.ratio, cacheBust: true };
-        return htmlToImage.toCanvas(row, o).then(function (cv) {
-          var next = r.items[idx], last = r.items[r.items.length - 1];
-          r.typs.push({ cv: cv, x: R.left - C.left, w: R.width, h: R.height, idx: idx, dots: dots, sec: +row.dataset.sec || 1.5,
-            top: next ? next.top : last.bottom + 8, me: row.classList.contains("me") });
-        }).finally(function () { row.classList.remove("show"); });
+    var info = rows.map(function (row) {
+      var idx = 0, n = row; while ((n = n.previousElementSibling)) if (!n.classList.contains("typ")) idx++;
+      var R = row.getBoundingClientRect();
+      return { row: row, idx: idx, x: R.left - C.left, y: R.top - C.top, w: R.width, h: R.height,
+        dots: [].map.call(row.querySelectorAll(".dots i"), function (d) { var b = d.getBoundingClientRect(); return { x: b.left + b.width / 2 - R.left, y: b.top + b.height / 2 - R.top, r: b.width / 2 }; }) };
+    });
+    // 검증된 전체 캡처(투명 배경)에서 입력중 행만 오려냄: 잘림 방지로 아래·옆에 여유를 둠
+    return shot(base + " tp", r.ratio).then(function (full) {
+      var q = r.ratio, PAD = 4;
+      info.forEach(function (o) {
+        var cw = Math.ceil((o.w + PAD * 2) * q), ch = Math.ceil((o.h + PAD * 2) * q), cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        cv.getContext("2d").drawImage(full, (o.x - PAD) * q, (o.y - PAD) * q, cw, ch, 0, 0, cw, ch);
+        var next = r.items[o.idx], last = r.items[r.items.length - 1];
+        r.typs.push({ cv: cv, pad: PAD, x: o.x, w: o.w, h: o.h, idx: o.idx, dots: o.dots, sec: +o.row.dataset.sec || 1.5,
+          top: next ? next.top : last.bottom + 8, me: o.row.classList.contains("me") });
       });
-    }, Promise.resolve()).then(function () { return r; });
+      return r;
+    }).finally(function () { rows.forEach(function (row) { row.classList.remove("show"); }); });
   }
   // 입력중 말풍선(점 세 개가 차례로 튀어오름)
   function drawTyp(g, s, tl, t, shift, dy) {
     (tl.typ || []).forEach(function (e) {
-      var x = e.x, end = e.b + 0.18; if (t < e.a || t > end) return;
-      var p = ease((t - e.a) / RISE), a = p * (1 - Math.max(0, Math.min(1, (t - e.b) / 0.18))), y = x.top + shift + dy + (1 - p) * 14;
+      var x = e.x; if (t < e.a || t > e.b + RISE) return;
+      // 등장의 반대로: 나올 땐 아래에서 올라오며 나타나고, 들어갈 땐 아래로 내려가며 사라짐
+      var p = ease((t - e.a) / RISE), q = ease((t - e.b) / RISE), a = p * (1 - q), y = x.top + shift + dy + (1 - p) * 14 + q * 14;
       g.save(); g.globalAlpha = a;
-      g.drawImage(x.cv, 0, 0, x.cv.width, x.cv.height, x.x * K, y * K, x.w * K, x.h * K);
+      g.drawImage(x.cv, 0, 0, x.cv.width, x.cv.height, (x.x - x.pad) * K, (y - x.pad) * K, (x.w + x.pad * 2) * K, (x.h + x.pad * 2) * K);
       x.dots.forEach(function (d, k) {
         var ph = ((t - e.a) * 1.5 - k * 0.16) % 1, v = ph < 0 ? 0 : Math.sin(ph * Math.PI), bump = ph < 0.5 ? v : v * 0.5;
         g.globalAlpha = a * (0.35 + 0.65 * v); g.fillStyle = x.me ? "#6b5d00" : "#7d8793";
@@ -216,6 +223,7 @@
       t += (m.date ? 0.8 : Math.min(2.2, 0.95 + m.len * 0.035)) * speed;
     });
     put(items.length);
+    end += RISE;   // 마지막이 입력중이면 사라지는 시간까지
     var tl = { at: at, typ: typ, total: Math.max(end, items.length ? at[at.length - 1] + RISE : 0) + TAIL };
     if (text) {   // 말풍선이 다 나온 뒤 입력창에 타이핑
       tl.keys = keystrokes(text); tl.step = 0.09 * speed;
