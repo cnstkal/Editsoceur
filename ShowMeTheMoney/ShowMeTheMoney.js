@@ -195,7 +195,7 @@ if(t.dataset.x&&AD.d.length>1)AD.d.splice(j,1);else if(t.dataset.u){var d=j+ +t.
 var dj;$('aLs').ondragstart=function(e){dj=+e.target.dataset.j};$('aLs').ondragover=function(e){e.preventDefault()};
 $('aLs').ondrop=function(e){var t=e.target.closest('.ait');if(!t||dj==null)return;AD.d.splice(+t.dataset.j,0,AD.d.splice(dj,1)[0]);tt=0;lay();lst();drw()};
 $('aAd').onclick=function(){AD.d.push({n:'새 참가자',r:AD.d.length+1,id:'#0011',lb:'(유료 100원)',m:0,img:''});lay();lst();drw()};
-var TXK=[['tIdS','ids'],['tLbS','lbs'],['tRkS','rks'],['tNmS','nms'],['tGx','gx'],['tGy','gy'],['tLbG','lbg'],['tLbD','lbd'],['tNmG','nmg'],['tLs','ls']];
+var TXK=[['tIdS','ids'],['tGx','gx'],['tGy','gy'],['tLs','ls']];
 function txUi(){TXK.forEach(function(p){var e=$(p[0]);e.value=AD.tx[p[1]];e.oninput=function(){AD.tx[p[1]]=+e.value;lay();if(!pl)drw()}})}
 $('tReset').onclick=function(){AD.tx=Object.assign({},TXD);txUi();lay();drw()};
 $('aFont').onchange=function(){AD.font=this.value;lay();render();r2();drw()};
