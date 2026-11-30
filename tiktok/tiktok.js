@@ -35,12 +35,6 @@ snap.style.transform='';
 var a=document.createElement('a');a.download='tiktok.png';a.href=c.toDataURL('image/png');a.click();
 },function(){snap.style.transform=''});
 };
-document.querySelectorAll('.edit-tab').forEach(function(btn){
-btn.addEventListener('click',function(){
-document.querySelectorAll('.edit-tab').forEach(function(x){x.classList.toggle('active',x===btn)});
-document.querySelectorAll('.edit-panel').forEach(function(x){x.classList.toggle('active',x.id==='panel-'+btn.dataset.panel)});
-});
-});
 /* 애니메이션 저장용: 다음 영상 내용으로 잠깐 바꿔 그린 뒤 원래 상태로 되돌림 */
 window.TikState={get:function(){return S},with:function(over,fn){var s=S;S=Object.assign({},s,over);draw();
 return Promise.resolve().then(fn).then(function(v){S=s;draw();return v},function(e){S=s;draw();throw e})}};
