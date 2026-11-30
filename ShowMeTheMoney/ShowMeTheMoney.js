@@ -110,10 +110,10 @@ function E(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function im(s){s=s||PH;var m=IMC[s];if(!m){m=IMC[s]=new Image();m.onload=function(){if(!pl&&!xb)drw()};m.src=s}return m}
 function tl(){var t=AD.t,k=1/t.spd,w=t.wipe*k,s=0,a=[];AD.d.forEach(function(c,j){var T=Math.max(1.6*w,w*.5+t.pd*k+(t.td+c.n.length*90)*k+.4*w);a.push({s:s,T:T,w:w,k:k,c:c,p:j?AD.d[j-1]:null,c0:w*.5+t.pd*k});s+=T+t.hold});a.end=s;return a}
 function poly(x,y,w,h,a,b){X.beginPath();X.moveTo(x+w*a,y);X.lineTo(x+w,y);X.lineTo(x+w*b,y+h);X.lineTo(x,y+h);X.closePath()}
-function banner(){var s=L.s,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]],g;
-X.save();X.translate(BX-152*s,BY-117*s);X.scale(s,s);X.beginPath();P.forEach(function(p,i){i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])});X.closePath();
+function banner(){var s=L.s,sy=L.sy,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]],g;
+X.save();X.translate(BX-152*s,BY-117*sy);X.scale(s,sy);X.beginPath();P.forEach(function(p,i){i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])});X.closePath();
 g=X.createLinearGradient(152,0,xr,0);g.addColorStop(0,'#35353b');g.addColorStop(.3,'#1c1c1f');g.addColorStop(1,'#161618');X.fillStyle=g;X.fill();X.restore()}
-function bord(){var s=L.s,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]];X.save();X.translate(BX-152*s,BY-117*s);X.scale(s,s);
+function bord(){var s=L.s,sy=L.sy,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]];X.save();X.translate(BX-152*s,BY-117*sy);X.scale(s,sy);
 // 테두리를 배너 윤곽선 위에 정확히 올리고, 바깥쪽 절반은 클립으로 잘라냄 → 두께가 윤곽과 딱 맞음
 X.beginPath();P.forEach(function(p,i){i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])});X.closePath();X.clip();
 var ln=function(x1,y1,x2,y2,w,c1,c2){var q=X.createLinearGradient(x1,y1,x2,y2);q.addColorStop(0,c1);q.addColorStop(1,c2);X.strokeStyle=q;X.lineWidth=2*w;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()};
@@ -130,14 +130,14 @@ function fnt(px){return(AD.font&&AD.font!=='Pretendard'?'400':'800')+' '+px+'px 
 function lay(){var h=AD.t.bh||130,s=h/255,g=document.createElement('canvas').getContext('2d'),m1=0,m2=0,xr,mc=cv;
 if('letterSpacing'in g)g.letterSpacing=AD.tx.ls+'px';
 var TX=gtx(),nw,wi,lw;AD.d.forEach(function(c){g.font=fnt(TX.rks);var rw=g.measureText(String(c.r)).width;g.font=fnt(TX.nms);nw=g.measureText(c.n).width;g.font=fnt(TX.ids);wi=g.measureText(c.id).width;g.font=fnt(TX.lbs);lw=g.measureText(c.lb).width;m1=Math.max(m1,TX.rkx+rw+TX.nmg+nw);m2=Math.max(m2,TX.idx+wi+TX.lbg+lw)});
-xr=Math.max(m1+127,m2+72,760)+(AD.t.bw||0)/s;
-L={s:s,xr:xr};BH=h;BW=(xr-152)*s;POP=59*s;BX=30;BY=30+POP;CW=Math.round(BW+60);CH=Math.round(BY+BH+30);
+xr=Math.max(m1+127,m2+72,760)+(AD.t.bw||0)/(130/255);
+L={s:130/255,sy:s,xr:xr};BH=h;BW=(xr-152)*(130/255);POP=59*(130/255);BX=30;BY=30+POP;CW=Math.round(BW+60);CH=Math.round(BY+BH+30);
 if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH;mc.width=CW;mc.height=CH;oc.width=CW;oc.height=CH}
 fit()}
 function chr(s,x,y,j0,nf,B){var i,a;for(i=0;i<s.length;i++){a=nf(j0+i);if(a<=0)continue;X.save();B(a);X.globalAlpha=a;X.fillText(s[i],x+X.measureText(s.slice(0,i)).width,y+(1-a)*14);X.restore()}return X.measureText(s).width}
 function ct(c,aP,aR,nf,lf){
-var s=L.s,B=function(a){if('filter'in X)X.filter=a<1?'blur('+((1-a)*7).toFixed(1)+'px)':'none'},m,r,sw,sh,rw,w,g,tx=BX-152*s,ty=BY-117*s;
-if(aP>0){ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,CW,CH);ox.save();ox.translate(tx,ty);ox.scale(s,s);ox.beginPath();ox.moveTo(152,372);ox.lineTo(152,255);ox.lineTo(339,58);ox.lineTo(560,58);ox.lineTo(560,372);ox.closePath();ox.clip();
+var s=L.s,sy=L.sy,B=function(a){if('filter'in X)X.filter=a<1?'blur('+((1-a)*7).toFixed(1)+'px)':'none'},m,r,sw,sh,rw,w,g,tx=BX-152*s,ty=BY-117*s,tyS=BY-117*sy;
+if(aP>0){ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,CW,CH);ox.save();ox.translate(tx,tyS);ox.scale(s,sy);ox.beginPath();ox.moveTo(152,372);ox.lineTo(152,255);ox.lineTo(339,58);ox.lineTo(560,58);ox.lineTo(560,372);ox.closePath();ox.clip();
 m=im(c.img);r=Math.max(408/m.width,314/m.height);sw=408/r;sh=314/r;if(m.width)ox.drawImage(m,(m.width-sw)/2,0,sw,sh,152,58,408,314);ox.restore();
 ox.globalCompositeOperation='destination-in';g=ox.createLinearGradient(tx+400*s,0,tx+560*s,0);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,CW,CH);ox.globalCompositeOperation='source-over';
 X.save();B(aP);X.globalAlpha=aP;X.drawImage(oc,0,0);X.restore()}
