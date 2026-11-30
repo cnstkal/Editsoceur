@@ -13,7 +13,7 @@ h2{font-size:24px;font-weight:700;margin:8px 0 20px}
 .ct span{display:block;font-size:6.500px;color:#8a8f98;line-height:9px}
 .av{position:absolute;left:227px;top:11px;width:31px;height:31px;border-radius:50%;object-fit:cover}
 .chat{position:absolute;left:12px;right:11px;top:51px;overflow:hidden}
-.m{display:flex;margin-top:3px;align-items:flex-start}.m.o{justify-content:flex-end}.m.sw{margin-top:4.500px}
+.m{display:flex;margin-top:6px;align-items:flex-start}.m.o{justify-content:flex-end}.m.ss{margin-top:6px}
 .b{position:relative;display:block;width:max-content;background:#fff;border-radius:8px;padding:4px 7px 3px;font-size:8.500px;line-height:11.500px;max-width:148px;word-break:break-word}
 .b::after{content:"";display:table;clear:both}
 .o .b{background:#fffbc4;max-width:157px}

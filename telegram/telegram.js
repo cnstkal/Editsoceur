@@ -19,7 +19,7 @@ var h='',p='';
 S.M.forEach(function(x){
 var o=x.s==='o',sw=p&&p!==x.s;p=x.s;
 var tm='<span class="t">'+e(x.tm)+(o?'<u>✓✓</u>':'')+'</span>';
-h+='<div class="m'+(o?' o':'')+(sw?' sw':'')+'"><div class="b'+(x.i?' im':'')+'">'+(x.i?'<img src="'+x.i+'"><p>'+tm+e(x.t)+'</p>':tm+e(x.t))+'</div></div>';
+h+='<div class="m'+(o?' o':'')+(sw?' ss':'')+'"><div class="b'+(x.i?' im':'')+'">'+(x.i?'<img src="'+x.i+'"><p>'+tm+e(x.t)+'</p>':tm+e(x.t))+'</div></div>';
 });
 var c=$('chat');c.innerHTML=h;c.style.height=(S.kb?240:394)+'px';
 var ip=$('inp'),has=S.inp.length>0;
