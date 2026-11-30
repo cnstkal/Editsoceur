@@ -6,7 +6,7 @@
 <title>쇼미더머니 자막바</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-editor.css?v=12">
-<link rel="stylesheet" href="ShowMeTheMoney.css?v=11">
+<link rel="stylesheet" href="ShowMeTheMoney.css?v=12">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -15,7 +15,7 @@
 <section class="ps-card ps-main">
 <div class="ps-lbl">Live Preview</div>
 <h2>쇼미더머니 자막바</h2>
-<p class="ps-sub">오른쪽에서 문구와 모양을 바로 수정해요 · 여기는 정지 화면이에요</p>
+<p class="ps-sub" id="previewSub">오른쪽에서 문구와 모양을 바로 수정해요 · 정지 화면</p>
 <div class="ps-stage"><div class="smm-st b-chk" id="st"><div id="fit">
 <div class="ov" id="ov">
 <div class="bn" id="bn"><div id="bs"></div><div class="tx" id="tx"><div id="x1"></div><div id="x2"></div></div></div>
@@ -23,6 +23,8 @@
 </div>
 <div class="ov sv" id="ov2"><div class="bn2" id="bn2"><div id="bs2"></div><div class="nm" id="nm"><span id="y1"></span></div><div class="dl" id="dl"><span id="y2"></span></div></div></div>
 </div></div></div>
+<div class="anim-stage" id="animStage" hidden><canvas id="cv" width="660" height="190"></canvas></div>
+<p class="hint" id="aTot" hidden></p>
 </section>
 <section class="ps-card ps-side">
 <div class="ps-lbl">Edit Panel</div>
@@ -38,12 +40,6 @@
 <label>획 두께<input id="sw1" type="range" min="0" max="6" step=".1" value="2"></label>
 <label>글자 크기<input id="fs" type="range" min="50" max="140" value="100"></label>
 <label>텍스트 위치<input id="tp" type="range" min="-6" max="6" step=".1" value="0"></label>
-<label>글꼴<select id="aFont"><option value="DXBangtango" selected>DX방탄고딕 (프로젝트 OTF)</option><option value="Pretendard">Pretendard</option><option value="SMM-Sungsudong">타이포_성수동 03 B</option></select></label>
-<label class="fb">다른 폰트 파일 불러오기<input id="aFontF" type="file" accept=".otf,.ttf,.woff,.woff2" hidden></label>
-<h2>출연자 목록</h2>
-<p class="hint">여기서 바로 고치면 애니메이션 탭의 영상에 반영돼요</p>
-<div id="aLs"></div>
-<button id="aAd" type="button" class="ghost">+ 참가자 추가</button>
 </div>
 <div class="ps-pn" data-t="배너" hidden>
 <label>배너 너비(자동+여백)<input id="bw" type="range" min="30" max="64" step=".1" value="46.7"></label>
@@ -63,9 +59,14 @@
 <label>획 두께<input id="sw2" type="range" min="0" max="6" step=".1" value="2"></label>
 <p class="hint">'대사 자막바'를 고르면 미리보기·PNG 저장이 이 바로 바뀌어요. 배경은 투명해요</p>
 </div>
-<div class="ps-pn" data-t="애니메이션" hidden>
-<div class="anim-stage" id="animStage"><canvas id="cv" width="660" height="190"></canvas></div>
-<p class="hint" id="aTot"></p>
+<div class="ps-pn" data-t="파이널" hidden>
+<label>글꼴<select id="aFont"><option value="DXBangtango" selected>DX방탄고딕 (프로젝트 OTF)</option><option value="Pretendard">Pretendard</option><option value="SMM-Sungsudong">타이포_성수동 03 B</option></select></label>
+<label class="fb">다른 폰트 파일 불러오기<input id="aFontF" type="file" accept=".otf,.ttf,.woff,.woff2" hidden></label>
+<h2>출연자 목록</h2>
+<p class="hint">여기서 고친 내용이 영상에 들어가요</p>
+<div id="aLs"></div>
+<button id="aAd" type="button" class="ghost">+ 참가자 추가</button>
+<h2>영상 저장</h2>
 <label>배경<select id="aBg"><option value="g">그린스크린</option><option value="t">투명</option></select></label>
 <p class="hint">그린스크린은 WebM 영상, 투명은 PNG 시퀀스(ZIP)로 저장돼요</p>
 <button id="aSave" class="primary-save" type="button">영상 저장</button>
@@ -86,6 +87,6 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="ShowMeTheMoney.js?v=18"></script>
+<script src="ShowMeTheMoney.js?v=19"></script>
 </body>
 </html>

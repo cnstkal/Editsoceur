@@ -58,3 +58,8 @@ body.studio{margin:0;background:#f5f6f8;color:#111;font-family:Pretendard,'Apple
 .ps-side details[open] summary{margin-bottom:12px}
 .ps-side details label{margin:0 0 14px}
 .ps-acts{grid-template-columns:1fr 1.6fr}
+.ps-main .anim-stage{margin-top:12px;padding:16px;border-radius:18px;background:repeating-conic-gradient(#e3e5ea 0 25%,#fff 0 50%) 0 0/20px 20px}
+.ps-main .anim-stage[hidden]{display:none}
+.ps-main .anim-stage.g{background:#00ff00}
+.ps-main .hint[hidden]{display:none}
+.ps-main .hint{font-size:12px;color:#8a8f98;margin:10px 0 0}

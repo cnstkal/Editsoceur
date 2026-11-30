@@ -180,7 +180,7 @@ function recT(){if(xb)return;pl=0;xb=1;var S=tl(),n=Math.ceil(S.end/1000*30),i=0
 (function nx(){if(i>=n){xb=0;dl(zip(fl),'zip');msg('투명 PNG 시퀀스(30fps) ZIP 저장 완료');drw();return}
 frame(g,i*1000/30,null);ec.toBlob(function(b){b.arrayBuffer().then(function(ab){fl.push({n:'f'+String(i).padStart(4,'0')+'.png',d:new Uint8Array(ab)});i++;msg('PNG 생성 '+i+'/'+n);setTimeout(nx,0)})})})()}
 function ab(){var w=$('animStage');if(w)w.classList.toggle('g',AD.bg==='g')}
-function smmTab(t){var on=t==='애니메이션';if(on&&!pl&&!xb){pl=1;lt0=performance.now();requestAnimationFrame(tick)}else if(!on){pl=0}}
+function smmTab(t){var on=t==='파이널';$('st').hidden=on;$('animStage').hidden=!on;$('aTot').hidden=!on;$('previewSub').textContent=on?'파이널 영상 미리보기 · 자동 재생':'오른쪽에서 문구와 모양을 바로 수정해요 · 정지 화면';if(on){if(!pl&&!xb){pl=1;lt0=performance.now();requestAnimationFrame(tick)}}else{pl=0;render();r2()}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function tot(){$('aTot').textContent=(tl().end/1000).toFixed(1)+'초 / 1회'}
 function lst(){var h='';AD.d.forEach(function(c,j){h+='<div class="ait" draggable="true" data-j="'+j+'"><span>☰ '+(j+1)+'</span><input data-f="n" value="'+esc(c.n)+'" placeholder="이름"><input data-f="r" type="number" value="'+esc(c.r)+'" placeholder="순위"><input data-f="id" value="'+esc(c.id)+'" placeholder="ID"><input data-f="lb" value="'+esc(c.lb)+'" placeholder="라벨"><input data-f="img" type="file" accept="image/*"><span><button type="button" data-u="-1">▲</button><button type="button" data-u="1">▼</button><button type="button" data-x="1">✕</button></span></div>'});$('aLs').innerHTML=h;tot()}
