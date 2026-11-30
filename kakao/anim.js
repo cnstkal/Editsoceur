@@ -217,13 +217,12 @@
   // ----- 타임라인: 직전 말풍선 길이만큼 읽을 시간을 준다 -----
   function timeline(items, speed, text, typs) {
     var t = LEAD, typ = [], at = [], end = 0;
-    var put = function (i) { (typs || []).forEach(function (x) { if (x.idx === i) { typ.push({ x: x, a: t, b: t + x.sec * speed }); t += x.sec * speed; end = Math.max(end, t); } }); };
+    var put = function (i) { (typs || []).forEach(function (x) { if (x.idx === i) { typ.push({ x: x, a: t, b: t + x.sec * speed }); t += x.sec * speed + RISE; end = Math.max(end, t); } }); };
     items.forEach(function (m, i) {
       put(i); at.push(t); end = Math.max(end, t + RISE);
       t += (m.date ? 0.8 : Math.min(2.2, 0.95 + m.len * 0.035)) * speed;
     });
     put(items.length);
-    end += RISE;   // 마지막이 입력중이면 사라지는 시간까지
     var tl = { at: at, typ: typ, total: Math.max(end, items.length ? at[at.length - 1] + RISE : 0) + TAIL };
     if (text) {   // 말풍선이 다 나온 뒤 입력창에 타이핑
       tl.keys = keystrokes(text); tl.step = 0.09 * speed;
