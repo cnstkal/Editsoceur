@@ -42,21 +42,21 @@
 
   // ----- 움직임: 살짝 당기고 → 손을 떼는 순간 가속해서 샥 날아감 (FPS 기준 프레임) -----
   function simulate() {
-    var fr = [], n = screens.length;
+    var fr = [], n = screens.length, ease3 = function (u) { return 1 - Math.pow(1 - u, 3); };
     function idle(k, sec) { for (var i = Math.round(sec * FPS); i > 0; i--) fr.push({ k: k, x: 0, y: 0, r: 0, o: 1 }); }
     for (var k = 0; k < n - 1; k++) {
       idle(k, swipes[k].wait);
-      var dir = swipes[k].dir, x = 0, y = 0, i, dragN = 7;
-      for (i = 1; i <= dragN; i++) {                   // 당기기 (0.12초, 빠르게 밀려남)
-        var u = i / dragN, e = 1 - Math.pow(1 - u, 3);
-        x = dir * 0.24 * W * e; y = 0.02 * W * e;
+      var dir = swipes[k].dir, i, nd = Math.round(0.2 * FPS), x = 0, y = 0;
+      for (i = 1; i <= nd; i++) {                       // 0.2초: 손가락으로 살짝 당김 (끝에서 속도 0으로 부드럽게 멈춤)
+        var e = ease3(i / nd); x = dir * 0.22 * W * e; y = 0.015 * W * e;
         fr.push({ k: k, x: x, y: y, r: clamp(x / (W * 0.5) * 15, -20, 20), o: 1 });
       }
-      var vx = dir * 1100, vy = 0, x0 = x, endX = dir * W * 1.1, prog = 0, a = dir * 9000, guard = 0;
-      while (prog < 1 && guard++ < 600) {               // 놓은 순간부터 가속 → 화면 밖
-        vx += a / FPS; x += vx / FPS; y += vy / FPS;
-        prog = clamp((x - x0) / (endX - x0), 0, 1);
-        fr.push({ k: k, x: x, y: y, r: clamp(x / (W * 0.5) * 15, -40, 40), o: prog > 0.72 ? 1 - (prog - 0.72) / 0.28 : 1 });
+      var x0 = x, y0 = y, nf = Math.round(0.6 * FPS), endX = dir * W * 1.15;
+      for (i = 1; i <= nf; i++) {                       // 0.6초: 처음엔 느리고 점점 가속해서 화면 밖으로 (속도가 끊기지 않게)
+        var u = i / nf, g = Math.pow(u, 2.2);
+        x = x0 + (endX - x0) * g; y = y0 + 0.03 * W * u;
+        var o = u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1;     // 끝 30%에서만 서서히 사라짐
+        fr.push({ k: k, x: x, y: y, r: clamp(x / (W * 0.5) * 15, -40, 40), o: o });
       }
     }
     idle(n - 1, cfg.tail);
