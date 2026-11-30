@@ -1,6 +1,6 @@
 /* 인스타 게시물·프로필: 사람이 손가락으로 넘기듯 아래로 스크롤하는 영상(MP4) */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, FPS = 60, W = 1080, H = 1350;
+  var $ = function (i) { return document.getElementById(i); }, FPS = 60, W = 2160, H = 2700;
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
   var LEAD = 0.8, TAIL = 1.5;                       // 시작 전 / 끝에서 멈추는 시간(초)
@@ -28,9 +28,24 @@
     return y;
   }
 
+  // 하트 연출: 사진을 두 번 눌렀을 때처럼 가운데에서 하트가 튀어나와 커졌다가 사라짐
+  var HEART_AT = 0.2, HEART_LEN = 1.5;
+  function heart(c, t, head) {
+    var p = t - HEART_AT; if (p < 0 || p > HEART_LEN) return;
+    var a = Math.min(1, p / 0.12, (HEART_LEN - p) / 0.45);             // 나타날 때 빠르게, 끝에서 천천히 사라짐
+    var k = Math.min(1, p / 0.3), pop = 1 + 0.22 * Math.sin(Math.min(1, p / 0.45) * Math.PI);
+    var sc = (0.2 + 0.8 * k) * pop * 240, cx = W / 2, cy = (head + H) / 2;
+    c.save(); c.globalAlpha = a; c.translate(cx, cy); c.scale(sc, sc);
+    c.beginPath(); c.moveTo(0, 0.4);
+    c.bezierCurveTo(-1.1, -0.2, -0.55, -1.05, 0, -0.45);
+    c.bezierCurveTo(0.55, -1.05, 1.1, -0.2, 0, 0.4); c.closePath();
+    c.fillStyle = "#ed4956"; c.fill();
+    c.restore();
+  }
+
   function encode(cv, draw, total, onP, alive) {
     if (!window.VideoEncoder) return Promise.reject(new Error("unsupported"));
-    var cfg = { codec: "avc1.640033", width: cv.width, height: cv.height, bitrate: 12000000, framerate: FPS, avc: { format: "avc" } };
+    var cfg = { codec: "avc1.640033", width: cv.width, height: cv.height, bitrate: 40000000, framerate: FPS, avc: { format: "avc" } };
     return VideoEncoder.isConfigSupported(cfg).then(function (r) {
       if (!r.supported) throw new Error("unsupported");
       return window.Mp4Muxer ? 0 : load(MUXER);
@@ -95,6 +110,7 @@
         var y = position(p, t / speed), h = s.head;
         g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
         g.drawImage(s.img, 0, -y);
+        heart(g, t, h);
         g.drawImage(s.img, 0, 0, W, h, 0, 0, W, h);
       }
       function play() {
