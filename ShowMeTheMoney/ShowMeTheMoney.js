@@ -112,14 +112,16 @@ function poly(x,y,w,h,a,b){X.beginPath();X.moveTo(x+w*a,y);X.lineTo(x+w,y);X.lin
 function banner(){var s=L.s,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]],g;
 X.save();X.translate(BX-152*s,BY-117*s);X.scale(s,s);X.beginPath();P.forEach(function(p,i){i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])});X.closePath();
 g=X.createLinearGradient(152,0,xr,0);g.addColorStop(0,'#35353b');g.addColorStop(.3,'#1c1c1f');g.addColorStop(1,'#161618');X.fillStyle=g;X.fill();X.restore()}
-function bord(){var s=L.s,xr=L.xr;X.save();X.translate(BX-152*s,BY-117*s);X.scale(s,s);
-var ln=function(x1,y1,x2,y2,w,c1,c2){var q=X.createLinearGradient(x1,y1,x2,y2);q.addColorStop(0,c1);q.addColorStop(1,c2);X.strokeStyle=q;X.lineWidth=w;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()};
-ln(159,372,159,255,14,'#e8341a','#ffa860');
-ln(155,254,284,119,5,'#e8a870','#8c8782');
-ln(284,118.5,xr-18,118.5,3,'#7d7a77','#6a6865');
-ln(xr-9,117,xr-9,225,18,'#ffa040','#e02a18');
-ln(xr-3,224,xr-131,371,6,'#e63a20','#ff9a3a');
-ln(166,370.5,xr-134,370.5,3,'#8c8884','#a09a94');
+function bord(){var s=L.s,xr=L.xr,P=[[152,372],[152,255],[282,117],[xr,117],[xr,225],[xr-134,372]];X.save();X.translate(BX-152*s,BY-117*s);X.scale(s,s);
+// 테두리를 배너 윤곽선 위에 정확히 올리고, 바깥쪽 절반은 클립으로 잘라냄 → 두께가 윤곽과 딱 맞음
+X.beginPath();P.forEach(function(p,i){i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])});X.closePath();X.clip();
+var ln=function(x1,y1,x2,y2,w,c1,c2){var q=X.createLinearGradient(x1,y1,x2,y2);q.addColorStop(0,c1);q.addColorStop(1,c2);X.strokeStyle=q;X.lineWidth=2*w;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()};
+ln(152,372,152,255,14,'#e8341a','#ffa860');
+ln(152,255,282,117,5,'#e8a870','#8c8782');
+ln(282,117,xr,117,3,'#7d7a77','#6a6865');
+ln(xr,117,xr,225,18,'#ffa040','#e02a18');
+ln(xr,225,xr-134,372,6,'#e63a20','#ff9a3a');
+ln(xr-134,372,152,372,3,'#8c8884','#a09a94');
 X.restore()}
 var L={};
 function FF(){return(AD.font&&AD.font!=='Pretendard'?"'"+AD.font+"',":'')+'Pretendard,sans-serif'}
