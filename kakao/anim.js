@@ -111,6 +111,8 @@
         chrome.forEach(function (n) { n.style.boxShadow = "none"; });
         // 화면에서 폭이 0에 가깝게 접혀 있으면 휴대폰 기본 폭으로 펼쳐서 캡처
         if (root.offsetWidth < 200) { root.style.width = root.style.minWidth = "405px"; root.style.maxWidth = "none"; }
+        // 화면 밖으로 살짝 내려간 입력창이 잘리지 않도록, 내용이 더 길면 그만큼 펼쳐서 캡처
+        if (root.scrollHeight > root.offsetHeight + 1) { root.style.overflow = "visible"; root.style.height = root.scrollHeight + "px"; }
         w = root.offsetWidth; h = root.offsetHeight;
         var R = root.getBoundingClientRect(), z = R.width / w, a = list.getBoundingClientRect();
         r.area = { x: (a.left - R.left) / z, y: Math.max(0, (a.top - R.top) / z), w: a.width / z, bottom: Math.min(h, (a.bottom - R.top) / z) };
