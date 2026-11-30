@@ -98,7 +98,9 @@
     var root = document.querySelector(OPT.root), list = document.querySelector(OPT.list);
     var items = [].filter.call(list.children, function (n) { return n.offsetHeight > 0; });
     if (!items.length) return Promise.reject(new Error("empty"));
-    var keep = [root, list].concat(items).map(function (n) { return [n, n.getAttribute("style")]; });
+    // 상단바·입력창 같은 바깥 요소의 그림자는 iOS 캡처에서 회색 사각형으로 번지므로 캡처 동안만 끔 (말풍선 그림자는 유지)
+    var chrome = [].slice.call(root.querySelectorAll("*")).filter(function (n) { return !list.contains(n) && getComputedStyle(n).boxShadow !== "none"; });
+    var keep = [root, list].concat(items, chrome).map(function (n) { return [n, n.getAttribute("style")]; });
     function restore() { keep.forEach(function (k) { k[1] === null ? k[0].removeAttribute("style") : k[0].setAttribute("style", k[1]); }); }
     var r = { phone: true }, w, h;
     var imgs = [].slice.call(root.querySelectorAll("img"));
@@ -106,6 +108,7 @@
       .then(function () { return Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i.decode().catch(function () {}); }))); })
       .then(function () {
         root.style.transform = "none";
+        chrome.forEach(function (n) { n.style.boxShadow = "none"; });
         // 화면에서 폭이 0에 가깝게 접혀 있으면 휴대폰 기본 폭으로 펼쳐서 캡처
         if (root.offsetWidth < 200) { root.style.width = root.style.minWidth = "405px"; root.style.maxWidth = "none"; }
         w = root.offsetWidth; h = root.offsetHeight;
