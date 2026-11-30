@@ -43,34 +43,33 @@
 
   // ----- 입력중 효과: 숨겨둔 입력중 행을 잠깐 보이게 해서 말풍선만 따로 찍고, 점은 캔버스에서 움직임 -----
   function snapshotTyp(r, cap, base, shot) {
-    var rows = [].slice.call($("chat").querySelectorAll(".typ"));
+    var chat = $("chat"), rows = [].slice.call(chat.querySelectorAll(".typ"));
     r.typs = [];
     if (!rows.length) return Promise.resolve(r);
     cap.className = base; cap.style.transform = "none";
-    // 다른 말풍선은 잠깐 숨겨서 입력중 행이 맨 위(항상 화면 안)에 오게 함: 대화가 길어도 엉뚱한 곳이 찍히지 않음
-    var others = [].filter.call($("chat").children, function (n) { return !n.classList.contains("typ"); });
+    // 다른 말풍선은 잠깐 숨기고, 입력중 행도 하나씩만 보이게 해서 따로 찍음(길어도·연달아 있어도 서로 안 섞임)
+    var others = [].filter.call(chat.children, function (n) { return n.style.display !== "none"; });
     others.forEach(function (n) { n.dataset.sd = n.style.display; n.style.display = "none"; });
-    rows.forEach(function (row) { row.classList.add("show"); });
-    var C = cap.getBoundingClientRect();
-    var info = rows.map(function (row) {
-      var idx = 0, n = row; while ((n = n.previousElementSibling)) if (!n.classList.contains("typ")) idx++;
-      var R = row.getBoundingClientRect();
-      return { row: row, idx: idx, x: R.left - C.left, y: R.top - C.top, w: R.width, h: R.height,
-        dots: [].map.call(row.querySelectorAll(".dots i"), function (d) { var b = d.getBoundingClientRect(); return { x: b.left + b.width / 2 - R.left, y: b.top + b.height / 2 - R.top, r: b.width / 2 }; }) };
-    });
-    // 검증된 전체 캡처(투명 배경)에서 입력중 행만 오려냄: 잘림 방지로 아래·옆에 여유를 둠
-    return shot(base + " tp", r.ratio).then(function (full) {
-      var q = r.ratio, PAD = 4;
-      info.forEach(function (o) {
-        var cw = Math.ceil((o.w + PAD * 2) * q), ch = Math.ceil((o.h + PAD * 2) * q), cv = document.createElement("canvas");
-        cv.width = cw; cv.height = ch;
-        cv.getContext("2d").drawImage(full, (o.x - PAD) * q, (o.y - PAD) * q, cw, ch, 0, 0, cw, ch);
-        var next = r.items[o.idx], last = r.items[r.items.length - 1];
-        r.typs.push({ cv: cv, pad: PAD, x: o.x, w: o.w, h: o.h, idx: o.idx, dots: o.dots, sec: +o.row.dataset.sec || 1.5,
-          top: next ? next.top : last.bottom + 8, me: o.row.classList.contains("me") });
+    var PAD = 18;   // 말풍선 꼬리가 행 밖으로 튀어나와서 넉넉히 둠
+    return rows.reduce(function (p, row) {
+      return p.then(function () {
+        var idx = 0, n = row; while ((n = n.previousElementSibling)) if (!n.classList.contains("typ")) idx++;
+        row.style.display = ""; row.classList.add("show");
+        var C = cap.getBoundingClientRect(), R = row.getBoundingClientRect();
+        var dots = [].map.call(row.querySelectorAll(".dots i"), function (d) { var b = d.getBoundingClientRect(); return { x: b.left + b.width / 2 - R.left, y: b.top + b.height / 2 - R.top, r: b.width / 2 }; });
+        return shot(base + " tp", r.ratio).then(function (full) {
+          var q = r.ratio, cw = Math.ceil((R.width + PAD * 2) * q), ch = Math.ceil((R.height + PAD * 2) * q), cv = document.createElement("canvas");
+          cv.width = cw; cv.height = ch;
+          cv.getContext("2d").drawImage(full, (R.left - C.left - PAD) * q, (R.top - C.top - PAD) * q, cw, ch, 0, 0, cw, ch);
+          var next = r.items[idx], last = r.items[r.items.length - 1];
+          r.typs.push({ cv: cv, pad: PAD, x: R.left - C.left, w: R.width, h: R.height, idx: idx, dots: dots, sec: +row.dataset.sec || 1.5,
+            top: next ? next.top : last.bottom + 8, me: row.classList.contains("me") });
+        }).finally(function () { row.classList.remove("show"); row.style.display = "none"; });
       });
-      return r;
-    }).finally(function () { rows.forEach(function (row) { row.classList.remove("show"); }); others.forEach(function (n) { n.style.display = n.dataset.sd || ""; delete n.dataset.sd; }); });
+    }, Promise.resolve()).then(function () { return r; }).finally(function () {
+      rows.forEach(function (row) { row.style.display = ""; });
+      others.forEach(function (n) { n.style.display = n.dataset.sd || ""; delete n.dataset.sd; });
+    });
   }
   // 입력중 말풍선(점 세 개가 차례로 튀어오름)
   function drawTyp(g, s, tl, t, shift, dy) {
