@@ -4,11 +4,11 @@ input,textarea,select{font-size:16px!important}
 body{background:#fff;font-family:'Pretendard',-apple-system,sans-serif;letter-spacing:-0.02em;color:#000;display:flex;justify-content:center}
 button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 .phone{width:100%;max-width:430px;min-height:100vh;background:#fff}
-#story{background:#000;padding:0}
-.frame{position:relative;aspect-ratio:9/16;border-radius:0;overflow:hidden;background:#000}
+#story{padding:0}
+.frame{position:relative;aspect-ratio:9/16;border-radius:0;overflow:hidden}
 .frame{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .photo{position:absolute;left:50%;top:50%;max-width:none;pointer-events:none;transform-origin:center}
-.empty{position:absolute;inset:0;background:#4cf044}
+.empty{position:absolute;inset:0}#story.green .empty{background:#4cf044}
 .ghost{width:100%;padding:10px;border:1px solid #dbdbdb;border-radius:10px;background:#fff;margin-bottom:16px;font-weight:600}
 .scrim{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(0,0,0,.35),transparent)}.scrim.b{top:auto;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.35))}#story:not(.scrim-on) .scrim{display:none}
 .bars{position:absolute;top:11px;left:8px;right:8px;display:flex;gap:4px}
@@ -20,7 +20,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .tm{font-size:15px;font-weight:500;color:rgba(255,255,255,.75);margin-left:4px}
 .sp{flex:1}
 .head svg{flex:none}.head .hx{display:flex;flex:none;margin-left:12px}
-.foot{display:flex;align-items:center;gap:16px;padding:12px 16px 24px}
+.foot{background:#000;display:flex;align-items:center;gap:16px;padding:12px 16px 24px}
 .pill{flex:1;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:23px;color:#fff;font-size:16px;line-height:44px;padding:0 18px;white-space:nowrap;overflow:hidden}
 .navbar{height:44px;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid #efefef}
 .navbar a{color:#0095f6;font-weight:600;font-size:16px;text-decoration:none}
@@ -43,3 +43,18 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .sw input:checked+i{background:#0095f6}.sw input:checked+i::after{left:23px}
 #vAv{overflow:hidden;background-size:cover}
 #vAv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* 투명 영역은 미리보기에서만 체크무늬(저장에는 안 들어감) */
+.ps-frame>.phone{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/20px 20px!important;min-height:0!important}
+#story.nofoot .foot{display:none}
+/* 16:9: 화면이 넓어지는 만큼 상단·하단 UI 축소 */
+#story.wide .frame{aspect-ratio:16/9}
+#story.wide .bars{top:7px;left:6px;right:6px;gap:3px}#story.wide .bars span{height:1.5px}
+#story.wide .head{top:13px;left:8px;right:12px;gap:5px}
+#story.wide .av{width:20px;height:20px}
+#story.wide .nm,#story.wide .tm{font-size:10px}#story.wide .tm{margin-left:2px}
+#story.wide .head svg{width:18px;height:14px}#story.wide .head #vBadge{width:10px;height:10px}#story.wide .head .hx{margin-left:7px}#story.wide .head .hx svg{height:18px}
+#story.wide .scrim{height:60px}
+#story.wide .foot{gap:10px;padding:7px 10px 10px}#story.wide .pill{height:28px;line-height:26px;border-radius:14px;font-size:10px;padding:0 11px}#story.wide .foot svg{width:21px;height:21px}
+/* 16:9: 입력창은 검은 배경 없이 화면 위에 얹음 */
+#story.wide{position:relative}
+#story.wide .foot{position:absolute;left:0;right:0;bottom:0;background:none}

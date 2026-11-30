@@ -1,14 +1,16 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var DEF={scrim:false,user:'username',time:'1일',badge:true,seg:3,cur:2,pct:30,ph:'메시지 보내기...'};
+  var DEF={ratio:'9:16',green:false,foot:true,scrim:false,user:'username',time:'1일',badge:true,seg:3,cur:2,pct:30,ph:'메시지 보내기...'};
   var S,av,photo,grad,T,ratio=1,rot=0,raw=0;
   function set(){$('iUser').value=S.user;$('iTime').value=S.time;$('iPh').value=S.ph;
-    $('iSeg').value=S.seg;$('iCur').value=S.cur;$('iPct').value=S.pct;$('iBadge').checked=S.badge;$('iScrim').checked=!!S.scrim}
+    $('iSeg').value=S.seg;$('iCur').value=S.cur;$('iPct').value=S.pct;$('iBadge').checked=S.badge;$('iScrim').checked=!!S.scrim;
+    $('iRatio').value=S.ratio;$('iGreen').checked=S.green;$('iFoot').checked=S.foot}
   function read(){S.user=$('iUser').value;S.time=$('iTime').value;S.ph=$('iPh').value;
-    S.seg=Math.max(1,Math.min(30,parseInt($('iSeg').value)||1));S.cur=Math.max(1,Math.min(S.seg,parseInt($('iCur').value)||1));S.pct=Math.max(0,Math.min(100,parseFloat($('iPct').value)||0));S.badge=$('iBadge').checked;S.scrim=$('iScrim').checked}
+    S.seg=Math.max(1,Math.min(30,parseInt($('iSeg').value)||1));S.cur=Math.max(1,Math.min(S.seg,parseInt($('iCur').value)||1));S.pct=Math.max(0,Math.min(100,parseFloat($('iPct').value)||0));S.badge=$('iBadge').checked;S.scrim=$('iScrim').checked;
+    S.ratio=$('iRatio').value;S.green=$('iGreen').checked;S.foot=$('iFoot').checked}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=photo=grad=null;rot=raw=0;$('iRot').value=0;$('rotVal').textContent='0°';T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';$('iAv').value='';$('iPhoto').value='';set();render()}
   function render(){
-    $('story').classList.toggle('scrim-on',!!S.scrim);$('vNm').textContent=S.user;$('vTm').textContent=S.time;$('vPh').textContent=S.ph;
+    var st=$('story').classList;st.toggle('scrim-on',!!S.scrim);st.toggle('wide',S.ratio==='16:9');st.toggle('green',S.green);st.toggle('nofoot',!S.foot);$('vNm').textContent=S.user;$('vTm').textContent=S.time;$('vPh').textContent=S.ph;
     $('vBadge').style.display=S.badge?'':'none';
     var va=$('vAv');if(av){var ai=va.querySelector('img');if(!ai){ai=document.createElement('img');ai.alt='';va.innerHTML='';va.appendChild(ai)}if(ai.getAttribute('src')!==av)ai.src=av;va.style.backgroundImage='none'}else{va.innerHTML='';va.style.backgroundImage=''}  // 프로필은 <img>로 그려야 저장 때 원본 화질이 유지됨
     var b='';for(var i=0;i<S.seg;i++)b+='<span><i style="width:'+(i<S.cur-1?100:i===S.cur-1?S.pct:0)+'%"></i></span>';
@@ -17,7 +19,8 @@
     $('empty').style.display=photo?'none':'';p.style.display=photo?'':'none';
     if(photo){p.src=photo;place()}
     var g=grad||['#8f9a8c','#2d3a2b'];
-    f.style.background=photo?'linear-gradient('+g[0]+','+g[1]+')':'#000'}
+    f.style.background=photo?'linear-gradient('+g[0]+','+g[1]+')':'';
+    if(photo)place()}
   function snapRot(a){var n=Math.round(a/90)*90,d=a-n,ad=Math.abs(d),Z=10,H=3;if(ad>=Z)return a;if(ad<=H)return n;var t=(ad-H)/(Z-H);return n+d*t*t*(3-2*t)}
   var bd=document.createElement('div'),bt;bd.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:600 15px Pretendard,sans-serif;padding:7px 14px;border-radius:16px;z-index:99;display:none;pointer-events:none';document.body.appendChild(bd);
   function rotSet(a,show){raw=a;rot=snapRot(a);var d=rot%360;if(d<0)d+=360;if(!d&&raw>0)d=360;d=Math.round(d*10)/10;
@@ -54,7 +57,7 @@
   fr.addEventListener('pointerup',up);fr.addEventListener('pointercancel',up);
   fr.addEventListener('wheel',function(e){e.preventDefault();setS(T.s*Math.exp(-e.deltaY*.0015))},{passive:false});
   window.addEventListener('resize',place);
-  document.querySelectorAll('.editor input:not([type=file]):not([type=range])').forEach(function(e){
+  document.querySelectorAll('.editor input:not([type=file]):not([type=range]),#iRatio').forEach(function(e){
     e.addEventListener('input',function(){read();render()});e.addEventListener('change',function(){read();render()})});
 
   $('reset').onclick=load;
