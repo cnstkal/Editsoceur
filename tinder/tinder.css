@@ -81,3 +81,4 @@ html.sw-on,body.sw-on{overflow-x:hidden}
 .sw-nope{right:6%;color:#ff4a5f;border-color:#ff4a5f}
 body.sw-on .ps-fit{background:none!important}
 body.sw-on .ps-stage{background:#f2f3f5!important}
+.editor select{display:block;width:100%;margin-top:6px;padding:0 10px;height:44px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font:inherit;font-size:16px}
