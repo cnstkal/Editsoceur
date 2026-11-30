@@ -1,2 +1,104 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script><title>Mail</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><link rel="stylesheet" href="../home.css"><style>.top{text-align:left;margin-bottom:8px}.top a{color:#8e8e93;text-decoration:none;font-weight:600}nav .btn{background:linear-gradient(135deg,#f2a6a6,#d96b6b);color:#fff}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true)})();</script></head><body><main><div class="top"><a href="../index.html">‹ 메인</a></div><h1>Mail</h1><p>화면을 선택하세요</p><nav><a class="btn" href="gmail.html">Gmail</a><a class="btn" href="gmail-list.html">지메일 목록</a></nav></main></body></html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script src="../nozoom.js?v=1"></script>
+<title>지메일 애니메이션</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="gmail.css?v=1">
+<link rel="stylesheet" href="../ps-editor.css?v=12">
+<style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style>
+<script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true)})();</script>
+</head>
+<body class="studio">
+<div class="ps-wrap">
+<header class="ps-top"><span><a class="ps-back" href="../index.html">‹ 뒤로</a><span class="ps-brand">Gmail Animation</span></span></header>
+<div class="ps-grid">
+
+<section class="ps-card ps-main">
+  <div class="ps-lbl">Live Preview</div>
+  <h2>지메일 애니메이션</h2>
+  <p class="ps-sub">설정을 바꾸면 미리보기가 바로 다시 재생돼요</p>
+  <div class="pvbox">
+    <div class="pvwrap tr" id="pvwrap"><canvas id="pv" width="540" height="960" aria-label="애니메이션 미리보기"></canvas></div>
+    <div class="pvbar"><button id="replay" type="button">다시 재생</button></div>
+    <div class="pvinfo" id="info" aria-live="polite">준비 중...</div>
+  </div>
+</section>
+
+<section class="ps-card ps-side">
+  <div class="ps-lbl">Edit Panel</div>
+  <h2>지메일 수정</h2>
+  <div class="ps-seg" id="seg"><button class="on" type="button">기본</button><button type="button">본문</button><button type="button">애니메이션</button></div>
+  <div class="editor">
+
+    <div class="ps-pn">
+      <label>테마<select id="iTheme"><option value="light">라이트</option><option value="dark">다크</option></select></label>
+      <label>제목<input id="iSub"></label>
+      <label>보낸 사람<input id="iFrom"></label>
+      <label>받는 사람 문구<input id="iTo"></label>
+      <label>시간 문구<input id="iTime"></label>
+      <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">프로필 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iAv" type="file" accept="image/*"></label><button class="upl-del" id="iAv_del" type="button">삭제</button></div></div>
+    </div>
+
+    <div class="ps-pn" hidden>
+      <label class="tx">본문<textarea id="iBody" rows="12"></textarea></label>
+    </div>
+
+    <div class="ps-pn" hidden>
+      <h2 class="gh">애니메이션 방향</h2>
+      <div class="gm-opt" data-k="dir" id="gDir"></div>
+
+      <h2 class="gh">기준 모서리</h2>
+      <div class="gm-corners" data-k="origin" id="gOrigin"></div>
+      <p class="hint">고른 모서리가 제자리에 고정된 채로 카드가 커지거나 작아져요.</p>
+
+      <h2 class="gh">배경</h2>
+      <div class="gm-opt" data-k="bg" id="gBg"></div>
+      <p class="hint" id="bgHint"></p>
+
+      <h2 class="gh">출력 크기</h2>
+      <div class="gm-opt" data-k="size" id="gSize"></div>
+
+      <h2 class="gh">속도</h2>
+      <div class="gm-opt" data-k="speed" id="gSpeed"></div>
+
+      <div class="tg"><span>그림자 효과</span><label class="sw"><input id="iShadow" type="checkbox" checked><i></i></label></div>
+    </div>
+
+  </div>
+  <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="saveMov" type="button">영상 저장</button></div>
+</section>
+
+</div>
+</div>
+
+<!-- 캡처 전용 카드: 화면 밖에 두고 html2canvas 로 한 번 그려서 애니메이션에 씀 -->
+<div id="capbox"><div class="card" id="card">
+  <div class="gm">
+    <div class="tl">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+    </div>
+    <div class="sj"><p><span id="vSub"></span><em>Inbox</em></p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></div>
+    <div class="ml">
+      <div class="mh"><i class="av ph" id="vAv"></i>
+        <div class="who"><b id="vFrom"></b><small id="vTo"></small></div>
+        <span class="nw" id="vTime"></span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+      </div>
+      <div class="bd" id="vBody"></div>
+    </div>
+    <div class="ft"><div class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/></svg>Reply</div><div class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v3"/></svg>Forward</div><div class="em"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></div></div>
+  </div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="anim.js?v=1"></script>
+<script src="gmail.js?v=1"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=4" defer></script>
+</body>
+</html>
