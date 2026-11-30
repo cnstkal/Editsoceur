@@ -13,7 +13,7 @@ function photoStyle(){var p=$('vPhoto');p.style.backgroundImage=S.img?'url('+S.i
 function render(){
  $('vName').textContent=S.name;$('vAge').textContent=S.age;$('vRecent').style.visibility=S.recent?'visible':'hidden';
  $('vIc').innerHTML='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
- $('vLook').textContent=S.look;$('vLike').textContent='내가 받은 LIKE';var T=S.tabs.split(',');for(var q=0;q<4;q++)$('vT'+q).textContent=(T[q]||'').trim();$('vGoal').textContent=S.goal;setGlow();photoStyle();$('iRecent').checked=S.recent;
+ $('vLook').textContent=S.look;$('vLike').textContent='내가 받은 LIKE';var T=S.tabs.split(',');for(var q=0;q<4;q++)$('vT'+q).textContent=(T[q]||'').trim();$('vGoal').textContent=S.goal;setGlow();photoStyle();$('iRecent').checked=S.recent;window.tdSwipe&&tdSwipe.refresh();
 }
 var fields=[['iName','name'],['iAge','age'],['iLook','look'],['iTabs','tabs'],['iGoalEmoji','goalEmoji'],['iGoal','goal'],['iPos','pos'],['iPosX','posX'],['iZoom','zoom']];
 function fill(){fields.forEach(function(p){$(p[0]).value=S[p[1]]});render()}
@@ -24,9 +24,9 @@ var photo=$('vPhoto'),drag=null,last=0;
 photo.addEventListener('pointerdown',function(e){if(!S.img)return;drag={x:e.clientX,y:e.clientY,px:S.posX,py:S.pos};last=0;photo.setPointerCapture(e.pointerId);photo.style.cursor='grabbing';e.preventDefault()});
 photo.addEventListener('pointermove',function(e){if(!drag)return;if(last)cancelAnimationFrame(last);var dx=e.clientX-drag.x,dy=e.clientY-drag.y,rect=photo.getBoundingClientRect(),sx=100/Math.max(1,rect.width),sy=100/Math.max(1,rect.height);last=requestAnimationFrame(function(){S.posX=Math.max(0,Math.min(100,drag.px-dx*sx));S.pos=Math.max(0,Math.min(100,drag.py-dy*sy));$('iPosX').value=S.posX;$('iPos').value=S.pos;photoStyle()})});
 function endDrag(){drag=null;photo.style.cursor=S.img?'grab':'default'}photo.addEventListener('pointerup',endDrag);photo.addEventListener('pointercancel',endDrag);photo.addEventListener('lostpointercapture',endDrag);
-function fit(){$('post').style.transform='scale('+($('fit').clientWidth/1118)+')'}
-$('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드';fit()};
+function fit(){$('post').style.transform='scale('+($('fit').clientWidth/1118)+')';window.tdSwipe&&tdSwipe.refresh()}
+$('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드';fit();window.tdSwipe&&tdSwipe.set(on)};
 $('reset').onclick=function(){S=Object.assign({},DEF);$('iPhoto').value='';fill()};
-$('savePng').onclick=function(){var p=$('post'),o=p.style.transform;p.style.transform='none';html2canvas(p,{scale:4,width:1118,height:1988,backgroundColor:null,useCORS:true}).then(function(c){p.style.transform=o;var a=document.createElement('a');a.download='tinder.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(e){p.style.transform=o;console.error(e);alert('PNG 저장에 실패했습니다.')})};
+$('savePng').onclick=function(){var p=$('post'),o=p.style.transform;document.body.classList.add('sw-save');p.style.transform='none';html2canvas(p,{scale:4,width:1118,height:1988,backgroundColor:null,useCORS:true}).then(function(c){document.body.classList.remove('sw-save');p.style.transform=o;var a=document.createElement('a');a.download='tinder.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(e){document.body.classList.remove('sw-save');p.style.transform=o;console.error(e);alert('PNG 저장에 실패했습니다.')})};
 window.addEventListener('resize',fit);fill();fit();
 })();
