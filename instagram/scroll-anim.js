@@ -71,7 +71,8 @@
     function snap() {
       var z = root.style.zoom; root.style.zoom = 1;   // 화면 맞춤용 zoom을 풀고 원래 크기로 캡처
       var r = root.getBoundingClientRect(), head = root.querySelector(headSel);
-      var headH = head.getBoundingClientRect().bottom - r.top, w = root.offsetWidth;
+      var headH = 0, w = root.offsetWidth;                // 고정 구간 = 상단 영역 + 그 안에서 아래로 튀어나온 요소(프로필 사진 등)
+      [head].concat([].slice.call(head.querySelectorAll("*"))).forEach(function (e) { headH = Math.max(headH, e.getBoundingClientRect().bottom - r.top); });
       return IGImg.capture(root, { scale: W / w, backgroundColor: "#ffffff", logging: false }).then(function (c) {
         root.style.zoom = z;
         var k = W / w, hh = Math.round(headH * k), ch = Math.round(c.height * W / c.width);
