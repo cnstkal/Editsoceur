@@ -75,7 +75,6 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .cr{display:inline-block;width:1.5px;height:20px;margin-left:1px;background:#202124;visibility:hidden}
 .ps-pc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .ps-pc button{height:38px;padding:0 16px;border:0;border-radius:12px;background:#15161a;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
-#aReplay{background:#fff;color:#222;border:1px solid #d9dbe0}
 .ps-pc span{font-size:13px;color:#8a8f98}
 .ah{font-size:14px;font-weight:700;margin:6px 0 10px}
 .rg{display:flex;align-items:center;gap:10px;flex:0 0 58%}
@@ -90,8 +89,29 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .st button[data-a=del]{background:#fff1f3;color:#e0245e}
 .st button:disabled{opacity:.35;cursor:default}
 .ps-acts{flex-wrap:wrap}
-.ps-acts #saveMp4{flex:1 1 100%;background:#15161a;color:#fff}
-.ps-acts #saveMp4:disabled{opacity:.75;cursor:wait}
-.ps-prog{flex:1 1 100%;height:6px;background:#eceef2;border-radius:3px;overflow:hidden}
-.ps-prog[hidden]{display:none}
-.ps-prog i{display:block;height:100%;width:0;background:#e8457a}
+
+/* ===== 애니메이션 모드 버튼 (알림 화면과 통일) ===== */
+#aMode{height:48px;padding:0 22px;background:#0a5fae;color:#fff;font-size:15px;font-weight:700;border-radius:14px}
+/* ===== 애니메이션 모드 창 (알림 화면 모달 스타일) ===== */
+@keyframes amFade{from{opacity:0}to{opacity:1}}
+@keyframes amPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.am{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:amFade .2s ease both}
+.am[hidden]{display:none}
+.am-box{width:min(810px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px;animation:amPop .25s cubic-bezier(.2,.7,.2,1) both}
+.am-view{width:100%}
+.am-view .ps-fit{border-radius:12px}
+.am-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.am-grid button{height:50px;border:0;border-radius:14px;background:#e9ebee;color:#111;font-size:15px;font-weight:600;cursor:pointer}
+.am-grid button.on{background:#202124;color:#fff}
+.am-grid button:hover{filter:brightness(.96)}
+.am-info{text-align:center;font-size:13px;color:#555}
+.am-info:empty{display:none}
+@media (prefers-reduced-motion:reduce){.am,.am-box{animation:none}}
+/* ===== 하이라이트 순서 행이 패널 밖으로 나가지 않게 고정 ===== */
+#ed .st{min-width:0;max-width:100%}
+#ed .st select{flex:1 1 0!important;width:auto!important;min-width:0}
+#ed .st input[data-a=d]{flex:0 0 64px!important;width:64px!important;min-width:0}
+#ed .st button{flex:0 0 auto!important;width:auto!important}
+#ed .st em{flex:0 0 auto}
+/* ===== 검색창 입력 텍스트 선택 ===== */
+#ed .ps-pn label>select{flex:0 0 58%;width:58%;min-width:0;height:44px;padding:0 12px;font-size:15px;border:1px solid var(--ln);border-radius:12px;background:#fff;color:#111}
