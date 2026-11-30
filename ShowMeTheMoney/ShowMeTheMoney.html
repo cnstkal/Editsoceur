@@ -6,7 +6,7 @@
 <title>쇼미더머니 자막바</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-editor.css?v=12">
-<link rel="stylesheet" href="ShowMeTheMoney.css?v=10">
+<link rel="stylesheet" href="ShowMeTheMoney.css?v=11">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -15,14 +15,14 @@
 <section class="ps-card ps-main">
 <div class="ps-lbl">Live Preview</div>
 <h2>쇼미더머니 자막바</h2>
-<p class="ps-sub">오른쪽에서 문구와 모양을 바로 수정해요</p>
+<p class="ps-sub">오른쪽에서 문구와 모양을 바로 수정해요 · 여기는 정지 화면이에요</p>
 <div class="ps-stage"><div class="smm-st b-chk" id="st"><div id="fit">
 <div class="ov" id="ov">
 <div class="bn" id="bn"><div id="bs"></div><div class="tx" id="tx"><div id="x1"></div><div id="x2"></div></div></div>
 <img class="lg" id="li" alt="" src="logo43_onair.png">
 </div>
 <div class="ov sv" id="ov2"><div class="bn2" id="bn2"><div id="bs2"></div><div class="nm" id="nm"><span id="y1"></span></div><div class="dl" id="dl"><span id="y2"></span></div></div></div>
-<div id="ov3"><canvas id="cv" width="660" height="190"></canvas></div></div></div></div>
+</div></div></div>
 </section>
 <section class="ps-card ps-side">
 <div class="ps-lbl">Edit Panel</div>
@@ -38,13 +38,19 @@
 <label>획 두께<input id="sw1" type="range" min="0" max="6" step=".1" value="2"></label>
 <label>글자 크기<input id="fs" type="range" min="50" max="140" value="100"></label>
 <label>텍스트 위치<input id="tp" type="range" min="-6" max="6" step=".1" value="0"></label>
+<label>글꼴<select id="aFont"><option value="DXBangtango" selected>DX방탄고딕 (프로젝트 OTF)</option><option value="Pretendard">Pretendard</option><option value="SMM-Sungsudong">타이포_성수동 03 B</option></select></label>
+<label class="fb">다른 폰트 파일 불러오기<input id="aFontF" type="file" accept=".otf,.ttf,.woff,.woff2" hidden></label>
+<h2>출연자 목록</h2>
+<p class="hint">여기서 바로 고치면 애니메이션 탭의 영상에 반영돼요</p>
+<div id="aLs"></div>
+<button id="aAd" type="button" class="ghost">+ 참가자 추가</button>
 </div>
-<div class="ps-pn" data-t="배너">
+<div class="ps-pn" data-t="배너" hidden>
 <label>배너 너비(자동+여백)<input id="bw" type="range" min="30" max="64" step=".1" value="46.7"></label>
 <label>배너 높이<input id="bh" type="range" min="70" max="150" value="100"></label>
 <label>배경 투명도<input id="op" type="range" min="0" max="100" value="94"></label>
 </div>
-<div class="ps-pn" data-t="대사 자막">
+<div class="ps-pn" data-t="대사 자막" hidden>
 <label>표시할 바<select id="md"><option value="0" selected>타이틀바</option><option value="1">대사 자막바</option></select></label>
 <label>이름<input id="n1" value="Royal 44"></label>
 <label>대사<input id="d1" value="아까도 말했거든요 제일 먼저 (랩) 하고 싶다고"></label>
@@ -55,29 +61,31 @@
 <label>바 투명도<input id="o2" type="range" min="0" max="100" value="84"></label>
 <label>텍스트 검은 획<input id="sk2" type="checkbox" checked></label>
 <label>획 두께<input id="sw2" type="range" min="0" max="6" step=".1" value="2"></label>
-<p class="hint">위에서 '대사 자막바'를 고르면 미리보기·PNG 저장이 이 바로 바뀌어요. 배경은 투명해요</p>
+<p class="hint">'대사 자막바'를 고르면 미리보기·PNG 저장이 이 바로 바뀌어요. 배경은 투명해요</p>
 </div>
-<div class="ps-pn" data-t="애니메이션">
-<div class="am-b"><button id="aPl" type="button">▶ 재생</button><button id="aPa" type="button">⏸ 일시정지</button><button id="aRs" type="button">⟲ 처음부터</button><button id="aPv" type="button">◀ 이전</button><button id="aNx" type="button">다음 ▶</button></div>
-<label>미리보기 위치<input id="aSk" type="range" min="0" max="1000" value="0"></label>
+<div class="ps-pn" data-t="애니메이션" hidden>
+<div class="anim-stage" id="animStage"><canvas id="cv" width="660" height="190"></canvas></div>
+<p class="hint" id="aTot"></p>
 <label>배경<select id="aBg"><option value="g">그린스크린</option><option value="t">투명</option></select></label>
+<p class="hint">그린스크린은 WebM 영상, 투명은 PNG 시퀀스(ZIP)로 저장돼요</p>
+<button id="aSave" class="primary-save" type="button">영상 저장</button>
+<p class="hint" id="aMsg"></p>
+<details><summary>타이밍 세부 설정</summary>
 <label>화면 유지 시간(ms)<input id="ahold" type="range" min="500" max="6000" step="100"></label>
 <label>전환 속도(배)<input id="aspd" type="range" min="0.5" max="2" step="0.1"></label>
 <label>사진 교체 시점(ms)<input id="apd" type="range" min="0" max="1000" step="10"></label>
 <label>순위·이름 공개(ms)<input id="atd" type="range" min="0" max="1500" step="10"></label>
-<label>전환 시간(ms)<input id="awipe" type="range" min="200" max="2000" step="10"></label><label>배너 높이<input id="abh" type="range" min="90" max="220" step="1"></label><label>배너 너비 보정<input id="abw" type="range" min="-100" max="300" step="1"></label><label>폰트<select id="aFont"><option value="Pretendard">Pretendard</option><option value="SMM-Sungsudong">타이포_성수동 03 B</option><option value="DXBangtango">DX방탄고딕 (프로젝트 OTF)</option></select></label><label class="fb">폰트 파일 불러오기<input id="aFontF" type="file" accept=".otf,.ttf,.woff,.woff2" hidden></label>
-<p class="hint" id="aTot"></p>
-<div id="aLs"></div><div class="am-b"><button id="aAd" type="button">+ 참가자 추가</button></div>
-<div class="am-b"><button id="aSv" type="button">저장</button><button id="aEx" type="button">JSON 내보내기</button><label class="fb">불러오기<input id="aIm" type="file" accept=".json" hidden></label></div>
-<div class="am-b"><button id="aG" type="button">영상 내보내기: 그린스크린(WebM)</button><button id="aT" type="button">영상 내보내기: 투명(PNG 시퀀스 ZIP)</button></div>
-<p class="hint" id="aMsg"></p>
+<label>전환 시간(ms)<input id="awipe" type="range" min="200" max="2000" step="10"></label>
+<label>배너 높이<input id="abh" type="range" min="90" max="220" step="1"></label>
+<label>배너 너비 보정<input id="abw" type="range" min="-100" max="300" step="1"></label>
+</details>
 </div>
 </div></div>
-<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="aPrev" type="button">애니메이션</button><button id="aMode" type="button">애니메이션 설정</button><button id="savePng">PNG 저장</button></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
 </section>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="ShowMeTheMoney.js?v=17"></script>
+<script src="ShowMeTheMoney.js?v=18"></script>
 </body>
 </html>
