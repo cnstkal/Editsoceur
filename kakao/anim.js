@@ -263,11 +263,17 @@
   // 말풍선과 입력중 말풍선을 시간순으로 합침(올라오는 위치 계산용)
   function evs(s, tl) {
     var out = [];
+    // 입력중이 나오면 대화가 위로 밀려 올라가고, 입력중이 들어가면 원래 자리로 다시 내려옴
+    var typ = function (e) {
+      out.push({ top: e.x.top, bottom: e.x.top + e.x.h, at: e.a });
+      var prev = s.items[e.x.idx - 1];
+      if (prev) out.push({ top: prev.top, bottom: prev.bottom, at: e.b });
+    };
     s.items.forEach(function (m, i) {
-      (tl.typ || []).forEach(function (e) { if (e.x.idx === i) out.push({ top: e.x.top, bottom: e.x.top + e.x.h, at: e.a }); });
+      (tl.typ || []).forEach(function (e) { if (e.x.idx === i) typ(e); });
       out.push({ top: m.top, bottom: m.bottom, at: tl.at[i] });
     });
-    (tl.typ || []).forEach(function (e) { if (e.x.idx === s.items.length) out.push({ top: e.x.top, bottom: e.x.top + e.x.h, at: e.a }); });
+    (tl.typ || []).forEach(function (e) { if (e.x.idx === s.items.length) typ(e); });
     return out;
   }
   function draw(g, s, tl, t) {
