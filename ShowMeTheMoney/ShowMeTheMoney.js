@@ -103,9 +103,9 @@ PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/
 AD={t:{hold:2200,spd:1,pd:250,td:500,wipe:700},bg:'t',d:[{n:'나우아임영',r:4,id:'#0011',lb:'(유료 100원)',m:0,img:''},{n:'김하온',r:5,id:'#0011',lb:'(유료 100원)',m:1,img:''},{n:'메이슨홈',r:1,id:'#0011',lb:'(유료 100원)',m:0,img:''}]},
 BX=36,BY=70,BW=588,BH=107.5,IX=BX,IY=BY,IW=BW,IH=BH,POP=40,AF='Pretendard,sans-serif';
 oc.width=CW;oc.height=CH;
-AD.t.bh=130;AD.t.bw=0;AD.font='Pretendard';var TXD={gx:0,gy:0,ids:80,lbs:54,rks:100,nms:100,idx:628,idy:175,lbg:16,lbd:12,rkx:580,rky:297,nmg:27,nmy:297,ls:-2};AD.tx=TXD;
+AD.t.bh=130;AD.t.bw=0;AD.font='Pretendard';var TXD={gx:0,gy:0,lh:0,ids:80,lbs:54,rks:100,nms:100,idx:628,idy:175,lbg:16,lbd:12,rkx:580,rky:297,nmg:27,nmy:297,ls:-2};AD.tx=TXD;
 try{var s0=JSON.parse(localStorage.getItem(AK));if(s0&&s0.d&&s0.d.length)AD=s0;AD.t.bh=AD.t.bh||130;AD.t.bw=AD.t.bw||0;}catch(e){}AD.font='Pretendard';AD.tx=Object.assign({},TXD,AD.tx||{});
-function gtx(){var t=AD.tx,gx=t.gx||0,gy=t.gy||0;return Object.assign({},t,{idx:t.idx+gx,rkx:t.rkx+gx,idy:t.idy+gy,rky:t.rky+gy,nmy:t.nmy+gy})}
+function gtx(){var t=AD.tx,gx=t.gx||0,gy=t.gy||0;return Object.assign({},t,{idx:t.idx+gx,rkx:t.rkx+gx,idy:t.idy+gy,rky:t.rky+gy+(t.lh||0),nmy:t.nmy+gy+(t.lh||0)})}
 function E(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function im(s){s=s||PH;var m=IMC[s];if(!m){m=IMC[s]=new Image();m.onload=function(){if(!pl&&!xb)drw()};m.src=s}return m}
 function tl(){var t=AD.t,k=1/t.spd,w=t.wipe*k,s=0,a=[];AD.d.forEach(function(c,j){var T=Math.max(1.6*w,w*.5+t.pd*k+(t.td+c.n.length*90)*k+.4*w);a.push({s:s,T:T,w:w,k:k,c:c,p:j?AD.d[j-1]:null,c0:w*.5+t.pd*k});s+=T+t.hold});a.end=s;return a}
@@ -195,7 +195,7 @@ if(t.dataset.x&&AD.d.length>1)AD.d.splice(j,1);else if(t.dataset.u){var d=j+ +t.
 var dj;$('aLs').ondragstart=function(e){dj=+e.target.dataset.j};$('aLs').ondragover=function(e){e.preventDefault()};
 $('aLs').ondrop=function(e){var t=e.target.closest('.ait');if(!t||dj==null)return;AD.d.splice(+t.dataset.j,0,AD.d.splice(dj,1)[0]);tt=0;lay();lst();drw()};
 $('aAd').onclick=function(){AD.d.push({n:'새 참가자',r:AD.d.length+1,id:'#0011',lb:'(유료 100원)',m:0,img:''});lay();lst();drw()};
-var TXK=[['tIdS','ids'],['tGx','gx'],['tGy','gy'],['tLs','ls']];
+var TXK=[['tGx','gx'],['tGy','gy'],['tLh','lh'],['tLs','ls']];
 function txUi(){TXK.forEach(function(p){var e=$(p[0]);e.value=AD.tx[p[1]];e.oninput=function(){AD.tx[p[1]]=+e.value;lay();if(!pl)drw()}})}
 $('tReset').onclick=function(){AD.tx=Object.assign({},TXD);txUi();lay();drw()};
 $('aFont').onchange=function(){AD.font=this.value;lay();render();r2();drw()};
@@ -203,7 +203,53 @@ function ldf(fam,src,ok){try{var ff=new FontFace(fam,src);ff.load().then(functio
 $('aFontF').onchange=function(){var f=this.files[0],fam=$('aFont').value;if(!f)return;if(fam==='Pretendard'){msg('위에서 타이포_성수동 또는 DX방탄고딕을 먼저 선택하세요');return}
 f.arrayBuffer().then(function(b){var ff=new FontFace(fam,b);return ff.load()}).then(function(ff){document.fonts.add(ff);AD.font=fam;lay();drw();msg('폰트 적용됨')}).catch(function(){msg('폰트를 읽지 못했어요')})};
 [['SMM-Sungsudong','fonts/SMM-Sungsudong.otf'],['DXBangtango','DXBangtangoStd-Regular.otf']].forEach(function(p){ldf(p[0],'url('+p[1]+')',function(){lay();render();r2();if(!pl)drw()})});
-$('aSave').onclick=function(){if(AD.bg==='g')recG();else recT()};
+var VF=30,MUX4='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';
+function ldS(src){return new Promise(function(ok,no){var e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=function(){e.remove();no(new Error('load'))};document.head.appendChild(e)})}
+// 그린스크린: MP4(H.264)로 빠르게 인코딩
+function encMp4(cv,fr,total,onP,alive){
+if(!window.VideoEncoder||!window.VideoFrame)return Promise.reject(new Error('unsupported'));
+var cfg={codec:'avc1.640033',width:cv.width,height:cv.height,bitrate:16e6,framerate:VF,avc:{format:'avc'}};
+return VideoEncoder.isConfigSupported(cfg).then(function(r){if(!r.supported)throw new Error('unsupported');return window.Mp4Muxer?0:ldS(MUX4)}).then(function(){
+var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:cv.width,height:cv.height,frameRate:VF},fastStart:'in-memory'});
+var err,enc=new VideoEncoder({output:function(c,m){mux.addVideoChunk(c,m)},error:function(e){err=e}});enc.configure(cfg);
+var n=Math.ceil(total/1000*VF),i=0;
+return new Promise(function(ok,no){(function step(){try{if(err)throw err;if(!alive()){enc.close();return}
+while(i<n&&enc.encodeQueueSize<8){fr(i*1000/VF);var f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/VF),duration:Math.round(1e6/VF)});enc.encode(f,{keyFrame:i%60===0});f.close();i++}
+onP(i/n);if(i<n)return setTimeout(step,0);
+enc.flush().then(function(){enc.close();mux.finalize();ok(new Blob([mux.target.buffer],{type:'video/mp4'}))}).catch(no)}catch(e){no(e)}})()})})}
+// 투명: 화면을 실시간으로 녹화해 알파가 들어간 WebM(VP9)으로 저장
+function recAlpha(cv,fr,total,onP,alive){
+if(!window.MediaRecorder||!cv.captureStream)return Promise.reject(new Error('unsupported'));
+var mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];if(!mt)return Promise.reject(new Error('unsupported'));
+return new Promise(function(ok,no){var rc=new MediaRecorder(cv.captureStream(VF),{mimeType:mt,videoBitsPerSecond:12e6}),ch=[],t0;
+rc.ondataavailable=function(e){e.data.size&&ch.push(e.data)};rc.onerror=function(e){no(e.error||new Error('rec'))};
+rc.onstop=function(){alive()?ok(new Blob(ch,{type:'video/webm'})):0};
+fr(0);rc.start();t0=performance.now();
+(function lp(){if(!alive()){rc.stop();return}var t=performance.now()-t0;onP(Math.min(1,t/total));if(t>=total){fr(total);setTimeout(function(){rc.stop()},120);return}fr(t);requestAnimationFrame(lp)})()})}
+// 미리보기 창: 여기서 확인한 뒤 "영상 저장"을 눌러야 저장됨
+var pvCss=document.createElement('style');pvCss.textContent='.pv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75)}.pv-box{width:min(560px,100%);max-height:100%;overflow:auto;padding:14px;border-radius:18px;background:#fff}.pv-box canvas{display:block;max-width:100%;margin:0 auto;border-radius:10px;background:repeating-conic-gradient(#777 0 25%,#8a8a8a 0 50%) 0 0/20px 20px}.pv-box canvas.g{background:#00ff00}.pv-row{display:flex;gap:6px;margin-top:8px}.pv-row button{flex:1;height:40px;border:0;border-radius:10px;background:#f2f3f5;color:#222;font:inherit;font-weight:700;cursor:pointer}.pv-row button.on{box-shadow:inset 0 0 0 2px #ff4f93;color:#ff4f93}.pv-row .pv-save{background:#ff4f93;color:#fff}.pv-row button:disabled{opacity:.5}.pv-info{margin:8px 0 0;text-align:center;font-size:13px;color:#555}';document.head.appendChild(pvCss);
+function openPv(){
+var was=pl;pl=0;xb=1;pz();
+var box=document.createElement('div');box.className='pv';
+box.innerHTML='<div class="pv-box"><canvas></canvas><div class="pv-row" data-k="bg"><button type="button" data-v="g">그린스크린 (MP4)</button><button type="button" data-v="t">투명 (WebM)</button></div><p class="pv-info"></p><div class="pv-row"><button type="button" class="pv-close">닫기</button><button type="button" class="pv-re">다시 보기</button><button type="button" class="pv-save">영상 저장</button></div></div>';
+document.body.appendChild(box);
+var q=function(x){return box.querySelector(x)},cv=q('canvas'),g=cv.getContext('2d'),info=q('.pv-info'),K=2,raf,alive=true,wc=document.createElement('canvas'),wg=wc.getContext('2d'),total;
+wc.width=CW;wc.height=CH;cv.width=Math.ceil(CW*K/2)*2;cv.height=Math.ceil(CH*K/2)*2;
+function fr(t){frame(wg,t,null);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingQuality='high';g.drawImage(wc,0,0,cv.width,cv.height);
+if(AD.bg==='g'){g.globalCompositeOperation='destination-over';g.fillStyle='#00ff00';g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation='source-over'}}
+function sync(){cv.className=AD.bg==='g'?'g':'';[].forEach.call(box.querySelectorAll('[data-v]'),function(b){b.classList.toggle('on',b.dataset.v===AD.bg)});$('aBg').value=AD.bg;ab()}
+function play(){cancelAnimationFrame(raf);total=tl().end;info.textContent='영상 길이 '+(total/1000).toFixed(1)+'초 · '+cv.width+'×'+cv.height;var t0;raf=requestAnimationFrame(function st(now){t0=t0||now;var t=now-t0;fr(Math.min(t,total));if(t<total)raf=requestAnimationFrame(st)})}
+function lock(on){[].forEach.call(box.querySelectorAll('button:not(.pv-close)'),function(b){b.disabled=on})}
+function close(){alive=false;cancelAnimationFrame(raf);box.remove();xb=0;if(was){pl=1;lt0=performance.now();requestAnimationFrame(tick)}pz();if(!pl)drw()}
+q('.pv-close').onclick=close;q('.pv-re').onclick=play;
+q('[data-k=bg]').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;AD.bg=b.dataset.v;sync();play()};
+q('.pv-save').onclick=function(){cancelAnimationFrame(raf);lock(true);var kind=AD.bg;
+(kind==='t'?recAlpha:encMp4)(cv,fr,total,function(p){info.textContent=(kind==='t'?'투명 영상 녹화 중... ':'영상 만드는 중... ')+Math.floor(p*100)+'% (이 탭을 닫거나 숨기지 마세요)'},function(){return alive})
+.then(function(bl){dl(bl,kind==='t'?'webm':'mp4');info.textContent='저장 완료!'})
+.catch(function(e){console.error(e);info.textContent=kind==='t'?'이 브라우저는 투명 영상을 못 만들어요. 최신 크롬에서 시도하거나 그린스크린을 선택하세요.':'저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요.'})
+.then(function(){lock(false)})};
+sync();play()}
+$('aSave').onclick=openPv;
 if(document.fonts)document.fonts.load('800 36px Pretendard').then(function(){lay();if(!pl)drw()});
 ui();
 window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,300);

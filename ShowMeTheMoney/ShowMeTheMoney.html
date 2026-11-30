@@ -64,8 +64,8 @@
 <label>글꼴<select id="aFont"><option value="DXBangtango">DX방탄고딕 (프로젝트 OTF)</option><option value="Pretendard" selected>Pretendard</option><option value="SMM-Sungsudong">타이포_성수동 03 B</option></select></label>
 <label class="fb">다른 폰트 파일 불러오기<input id="aFontF" type="file" accept=".otf,.ttf,.woff,.woff2" hidden></label>
 <details class="txp"><summary>아이디·순위·이름 위치/크기/간격</summary>
-<label>아이디 크기<input id="tIdS" type="range" min="30" max="140" step="1"></label>
-<div class="txgrp"><label>텍스트 묶음 가로 이동<input id="tGx" type="range" min="-60" max="60" step="1"></label><label>텍스트 묶음 세로 이동<input id="tGy" type="range" min="-40" max="40" step="1"></label></div>
+<div class="txgrp"><label>텍스트 묶음 가로 이동<input id="tGx" type="range" min="-200" max="60" step="1"></label><label>텍스트 묶음 세로 이동<input id="tGy" type="range" min="-40" max="40" step="1"></label></div>
+<label>줄간 (아이디 줄↔순위·이름 줄)<input id="tLh" type="range" min="-60" max="60" step="1"></label>
 <label>자간<input id="tLs" type="range" min="-6" max="4" step="0.5"></label>
 <button type="button" class="ghost" id="tReset">텍스트 위치·크기 기본값</button>
 </details>
@@ -75,8 +75,8 @@
 <button id="aAd" type="button" class="ghost">+ 참가자 추가</button>
 <h2>영상 저장</h2>
 <label>배경<select id="aBg"><option value="g">그린스크린</option><option value="t">투명</option></select></label>
-<p class="hint">그린스크린은 WebM 영상, 투명은 PNG 시퀀스(ZIP)로 저장돼요</p>
-<button id="aSave" class="primary-save" type="button">영상 저장</button>
+<p class="hint">그린스크린은 MP4, 투명은 WebM(투명 영상)으로 저장돼요. 저장 버튼을 누르면 미리보기가 먼저 떠요</p>
+<button id="aSave" class="primary-save" type="button">영상 미리보기 · 저장</button>
 <p class="hint" id="aMsg"></p>
 <details><summary>타이밍 세부 설정</summary>
 <label>화면 유지 시간(ms)<input id="ahold" type="range" min="500" max="6000" step="100"></label>
@@ -94,6 +94,6 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="ShowMeTheMoney.js?v=25"></script>
+<script src="ShowMeTheMoney.js?v=26"></script>
 </body>
 </html>
