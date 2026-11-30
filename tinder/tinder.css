@@ -82,3 +82,6 @@ html.sw-on,body.sw-on{overflow-x:hidden}
 body.sw-on .ps-fit{background:none!important}
 body.sw-on .ps-stage{background:#f2f3f5!important}
 .editor select{display:block;width:100%;margin-top:6px;padding:0 10px;height:44px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font:inherit;font-size:16px}
+
+/* 애니메이션 영상 캡처 중: 카드 모서리를 각지게, 숨김 해제 */
+body.sw-save #post{border-radius:0!important;visibility:visible!important}

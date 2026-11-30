@@ -17,6 +17,7 @@ function render(){
 }
 var fields=[['iName','name'],['iAge','age'],['iLook','look'],['iTabs','tabs'],['iGoalEmoji','goalEmoji'],['iGoal','goal'],['iPos','pos'],['iPosX','posX'],['iZoom','zoom']];
 function fill(){fields.forEach(function(p){$(p[0]).value=S[p[1]]});render()}
+window.tdState={get:function(){return JSON.parse(JSON.stringify(S))},set:function(st){S=Object.assign({},DEF,st);fill()}};
 fields.forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=p[1]==='pos'||p[1]==='posX'||p[1]==='zoom'?Number(this.value):this.value;render()})});
 $('iRecent').onchange=function(){S.recent=this.checked;render()};
 $('iPhoto').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.img=r.result;render()};r.readAsDataURL(f)};
