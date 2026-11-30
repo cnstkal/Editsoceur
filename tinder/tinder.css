@@ -85,3 +85,10 @@ body.sw-on .ps-stage{background:#f2f3f5!important}
 
 /* 애니메이션 영상 캡처 중: 카드 모서리를 각지게, 숨김 해제 */
 body.sw-save #post{border-radius:0!important;visibility:visible!important}
+/* 영상 캡처 전용: 사파리 캡처가 놓치는 그라데이션·그림자·필터를 단색으로 바꿔서 글자·위치를 고정 */
+body.sw-save .recent{background:#f6bf12!important}
+body.sw-save .recent span,body.sw-save .recent{color:#241a00!important}
+body.sw-save .recent{position:relative;z-index:2}
+body.sw-save .ge{box-shadow:none!important;position:relative;z-index:2;background:rgba(208,57,155,.32)!important;border-radius:50%;width:120px!important;height:120px!important;margin:-20px}
+body.sw-save .ge::before{content:none!important}
+body.sw-save #vGoalEmoji{filter:none!important}
