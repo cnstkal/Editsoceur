@@ -11,63 +11,71 @@
   function ease(x) { var k = 7.5, f = function (v) { return 1 - (1 + k * v) * Math.exp(-k * v); }; return f(x) / f(1); }
   function rd(f, cb) { if (!f) return; var r = new FileReader(); r.onload = function () { cb(r.result); }; r.readAsDataURL(f); }
 
-  // ----- 다음 영상 입력칸 (개수 제한 없음) -----
-  var next = [];
-  var box = document.createElement("div");
-  box.className = "tk-anim";
-  box.innerHTML = '<div class="tk-hd"><span>애니메이션 · 다음 영상</span></div>' +
-    '<label class="tk-row"><span>첫 영상 체류 시간(초)</span><input id="tkHold0" type="number" min="0.5" max="30" step="0.1" value="2"></label>' +
-    '<div id="tkNextList"></div><button class="tk-add" id="tkAddNext" type="button">+ 다음 영상 추가</button>';
-  function drawEditor() {
-    var list = $("tkNextList"); list.innerHTML = "";
-    next.forEach(function (n, i) {
-      var card = document.createElement("div"); card.className = "tk-card";
-      card.innerHTML = '<div class="tk-ch"><b>' + (i + 2) + '번째 영상</b><button type="button">삭제</button></div>';
-      card.querySelector("button").onclick = function () { next.splice(i, 1); drawEditor(); };
-      var fields = [["hold", "체류 시간(초)", "number"], ["vid", "메인 사진 (비우면 현재 사진)", "file"], ["n", "이름", "text"], ["t", "제목", "text"], ["cp", "캡션", "text"]];
-      fields.forEach(function (f) {
-        var l = document.createElement("label"), t = document.createElement("span"), inp = document.createElement("input");
-        t.textContent = f[1] + (f[2] === "file" && n.vid ? " ✓" : ""); inp.type = f[2];
-        if (f[0] === "hold") { inp.min = "0.5"; inp.max = "30"; inp.step = "0.1"; inp.value = n.hold || HOLD; inp.oninput = function () { n.hold = +inp.value || HOLD; }; }
-        else if (f[2] === "file") { inp.accept = "image/*"; inp.onchange = function () { rd(this.files[0], function (d) { n.vid = d; t.textContent = f[1] + " ✓"; }); }; }
-        else { inp.value = n[f[0]] || ""; inp.oninput = function () { n[f[0]] = inp.value; }; }
-        l.appendChild(t); l.appendChild(inp); card.appendChild(l);
-      });
-      list.appendChild(card);
+  // ----- 애니메이션 모드 탭: 현재 화면을 담아 여러 개 만들고 저장 -----
+  var items = [];                                  // {img:캔버스, th:썸네일 URL, hold}
+  var pn = document.createElement("div");
+  pn.className = "ps-pn tk-pn"; pn.setAttribute("data-t", "애니메이션 모드"); pn.hidden = true;
+  pn.innerHTML = '<p class="tk-note">화면을 편집해서 담고, 다시 편집해서 담으면 위로 넘어가는 영상으로 저장돼요.</p>' +
+    '<button class="tk-add" id="tkAdd" type="button">+ 현재 화면 담기</button>' +
+    '<div id="tkList"></div>' +
+    '<button class="tk-open" id="tkAnim" type="button" disabled>애니메이션 미리보기·저장</button>';
+  document.querySelector(".ps-side .editor").appendChild(pn);
+  var openBtn = $("tkAnim");
+  function drawList() {
+    var list = $("tkList"); list.innerHTML = "";
+    items.forEach(function (it, i) {
+      var c = document.createElement("div"); c.className = "tk-card";
+      c.innerHTML = '<img src="' + it.th + '" alt=""><div class="tk-mid"><b>' + (i + 1) + '번째 화면</b><label>머무는 시간(초)<input type="number" min="0.5" max="30" step="0.1" value="' + it.hold + '"></label></div><button type="button" class="tk-del">삭제</button>';
+      c.querySelector("input").oninput = function () { it.hold = +this.value || HOLD; };
+      c.querySelector(".tk-del").onclick = function () { items.splice(i, 1); drawList(); };
+      list.appendChild(c);
     });
+    openBtn.disabled = !items.length;
   }
-  // 입력 UI는 편집 패널의 맨 아래(저장 버튼 위)에 붙임
-  var acts = document.querySelector(".ps-side .ps-acts");
-  var openBtn = document.createElement("button"); openBtn.type = "button"; openBtn.id = "tkAnim"; openBtn.className = "tk-open"; openBtn.textContent = "애니메이션 모드";
-  acts.parentNode.insertBefore(box, acts);
-  acts.parentNode.insertBefore(openBtn, acts);
-  box.querySelector("#tkAddNext").onclick = function () { next.push({ n: "이름", t: "제목...", cp: "캡션..." }); drawEditor(); };
-  $("reset").addEventListener("click", function () { next = []; drawEditor(); });
+  $("reset").addEventListener("click", function () { items = []; drawList(); });
 
-  // ----- 캡처: 영상마다 한 장 + 고정되는 상단/하단 한 장 -----
-  function decode(u) { if (!u) return Promise.resolve(); var i = new Image(); i.src = u; return i.decode().catch(function () {}); }
+  // ----- 캡처 -----
+  // html2canvas는 object-fit:cover 이미지를 제대로 못 그려서(프로필 사진이 깨짐) 캡처 직전에 잘라낸 PNG로 바꿔 끼움
+  function flatten(el, scale) {
+    var imgs = [].slice.call(el.querySelectorAll("img")), undo = [];
+    return Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })).then(function () {
+      imgs.forEach(function (im) {
+        try {
+          var w = im.offsetWidth, h = im.offsetHeight, nw = im.naturalWidth, nh = im.naturalHeight;
+          if (!w || !h || !nw || !nh) return;
+          var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+          var x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+          var r = Math.max(c.width / nw, c.height / nh), dw = nw * r, dh = nh * r;
+          x.drawImage(im, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+          var old = im.src; im.style.objectFit = "fill"; im.src = c.toDataURL("image/png"); undo.push([im, old]);
+        } catch (e) {}
+      });
+      return Promise.all(undo.map(function (u) { return u[0].decode ? u[0].decode().catch(function () {}) : 0; }));
+    }).then(function () { return function () { undo.forEach(function (u) { u[0].src = u[1]; u[0].style.objectFit = ""; }); }; });
+  }
   function capture(fixedOnly) {                    // fixedOnly: 움직이는 부분을 숨기고 투명 배경으로 캡처
-    var el = $("snap"), tr = el.style.transform, bg = el.style.background;
+    var el = $("snap"), tr = el.style.transform, bg = el.style.background, sc = W / el.offsetWidth;
     var hide = [].slice.call(el.querySelectorAll(fixedOnly ? MOVING : FIXED));
     el.style.transform = "none";
     if (fixedOnly) el.style.background = "transparent";
     hide.forEach(function (e) { e.style.visibility = "hidden"; });
-    var back = function () { el.style.transform = tr; el.style.background = bg; hide.forEach(function (e) { e.style.visibility = ""; }); };
-    return html2canvas(el, { scale: W / el.offsetWidth, backgroundColor: null, useCORS: true, logging: false }).then(function (c) { back(); return c; }, function (e) { back(); throw e; });
+    var undo = function () {};
+    var back = function () { undo(); el.style.transform = tr; el.style.background = bg; hide.forEach(function (e) { e.style.visibility = ""; }); };
+    return flatten(el, sc).then(function (u) { undo = u; return html2canvas(el, { scale: sc, backgroundColor: null, useCORS: true, logging: false }); })
+      .then(function (c) { back(); return c; }, function (e) { back(); throw e; });
   }
+  $("tkAdd").onclick = function () {
+    var b = this; b.disabled = true; b.textContent = "담는 중...";
+    capture(false).then(function (c) {
+      var t = document.createElement("canvas"); t.width = 90; t.height = 160; t.getContext("2d").drawImage(c, 0, 0, 90, 160);
+      items.push({ img: c, th: t.toDataURL("image/jpeg", .8), hold: HOLD }); drawList();
+    }).catch(function (e) { console.error(e); alert("화면을 담지 못했어요."); })
+      .then(function () { b.disabled = false; b.textContent = "+ 현재 화면 담기"; });
+  };
   function snap() {
-    var pages = [];
-    var page = function (hold) { return capture(false).then(function (c) { pages.push({ img: c, hold: hold }); }); };
-    var hold0 = +$("tkHold0").value || HOLD;
-    var chain = page(hold0);
-    next.forEach(function (n) {
-      chain = chain.then(function () {
-        var s = {}; if (n.n !== undefined) s.n = n.n; if (n.t !== undefined) s.t = n.t; if (n.cp !== undefined) s.cp = n.cp;
-        if (n.vid) s.vid = n.vid;
-        return window.TikState.with(s, function () { return decode(n.vid).then(function () { return page(n.hold || HOLD); }); });
-      });
+    return capture(true).then(function (fixed) {
+      return { pages: items.map(function (it) { return { img: it.img, hold: it.hold }; }), fixed: fixed, H: H };
     });
-    return chain.then(function () { return capture(true); }).then(function (fixed) { return { pages: pages, fixed: fixed, H: H }; });
   }
 
   function encode(cv, draw, total, onP, alive) {
@@ -153,26 +161,23 @@
 
   var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../kakao/anim.css?v=1"; document.head.appendChild(css);
   var st = document.createElement("style");
-  st.textContent = ".tk-open{display:block;width:100%;height:52px;margin:16px 0 0;border:0;border-radius:14px;background:var(--pk,#e8457a);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}" +
-    ".tk-open:disabled{opacity:.6}" +
-    ".tk-anim{margin-top:16px;border-top:1px solid #e9eaee;padding-top:14px}" +
-    ".tk-hd{font-size:14px;font-weight:700;margin-bottom:10px}" +
-    ".tk-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;font-size:14px;font-weight:500}" +
-    ".tk-row input{flex:0 0 40%;width:40%;height:44px;padding:0 14px;font-size:16px;border:1px solid #e9eaee;border-radius:12px}" +
+  st.textContent = ".tk-note{margin:0 0 12px;font-size:13px;color:#858b94}" +
+    ".tk-open{display:block;width:100%;height:52px;margin:16px 0 0;border:0;border-radius:14px;background:var(--pk,#e8457a);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}" +
+    ".tk-open:disabled{opacity:.45}" +
     ".tk-add{width:100%;height:44px;border:1px solid #e9eaee;border-radius:12px;background:#f5f5f7;color:#333;font:inherit;font-size:14px;font-weight:600;margin:0 0 12px;cursor:pointer}" +
-    ".tk-card{border:1px solid #e9eaee;border-radius:14px;padding:12px;margin-bottom:10px}" +
-    ".tk-ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}" +
-    ".tk-ch button{border:0;border-radius:10px;background:#f2f3f5;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}" +
-    ".tk-card label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:13px;font-weight:500}" +
-    ".tk-card input{flex:0 0 56%;width:56%;min-width:0;height:40px;padding:0 12px;font-size:16px;border:1px solid #e9eaee;border-radius:10px}" +
-    ".tk-card input[type=file]{font-size:12px;height:auto;padding:6px 0;border:0}" +
+    ".tk-card{display:flex;align-items:center;gap:12px;border:1px solid #e9eaee;border-radius:14px;padding:10px;margin-bottom:10px}" +
+    ".tk-card img{width:45px;height:80px;border-radius:8px;object-fit:cover;background:#000;flex:none}" +
+    ".tk-mid{flex:1;min-width:0}.tk-mid b{display:block;font-size:14px;margin-bottom:6px}" +
+    ".tk-mid label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:500;margin:0}" +
+    ".tk-mid input{flex:0 0 70px;width:70px;height:38px;padding:0 10px;font-size:16px;border:1px solid #e9eaee;border-radius:10px}" +
+    ".tk-del{border:0;border-radius:10px;background:#f2f3f5;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}" +
     ".an-tiktok.an-phone .an-box canvas{max-height:56vh}.an-tiktok .an-speed{margin-top:12px}";
   document.head.appendChild(st);
 
   openBtn.onclick = function () {
     openBtn.disabled = true; openBtn.textContent = "준비 중...";
     snap().then(open).catch(function (e) { console.error(e); alert("애니메이션을 준비하지 못했어요."); })
-      .then(function () { openBtn.disabled = false; openBtn.textContent = "애니메이션 모드"; });
+      .then(function () { openBtn.disabled = !items.length; openBtn.textContent = "애니메이션 미리보기·저장"; });
   };
-  drawEditor();
+  drawList();
 })();

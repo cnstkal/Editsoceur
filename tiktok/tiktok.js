@@ -42,7 +42,7 @@ document.querySelectorAll('.edit-panel').forEach(function(x){x.classList.toggle(
 });
 });
 /* 애니메이션 저장용: 다음 영상 내용으로 잠깐 바꿔 그린 뒤 원래 상태로 되돌림 */
-window.TikState={with:function(over,fn){var s=S;S=Object.assign({},s,over);draw();
+window.TikState={get:function(){return S},with:function(over,fn){var s=S;S=Object.assign({},s,over);draw();
 return Promise.resolve().then(fn).then(function(v){S=s;draw();return v},function(e){S=s;draw();throw e})}};
 init();
 })();
