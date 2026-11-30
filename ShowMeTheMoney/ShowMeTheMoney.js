@@ -103,7 +103,7 @@ PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/
 AD={t:{hold:2200,spd:1,pd:250,td:500,wipe:700},bg:'t',d:[{n:'나우아임영',r:4,id:'#0011',lb:'(유료 100원)',m:0,img:''},{n:'김하온',r:5,id:'#0011',lb:'(유료 100원)',m:1,img:''},{n:'메이슨홈',r:1,id:'#0011',lb:'(유료 100원)',m:0,img:''}]},
 BX=36,BY=70,BW=588,BH=107.5,IX=BX,IY=BY,IW=BW,IH=BH,POP=40,AF='Pretendard,sans-serif';
 oc.width=CW;oc.height=CH;
-AD.t.bh=130;AD.t.bw=0;AD.font='Pretendard';var TXD={gx:0,gy:0,lh:0,ids:80,lbs:54,rks:100,nms:100,idx:628,idy:175,lbg:16,lbd:12,rkx:580,rky:297,nmg:27,nmy:297,ls:-2};AD.tx=TXD;
+AD.t.bh=130;AD.t.bw=0;AD.font='Pretendard';var TXD={gx:0,gy:0,lh:0,ids:80,lbs:54,rks:100,nms:100,idx:628,idy:175,lbg:16,lbd:12,rkx:628,rky:297,nmg:27,nmy:297,ls:-2};AD.tx=TXD;
 try{var s0=JSON.parse(localStorage.getItem(AK));if(s0&&s0.d&&s0.d.length)AD=s0;AD.t.bh=AD.t.bh||130;AD.t.bw=AD.t.bw||0;}catch(e){}AD.font='Pretendard';AD.tx=Object.assign({},TXD,AD.tx||{});
 function gtx(){var t=AD.tx,gx=t.gx||0,gy=t.gy||0;return Object.assign({},t,{idx:t.idx+gx,rkx:t.rkx+gx,idy:t.idy+gy,rky:t.rky+gy+(t.lh||0),nmy:t.nmy+gy+(t.lh||0)})}
 function E(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
