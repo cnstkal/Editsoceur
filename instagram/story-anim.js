@@ -221,15 +221,34 @@
         cv.width = im.width - im.width % 2; cv.height = im.height - im.height % 2;
         o.bars.cur = Math.max(0, Math.min(o.bars.list.length, +$("iCur").value || 1) - 1);
         var n = Math.ceil(sec * FPS);
-        return encode(cv, function (t) { g.drawImage(im, 0, 0); drawBars(g, o.bars, Math.min(1, t * FPS / (n - 1))); }, sec,
-          function (p) { msg.textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return true; });
+        previewBar(cv, function (t) { g.drawImage(im, 0, 0); drawBars(g, o.bars, Math.min(1, t * FPS / (n - 1))); }, sec);
+        msg.textContent = "";
       });
-    }).then(function (bl) {
-      var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4";
-      document.body.appendChild(a); a.click(); a.remove(); msg.textContent = "저장 완료!";
-    }).catch(function (e) { console.error(e); msg.textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
+    }).catch(function (e) { console.error(e); msg.textContent = "미리보기를 만들지 못했어요."; })
       .then(function () { b.disabled = false; });
   };
+  // 미리보기 창에서 확인한 뒤 "영상 저장"을 눌러야 저장됨
+  function previewBar(cv, frame, total) {
+    var box = document.createElement("div"); box.className = "st-an";
+    box.innerHTML = '<div class="st-box"><p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
+    var q = function (s) { return box.querySelector(s); }, raf, alive = true, info = q(".st-info");
+    q(".st-box").insertBefore(cv, info); document.body.appendChild(box);
+    function play() {
+      cancelAnimationFrame(raf); info.textContent = "영상 길이 " + total.toFixed(1) + "초";
+      var t0; raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = (now - t0) / 1000; frame(Math.min(t, total)); if (t < total) raf = requestAnimationFrame(step); });
+    }
+    function lock(on) { q(".st-re").disabled = q(".st-save").disabled = on; }
+    q(".st-close").onclick = function () { alive = false; cancelAnimationFrame(raf); box.remove(); };
+    q(".st-re").onclick = play;
+    q(".st-save").onclick = function () {
+      cancelAnimationFrame(raf); lock(true);
+      encode(cv, frame, total, function (p) { info.textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
+        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); info.textContent = "저장 완료!"; })
+        .catch(function (e) { console.error(e); info.textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
+        .then(function () { lock(false); });
+    };
+    play();
+  }
   $("stPlay").onclick = function () {
     var loadImg = function (src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); };
     Promise.all(list.map(function (it) {

@@ -44,7 +44,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 #vAv{overflow:hidden;background-size:cover}
 #vAv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 /* 투명 영역은 미리보기에서만 체크무늬(저장에는 안 들어감) */
-.ps-frame>.phone{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/20px 20px!important;min-height:0!important}
+.ps-frame>.phone{background:repeating-conic-gradient(#777 0 25%,#8a8a8a 0 50%) 0 0/20px 20px!important;min-height:0!important}
 #story.nofoot .foot{display:none}
 /* 16:9: 화면이 넓어지는 만큼 상단·하단 UI 축소 */
 #story.wide .frame{aspect-ratio:16/9}
