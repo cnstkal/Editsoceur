@@ -198,7 +198,7 @@ $('aFont').onchange=function(){AD.font=this.value;lay();drw()};
 function ldf(fam,src,ok){try{var ff=new FontFace(fam,src);ff.load().then(function(f){document.fonts.add(f);ok&&ok()}).catch(function(){})}catch(e){}}
 $('aFontF').onchange=function(){var f=this.files[0],fam=$('aFont').value;if(!f)return;if(fam==='Pretendard'){msg('위에서 타이포_성수동 또는 DX방탄고딕을 먼저 선택하세요');return}
 f.arrayBuffer().then(function(b){var ff=new FontFace(fam,b);return ff.load()}).then(function(ff){document.fonts.add(ff);AD.font=fam;lay();drw();msg('폰트 적용됨')}).catch(function(){msg('폰트를 읽지 못했어요')})};
-[['SMM-Sungsudong','fonts/SMM-Sungsudong.otf'],['SMM-DXBangtan','fonts/SMM-DXBangtan.otf']].forEach(function(p){ldf(p[0],'url('+p[1]+')',function(){lay();if(!pl)drw()})});
+[['SMM-Sungsudong','fonts/SMM-Sungsudong.otf'],['DXBangtango','DXBangtangoStd-Regular.otf']].forEach(function(p){ldf(p[0],'url('+p[1]+')',function(){lay();if(!pl)drw()})});
 $('aG').onclick=recG;$('aT').onclick=recT;
 $('aMode').onclick=function(){AM=!AM;document.body.classList.toggle('am',AM);this.textContent=AM?'일반 모드':'애니메이션 설정';var b=document.querySelectorAll('.ps-seg button');[].forEach.call(b,function(x){if(AM?x.textContent==='애니메이션':x===b[0])x.click()});pl=0;ab();fit();if(AM)drw()};
 if(document.fonts)document.fonts.load('800 36px Pretendard').then(function(){lay();if(!pl)drw()});
