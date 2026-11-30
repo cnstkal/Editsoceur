@@ -6,7 +6,7 @@
 <title>쇼미더머니 자막바</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-editor.css?v=12">
-<link rel="stylesheet" href="ShowMeTheMoney.css?v=3">
+<link rel="stylesheet" href="ShowMeTheMoney.css?v=4">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -22,7 +22,7 @@
 <img class="lg" id="li" alt="" src="logo43_onair.png">
 </div>
 <div class="ov sv" id="ov2"><div class="bn2" id="bn2"><div id="bs2"></div><div class="nm" id="nm"><span id="y1"></span></div><div class="dl" id="dl"><span id="y2"></span></div></div></div>
-</div></div></div>
+<div id="ov3"><canvas id="cv" width="1108" height="512"></canvas></div></div></div></div>
 </section>
 <section class="ps-card ps-side">
 <div class="ps-lbl">Edit Panel</div>
@@ -57,12 +57,27 @@
 <label>획 두께<input id="sw2" type="range" min="0" max="6" step=".1" value="2"></label>
 <p class="hint">위에서 '대사 자막바'를 고르면 미리보기·PNG 저장이 이 바로 바뀌어요. 배경은 투명해요</p>
 </div>
+<div class="ps-pn" data-t="애니메이션">
+<div class="am-b"><button id="aPl" type="button">▶ 재생</button><button id="aPa" type="button">⏸ 일시정지</button><button id="aRs" type="button">⟲ 처음부터</button><button id="aPv" type="button">◀ 이전</button><button id="aNx" type="button">다음 ▶</button></div>
+<label>미리보기 위치<input id="aSk" type="range" min="0" max="1000" value="0"></label>
+<label>배경<select id="aBg"><option value="g">그린스크린</option><option value="t">투명</option></select></label>
+<label>화면 유지 시간(ms)<input id="ahold" type="range" min="500" max="6000" step="100"></label>
+<label>전환 속도(배)<input id="aspd" type="range" min="0.5" max="2" step="0.1"></label>
+<label>사진 교체 시점(ms)<input id="apd" type="range" min="0" max="1000" step="10"></label>
+<label>순위·이름 공개(ms)<input id="atd" type="range" min="0" max="1500" step="10"></label>
+<label>라이트 와이프(ms)<input id="awipe" type="range" min="200" max="2000" step="10"></label>
+<p class="hint" id="aTot"></p>
+<div id="aLs"></div><div class="am-b"><button id="aAd" type="button">+ 참가자 추가</button></div>
+<div class="am-b"><button id="aSv" type="button">저장</button><button id="aEx" type="button">JSON 내보내기</button><label class="fb">불러오기<input id="aIm" type="file" accept=".json" hidden></label></div>
+<div class="am-b"><button id="aG" type="button">영상 내보내기: 그린스크린(WebM)</button><button id="aT" type="button">영상 내보내기: 투명(PNG 시퀀스 ZIP)</button></div>
+<p class="hint" id="aMsg"></p>
+</div>
 </div></div>
-<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng">PNG 저장</button></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="aMode" type="button">애니메이션 모드</button><button id="savePng">PNG 저장</button></div>
 </section>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="ShowMeTheMoney.js?v=7"></script>
+<script src="ShowMeTheMoney.js?v=8"></script>
 </body>
 </html>
