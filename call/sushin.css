@@ -8,7 +8,7 @@
 .c3 .cb:not(.ce){background:rgba(126,126,126,.24);-webkit-backdrop-filter:none;backdrop-filter:none}
 .c3 .cb:not(.ce)::before{opacity:.45}
 /* 16:9 가로 화면 — 비율에 맞춰 아이콘 위치/크기만 재배치 */
-.phone.is-wide{width:100%!important;max-width:960px!important}
+.phone.is-wide{width:100%!important;max-width:960px!important;height:auto!important;min-height:0!important;align-self:flex-start}
 #cf.wide{aspect-ratio:16/9;border-radius:10px}
 .wide .chb{display:none!important}
 .wide .cst{top:5.2cqw;line-height:4cqw;font-size:2.4cqw}
