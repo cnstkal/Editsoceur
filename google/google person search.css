@@ -107,7 +107,7 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .kt span:first-child{width:120px;flex:none}
 
 .it{height:auto!important;padding-bottom:18px}
-.it2{border:1px solid #e9eaee;border-radius:14px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.it2{height:auto;border:1px solid #e9eaee;border-radius:14px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
 .it2 input,.it2 textarea,.it2 select{height:36px;border:1px solid #e9eaee;border-radius:10px;padding:0 10px;font-size:13px;min-width:0}
 .it2 textarea{height:auto;padding:8px 10px}
 .it2 .row2{display:flex;gap:6px}.it2 .row2 select{flex:1}
@@ -115,3 +115,37 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .it2 .fl2{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
 .it2 .fl2 input{height:auto;border:0;padding:0;font-size:12px}
 .addc{width:100%;height:46px;border:0;border-radius:14px;background:#e8457a;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px}
+
+/* ===== 애니메이션 ===== */
+@keyframes gpUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gpDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes gpSlide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes gpFade{from{opacity:0}to{opacity:1}}
+@keyframes psFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#gp.enter .sb{animation:gpDrop .5s cubic-bezier(.2,.7,.2,1) both}
+#gp.enter .sh{animation:gpFade .6s .1s both}
+#gp.enter .tabs{animation:gpDrop .5s .08s cubic-bezier(.2,.7,.2,1) both}
+#gp.enter .it{animation:gpUp .55s .5s cubic-bezier(.2,.7,.2,1) both}
+#gp.enter .it:nth-child(1){animation-delay:.18s}
+#gp.enter .it:nth-child(2){animation-delay:.28s}
+#gp.enter .it:nth-child(3){animation-delay:.38s}
+#gp.enter .it:nth-child(4){animation-delay:.48s}
+#gp.enter .vline{animation:gpFade .6s .2s both}
+#gp.enter .kp{animation:gpSlide .6s .25s cubic-bezier(.2,.7,.2,1) both}
+#gp.enter .chev{animation:gpFade .5s .6s both}
+#gp .it.new{animation:gpUp .45s cubic-bezier(.2,.7,.2,1) both}
+#gp .kp,#gp .vline,#gp .chev{transition:opacity .3s ease,transform .3s ease,visibility .3s}
+#gp .off{opacity:0;visibility:hidden;pointer-events:none}
+#gp .kp.off{transform:translateX(16px)}
+#gp .tabs span{transition:color .2s}
+#gp .tabs span:hover{color:#202124}
+#gp .tt{cursor:pointer}
+#gp .tt:hover{text-decoration:underline}
+#gp .chev{cursor:pointer;transition:opacity .3s ease,transform .3s ease,visibility .3s,background .2s}
+#gp .chev:hover{background:#e8eaed}
+.ps-seg button{transition:background .2s,color .2s}
+.ps-pn:not([hidden]){animation:psFade .28s ease both}
+.ps-acts button,.addc{transition:transform .12s ease,filter .2s ease}
+.ps-acts button:hover,.addc:hover{filter:brightness(.96)}
+.ps-acts button:active,.addc:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){#gp *,.ps-pn,.ps-seg button,.ps-acts button,.addc{animation:none!important;transition:none!important}}
