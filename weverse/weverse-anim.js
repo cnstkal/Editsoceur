@@ -90,10 +90,17 @@
   }
 
   // 편집 패널의 '애니메이션 모드' 탭에 넣을 버튼 공통 설정
+  // 편집 패널의 '초기화 · PNG 저장' 버튼 바로 위에 애니메이션 모드 영역을 만듦
+  function makeHost() {
+    var host = document.createElement("div"); host.className = "wa-host";
+    var acts = document.querySelector(".ps-side .ps-acts");
+    acts.parentNode.insertBefore(host, acts);
+    return host;
+  }
   function setupButton(host, note, onClick) {
     var link = document.createElement("link"); link.rel = "stylesheet"; link.href = "../kakao/anim.css?v=1"; document.head.appendChild(link);
     var st = document.createElement("style");
-    st.textContent = ".wa-note{margin:0 0 12px;font-size:13px;color:#858b94}.wa-btn{display:block;width:100%;height:52px;border:0;border-radius:14px;background:var(--pk,#e8457a);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.wa-btn:disabled{opacity:.6}.wa-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:14px;font-weight:500}.wa-row input{flex:0 0 35%;width:35%;height:44px;padding:0 12px;font-size:16px;border:1px solid #e9eaee;border-radius:12px}.an-weverse.an-phone .an-box canvas{max-height:56vh}";
+    st.textContent = ".wa-note{margin:0 0 12px;font-size:13px;color:#858b94}.wa-host{margin:0 0 12px}.wa-btn{display:block;width:100%;height:52px;margin:0 0 12px;border:0;border-radius:14px;background:var(--pk,#e8457a);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.wa-btn:disabled{opacity:.6}.wa-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:14px;font-weight:500}.wa-row input{flex:0 0 35%;width:35%;height:44px;padding:0 12px;font-size:16px;border:1px solid #e9eaee;border-radius:12px}.an-weverse.an-phone .an-box canvas{max-height:56vh}";
     document.head.appendChild(st);
     host.innerHTML = '<p class="wa-note">' + note + '</p><button type="button" class="wa-btn" id="waBtn">애니메이션 모드</button>';
     var btn = host.querySelector("#waBtn");
@@ -108,7 +115,7 @@
   function postPage() {
     var wp = $("wp"), sc = wp.querySelector(".sc"), inn = $("in"), VIEW = 686, TOP = 76, BOT = 90, VH = 852;
     var k = W / 393, H = Math.round(VH * k / 2) * 2;
-    setupButton($("wAnim"), "본문이 아래로 스크롤되는 영상으로 저장해요. 상단 바와 하단 메뉴는 고정돼요.", function () {
+    setupButton(makeHost(), "본문이 아래로 스크롤되는 영상으로 저장해요. 상단 바와 하단 메뉴는 고정돼요.", function () {
       var s = { h: wp.style.height, o: wp.style.overflow, scH: sc.style.height, scB: sc.style.bottom, scO: sc.style.overflow, tf: inn.style.transform };
       var restore = function () { wp.style.height = s.h; wp.style.overflow = s.o; sc.style.height = s.scH; sc.style.bottom = s.scB; sc.style.overflow = s.scO; inn.style.transform = s.tf; };
       return html2canvas(wp, { scale: k, backgroundColor: "#fff", useCORS: true, logging: false }).then(function (orig) {
@@ -135,9 +142,9 @@
   // ----- 스토리: 화면은 그대로, 하단 재생 막대만 0%에서 차오름 -----
   function storyPage() {
     var ws = $("ws"), tk = ws.querySelector(".tk"), fillEl = tk.querySelector("i"), knob = tk.querySelector("b"), k = W / 393, VH = 852, H = Math.round(VH * k / 2) * 2;
-    var dur = $("wDur");
-    setupButton($("wAnim"), "화면은 그대로 두고, 아래 재생 막대가 0%에서 100%까지 차오르는 영상으로 저장해요.", function () {
-      var D = Math.max(1, Math.min(30, parseFloat(dur && dur.value) || 5));
+    var host = makeHost();
+    setupButton(host, "화면은 그대로 두고, 아래 재생 막대가 0%에서 100%까지 차오르는 영상으로 저장해요.", function () {
+      var dur = $("wDur"), D = Math.max(1, Math.min(30, parseFloat(dur && dur.value) || 5));
       var r0 = ws.getBoundingClientRect(), sc = r0.width / ws.offsetWidth, tr = tk.getBoundingClientRect();
       var geo = { x: (tr.left - r0.left) / sc * k, y: (tr.top - r0.top) / sc * k, w: tr.width / sc * k, h: tr.height / sc * k };
       var cs = getComputedStyle(tk), col = { track: cs.backgroundColor, fill: getComputedStyle(fillEl).backgroundColor, knob: getComputedStyle(knob).backgroundColor };
@@ -156,6 +163,9 @@
         modal(W, H, total, draw, "weverse-story-loading");
       }, function (e) { tk.style.visibility = ""; throw e; });
     });
+    var row = document.createElement("div"); row.className = "wa-row";
+    row.innerHTML = '<span>영상 길이(초)</span><input id="wDur" type="number" min="1" max="30" step="0.5" value="5">';
+    host.insertBefore(row, host.querySelector("#waBtn"));
   }
 
   if ($("wp")) postPage();
