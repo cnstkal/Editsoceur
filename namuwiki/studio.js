@@ -16,8 +16,8 @@
     var kids=[].slice.call(ed.children),buckets={},last='기본';
     kids.forEach(function(k){
       var t=(k.textContent||'').replace(/\s+/g,' ');
-      var c=null;
-      ['이미지','상호작용','기본'].some(function(name){ if(RX[name].test(t)){c=name;return true} return false });
+      var c=k.getAttribute&&k.getAttribute('data-tab')||null;   // data-tab으로 탭을 직접 지정할 수 있음
+      if(!c) ['이미지','상호작용','기본'].some(function(name){ if(RX[name].test(t)){c=name;return true} return false });
       if(!c) c=last; last=c;
       (buckets[c]=buckets[c]||[]).push(k);
     });
