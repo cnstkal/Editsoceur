@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Calendar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><link rel="stylesheet" href="calendar.css?v=1">
+</head><body>
+<main id="phone">
+ <header>
+  <a class="glass round back" href="index.html" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></a>
+  <h1 id="title" aria-live="polite"></h1>
+  <span class="glass round" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6" rx="2"/><rect x="4" y="13.5" width="16" height="6" rx="2"/></svg></span>
+ </header>
+ <div id="week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+ <div id="grid"></div>
+ <nav id="bar">
+  <button class="glass pill" id="today" type="button"></button>
+  <span class="glass pill icons" aria-hidden="true">
+   <i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>
+   <i><svg viewBox="0 0 24 24"><path d="M3.5 13.5 6 6.3A2 2 0 0 1 7.9 5h8.2A2 2 0 0 1 18 6.300l2.500 7.200V17a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 17zM3.500 13.500H8.500a3.500 3.200 0 0 0 7 0h5"/></svg></i>
+  </span>
+  <span class="glass pill icons">
+   <button type="button" id="find" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button>
+   <button type="button" id="add" aria-label="Add event"><svg viewBox="0 0 24 24"><path d="M12 4.500v15M4.500 12h15"/></svg></button>
+  </span>
+ </nav>
+ <form id="search" role="search" hidden>
+  <label class="glass pill"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search events" enterkeyhint="search"></label>
+  <button class="glass round" id="qClose" type="button" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </form>
+ <dialog id="sheet" aria-labelledby="sheetTitle">
+  <form id="form">
+   <div class="head">
+    <button class="glass round" id="cancel" type="button" aria-label="Cancel"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="sheetTitle"></h2>
+    <button class="round ok" aria-label="Save"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></svg></button>
+   </div>
+   <div id="chips"></div>
+   <fieldset><input name="title" placeholder="Title" aria-label="Title"><input name="location" placeholder="Location" aria-label="Location"></fieldset>
+   <fieldset>
+    <label>All-day<input name="allDay" type="checkbox"></label>
+    <label>Starts<span><input name="start" type="date" required><input name="startTime" type="time" required></span></label>
+    <label>Ends<span><input name="end" type="date" required><input name="endTime" type="time" required></span></label>
+   </fieldset>
+   <fieldset><label>Calendar<select name="color"><option value="#0088ff">Work</option><option value="#34c759">Home</option><option value="#cb30e0">Personal</option><option value="#ff8d28">Family</option></select></label></fieldset>
+   <fieldset><textarea name="notes" rows="3" placeholder="Notes" aria-label="Notes"></textarea></fieldset>
+   <fieldset id="delBox"><button id="del" type="button">Delete Event</button></fieldset>
+  </form>
+ </dialog>
+</main>
+<script src="calendar.js?v=1"></script><script src="../back-anim.js?v=1" defer></script>
+</body></html>
