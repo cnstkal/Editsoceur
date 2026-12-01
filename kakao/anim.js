@@ -407,7 +407,7 @@
     var frame = function (t) { draw(g, s, tl, t); };
     var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · " + cv.width + "×" + cv.height; };
     function play() {
-      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text, s.typs); length();
+      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text && !OPT.noType, s.typs); length();
       var t0 = null;
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;

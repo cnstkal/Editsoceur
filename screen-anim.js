@@ -80,6 +80,10 @@
         var max=full.height-view,total=Math.max(4,max/(W*0.45))+2;cv.width=W;cv.height=view;
         return {cv:cv,total:total,draw:function(t){var k=Math.min(1,Math.max(0,(t-1)/(total-2)));k=k*k*(3-2*k);x.drawImage(full,0,max*k,W,view,0,0,W,view)}};
       }
+      if(window.SA_MODE==='scroll'){   // 유튜브 등: 글자 타이핑 대신 화면 전체가 아래에서 스크롤되어 올라옴
+        cv.width=W;cv.height=view;var fh=full.height;
+        return {cv:cv,total:2.6,draw:function(t){x.fillStyle='#fff';x.fillRect(0,0,W,view);var k=Math.min(1,Math.max(0,t/1.6));k=1-Math.pow(1-k,3);x.drawImage(full,0,(1-k)*view,W,fh)}};
+      }
       var c=chars(el),s=full.width/c.w;
       return shot(el,true).then(function(base){
         var n=c.list.length,speed=Math.max(14,n/9),total=n/speed+2;cv.width=W;cv.height=full.height&~1;
