@@ -8,7 +8,17 @@
 <link rel="stylesheet" href="../instagram/story.css?v=3">
 <link rel="stylesheet" href="wiki.css?v=2">
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=2">
-<link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true)})();</script></head>
+<link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true)})();</script><style id="fold-css">
+.fold{margin-top:12px;border:1px solid #e3e3e3;border-radius:12px;overflow:hidden;background:#fafafa}
+.fold-h{width:100%;display:flex;align-items:center;justify-content:space-between;height:48px!important;padding:0 14px;border:0;background:#fff;font-size:15px;font-weight:600;color:#222;cursor:pointer;text-align:left}
+.fold-ar{font-size:14px;color:#888;transition:transform .3s ease}
+.fold.open .fold-ar{transform:rotate(180deg)}
+.fold-b{height:0;overflow:hidden;transition:height .32s ease}
+.fold-b>*:first-child{margin-top:0}
+.fold-b>.row,.fold-b>label,.fold-b>.file,.fold-b>p,.fold-b>div,.fold-b>button{margin-left:12px;margin-right:12px}
+.fold-b>div:last-child{margin-bottom:12px}
+</style>
+</head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -48,18 +58,34 @@
   <button class="ghost" id="addCat" type="button">+ 분류 추가</button>
   <h2 style="margin-top:14px">틀(네비박스)</h2>
   <div class="row"><label>그룹 영문<input id="iG1"></label><label>그룹 한글<input id="iG2"></label></div>
-  <h2 style="margin-top:14px">멤버</h2>
+  <div class="fold" data-fold><button type="button" class="fold-h">멤버<span class="fold-ar">▾</span></button>
+  <div class="fold-b">
   <div id="elMem"></div>
   <button class="ghost" id="addMem" type="button">+ 멤버 추가</button>
   <label>굵게 표시할 멤버 번호<input id="iAct" type="number" min="1"></label>
-  <h2 style="margin-top:14px">인물 정보 상자</h2>
+  </div></div>
+  <div class="fold" data-fold><button type="button" class="fold-h">인물 정보 상자<span class="fold-ar">▾</span></button>
+  <div class="fold-b">
   <div class="row"><label>한글 이름<input id="iN1"></label><label>영문 이름<input id="iN2"></label></div>
   <label class="file">인물 사진<input id="iPh" type="file" accept="image/*"></label>
   <p style="font-size:12px;color:#888;margin:4px 0 10px">내용 표기: [[파란 링크]] , **굵게** , ^[1] 위첨자 , 줄바꿈 가능</p>
   <div id="el"></div><button class="ghost" id="addR" type="button">+ 항목 추가</button>
+  </div></div>
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script id="fold-js">(function(){
+ document.querySelectorAll('[data-fold]').forEach(function(f){
+  var h=f.querySelector('.fold-h'),b=f.querySelector('.fold-b');
+  h.addEventListener('click',function(){
+   var open=f.classList.contains('open');
+   if(!open){ f.classList.add('open'); b.style.height=b.scrollHeight+'px';
+     var done=function(){ if(f.classList.contains('open')) b.style.height='auto'; b.removeEventListener('transitionend',done); };
+     b.addEventListener('transitionend',done); }
+   else { b.style.height=b.scrollHeight+'px'; b.offsetHeight; f.classList.remove('open'); b.style.height='0px'; }
+  });
+ });
+})();</script>
 <script src="wiki.js?v=99"></script>
 <script src="wiki-scroll-anim.js?v=1"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
