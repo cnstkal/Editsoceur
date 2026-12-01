@@ -1,36 +1,36 @@
 (function(){
-var $=function(i){return document.getElementById(i)},grid=$('grid'),sheet=$('sheet'),f=$('form').elements,KEY='ed-calendar-v1';
+var $=function(i){return document.getElementById(i)},grid=$('grid'),sheet=$('sheet'),f=$('form').elements,KEY='ed-calendar-v2';
 function pad(n){return(n<10?'0':'')+n}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 var now=new Date(),view,sel,query='',editing=null;
-function sample(){var c=['#0088ff','#34c759','#cb30e0','#ff8d28'];
- return [[1,0],[3,1],[8,0],[8,2],[12,3],[15,1],[18,0],[18,2],[18,3],[22,1],[25,3],[29,2]].map(function(s,i){
-  var d=iso(new Date(now.getFullYear(),now.getMonth(),s[0]));
-  return{id:'s'+i,title:['회의','운동','저녁 약속','가족 모임'][s[1]],location:'',allDay:true,start:d,end:d,startTime:'09:00',endTime:'10:00',color:c[s[1]],notes:''}})}
-var events;try{events=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!Array.isArray(events))events=sample();
-/* 이전 영문 예시 일정은 한글로 */
-var KO={Meeting:'회의',Workout:'운동',Dinner:'저녁 약속',Family:'가족 모임'};
-events.forEach(function(e){if(e.id.charAt(0)==='s'&&KO.hasOwnProperty(e.title))e.title=KO[e.title]});
+function sample(){return [['s1','놀이','2026-12-01','#0088ff'],['s2','크리스마스','2026-12-25','#af52de']].map(function(x){
+ return{id:x[0],title:x[1],location:'',allDay:true,start:x[2],end:x[2],startTime:'09:00',endTime:'10:00',color:x[3],notes:''}})}
+function load(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:null}catch(e){return null}}
+/* v1에서 직접 만든 일정은 이어받고, 이전 예시 일정은 교체 */
+var events=load(KEY)||sample().concat((load('ed-calendar-v1')||[]).filter(function(e){return e.id.charAt(0)==='e'}));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
 function match(e){return(e.title+' '+e.location+' '+e.notes).toLowerCase().indexOf(query)>-1}
 function on(d){return events.filter(function(e){return e.start<=d&&d<=e.end&&(!query||match(e))})}
 function render(){
- var y=view.getFullYear(),m=view.getMonth(),first=view.getDay(),n=new Date(y,m+1,0).getDate(),today=iso(new Date()),row;
- $('title').textContent=y+'년 '+(m+1)+'월';
- $('today').textContent=new Date().getDate()+'일 ('+'일월화수목금토'[new Date().getDay()]+')';
+ var y=view.getFullYear(),m=view.getMonth(),first=(view.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=iso(new Date()),row;
+ $('title').textContent=(m+1)+'월';$('year').textContent=y+'년';
  grid.textContent='';
- for(var i=0;i<Math.ceil((first+n)/7)*7;i++){
-  if(i%7===0){row=document.createElement('div');row.className='row';grid.appendChild(row)}
+ var weeks=Math.ceil((first+n)/7),css=getComputedStyle($('phone')),
+  max=Math.max(1,Math.floor((grid.clientHeight/weeks-parseFloat(css.getPropertyValue('--date')))/parseFloat(css.getPropertyValue('--pitch'))));
+ for(var i=0;i<weeks*7;i++){
+  if(i%7===0){row=document.createElement('div');row.className='row';row.style.setProperty('--cols',Math.min(7,first+n-i));grid.appendChild(row)}
   var day=i-first+1;
   if(day<1||day>n){row.appendChild(document.createElement('span'));continue}
   var date=new Date(y,m,day),d=iso(date),list=on(d),b=document.createElement('button');
   b.type='button';b.dataset.d=d;
-  b.className='day'+(i%7%6===0?' we':'')+(d===today?' now':'')+(d===sel?' sel':'')+(query&&!list.length?' dim':'');
+  b.className='day'+(i%7>4?' we':'')+(d===today?' now':'')+(d===sel?' sel':'')+(query&&!list.length?' dim':'');
   b.setAttribute('aria-label',date.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})+(list.length?', 일정 '+list.length+'개':''));
   b.setAttribute('aria-pressed',d===sel);
-  b.innerHTML='<b>'+day+'</b><span class="dots"></span>';
-  list.slice(0,3).forEach(function(e){var dot=document.createElement('i');dot.style.background=e.color;b.lastChild.appendChild(dot)});
+  b.innerHTML='<b>'+day+'</b>';
+  var shown=list.length>max?max-1:list.length;
+  list.slice(0,shown).forEach(function(e){var p=document.createElement('i'),t=document.createElement('span');
+   p.className=e.color==='#af52de'?'ev holiday':'ev';p.style.setProperty('--c',e.color);t.textContent=e.title;p.appendChild(t);b.appendChild(p)});
+  if(list.length>shown){var more=document.createElement('small');more.textContent='+'+(list.length-shown);b.appendChild(more)}
   row.appendChild(b);
  }
 }
@@ -92,10 +92,9 @@ $('form').onsubmit=function(e){e.preventDefault();
 $('del').onclick=function(){events.splice(events.indexOf(editing),1);save();sheet.close();render()};
 /* 화면 비율: 아이폰 세로 / 16:9 가로 (?ratio=16:9) */
 var wide=/[?&]ratio=16(:|%3A)9/i.test(location.search);
-function fit(){$('phone').style.setProperty('--s',Math.min((innerWidth-32)/874,(innerHeight-32)/491.625))}
-function ratio(){document.body.classList.toggle('wide',wide);$('ratio').textContent=wide?'세로':'16:9';
- $('ratio').setAttribute('aria-label',wide?'세로 화면으로 전환':'16:9 화면으로 전환')}
-$('ratio').onclick=function(){wide=!wide;history.replaceState(null,'',wide?'?ratio=16:9':location.pathname);ratio()};
-addEventListener('resize',fit);fit();ratio();
+function fit(){$('phone').style.setProperty('--s',Math.min(innerWidth/(wide?874:393),innerHeight/(wide?491.625:852)))}
+function ratio(){fit();document.body.classList.toggle('wide',wide); $('ratio').setAttribute('aria-label',wide?'세로 화면으로 전환':'16:9 화면으로 전환')}
+$('ratio').onclick=function(){wide=!wide;history.replaceState(null,'',wide?'?ratio=16:9':location.pathname);ratio();render()};
+addEventListener('resize',function(){fit();if(view)render()});fit();ratio();
 show(iso(now));
 })();
