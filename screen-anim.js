@@ -18,11 +18,26 @@
     }
     return {list:out,w:A.width,h:A.height};
   }
-  function shot(el,hide,sc){
+  // CSS zoom(예: 이름표 크기 %)은 html2canvas가 글자 크기만 안 줄여서 글자가 뭉개짐 → 복제본에서 zoom을 풀고 크기값에 직접 곱해줌
+  function fixZoom(orig,clone){
+    var o=[orig].concat([].slice.call(orig.querySelectorAll('*'))),c=[clone].concat([].slice.call(clone.querySelectorAll('*')));
+    var P=['fontSize','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','columnGap','rowGap','borderTopLeftRadius','borderTopRightRadius','borderBottomLeftRadius','borderBottomRightRadius','lineHeight','letterSpacing'];
+    o.forEach(function(e,i){
+      var z=parseFloat(getComputedStyle(e).zoom);if(!z||isNaN(z)||z===1)return;
+      c[i].style.zoom='1';
+      o.forEach(function(d,j){
+        if(!e.contains(d))return;var cs=getComputedStyle(d);
+        P.forEach(function(k){var v=cs[k];if(/px$/.test(v)){var n=parseFloat(v);if(n)c[j].style[k]=(n*z)+'px'}});
+      });
+    });
+  }
+  function shot(el,hide,sc,fz){
     var st;
     if(hide){el.setAttribute('data-anim-hide','');st=document.createElement('style');st.textContent='[data-anim-hide],[data-anim-hide] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}';document.head.appendChild(st)}
     var done=function(){if(st){st.remove();el.removeAttribute('data-anim-hide')}};
-    return html2canvas(el,{scale:sc||Math.min(4,1080/el.offsetWidth),useCORS:true,backgroundColor:'#fff'}).then(function(c){done();return c},function(e){done();throw e});
+    if(fz)el.setAttribute('data-sa-root','');
+    var fin=function(){if(fz)el.removeAttribute('data-sa-root');done()};
+    return html2canvas(el,{scale:sc||Math.min(4,1080/el.offsetWidth),useCORS:true,backgroundColor:'#fff',onclone:fz?function(d){var r=d.querySelector('[data-sa-root]');if(r)fixZoom(el,r)}:undefined}).then(function(c){fin();return c},function(e){fin();throw e});
   }
   // 하단 티커 전용: 나머지 화면은 그대로 두고, data-anim="ticker" 안의 글자만 왼쪽으로 끊김 없이 흘러감(한 바퀴가 이어지게)
   // 화면 맞춤용 transform(확대·이동)이 걸려 있으면 캡처가 어긋나서 글자가 겹쳐 보임 → 찍는 동안만 풀어줌
@@ -34,7 +49,7 @@
   function tickerPrep(el,tk,full,restore){
     var dv=tk.firstElementChild,prev=dv.style.color,W=full.width&~1,H=full.height&~1,s=full.width/el.offsetWidth;
     dv.style.color='transparent';
-    return shot(el,false,full.width/el.offsetWidth).then(function(base){
+    return shot(el,false,full.width/el.offsetWidth,true).then(function(base){
       dv.style.color=prev;
       var er=el.getBoundingClientRect(),k0=er.width/el.offsetWidth;
       var rel=function(r){return {x:(r.left-er.left)/k0*s,y:(r.top-er.top)/k0*s,w:r.width/k0*s,h:r.height/k0*s}};
@@ -57,7 +72,7 @@
   function prepare(){
     var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;var rs=tk?flatten(el):null;
     return (window.html2canvas?Promise.resolve():load(CDN+'html2canvas@1.4.1/dist/html2canvas.min.js'))
-    .then(function(){return document.fonts.ready}).then(function(){return shot(el,false,tk?Math.min(4,2160/el.offsetWidth):0)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){
+    .then(function(){return document.fonts.ready}).then(function(){return shot(el,false,tk?Math.min(4,2160/el.offsetWidth):0,!!tk)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){
       if(tk)return tickerPrep(el,tk,full,rs);
       var cv=document.createElement('canvas'),x=cv.getContext('2d'),W=full.width&~1,view=Math.round(W*19.5/9)&~1;
       if(full.height>view*1.15){
