@@ -70,6 +70,7 @@
     },function(e){dv.style.color=prev;restore();throw e});
   }
   function prepare(){
+    if(window.saCustom)return Promise.resolve().then(function(){return window.saCustom(target(),shot)});
     var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;var rs=tk?flatten(el):null;
     return (window.html2canvas?Promise.resolve():load(CDN+'html2canvas@1.4.1/dist/html2canvas.min.js'))
     .then(function(){return document.fonts.ready}).then(function(){return shot(el,false,tk?Math.min(4,2160/el.offsetWidth):0,!!tk)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){

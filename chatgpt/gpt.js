@@ -1,6 +1,6 @@
 (function(){
 function defaults(){return{
- placeholder:'ChatGPT에게 물어보세요',sendMode:'wave',showHeader:true,showInput:true,
+ placeholder:'ChatGPT에게 물어보세요',sendMode:'wave',showHeader:true,showInput:true,typing:false,
  msgs:[
   {t:'user',x:'안녕',icons:true},
   {t:'bot',x:'안녕!! 🙌 오늘은 뭐 하고 놀까 ㅎㅎ',icons:true}
@@ -28,6 +28,7 @@ function render(){
   else h+='<div class="a"><div class="t">'+esc(m.x)+'</div>'+(m.icons?'<div class="ic">'+I.copy+I.spk+I.share+I.dots.replace('class="f"','style="fill:#0d0d0d;stroke:none;width:26px;height:26px"')+'</div>':'')+'</div>';
  });
  h+='</div><div class="fade"></div>';
+ document.getElementById('capture').dataset.typing=S.typing?'1':'0';
  if(S.showInput)h+='<div class="inp"><div class="box">'+I.plus+'<span class="ph">'+esc(S.placeholder)+'</span>'+(S.sendMode==='wave'?I.mic:'')+'<div class="go">'+(S.sendMode==='wave'?I.wave:I.send)+'</div></div></div>';
  document.getElementById('capture').innerHTML=h;
 }
@@ -53,7 +54,7 @@ function renderList(){
   box.appendChild(c);
  });
 }
-var ids=['placeholder','sendMode'],sw=['showHeader','showInput'];
+var ids=['placeholder','sendMode'],sw=['showHeader','showInput','typing'];
 function sync(){ids.forEach(function(k){document.getElementById(k).value=S[k]});sw.forEach(function(k){document.getElementById(k).checked=S[k]})}
 ids.forEach(function(k){var el=document.getElementById(k);el.oninput=function(){S[k]=el.value;render()};el.onchange=el.oninput});
 sw.forEach(function(k){var el=document.getElementById(k);el.onchange=function(){S[k]=el.checked;render()}});
@@ -62,7 +63,7 @@ document.getElementById('addBot').onclick=function(){S.msgs.push({t:'bot',x:'',i
 document.getElementById('reset').onclick=function(){S=defaults();sync();renderList();render()};
 document.getElementById('save').onclick=function(){
  var b=this;b.textContent='저장 중...';
- html2canvas(document.getElementById('capture'),{scale:4,backgroundColor:'#fafafa',useCORS:true}).then(function(cv){
+ html2canvas(document.getElementById('capture'),{scale:6,backgroundColor:'#fafafa',useCORS:true}).then(function(cv){
   var a=document.createElement('a');a.download='gpt.png';a.href=cv.toDataURL('image/png');a.click();b.textContent='PNG로 저장';
  }).catch(function(){b.textContent='PNG로 저장';alert('저장에 실패했어요')});
 };
