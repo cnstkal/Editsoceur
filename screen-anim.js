@@ -24,10 +24,34 @@
     var done=function(){if(st){st.remove();el.removeAttribute('data-anim-hide')}};
     return html2canvas(el,{scale:Math.min(4,1080/el.offsetWidth),useCORS:true,backgroundColor:'#fff'}).then(function(c){done();return c},function(e){done();throw e});
   }
+  // 하단 티커 전용: 나머지 화면은 그대로 두고, data-anim="ticker" 안의 글자만 왼쪽으로 끊김 없이 흘러감(한 바퀴가 이어지게)
+  function tickerPrep(el,tk,full){
+    var dv=tk.firstElementChild,prev=dv.style.color,W=full.width&~1,H=full.height&~1,s=full.width/el.offsetWidth;
+    dv.style.color='transparent';
+    return shot(el).then(function(base){
+      dv.style.color=prev;
+      var er=el.getBoundingClientRect(),k0=er.width/el.offsetWidth;
+      var rel=function(r){return {x:(r.left-er.left)/k0*s,y:(r.top-er.top)/k0*s,w:r.width/k0*s,h:r.height/k0*s}};
+      var box=rel(dv.getBoundingClientRect()),cs=getComputedStyle(dv),fs=parseFloat(cs.fontSize)/k0*s;
+      var font=cs.fontWeight+' '+fs+'px '+cs.fontFamily,text=dv.textContent.replace(/\s+/g,' ').trim();
+      var m=document.createElement('canvas').getContext('2d');m.font=font;
+      var L=m.measureText(text).width+fs*3,speed=W*0.2,total=L/speed;   // 한 바퀴 = 영상 길이 → 반복 지점이 이어짐
+      var cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+      return {cv:cv,total:total,draw:function(t){
+        x.drawImage(base,0,0,W,H);
+        x.save();x.beginPath();x.rect(box.x,box.y,box.w,box.h);x.clip();
+        x.font=font;x.fillStyle=cs.color;x.textBaseline='middle';
+        var off=(t*speed)%L,y=box.y+box.h/2;
+        for(var k=-1;k<=1;k++)x.fillText(text,box.x-off+k*L,y);
+        x.restore();
+      }};
+    },function(e){dv.style.color=prev;throw e});
+  }
   function prepare(){
-    var el=target();
+    var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;
     return (window.html2canvas?Promise.resolve():load(CDN+'html2canvas@1.4.1/dist/html2canvas.min.js'))
     .then(function(){return document.fonts.ready}).then(function(){return shot(el)}).then(function(full){
+      if(tk)return tickerPrep(el,tk,full);
       var cv=document.createElement('canvas'),x=cv.getContext('2d'),W=full.width&~1,view=Math.round(W*19.5/9)&~1;
       if(full.height>view*1.15){
         var max=full.height-view,total=Math.max(4,max/(W*0.45))+2;cv.width=W;cv.height=view;
