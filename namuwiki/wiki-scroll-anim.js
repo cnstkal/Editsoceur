@@ -1,11 +1,11 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var S={sp:110},img=null,raf=0,total=0,max=0,VIEW=640,Hn=640,cs=4,name='namuwiki';
+var S={sp:110},img=null,raf=0,total=0,max=0,VIEW=480,Hn=640,cs=4,name='namuwiki';
 
 var css=document.createElement('style');
 css.textContent='#anOv{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:12px}'
 +'#anOv.on{display:flex}#anBox{background:#fff;border-radius:20px;padding:18px;width:min(810px,100%);max-height:100%;overflow:auto}'
-+'#anCv{display:block;margin:0 auto 10px;max-width:100%;max-height:48vh;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/20px 20px}'
++'#anCv{display:block;margin:0 auto 10px;max-width:100%;max-height:48vh;background:#fff;border:1px solid #ddd}'
 +'.anR{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;margin-bottom:8px}'
 +'.anR button{height:auto!important;padding:13px 4px;border:0;border-radius:10px;background:#e8e8e8;color:#222;font-size:14px;font-weight:500;cursor:pointer}'
 +'.anR button.on{background:#1a1a1a;color:#fff}.anR button:disabled{opacity:.5}#anInfo{text-align:center;font-size:13px;color:#555;margin:2px 0 8px}';
@@ -25,11 +25,10 @@ $('savePng').parentNode.appendChild(b);
 /* 위키 화면 전체(스크롤로 펼친 높이)를 한 장으로 캡처 */
 function capture(){
  var card=$('wC'),cr=card.getBoundingClientRect(),f=cr.width/360;
- VIEW=cr.height/f;
  Hn=card.scrollHeight/f;
  cs=Math.max(2,Math.min(6,15000/Math.max(Hn,VIEW)));
  return (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
-  return html2canvas(card,{backgroundColor:null,scale:cs,useCORS:true,onclone:function(d){
+  return html2canvas(card,{backgroundColor:"#ffffff",scale:cs,useCORS:true,onclone:function(d){
    var c=d.getElementById('wC');c.style.height='auto';c.style.overflow='visible';c.style.flex='none';
   }})}).then(function(c){img=c;Hn=c.height/cs});
 }
@@ -40,10 +39,10 @@ function plan(){
 }
 var cl=function(x){return Math.max(0,Math.min(1,x))},ea=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 
-function size(c,big){c.width=big?2160:720;c.height=big?3840:1280}
+function size(c,big){c.width=big?2160:720;c.height=big?2880:960}
 
 function draw(c,t){
- var ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+ var ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
  var k=Math.min(W/360,H/VIEW),dx=(W-360*k)/2,dy=(H-VIEW*k)/2;
  var sy=S.dur?max*ea(cl((t-.6)/S.dur)):0;
  ctx.drawImage(img,0,sy*cs,img.width,VIEW*cs,dx,dy,360*k,VIEW*k);
@@ -51,7 +50,7 @@ function draw(c,t){
 
 function play(){
  cancelAnimationFrame(raf);if(!img)return;plan();size(cv,0);
- info.textContent=(max?total.toFixed(1)+'초':'스크롤할 내용이 없어요 (내용을 더 추가해 주세요)')+' · 2160×3840';
+ info.textContent=(max?total.toFixed(1)+'초':'스크롤할 내용이 없어요 (내용을 더 추가해 주세요)')+' · 2160×2880 (3:4)';
  var t0=performance.now();(function f(now){var t=Math.min(total,(now-t0)/1000);draw(cv,t);if(t<total)raf=requestAnimationFrame(f)})(t0);
 }
 
