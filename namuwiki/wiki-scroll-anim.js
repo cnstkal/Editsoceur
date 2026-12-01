@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var S={sp:110},img=null,raf=0,total=0,max=0,VIEW=480,Hn=640,cs=4,name='namuwiki';
+var S={sp:260},img=null,raf=0,total=0,max=0,VIEW=480,Hn=640,cs=4,name='namuwiki';
 
 var css=document.createElement('style');
 css.textContent='#anOv{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:12px}'
@@ -13,7 +13,7 @@ document.head.appendChild(css);
 
 var ov=document.createElement('div');ov.id='anOv';
 ov.innerHTML='<div id="anBox"><canvas id="anCv"></canvas>'
-+'<div class="anR" style="--c:3" data-g="sp"><button data-v="60">느리게</button><button data-v="110">보통</button><button data-v="200">빠르게</button></div>'
++'<div class="anR" style="--c:3" data-g="sp"><button data-v="140">느리게</button><button data-v="260" class="on">보통</button><button data-v="480">빠르게</button></div>'
 +'<div id="anInfo"></div><div class="anR" style="--c:3"><button id="anX">닫기</button><button id="anR">다시 보기</button><button id="anS" style="background:#1a1a1a;color:#fff">영상 저장</button></div></div>';
 document.body.appendChild(ov);
 var cv=$('anCv'),info=$('anInfo');
@@ -22,15 +22,21 @@ var b=document.createElement('button');b.id='anim';b.type='button';b.textContent
 b.style.cssText='flex:1.6;background:#1a1a1a;color:#fff';
 $('savePng').parentNode.appendChild(b);
 
-/* 위키 화면 전체(스크롤로 펼친 높이)를 한 장으로 캡처 */
+/* 위키 화면을 한 장으로 캡처. 맨 위 여백(상단 흰 공간)은 잘라내고, 가로 360 기준으로 맞춰 비율이 늘어나지 않게 함 */
 function capture(){
  var card=$('wC'),cr=card.getBoundingClientRect(),f=cr.width/360;
+ var hd=card.querySelector('.wh'),top0=hd?(hd.getBoundingClientRect().top-cr.top)/f:0;
  Hn=card.scrollHeight/f;
  cs=Math.max(2,Math.min(6,15000/Math.max(Hn,VIEW)));
  return (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
   return html2canvas(card,{backgroundColor:"#ffffff",scale:cs,useCORS:true,onclone:function(d){
    var c=d.getElementById('wC');c.style.height='auto';c.style.overflow='visible';c.style.flex='none';
-  }})}).then(function(c){img=c;Hn=c.height/cs});
+  }})}).then(function(c){
+   var u=c.width/360,t=Math.max(0,Math.round(top0*u)),o=document.createElement('canvas');
+   o.width=c.width;o.height=c.height-t;
+   o.getContext('2d').drawImage(c,0,t,c.width,o.height,0,0,o.width,o.height);
+   img=o;Hn=o.height/u;
+  });
 }
 
 function plan(){
@@ -43,9 +49,8 @@ function size(c,big){c.width=big?2160:720;c.height=big?2880:960}
 
 function draw(c,t){
  var ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
- var k=Math.min(W/360,H/VIEW),dx=(W-360*k)/2,dy=(H-VIEW*k)/2;
- var sy=S.dur?max*ea(cl((t-.6)/S.dur)):0;
- ctx.drawImage(img,0,sy*cs,img.width,VIEW*cs,dx,dy,360*k,VIEW*k);
+ var u=img.width/360,sy=S.dur?max*ea(cl((t-.6)/S.dur)):0;
+ ctx.drawImage(img,0,sy*u,img.width,VIEW*u,0,0,W,H);   // 360×480(3:4) 영역을 그대로 채움: 늘어남 없음
 }
 
 function play(){
