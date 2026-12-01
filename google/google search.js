@@ -7,7 +7,6 @@ function render(){
  var ai=gp.querySelector('.ai');if(ai)ai.style.display=S.aiOn?'':'none';
  gp.querySelector('[data-b="ai"]').textContent=S.ai;
  rows.innerHTML=S.q.map(function(t,i){return '<div class="row'+(S.hl===i+1?' hl':'')+'">'+HI+'<span>'+esc(t)+'</span><i class="x">✕</i></div>'}).join('');
- if(window.GSA)GSA.afterRender();
 }
 var pn=[];
 function build(){
@@ -21,7 +20,6 @@ function build(){
  list.innerHTML='<div id="gList"></div><button class="addc" id="gAdd" type="button">+ 검색어 추가</button><p class="hint">✓ 강조 체크 시 그 줄이 회색으로 강조돼요 (한 줄만)</p>';
  ed.appendChild(basic);ed.appendChild(list);pn=[basic,list];
  var names=['기본','검색어'];
- if(window.GSA){var ap=GSA.mountPanel();ed.appendChild(ap);pn.push(ap);names.push('애니메이션')}
  names.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;if(!i)b.className='on';
   b.onclick=function(){pn.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
  ed.parentNode.insertBefore(bar,ed);

@@ -109,55 +109,6 @@ $("savePng").onclick=function(){
   }).catch(function(){f.style.zoom=z});
 };
 
-/* ---- 스크롤 영상 저장 ----
-   고정 레이어(A: 상단·카테고리·내비), 긴 메일 목록(B), 작성 버튼 레이어(C)를 한 번씩만 캡처한 뒤
-   프레임마다 B 를 translateY 만큼 밀어 합성해서 녹화한다. 미리보기와 같은 타임라인이라 움직임이 그대로 저장된다. */
-$("saveVid").onclick=function(){
-  if(typeof MediaRecorder==="undefined"||!HTMLCanvasElement.prototype.captureStream){alert("이 브라우저는 영상 저장을 지원하지 않아요. 최신 Chrome 또는 Safari에서 열어주세요.");return}
-  var max=maxOff();if(!max){$("scMsg").hidden=false;return}
-  stopSc(true);
-  var btn=$("saveVid"),f=$("fit"),z=f.style.zoom,S=2,FPS=30;
-  btn.disabled=true;btn.textContent="영상 준비 중…";f.style.zoom=1;
-  var ls=$("vList"),cr=$("cap").getBoundingClientRect(),lr=ls.getBoundingClientRect();
-  var lt=lr.top-cr.top,lh=lr.height,total=max+lh;
-  var base={backgroundColor:null,scale:S,useCORS:true};
-  function hide(d,sels){sels.forEach(function(q){var e=d.querySelector(q);if(e)e.style.visibility="hidden"})}
-  function cap(el,onclone){var o={};for(var k in base)o[k]=base[k];o.onclone=onclone;return html2canvas(el,o)}
-  var L={};
-  cap($("cap"),function(d){hide(d,[".lsi",".fab"])}).then(function(c){L.A=c;
-    return cap($("cap"),function(d){hide(d,[".tp",".cat",".lsi",".nv"]);d.getElementById("card").style.background="transparent";d.getElementById("vList").style.background="transparent"})
-  }).then(function(c){L.C=c;
-    return cap(ls,function(d){d.getElementById("card").style.overflow="visible";var l=d.getElementById("vList");l.style.height=total+"px";l.style.overflow="visible";l.firstChild.style.transform="none"})
-  }).then(function(c){L.B=c;f.style.zoom=z;return record(L)})
-  .then(function(blob){
-    var a=document.createElement("a");a.download="gmail-list-scroll."+(/mp4/.test(blob.type)?"mp4":"webm");
-    a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  }).catch(function(e){f.style.zoom=z;alert("영상 저장에 실패했어요: "+(e&&e.message||e))})
-  .then(function(){f.style.zoom=z;btn.disabled=false;btn.textContent="스크롤 영상 저장";fit()});
-
-  function record(L){
-    var W=360*S,H=640*S,cv=document.createElement("canvas");cv.width=W;cv.height=H;
-    var cx=cv.getContext("2d"),tl=timeline(max);
-    var types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
-    var mt=types.filter(function(t){return MediaRecorder.isTypeSupported(t)})[0]||"";
-    function draw(o){cx.clearRect(0,0,W,H);cx.drawImage(L.A,0,0,W,H);
-      cx.save();cx.beginPath();cx.rect(0,lt*S,W,lh*S);cx.clip();cx.drawImage(L.B,0,(lt-o)*S,W,total*S);cx.restore();
-      cx.drawImage(L.C,0,0,W,H)}
-    draw(0);
-    var rec=new MediaRecorder(cv.captureStream(FPS),mt?{mimeType:mt,videoBitsPerSecond:8000000}:{}),chunks=[];
-    return new Promise(function(res,rej){
-      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-      rec.onerror=function(e){rej(e.error||new Error("녹화 오류"))};
-      rec.onstop=function(){res(new Blob(chunks,{type:rec.mimeType||mt||"video/webm"}))};
-      rec.start();btn.textContent="영상 만드는 중…";
-      var t0=performance.now();
-      (function tick(){var t=performance.now()-t0;
-        if(t>=tl.total){draw(tl.at(tl.total));setTimeout(function(){rec.stop()},150);return}
-        draw(tl.at(t));requestAnimationFrame(tick)})();
-    });
-  }
-};
 
 fill();fit();
 })();
