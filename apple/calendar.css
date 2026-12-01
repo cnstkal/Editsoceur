@@ -23,8 +23,8 @@
 #cap .day b{flex:none;width:28px;height:28px;margin-bottom:2px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 #cap .day.we b{color:#8a8a8e}
 #cap .day.now b{background:#ed4a47;color:#fff}
-#cap .ev{flex:none;display:flex;align-items:center;gap:2px;width:100px;max-width:100%;height:15px;margin-bottom:2px;padding:0 2px;border-radius:4px;overflow:hidden;font-size:10.5px;font-weight:600;text-align:left;background:color-mix(in srgb,var(--c) 20%,#fff);color:color-mix(in srgb,var(--c) 50%,#000)}
-.ev span{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+#cap .ev{flex:none;display:flex;align-items:center;gap:2px;width:fit-content;min-width:44px;max-width:72px;justify-content:center;height:15px;margin-bottom:2px;padding:0 4px;border-radius:4px;overflow:hidden;font-size:10.5px;font-weight:600;text-align:center;background:color-mix(in srgb,var(--c) 20%,#fff);color:color-mix(in srgb,var(--c) 50%,#000)}
+.ev span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
 .ev.long span{-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
 #cap .holiday{border-radius:9px}
 .holiday::before{content:"★";flex:none;width:13px;height:13px;border-radius:50%;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center}
@@ -40,7 +40,7 @@
 #cap.tall #title{position:static;flex:none;height:56px;padding:12px 20px 0;text-align:left;font-size:34px}
 #cap.tall .day{padding-top:8px}
 #cap.tall .day b{width:39px;height:39px;margin-bottom:6px;font-size:20px}
-#cap.tall .ev{width:52px;height:18px;font-size:12px}
+#cap.tall .ev{min-width:34px;max-width:52px;padding:0 3px;height:18px;font-size:12px}
 #cap.tall #bar{bottom:28px}
 #cap.tall #today,#cap.tall .icons{height:48px;border-radius:24px}
 
@@ -75,3 +75,15 @@ body.studio .ps-main{border-radius:0}
   body.studio .ps-main>.ps-lbl,body.studio .ps-main>h2{display:none}
   body.studio .ps-stage{padding:0}
 }
+
+/* ===== 애니메이션 미리보기 / 영상 저장 (카카오톡 16:9와 같은 창) ===== */
+.an{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+.an-box{width:min(960px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:20px;padding:16px}
+.an-box canvas{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 230px);background:#fff;box-shadow:0 0 0 1px #0001}
+.an-info{min-height:20px;margin:10px 2px;font-size:13px;color:#555;text-align:center}
+.an-speed,.an-acts{display:flex;gap:8px}.an-speed{margin-top:12px}
+.an-box button{flex:1;min-width:0;height:46px;border:0;border-radius:12px;background:#f2f3f5;color:#222;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
+.an-box .an-speed button{height:36px;font-size:13px}
+.an-box .an-speed button.on{background:#fde8ef;color:#e8457a;box-shadow:inset 0 0 0 2px #e8457a}
+.an-box .an-save{background:#e8457a;color:#fff}
+.an-box button:disabled{opacity:.5;cursor:default}
