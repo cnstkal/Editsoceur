@@ -25,7 +25,13 @@
     return html2canvas(el,{scale:Math.min(4,1080/el.offsetWidth),useCORS:true,backgroundColor:'#fff'}).then(function(c){done();return c},function(e){done();throw e});
   }
   // 하단 티커 전용: 나머지 화면은 그대로 두고, data-anim="ticker" 안의 글자만 왼쪽으로 끊김 없이 흘러감(한 바퀴가 이어지게)
-  function tickerPrep(el,tk,full){
+  // 화면 맞춤용 transform(확대·이동)이 걸려 있으면 캡처가 어긋나서 글자가 겹쳐 보임 → 찍는 동안만 풀어줌
+  function flatten(el){
+    var list=[];
+    for(var e=el;e&&e!==document.body;e=e.parentElement){var t=e.style.transform;if(t&&t!=='none'){list.push([e,t]);e.style.transform='none'}}
+    return function(){list.forEach(function(p){p[0].style.transform=p[1]})};
+  }
+  function tickerPrep(el,tk,full,restore){
     var dv=tk.firstElementChild,prev=dv.style.color,W=full.width&~1,H=full.height&~1,s=full.width/el.offsetWidth;
     dv.style.color='transparent';
     return shot(el).then(function(base){
@@ -37,6 +43,7 @@
       var m=document.createElement('canvas').getContext('2d');m.font=font;
       var L=m.measureText(text).width+fs*3,speed=W*0.2,total=L/speed;   // 한 바퀴 = 영상 길이 → 반복 지점이 이어짐
       var cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+      restore();
       return {cv:cv,total:total,draw:function(t){
         x.drawImage(base,0,0,W,H);
         x.save();x.beginPath();x.rect(box.x,box.y,box.w,box.h);x.clip();
@@ -45,13 +52,13 @@
         for(var k=-1;k<=1;k++)x.fillText(text,box.x-off+k*L,y);
         x.restore();
       }};
-    },function(e){dv.style.color=prev;throw e});
+    },function(e){dv.style.color=prev;restore();throw e});
   }
   function prepare(){
-    var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;
+    var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;var rs=tk?flatten(el):null;
     return (window.html2canvas?Promise.resolve():load(CDN+'html2canvas@1.4.1/dist/html2canvas.min.js'))
-    .then(function(){return document.fonts.ready}).then(function(){return shot(el)}).then(function(full){
-      if(tk)return tickerPrep(el,tk,full);
+    .then(function(){return document.fonts.ready}).then(function(){return shot(el)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){
+      if(tk)return tickerPrep(el,tk,full,rs);
       var cv=document.createElement('canvas'),x=cv.getContext('2d'),W=full.width&~1,view=Math.round(W*19.5/9)&~1;
       if(full.height>view*1.15){
         var max=full.height-view,total=Math.max(4,max/(W*0.45))+2;cv.width=W;cv.height=view;
