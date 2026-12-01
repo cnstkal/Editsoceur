@@ -1,5 +1,5 @@
 #wf{--t:#ffa500;position:relative;border-radius:14px;margin-top:12px;background:#fff;color:#222}
-.wc{position:relative;padding-top:86px;padding-bottom:24px}
+.wc{position:relative;padding-top:0;padding-bottom:24px}   /* 상단 흰 여백 제거: 헤더부터 바로 시작 */
 .wtop{position:absolute;left:0;right:0;top:0;height:86px;background:#00a495;color:#fff;text-align:center;font-size:13px;padding-top:62px;opacity:.97;z-index:3}
 .wtop .du{opacity:.8}.wtop .dx{position:absolute;right:16px;top:60px;opacity:.8}
 .wh{display:flex;align-items:center;gap:20px;height:56px;padding:0 18px;background:#00a495;color:#fff}
