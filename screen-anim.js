@@ -73,16 +73,16 @@
     if(window.saCustom)return Promise.resolve().then(function(){return window.saCustom(target(),shot)});
     var el=target(),tk=el.querySelector('[data-anim="ticker"]');if(tk&&!tk.offsetParent)tk=null;var rs=tk?flatten(el):null;
     return (window.html2canvas?Promise.resolve():load(CDN+'html2canvas@1.4.1/dist/html2canvas.min.js'))
-    .then(function(){return document.fonts.ready}).then(function(){return shot(el,false,tk?Math.min(4,2160/el.offsetWidth):0,!!tk)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){
+    .then(function(){return document.fonts.ready}).then(function(){return shot(el,false,tk?Math.min(4,2160/el.offsetWidth):(window.SA_MODE==='scroll'?Math.min(6,1920/el.offsetWidth):0),!!tk)}).then(null,function(e){if(rs)rs();throw e}).then(function(full){
       if(tk)return tickerPrep(el,tk,full,rs);
       var cv=document.createElement('canvas'),x=cv.getContext('2d'),W=full.width&~1,view=Math.round(W*19.5/9)&~1;
       if(full.height>view*1.15){
         var max=full.height-view,total=Math.max(4,max/(W*0.45))+2;cv.width=W;cv.height=view;
-        return {cv:cv,total:total,draw:function(t){var k=Math.min(1,Math.max(0,(t-1)/(total-2)));k=k*k*(3-2*k);x.drawImage(full,0,max*k,W,view,0,0,W,view)}};
+        return {cv:cv,total:total,br:window.SA_MODE==='scroll'?30000000:0,draw:function(t){var k=Math.min(1,Math.max(0,(t-1)/(total-2)));k=k*k*(3-2*k);x.drawImage(full,0,max*k,W,view,0,0,W,view)}};
       }
       if(window.SA_MODE==='scroll'){   // 유튜브 등: 글자 타이핑 대신 화면 전체가 아래에서 스크롤되어 올라옴
         cv.width=W;cv.height=view;var fh=full.height;
-        return {cv:cv,total:2.6,draw:function(t){x.fillStyle='#fff';x.fillRect(0,0,W,view);var k=Math.min(1,Math.max(0,t/1.6));k=1-Math.pow(1-k,3);x.drawImage(full,0,(1-k)*view,W,fh)}};
+        return {cv:cv,total:2.6,br:30000000,draw:function(t){x.fillStyle='#fff';x.fillRect(0,0,W,view);var k=Math.min(1,Math.max(0,t/1.6));k=1-Math.pow(1-k,3);x.drawImage(full,0,(1-k)*view,W,fh)}};
       }
       var c=chars(el),s=full.width/c.w;
       return shot(el,true).then(function(base){

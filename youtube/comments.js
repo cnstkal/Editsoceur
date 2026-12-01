@@ -64,7 +64,7 @@ function svgToImgs(root){var undo=[],svgs=[].slice.call(root.querySelectorAll('s
 return Promise.all(ps).then(function(){return function(){undo.forEach(function(f){f()})}})}
 $('savePng').onclick=function(){var b=this,t=b.textContent,restore=function(){};b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return svgToImgs($('mf'))}).then(function(rs){restore=rs;
-return html2canvas($('mf'),{scale:4,useCORS:true,backgroundColor:S.showV===false?null:'#fff',logging:false})}).then(function(c){restore();
+return html2canvas($('mf'),{scale:Math.max(4,Math.min(8,Math.sqrt(16e6/($('mf').offsetWidth*$('mf').scrollHeight)))),useCORS:true,backgroundColor:S.showV===false?null:'#fff',logging:false})}).then(function(c){restore();
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);var n=new Date(),z=function(x,l){return String(x).padStart(l||2,'0')};a.download='youtube-comments-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+z(n.getHours())+z(n.getMinutes())+z(n.getSeconds())+z(n.getMilliseconds(),3)+'.png';
 document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
 }).catch(function(){restore();b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};

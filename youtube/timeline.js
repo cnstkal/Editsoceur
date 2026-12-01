@@ -44,7 +44,7 @@ $('addV').onclick=function(){var l=S.v[S.v.length-1]||{ch:'채널명'};S.v.push(
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
-return html2canvas($('yf'),{scale:4,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
+return html2canvas($('yf'),{scale:Math.max(4,Math.min(8,Math.sqrt(16e6/($('yf').offsetWidth*$('yf').scrollHeight)))),useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='youtube-timeline.png';
 document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
