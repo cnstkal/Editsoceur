@@ -33,7 +33,7 @@ function draw(g,s,time){
   var x=it.x-.5,y=it.y-.5,w=it.w+1,h=it.h+1,r=Math.min(it.round,h/2);
   g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();
   g.strokeStyle='#48484a';g.lineWidth=s.tall?1.8:1.6;g.lineCap='round';g.beginPath();
-  var mid=it.y+it.h/2;g.moveTo(it.x-2,mid+.6);g.lineTo(it.x-2+(it.w+4)*e,mid+.6-1.2*e);g.stroke();
+  var mid=Math.round(it.y+it.h/2)+.5;g.moveTo(it.x-2,mid);g.lineTo(it.x-2+(it.w+4)*e,mid);g.stroke();
  });
 }
 function open(s){
