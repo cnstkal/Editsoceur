@@ -32,6 +32,8 @@
     $('vMav').innerHTML=a;
     var g='';for(var j=0;j<S.cnt;j++)g+='<div class="cell"'+(ph[j]?' style="background-image:url('+ph[j]+')"':'')+'>'+(S.mi[j]&&ph[j]?ICON:'')+'</div>';
     $('grid').innerHTML=g}
+  // 게시물 칸 수를 바꾸면 아래 게시물 입력칸도 같은 수만큼 바로 늘고 줄어듦
+  $('iCnt').addEventListener('input',function(){var c=Math.max(3,Math.min(30,parseInt(this.value)||S.cnt));if(c!==S.cnt){S.cnt=c;buildInputs();render()}});
   $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
   document.querySelectorAll('[data-m]').forEach(function(inp){
     inp.onchange=function(){var i=+this.dataset.m;if(!this.files[0])return;IGImg.read(this.files[0],function(d){mav[i]=d;render()})}});
