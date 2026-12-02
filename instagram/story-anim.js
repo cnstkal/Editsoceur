@@ -23,7 +23,7 @@
 
   // 한 번 담을 때 저장: full(큐브·전체), slide(사진만), chrome(상단바·입력창, 막대 제외), bars(막대 위치·상태: 막대는 따로 그려서 차오르게 함)
   function capLayers(el) {
-    var fr = $("frame"), frBg = fr.style.background, W = el.classList.contains("wide") ? 3840 : 2880, s = W / el.offsetWidth, sets = [], out = {};
+    var fr = $("frame"), frBg = fr.style.background, W = el.classList.contains("wide") ? 3840 : 2160, s = W / el.offsetWidth, sets = [], out = {};
     var R = el.getBoundingClientRect(), k = W / R.width;
     out.bars = {
       list: [].map.call($("bars").children, function (sp) {
@@ -155,7 +155,7 @@
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { s.remove(); no(new Error("load")); }; document.head.appendChild(s); }); }
   function encode(cv, frame, total, onP, alive) {
     if (!window.VideoEncoder) return Promise.reject(new Error("unsupported"));
-    var cfg = { codec: "avc1.640034", width: cv.width, height: cv.height, bitrate: 80000000, framerate: FPS, avc: { format: "avc" } };
+    var cfg = { codec: "avc1.640033", width: cv.width, height: cv.height, bitrate: 40000000, framerate: FPS, avc: { format: "avc" } };
     return VideoEncoder.isConfigSupported(cfg).then(function (r) {
       if (!r.supported) throw new Error("unsupported");
       return window.Mp4Muxer ? 0 : load(MUXER);
@@ -190,7 +190,7 @@
       '<p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
     var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { cube: 1 }, raf, alive = true, total;
-    cv.width = 2880; cv.height = Math.round(2880 * imgs[0].full.height / imgs[0].full.width / 2) * 2;
+    cv.width = 2160; cv.height = Math.round(2160 * imgs[0].full.height / imgs[0].full.width / 2) * 2;
     var frame = function (t) { draw(g, imgs, o, t); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = on; }); }
     function play() {
