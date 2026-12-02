@@ -80,7 +80,7 @@ function renderList(){
    else{el.value=t[k];el.oninput=function(){t[k]=el.value;render()}}
   });
   c.querySelector('.rtf').style.display=t.rtOn?'':'none';
-  var me=t.who==='me';c.querySelector('.wf').style.display=me?'none':'';c.querySelector('.lkw').style.display=me?'none':'';
+  var me=t.who==='me';c.querySelector('.wf').style.display=me?'none':'';c.querySelector('.lkw').classList.toggle('off',me);
   c.querySelectorAll('[data-w]').forEach(function(b){b.className=(b.dataset.w==='me')===me?'on':''});
   c.querySelectorAll('.seg2 button').forEach(function(b){b.onclick=function(){t.who=b.dataset.w;render();renderList()}});
   c.querySelector('[data-f="avatar"]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
