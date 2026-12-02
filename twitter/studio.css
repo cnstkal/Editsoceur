@@ -191,3 +191,4 @@ body.studio{background:#fff}
 body.studio .ps-stage{background:none!important}
 .phone{background:#fff!important}
 .phone>div{border-radius:0!important}
+.phone .fabbtn,.phone .xfab{border-radius:50%!important}

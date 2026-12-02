@@ -28,13 +28,11 @@
       <label>이름<input id="name" type="text"></label>
       <label>아이디<input id="handle" type="text"></label>
     </div>
-    <label>소개글<input id="bio" type="text"></label>
     <div class="grid2">
-      <label>직업<input id="job" type="text"></label>
-      <label>생일<input id="birth" type="text"></label>
-    </div>
-    <div class="grid3">
+      <label>소개글<input id="bio" type="text"></label>
       <label>가입일<input id="joined" type="text"></label>
+    </div>
+    <div class="grid2">
       <label>팔로잉<input id="following" type="text"></label>
       <label>팔로워<input id="followers" type="text"></label>
     </div>
@@ -44,9 +42,15 @@
     </div>
     <div class="switches">
       <label class="sw"><input id="lock" type="checkbox"><span class="knob"></span>자물쇠</label>
-      <label class="sw"><input id="jobOn" type="checkbox"><span class="knob"></span>직업 표시</label>
-      <label class="sw"><input id="birthOn" type="checkbox"><span class="knob"></span>생일 표시</label>
     </div>
+    <div class="switches">
+      <label class="sw"><input id="birthOn" type="checkbox"><span class="knob"></span>생일</label>
+    </div>
+    <div id="birthField"><label>생일<input id="birth" type="text"></label></div>
+    <div class="switches">
+      <label class="sw"><input id="jobOn" type="checkbox"><span class="knob"></span>직업</label>
+    </div>
+    <div id="jobField"><label>직업<input id="job" type="text"></label></div>
     </div>
     <div class="ps-pn" data-t="트윗" hidden>
     <button id="addTweet" class="addc" type="button">+ 트윗 추가</button>
