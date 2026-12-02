@@ -27,7 +27,7 @@
   function render(){
     $('vHead').textContent=S.user;$('vName').textContent=S.user;
     var m=$('vMusic');var musicText=[S.artist.trim(),S.song.trim()].filter(Boolean).join(' · ');m.style.display=S.musicOn&&musicText?'':'none';$('vMusicTxt').textContent=musicText;
-    $('vBadge').style.display=S.badge?'':'none';$('vExtra').style.display=(S.badge||(S.musicOn&&musicText))?'flex':'none';$('musicFields').hidden=!S.musicOn;renderBub();
+    $('vBadge').style.display=S.badge?'':'none';$('musicFields').hidden=!S.musicOn;renderBub();
     $('vAvatar').style.backgroundImage=avatar?'url('+avatar+')':'';
     $('vAvatar').classList.toggle('has',!!avatar);
     $('vLike').textContent=S.like;$('vCmt').textContent=S.cmt;$('vRep').textContent=S.rep;$('vShr').textContent=S.shr;

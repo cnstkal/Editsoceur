@@ -127,3 +127,9 @@ body.studio .ps-side .cm-bh button{flex:none;height:auto;margin:0;padding:4px 6p
 body.studio .ps-side .cm-box input{box-sizing:border-box!important;width:100%!important;max-width:100%!important;flex:none!important;min-width:0;height:44px;margin:0;padding:0 12px;border:1px solid #e9eaee;border-radius:12px;background:#f7f8fa;font:inherit;font-size:16px}
 /* 기본 배경: 은은한 갈색 그라데이션 */
 .slide.ph0,.slide.ph1,.slide.ph2,.slide.ph3,.slide.ph4{background:linear-gradient(160deg,#c9ab8c 0%,#a07e5f 55%,#7d5c42 100%)}
+
+/* 인증 배지: 아이디 옆 / 날짜: 본문 아래 (음악 표시 아래) */
+.name .verified{flex:none;margin-left:2px}
+.extra{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;font-size:13px}
+.extra .sub{margin-top:0}
+.extra .ago{margin-top:0;font-size:13px}
