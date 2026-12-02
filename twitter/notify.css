@@ -82,3 +82,4 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font
 .bar .primary{flex:2.4}.bar .ghost{flex:1;width:auto}
 .tag.rt{background:#00ba7c}
 .card input[type=number]{display:block;width:100%;margin-top:8px;padding:13px 14px;font:inherit;font-size:16px;border:1px solid #ddd;border-radius:14px;background:#fff}
+.addrow{display:flex;gap:6px;margin-top:4px}.addrow button{flex:1;padding:8px 4px;font-size:13px;border-radius:10px}
