@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var DEF={un:'hyunwoo.film',nm:'현우 | film & road',po:'72',fr:'3.1만',fg:'412',bio:'필름 카메라로 찍는 여행 기록 🎞️\n느리게 걷는 하루\n📍 Busan',m1:'soo.lens',m2:'trip_yeonji',mn:'27',mutOn:true,mi:[],f1:'팔로잉',btnOn:true,badge:true,cnt:9};
+  var DEF={un:'hyunwoo.film',nm:'현우 | film & road',po:'72',fr:'3.1만',fg:'412',bio:'필름 카메라로 찍는 여행 기록 🎞️\n느리게 걷는 하루\n📍 Busan',m1:'soo.lens',m2:'trip_yeonji',mn:'27',mutOn:true,mi:[],f1:'팔로잉',btnOn:true,ratio:'1:1',badge:true,cnt:9};
   var S,av,mav,ph;
   var ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="8" y="3" width="13" height="13" rx="3.5" fill="#fff"/><path d="M4 8v9a3 3 0 0 0 3 3h9"/></svg>';
   var K=['un','nm','po','fr','fg','bio','m1','m2','mn'],I={un:'iUn',nm:'iNm',po:'iPo',fr:'iFr',fg:'iFg',bio:'iBio',m1:'iM1',m2:'iM2',mn:'iMn'};
@@ -9,13 +9,13 @@
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function rd(file,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(file)}
   function buildInputs(){
-    var h='';for(var i=0;i<S.cnt;i++)h+='<div class="musicbox pst"><div class="trow"><span>게시물 '+(i+1)+' 여러 장 아이콘</span><label class="sw"><input type="checkbox" data-c="'+i+'"'+(S.mi[i]?' checked':'')+'><i></i></label></div><label class="file">게시물 '+(i+1)+' 사진<input type="file" accept="image/*" data-i="'+i+'"></label></div>';
+    var h='';for(var i=0;i<S.cnt;i++)h+='<div class="musicbox pst"><div class="pth" data-k="'+i+'"></div><div class="trow"><span>게시물 '+(i+1)+' 여러 장 아이콘</span><label class="sw"><input type="checkbox" data-c="'+i+'"'+(S.mi[i]?' checked':'')+'><i></i></label></div><label class="file">게시물 '+(i+1)+' 사진<input type="file" accept="image/*" data-i="'+i+'"></label></div>';
     $('pInputs').innerHTML=h;
     document.querySelectorAll('#pInputs [data-c]').forEach(function(c){c.onchange=function(){S.mi[+this.dataset.c]=this.checked;render()}});
     document.querySelectorAll('#pInputs input[type=file]').forEach(function(inp){
       inp.onchange=function(){var i=+this.dataset.i;if(!this.files[0])return;rd(this.files[0],function(d){ph[i]=d;render()})}})}
-  function set(){K.forEach(function(k){$(I[k]).value=S[k]});f1Radio(S.f1);$('iBtnOn').checked=S.btnOn;$('iBadge').checked=S.badge;$('iMutOn').checked=S.mutOn;$('iCnt').value=S.cnt}
-  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.f1=f1Read();S.btnOn=$('iBtnOn').checked;S.badge=$('iBadge').checked;S.mutOn=$('iMutOn').checked;
+  function set(){K.forEach(function(k){$(I[k]).value=S[k]});f1Radio(S.f1);$('iBtnOn').checked=S.btnOn;$('iBadge').checked=S.badge;$('iMutOn').checked=S.mutOn;$('iCnt').value=S.cnt;var rr=document.querySelector('input[name=iRatio][value="'+S.ratio+'"]');if(rr)rr.checked=true}
+  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.f1=f1Read();S.btnOn=$('iBtnOn').checked;var rc=document.querySelector('input[name=iRatio]:checked');if(rc)S.ratio=rc.value;S.badge=$('iBadge').checked;S.mutOn=$('iMutOn').checked;
     var c=Math.max(3,Math.min(30,parseInt($('iCnt').value)||9));if(c!==S.cnt){S.cnt=c;buildInputs()}else S.cnt=c}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=null;mav=[];ph=[];set();buildInputs();render()}
   function render(){
@@ -31,7 +31,8 @@
     var a='';for(var i=0;i<3;i++)a+='<i style="background-image:'+(mav[i]?'url('+mav[i]+')':'none')+'"></i>';
     $('vMav').innerHTML=a;
     var g='';for(var j=0;j<S.cnt;j++)g+='<div class="cell"'+(ph[j]?' style="background-image:url('+ph[j]+')"':'')+'>'+(S.mi[j]&&ph[j]?ICON:'')+'</div>';
-    $('grid').innerHTML=g}
+    $('grid').innerHTML=g;$('grid').style.setProperty('--cr',S.ratio==='4:3'?'4/3':'1/1');
+    document.querySelectorAll('#pInputs .pth').forEach(function(el){var k=+el.dataset.k;el.style.backgroundImage=ph[k]?'url('+ph[k]+')':''})}
   // 게시물 칸 수를 바꾸면 아래 게시물 입력칸도 같은 수만큼 바로 늘고 줄어듦
   $('iCnt').addEventListener('input',function(){var c=Math.max(3,Math.min(30,parseInt(this.value)||S.cnt));if(c!==S.cnt){S.cnt=c;buildInputs();render()}});
   $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
