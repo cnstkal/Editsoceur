@@ -56,3 +56,18 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font
 
 .b.img{padding:4px;background:transparent!important}
 .b.img img{max-width:200px;border-radius:16px;display:block}
+
+/* ---- 카카오톡 채팅 화면과 거의 같은 모양 (9:16, 말풍선·입력창) ---- */
+.phone{aspect-ratio:9/16;min-height:0;height:auto;background:#afc0d0}
+.msgs{padding:16px 14px 10px}
+.b{max-width:77%;padding:8px 14px;border-radius:18px;font-size:17px;line-height:1.35;margin-top:4px}
+.b.them{background:#fff;color:#111}
+.b.me{background:#fae84c;color:#111}
+.b.gap{margin-top:14px}
+.tm{font-size:13px;color:#5d6b7a;margin:18px 0 10px}
+.rd{font-size:12.5px;color:#f2b400;font-weight:600;margin:2px 6px 0 0}
+.dh{background:transparent;padding:10px 12px 8px}
+.inp{padding:6px 8px 12px;background:transparent}
+.inp .plus{background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.06);width:40px;height:40px}
+.inp .box{background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.06);height:46px;border-radius:23px}
+.nv{background:rgba(255,255,255,.95)}
