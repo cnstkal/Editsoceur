@@ -47,7 +47,7 @@ function render(){
    var act=it.kind==='rt'?'재게시했습니다':'마음에 들어 합니다';
    var ic=it.kind==='rt'?I.rtG:I.heart;
    var ah='';it.avatars.slice(0,8).forEach(function(u){ah+='<div class="av"><img src="'+esc(u)+'"></div>'});
-   h+='<div class="lk"><div class="hrt">'+ic+'</div><div class="rt"><div class="avs">'+ah+'</div><div class="tx"><b>'+esc(it.name)+'</b> 님'+(cnt>1?' 외 '+(cnt-1)+'명이':'이')+' 내 '+esc(it.obj)+'을 '+act+' <span class="t">· '+esc(it.time)+'</span></div>'+(it.pv?'<div class="pv">'+esc(it.pv)+'</div>':'')+'</div>'+(it.hasTh?'<div class="th"><img src="'+esc(it.th)+'"></div>':'')+'</div>';
+   h+='<div class="lk"><div class="hrt">'+ic+'</div><div class="rt"><div class="avs">'+ah+'</div><div class="tx"><b>'+esc(it.name)+'</b> 님'+(cnt>1?' 외 '+(cnt-1)+'명이':'이')+' 내 '+esc(it.obj)+'을 '+act+' <span class="t">· '+esc(it.time)+'</span></div>'+(it.pv?'<div class="pv">'+esc(it.pv)+'</div>':'')+'</div>'+(it.th?'<div class="th"><img src="'+esc(it.th)+'"></div>':'')+'</div>';
   }else{
    h+='<div class="mn"><div class="av"><img src="'+esc(it.avatar)+'"></div><div class="pb"><div class="ph"><b>'+esc(it.name)+'</b>'+(it.lock?I.lock:'')+'<span class="m">@'+esc(String(it.handle).replace(/^@/,''))+'</span><span class="tm">· '+esc(it.time)+'</span></div>'+(it.to?'<div class="to"><span>@'+esc(String(it.to).replace(/^@/,''))+'</span> 님에게 보내는 답글</div>':'')+'<div class="tt">'+esc(it.text)+'</div>';
    h+='<div class="ac"><span>'+I.rep+esc(it.reply)+'</span><span class="fade">'+I.rt+esc(it.rt)+'</span><span>'+I.hr+esc(it.like)+'</span><span>'+I.view+esc(it.view)+'</span><span class="s">'+I.bm+'</span><span class="s">'+I.sh+'</span></div></div><div class="dots"><i></i><i></i><i></i></div></div>';
@@ -73,8 +73,8 @@ function renderList(){
   FL[it.t].forEach(function(f){h+='<label>'+f[1]+'<input type="text" data-k="'+f[0]+'"></label>'});
   h+='</div>';
   if(it.t==='react'){
-   h+='<div class="grid2"><label>누른 사람 수 (사진 개수)<input type="number" min="1" max="8" data-cnt="1"></label><label>사진 올리기 (여러 장 가능)<input type="file" accept="image/*" multiple data-fm="1"></label></div>';
-   h+='<label>오른쪽 썸네일 사진<input type="file" accept="image/*" data-ft="1"></label><div class="switches" style="margin-bottom:12px"><label class="sw"><input type="checkbox" data-k="hasTh"><span class="knob"></span>썸네일 표시</label></div>';
+   h+='<div class="grid2"><label>누른 사람 수 (사진 개수)<input type="number" min="1" max="8" data-cnt="1"></label><label>프로필 사진<input type="file" accept="image/*" multiple data-fm="1"></label></div>';
+   h+='<div style="margin-top:-10px"><label>썸네일<input type="file" accept="image/*" data-ft="1"></label></div>';
   }else{
    h+='<label>프로필 사진<input type="file" accept="image/*" data-f="1"></label><div class="switches" style="margin-bottom:12px"><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>';
   }
@@ -99,7 +99,7 @@ function renderList(){
     cn.value=it.avatars.length;
    })});
   };
-  var ft=c.querySelector('[data-ft]');if(ft)ft.onchange=function(e){readFile(e.target.files[0],function(u){it.th=u;it.hasTh=true;render()})};
+  var ft=c.querySelector('[data-ft]');if(ft)ft.onchange=function(e){readFile(e.target.files[0],function(u){it.th=u;render()})};
   c.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){
    var a=b.dataset.a;
    if(a==='up'&&i>0){var x=S.items.splice(i,1)[0];S.items.splice(i-1,0,x)}
