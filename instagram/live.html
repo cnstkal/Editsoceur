@@ -41,10 +41,10 @@
     <label>사용자 아이디<input id="iUser"></label>
     <label>시청자 수<input id="iView"></label>
     <label>댓글 입력창 문구<input id="iPh"></label>
-    <div class="musicbox"><div class="trow"><span>LIVE 표시</span><label class="sw"><input id="iLive" type="checkbox"><i></i></label></div><div class="trow"><span>댓글 표시 (끄면 입력창만 남아요)</span><label class="sw"><input id="iCm" type="checkbox"><i></i></label></div></div>
     <label class="file">프로필 사진<input id="iAv" type="file" accept="image/*"></label>
   </div>
   <div class="ps-pn" data-t="댓글" hidden>
+    <div class="musicbox"><div class="trow"><span>댓글 표시 (끄면 입력창만 남아요)</span><label class="sw"><input id="iCm" type="checkbox"><i></i></label></div></div>
     <p class="hint">아래에서 위로 쌓여요. 맨 아래가 가장 최근이에요.</p>
     <div id="cmList"></div>
     <button class="ghost" id="cmAdd" type="button">+ 댓글 추가</button>
@@ -52,14 +52,14 @@
   </div>
   <div class="ps-pn" data-t="이미지" hidden>
     <label class="file">배경 사진<input id="iPhoto" type="file" accept="image/*"></label>
-    <label>사진 확대/축소 (손가락 두 개·마우스 휠도 가능, 드래그로 이동)<input id="iZoom" type="range" min="20" max="500" value="100" style="padding:0"></label>
+    <label>사진 확대/축소<input id="iZoom" type="range" min="20" max="500" value="100" style="padding:0"></label>
     <button class="ghost" id="posReset" type="button">사진 위치·크기 초기화</button>
     <button class="ghost" id="photoDel" type="button">배경 사진 지우기</button>
   </div>
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="img.js?v=2"></script><script src="live.js?v=3"></script>
+<script src="img.js?v=2"></script><script src="live.js?v=4"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=4" defer></script></body>

@@ -13,7 +13,6 @@
   function render(){
     unit();
     $('lvNm').textContent=S.user;$('lvVw').textContent=S.view;$('lvPh').textContent=S.ph;
-    $('lvLive').style.display=S.live?'':'none';
     var a=$('lvAv');if(av){var im=a.querySelector('img');if(!im){im=document.createElement('img');im.alt='';a.innerHTML='';a.appendChild(im)}if(im.getAttribute('src')!==av)im.src=av}else a.innerHTML='';
     var b=$('lvBg');b.style.display=bg?'':'none';if(bg){if(b.getAttribute('src')!==bg)b.src=bg;place()}
     $('lvCm').innerHTML=S.cm.map(function(c){
@@ -23,21 +22,21 @@
     live.classList.toggle('nocm',!S.showCm)}
   function cmEd(){
     $('cmList').innerHTML=S.cm.map(function(c,i){
-      return '<div class="cr" data-i="'+i+'"><select data-k="t"><option value="c"'+(c.t==='c'?' selected':'')+'>댓글</option><option value="j"'+(c.t==='j'?' selected':'')+'>입장</option></select>'+
-        '<input data-k="n" placeholder="아이디" value="'+esc(c.n)+'">'+
-        '<button type="button" data-d="1">✕</button>'+
-        '<input data-k="x" placeholder="내용" value="'+esc(c.x)+'"'+(c.t==='j'?' disabled':'')+'>'+'<label class="cfile">프로필 사진 '+(c.av?'<b>변경</b>':'<b>올리기</b>')+'<input type="file" accept="image/*" data-f="av"></label>'+(c.av?'<button type="button" data-rm="1" class="cdel">사진 지우기</button>':'')+'</div>'}).join('')}
-  function set(){$('iUser').value=S.user;$('iView').value=S.view;$('iPh').value=S.ph;$('iLive').checked=S.live;$('iCm').checked=S.showCm;cmEd()}
+      return '<div class="ecard" data-i="'+i+'"><h3>댓글 '+(i+1)+'<button data-d="1" type="button">삭제</button></h3>'+
+        '<div class="row"><label>종류<select data-k="t"><option value="c"'+(c.t==='c'?' selected':'')+'>댓글</option><option value="j"'+(c.t==='j'?' selected':'')+'>입장</option></select></label>'+
+        '<label>아이디<input data-k="n" value="'+esc(c.n)+'"></label></div>'+
+        '<label>내용<input data-k="x" value="'+esc(c.x)+'"'+(c.t==='j'?' disabled':'')+'></label>'+
+        '<label class="file">프로필 사진<input type="file" accept="image/*" data-f="av"></label></div>'}).join('')}
+  function set(){$('iUser').value=S.user;$('iView').value=S.view;$('iPh').value=S.ph;$('iCm').checked=S.showCm;cmEd()}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=bg=null;T={x:0,y:0,s:1};$('iZoom').value=100;$('iAv').value='';$('iPhoto').value='';set();render()}
-  function read(){S.user=$('iUser').value;S.view=$('iView').value;S.ph=$('iPh').value;S.live=$('iLive').checked;S.showCm=$('iCm').checked}
+  function read(){S.user=$('iUser').value;S.view=$('iView').value;S.ph=$('iPh').value;S.showCm=$('iCm').checked}
   ['iUser','iView','iPh'].forEach(function(k){$(k).addEventListener('input',function(){read();render()})});
-  ['iLive','iCm'].forEach(function(k){$(k).addEventListener('change',function(){read();render()})});
-  $('cmList').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;S.cm[+e.target.closest('.cr').dataset.i][k]=e.target.value;render()});
-  $('cmList').addEventListener('change',function(e){if(e.target.dataset.k==='t'){cmEd()}});
-  $('cmList').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){S.cm.splice(+b.closest('.cr').dataset.i,1);cmEd();render();return}
-    var r=e.target.closest('[data-rm]');if(r){S.cm[+r.closest('.cr').dataset.i].av=null;cmEd();render()}});
-  $('cmList').addEventListener('change',function(e){if(e.target.dataset.f!=='av'||!e.target.files[0])return;var i=+e.target.closest('.cr').dataset.i;
-    IGImg.read(e.target.files[0],function(d){S.cm[i].av=d;cmEd();render()})});
+  ['iCm'].forEach(function(k){$(k).addEventListener('change',function(){read();render()})});
+  $('cmList').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k||k==='t')return;S.cm[+e.target.closest('.ecard').dataset.i][k]=e.target.value;render()});
+  $('cmList').addEventListener('change',function(e){var t=e.target;
+    if(t.dataset.k==='t'){S.cm[+t.closest('.ecard').dataset.i].t=t.value;cmEd();render();return}
+    if(t.dataset.f==='av'&&t.files[0]){var i=+t.closest('.ecard').dataset.i;IGImg.read(t.files[0],function(d){S.cm[i].av=d;render()})}});
+  $('cmList').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;S.cm.splice(+b.closest('.ecard').dataset.i,1);cmEd();render()});
   $('cmAdd').onclick=function(){if(S.cm.length>=8)return;S.cm.push({t:'c',n:'username',x:''});cmEd();render()};
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
   $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
