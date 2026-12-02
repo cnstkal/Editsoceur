@@ -133,3 +133,8 @@ body.studio .ps-side .cm-box input{box-sizing:border-box!important;width:100%!im
 .extra{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;font-size:13px}
 .extra .sub{margin-top:0}
 .extra .ago{margin-top:0;font-size:13px}
+
+/* 좋아요 프로필 3개: 서로 겹치도록 */
+.minis{display:flex!important;align-items:center;flex:none}
+.minis .mini{margin:0!important;width:22px!important;height:22px!important;flex:none}
+.minis .mini+.mini{margin-left:-9px!important}

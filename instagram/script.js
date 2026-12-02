@@ -1,10 +1,10 @@
 (function(){
   var $=function(id){return document.getElementById(id)};
   var DEF={user:'minji.log',liker:'_haru_k',like:'8.4만',cmt:'1,873',rep:'6,215',shr:'9,402',
-    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:2};
+    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:3};
   var S={},bimg=[null,null,null],avatar=null,photos=[],idx=0;
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;cmts=[{id:'_haru_k',text:'여기 분위기 너무 좋아요 ☕'}];drawCmtEditor();
+  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=3;photos=[];idx=0;cmts=[{id:'_haru_k',text:'여기 분위기 너무 좋아요 ☕'}];drawCmtEditor();
     ['user','liker','like','cmt','rep','shr','cap','date','count','artist','song'].forEach(function(k){$('i'+k.charAt(0).toUpperCase()+k.slice(1)).value=S[k]});
     $('iMusicOn').checked=S.musicOn;$('iAvatar').value='';$('iPhotos').value='';render()}
   // 댓글: 개수 제한 없음, 아이디와 내용만 입력
