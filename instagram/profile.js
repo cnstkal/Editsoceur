@@ -22,7 +22,7 @@
     $('vMut').innerHTML='<b>'+esc(S.m1)+'</b>님, <b>'+esc(S.m2)+'</b>님 외 '+esc(S.mn)+'명이 팔로우합니다';
     $('vBadge').style.display=S.badge?'':'none';
     $('vBio').style.display=S.bio?'':'none';
-    $('vMutBox').style.display=S.mutOn?'':'none';['iM1','iM2','iMn'].forEach(function(id){$(id).disabled=!S.mutOn;$(id).closest('label').style.opacity=S.mutOn?'1':'.4'});
+    $('vMutBox').style.display=S.mutOn?'':'none';$('mutFields').hidden=!S.mutOn;
     $('vAv').style.backgroundImage=av?'url('+av+')':'';
     var a='';for(var i=0;i<3;i++)a+='<i style="background-image:'+(mav[i]?'url('+mav[i]+')':'none')+'"></i>';
     $('vMav').innerHTML=a;
