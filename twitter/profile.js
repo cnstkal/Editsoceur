@@ -66,11 +66,10 @@ function renderList(){
   c.innerHTML='<div class="seg2"><button type="button" data-w="me">나</button><button type="button" data-w="oth">그외</button></div>'+
   '<div class="wf"><div class="grid2"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label></div>'+
   '<div class="grid2"><label class="file">프로필 사진<input type="file" accept="image/*" data-f="avatar"></label></div></div>'+
-  '<div class="grid2"><label>시간<input type="text" data-k="time"></label><label class="sw lkw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
+  '<div class="grid2" style="align-items:end"><label>시간<input type="text" data-k="time"></label><label class="sw lkw" style="margin:0"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
   '<label>내용<input type="text" data-k="text"></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
-  '<div class="grid2"><label>사진 첨부 (여러 장)<input type="file" accept="image/*" multiple data-f="photos"></label></div>'+
-  '<div style="margin:6px 0 10px"><button type="button" data-a="clrp" style="width:auto;padding:6px 14px;font-size:13px">사진 비우기</button></div>'+
+  '<div style="display:flex;gap:8px;align-items:flex-end"><label style="flex:1;min-width:0">사진 첨부 (여러 장)<input type="file" accept="image/*" multiple data-f="photos"></label><button type="button" data-a="clrp" style="width:auto;flex:none;padding:10px 14px;font-size:13px">사진 비우기</button></div>'+
   '<div class="switches"><label class="sw"><input type="checkbox" data-k="rtOn"><span class="knob"></span>리트윗 표시</label></div>'+
   '<div class="rtf"><label>재게시한 사람 이름<input type="text" data-k="rtby"></label></div>'+
   '<div class="row3"><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">× 삭제</button></div>';

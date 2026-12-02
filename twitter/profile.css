@@ -82,3 +82,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font
 .seg2{display:flex;gap:6px;margin-bottom:8px}.seg2 button{flex:1;padding:8px;border:1px solid #ddd;background:#fff;border-radius:8px;font-weight:700}.seg2 button.on{background:#0f1419;color:#fff;border-color:#0f1419}
 .sw.lkw.off{display:none!important}
 .rtf{margin:6px 0 10px}.rtf label{display:grid!important;gap:6px;white-space:normal;writing-mode:horizontal-tb}.rtf input{width:100%}.card .switches{margin:8px 0}
+.seg2{display:flex!important;gap:4px;padding:4px;background:#eff3f4;border-radius:999px;margin-bottom:10px}
+.seg2 button{flex:1;padding:8px 0;border:0!important;background:transparent!important;border-radius:999px;font-weight:700;color:#536471;box-shadow:none}
+.seg2 button.on{background:#fff!important;color:#0f1419;box-shadow:0 1px 3px rgba(0,0,0,.15)}
