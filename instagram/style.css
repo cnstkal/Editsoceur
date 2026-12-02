@@ -113,3 +113,9 @@ body.studio .cm-ed input{height:44px;min-width:0;margin:0;padding:0 10px;border:
 body.studio .cm-ed input:first-child{flex:0 0 34%;width:34%}
 body.studio .cm-ed input:nth-child(2){flex:1;width:auto}
 body.studio .cm-ed button{flex:none;padding:0 10px;border:0;border-radius:12px;background:#f2f3f5;font-size:13px;font-weight:600;white-space:nowrap}
+
+/* 날짜: 사용자 아이디 아래 / 인증 배지·음악: 본문 아래 */
+.author .ago{margin-top:1px}
+.extra{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:13px}
+.extra .verified{flex:none}
+.extra .sub{margin-top:0}
