@@ -23,8 +23,13 @@
   function cropSq(src, cb) {
     var im = new Image(); im.onload = function () {
       var s = Math.min(im.width, im.height), c = document.createElement("canvas"); c.width = c.height = 256;
-      c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256); cb(c.toDataURL("image/jpeg", 0.97));
+      c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256); cb(hasAlpha(c) ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.97));
     }; im.onerror = function () { cb(src); }; im.src = src;
+  }
+  // 캔버스에 투명한 픽셀이 있는지 확인(투명 PNG는 JPEG로 저장하면 검게 변함)
+  function hasAlpha(c) {
+    try { var d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (var i = 3; i < d.length; i += 4) if (d[i] < 255) return true; } catch (e) {}
+    return false;
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -61,7 +66,7 @@
       if (m.k === "t") { row.classList.add("typ"); row.dataset.sec = m.sec || 1.5; }
       var line = el("div", "line"), bb = el("div", "b" + (m.k === "t" ? " tb" : m.img ? " img" : ""), m.img || m.k === "t" ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
       if (m.k === "t") bb.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-      if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); }
+      if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); sizeImg(im, m); }
       if (first && !m.img) bb.insertAdjacentHTML("beforeend", '<i class="tl">' + (me ? TR : TL) + "</i>");
       line.append(bb);
       if (m.tm || m.rd) { var tm = el("div", "tm"); if (m.rd) tm.append(el("span", "rd", "1")); tm.append(m.tm || ""); line.append(tm); }
@@ -71,6 +76,18 @@
     fit(); // 말풍선이 모두 그려진 뒤에 높이를 맞춰야 긴 대화에서도 배경이 끝까지 이어짐
   }
   if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe($("cap"));
+
+  // 사진 크기(%)와 위치(가로·세로): 기본 크기는 예전처럼 288px 안에 맞추고(작은 사진은 원래 크기), 거기에 배율을 곱함.
+  // 크기는 자리를 차지하고, 위치는 자리를 바꾸지 않고 그림만 옮김(대화 높이가 변하지 않음). 단위는 화면 폭 960px 기준 칸(--u = 9.6px)
+  function sizeImg(im, m) {
+    im.style.position = "relative";
+    im.style.left = "calc(var(--u)*" + (+m.ix || 0) + ")"; im.style.top = "calc(var(--u)*" + (+m.iy || 0) + ")";
+    var w = m.iw || im.naturalWidth, h = m.ih || im.naturalHeight, s = (+m.isz || 100) / 100;
+    if (!w || !h) { im.onload = function () { m.iw = im.naturalWidth; m.ih = im.naturalHeight; sizeImg(im, m); persist(); fit(); }; return; }   // 예전에 올린 사진은 크기를 읽은 뒤 적용
+    var f = Math.min(1, 288 / w, 288 / h) / 9.6 * s;
+    im.style.maxWidth = im.style.maxHeight = "none";
+    im.style.width = "calc(var(--u)*" + (w * f).toFixed(3) + ")"; im.style.height = "calc(var(--u)*" + (h * f).toFixed(3) + ")";
+  }
 
   // 말풍선의 줄바꿈과 너비는 브라우저 레이아웃에 맡김.
   // 띄어쓰기나 canvas 측정값으로 줄을 재조립하지 않고, CSS padding으로 내부 여백을 확보한다.
@@ -93,7 +110,11 @@
         '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음 1</label>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
         '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>' +
-        (m.img ? '<button type="button" class="xb sm" data-a="ri">사진 빼기</button>' : "") + ops + "</div>";
+        (m.img ? '<div class="imgc">' +
+          '<label>사진 크기 <b>' + (+m.isz || 100) + '%</b><input type="range" data-f="isz" min="20" max="300" step="5" value="' + (+m.isz || 100) + '"></label>' +
+          '<label>가로 위치 <b>' + (+m.ix || 0) + '</b><input type="range" data-f="ix" min="-60" max="60" step="0.5" value="' + (+m.ix || 0) + '"></label>' +
+          '<label>세로 위치 <b>' + (+m.iy || 0) + '</b><input type="range" data-f="iy" min="-40" max="40" step="0.5" value="' + (+m.iy || 0) + '"></label>' +
+          '<div class="ops"><button type="button" class="xb sm" data-a="ir">크기·위치 초기화</button><button type="button" class="xb sm" data-a="ri">사진 빼기</button></div></div>' : "") + ops + "</div>";
     }).join("");
   }
   function members() {
@@ -136,6 +157,14 @@
     var pe = e.target.closest(".pe"), f = e.target.dataset.f; if (!pe || !f) return;
     if (f === "img") return;
     var m = S.items[+pe.dataset.i];
+    if (e.target.type === "range") {   // 사진 크기·위치 바: 말풍선을 다시 그리지 않고 사진만 바로 갱신(큰 사진도 끊기지 않게)
+      m[f] = +e.target.value;
+      var lab = e.target.parentNode.querySelector("b"); if (lab) lab.textContent = m[f] + (f === "isz" ? "%" : "");
+      var im = $("chat").children[+pe.dataset.i], ie = im && im.querySelector(".b.img img");
+      if (ie) { sizeImg(ie, m); fit(); } else render();
+      clearTimeout(persist.t); persist.t = setTimeout(persist, 250);
+      return;
+    }
     if (f === "who") { m.me = e.target.value === "me" ? 1 : 0; m.who = +e.target.value || 0; }
     else m[f] = f === "rd" ? (e.target.checked ? 1 : 0) : f === "sec" ? Math.max(0.5, Math.min(10, +e.target.value || 1.5)) : e.target.value;
     persist(); render();
@@ -143,22 +172,33 @@
   $("list").addEventListener("click", function (e) {
     var b = e.target.closest("[data-a]"), pe = e.target.closest(".pe"); if (!b || !pe) return;
     var i = +pe.dataset.i, a = b.dataset.a;
-    if (a === "ri") delete S.items[i].img;
+    if (a === "ri") { var it = S.items[i]; delete it.img; delete it.iw; delete it.ih; delete it.isz; delete it.ix; delete it.iy; }
+    else if (a === "ir") { var it2 = S.items[i]; it2.isz = 100; it2.ix = 0; it2.iy = 0; }
     else if (a === "x") S.items.splice(i, 1);
     else { var j = a === "u" ? i - 1 : i + 1; if (j < 0 || j >= S.items.length) return; var t = S.items[i]; S.items[i] = S.items[j]; S.items[j] = t; }
     persist(); list(); render();
   });
+  // 사진 줄이기: 투명한 부분이 있으면 PNG로 유지(JPEG로 바꾸면 투명이 검은색이 됨), 없으면 JPEG
   function shrink(file, cb) {
     var r = new FileReader();
     r.onload = function () { var im = new Image(); im.onload = function () {
-      var k = Math.min(1, 2400 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-      c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", 0.97));
+      var draw = function (lim) {
+        var k = Math.min(1, lim / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c;
+      };
+      var c = draw(2400), alpha = hasAlpha(c);
+      if (alpha) c = draw(1600);   // 투명 사진은 PNG라 용량이 커서 조금 더 줄임
+      cb(alpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.97), c.width, c.height);
     }; im.src = r.result; };
     r.readAsDataURL(file);
   }
   $("list").addEventListener("change", function (e) {
     var pe = e.target.closest(".pe"); if (!pe || e.target.dataset.f !== "img" || !e.target.files[0]) return;
-    shrink(e.target.files[0], function (u) { S.items[+pe.dataset.i].img = u; persist(); list(); render(); });
+    shrink(e.target.files[0], function (u, w, h) {
+      var m = S.items[+pe.dataset.i]; m.img = u; m.iw = w; m.ih = h; m.isz = 100; m.ix = 0; m.iy = 0;   // 새 사진은 크기·위치 초기화
+      persist(); list(); render();
+    });
   });
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.onclick = function () {

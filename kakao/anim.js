@@ -34,7 +34,11 @@
       r.height = cap.offsetHeight;
       r.head = cap.querySelector(".head").offsetHeight;
       r.pad = parseFloat(getComputedStyle(chat).paddingBottom);
-      r.items = [].filter.call(chat.children, function (n) { return !n.classList.contains("typ"); }).map(function (n) { var b = n.getBoundingClientRect(); return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
+      r.items = [].filter.call(chat.children, function (n) { return !n.classList.contains("typ"); }).map(function (n) {
+        var b = n.getBoundingClientRect(), pic = n.querySelector(".b.img img");
+        // 사진을 위치 바로 옮겼으면 옮긴 자리까지 한 칸으로 봐서, 애니메이션에서 사진이 행 밖으로 잘리지 않게 함
+        if (pic) { var pb = pic.getBoundingClientRect(); b = { top: Math.min(b.top, pb.top), bottom: Math.max(b.bottom, pb.bottom) }; }
+        return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
       // 대화가 아주 길면 브라우저 캔버스 한계를 넘지 않도록 배율을 낮춤
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
       return shot(base, r.ratio);
