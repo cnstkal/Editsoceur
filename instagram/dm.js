@@ -8,7 +8,7 @@
     PL='<svg width="46" height="46" viewBox="0 0 24 24"><path fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M7 4.500v15l12.500-7.500z"/></svg>',
     PS='<svg width="18" height="18" viewBox="0 0 24 24"><path fill="#000" stroke="#000" stroke-width="2.500" stroke-linejoin="round" d="M7 4.500v15l12.500-7.500z"/></svg>';
   var S,av,bgImg=null,lt=0,li=-1;
-  function paintBg(){var d=$('dm');if($('iBg').checked){d.style.background=bgImg?"url('"+bgImg+"') center/cover no-repeat":'#fff'}else d.style.background=''}
+  function paintBg(){var d=$('dm');d.style.background=bgImg?"url('"+bgImg+"') center/cover no-repeat":'#fff'}
   function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function bgi(u){return u?"background-image:url('"+u+"')":''}
   function chat(){
@@ -18,10 +18,11 @@
     var h='';S.m.forEach(function(x,i){
       if(x.k==='d'){h+='<div class="dt">'+esc(x.t)+'</div>';return}
       var pv=S.m[i-1],nx=S.m[i+1],first=!pv||pv.s!==x.s,last=!nx||nx.s!==x.s,gap=first&&i&&pv.k!=='d',inner;
-      if(x.k==='t')inner='<div class="b">'+esc(x.t)+'</div>';
-      else if(x.k==='p')inner=x.img?'<img class="pic" src="'+x.img+'" alt="">':'<div class="med p"></div>';
+      if(x.k!=='r'&&x.img)inner='<img class="pic" src="'+x.img+'" alt="">';
+      else if(x.k==='t')inner='<div class="b">'+esc(x.t)+'</div>';
+      else if(x.k==='p')inner='<div class="med p"></div>';
       else inner='<div class="med r" style="'+bgi(x.img)+'"><div class="rs"></div><div class="rh"><i style="'+bgi(x.rav)+'"></i><span>'+esc(x.rid)+'</span>'+(x.vb?VB:'')+'</div><div class="rc">'+PL+'</div><div class="rp">'+PS+'</div></div>';
-      var w='<div class="w '+x.s+(x.k==='t'?'':x.k==='p'?' pw':' mw')+'">'+inner+(x.h?'<span class="hrt">❤️</span>':'')+'</div>';
+      var w='<div class="w '+x.s+(x.k==='r'?' mw':(x.k==='p'||x.img)?' pw':'')+'">'+inner+(x.h?'<span class="hrt">❤️</span>':'')+'</div>';
       var sc=x.k==='p'?'<div class="sc cen">'+SH+'</div>':x.k==='r'?'<div class="scs"><div class="sc">'+SH+'</div><div class="sc">'+BK+'</div></div>':'';
       var a=x.s==='r'?'<div class="mav'+(last?'':' hid')+'" style="'+bgi(av)+'"></div>':'';
       h+='<div class="m '+x.s+(gap?' gap':'')+(x.h?' hh':'')+'" data-i="'+i+'">'+(x.s==='s'?sc+w:a+w+sc)+'</div>'});
@@ -29,27 +30,35 @@
     c.querySelectorAll('.m.s .b').forEach(function(b){var t=Math.max(0,Math.min(1,(b.offsetTop+b.offsetHeight/2)/H));
       b.style.background='rgb('+Math.round(160-55*t)+','+Math.round(56+4*t)+','+Math.round(210+30*t)+')'})}
   function list(){var h='';S.m.forEach(function(x,i){
-    var sel='<select><option value="r"'+(x.s==='r'?' selected':'')+'>상대</option><option value="s"'+(x.s==='s'?' selected':'')+'>나</option></select>';
-    var f=function(n,l){return '<label class="fl">'+l+'<input type="file" accept="image/*" data-f="'+n+'"></label>'};
-    h+='<div class="mi" data-i="'+i+'">'+(x.k==='d'?'<span class="tg">날짜</span><input class="mt" data-f="t" value="'+esc(x.t)+'">':
-      sel+(x.k==='t'?'<input class="mt" data-f="t" value="'+esc(x.t)+'">':x.k==='p'?f('img','사진'):f('img','릴스 화면')+'<input class="mt" data-f="rid" placeholder="릴스 아이디" value="'+esc(x.rid)+'">'+f('rav','프사')+'<label class="fl"><input type="checkbox" data-f="vb"'+(x.vb?' checked':'')+'> 파란딱지</label>'))+
-      '<button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div>'});
+    var opt=function(v,l){return '<option value="'+v+'"'+(x.s===v?' selected':'')+'>'+l+'</option>'};
+    var ops='<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
+    var sel='<label>보낸 사람<select data-f="s">'+opt('r','상대')+opt('s','나')+'</select></label>';
+    var body;
+    if(x.k==='d') body='<label>날짜 구분선<input data-f="t" value="'+esc(x.t)+'"></label>';
+    else if(x.k==='r') body='<div class="r2">'+sel+'<label>릴스 아이디<input data-f="rid" value="'+esc(x.rid)+'"></label></div>'+
+      '<label class="file">릴스 화면<input type="file" accept="image/*" data-f="img"></label>'+
+      '<label class="file">프로필 사진<input type="file" accept="image/*" data-f="rav"></label>'+
+      '<label class="chk"><input type="checkbox" data-f="vb"'+(x.vb?' checked':'')+'>파란딱지</label>';
+    else body='<div class="r2">'+sel+'</div>'+(x.k==='t'?'<label>내용<textarea rows="2" data-f="t">'+esc(x.t)+'</textarea></label>':'')+
+      '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>'+
+      (x.img?'<div class="imgc"><div class="ops"><button type="button" class="xb" data-a="ri">사진 빼기</button></div></div>':'');
+    h+='<div class="pe" data-i="'+i+'">'+body+ops+'</div>'});
     $('mlist').innerHTML=h}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=null;$('iAv').value='';bgImg=null;$('iBgImg').value='';
-    $('iNick').value=S.nick;$('iId').value=S.id;$('iPh').value=S.ph;$('iBg').checked=true;list();bgApply()}
-  function bgApply(){var on=$('iBg').checked;$('dm').classList.toggle('nobg',!on);document.body.classList.toggle('dm-off',!on);chat()}
-  $('iBg').onchange=bgApply;
+    $('iNick').value=S.nick;$('iId').value=S.id;$('iPh').value=S.ph;$('iBarOff').checked=false;list();bgApply()}
+  function bgApply(){$('dm').classList.toggle('nobar',$('iBarOff').checked);chat()}
+  $('iBarOff').onchange=bgApply;
   $('iBgImg').onchange=function(){var f=this.files[0];if(f)IGImg.read(f,function(d){bgImg=d;chat()})};
   [['iNick','nick'],['iId','id'],['iPh','ph']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;chat()})});
   $('iAv').onchange=function(){var f=this.files[0];if(!f)return;IGImg.read(f,function(d){av=d;chat()})};
   var ml=$('mlist');
-  ml.addEventListener('input',function(e){var f=e.target.dataset.f;if(f&&e.target.type!=='file'&&e.target.type!=='checkbox'){S.m[+e.target.parentNode.dataset.i][f]=e.target.value;chat()}});
-  ml.addEventListener('change',function(e){var t=e.target,m=S.m[+t.closest('.mi').dataset.i];
+  ml.addEventListener('input',function(e){var t=e.target,f=t.dataset.f;if(!f||t.type==='file'||t.type==='checkbox'||t.tagName==='SELECT')return;S.m[+t.closest('.pe').dataset.i][f]=t.value;chat()});
+  ml.addEventListener('change',function(e){var t=e.target,m=S.m[+t.closest('.pe').dataset.i];
     if(t.tagName==='SELECT'){m.s=t.value;chat()}
     else if(t.type==='checkbox'){m[t.dataset.f]=t.checked;chat()}
     else if(t.type==='file'&&t.files[0]){var fn=function(d){m[t.dataset.f]=d;chat()};if(t.dataset.f==='rav')IGImg.read(t.files[0],fn);else{var r=new FileReader();r.onload=function(){fn(r.result)};r.readAsDataURL(t.files[0])}}});
-  ml.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=+e.target.parentNode.dataset.i,m=S.m;
-    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
+  ml.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,i=+b.closest('.pe').dataset.i,m=S.m;
+    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}else if(a==='ri')delete m[i].img;
     list();chat()});
   $('chat').addEventListener('click',function(e){var m=e.target.closest('.m');if(!m||!e.target.closest('.w'))return;
     var i=+m.dataset.i,n=Date.now();
@@ -65,7 +74,7 @@
   $('reset').onclick=load;
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
-      return IGImg.capture($('dm'),{scale:8,backgroundColor:$('iBg').checked?'#ffffff':null,logging:false})}).then(function(c){
+      return IGImg.capture($('dm'),{scale:8,backgroundColor:'#ffffff',logging:false})}).then(function(c){
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='instagram-dm.png';
         document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
     }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
