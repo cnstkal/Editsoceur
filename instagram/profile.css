@@ -50,3 +50,10 @@
 .pf-rt .f1tabs input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .pf-rt .f1tabs span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;border:1px solid #e3e5e8;background:#f5f5f7;font-weight:600;font-size:14px;color:#333}
 .pf-rt .f1tabs input:checked+span{background:#0095f6;border-color:#0095f6;color:#fff}
+/* 썸네일 비율 탭: 제목 아래에 가로 가득 */
+.ps-edwrap .editor .pf-rt{display:block!important;margin:0 0 14px!important}
+.ps-edwrap .editor .pf-rt .pf-rt-l{display:block!important;margin:0 0 8px!important;font-size:13px!important;font-weight:600!important;color:#262626!important}
+.ps-edwrap .editor .pf-rt .f1tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important;margin:0!important}
+.ps-edwrap .editor .pf-rt .f1tabs label{display:block!important;width:100%!important;margin:0!important;position:relative!important}
+.ps-edwrap .editor .pf-rt .f1tabs span{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:44px!important;margin:0!important;padding:0!important;border-radius:12px!important;border:1px solid #e3e5e8!important;background:#f5f5f7!important;font-size:15px!important;font-weight:600!important;color:#333!important;line-height:1!important}
+.ps-edwrap .editor .pf-rt .f1tabs input:checked+span{background:#0095f6!important;border-color:#0095f6!important;color:#fff!important}
