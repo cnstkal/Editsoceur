@@ -81,3 +81,4 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font
 
 .seg2{display:flex;gap:6px;margin-bottom:8px}.seg2 button{flex:1;padding:8px;border:1px solid #ddd;background:#fff;border-radius:8px;font-weight:700}.seg2 button.on{background:#0f1419;color:#fff;border-color:#0f1419}
 .sw.lkw.off{display:none!important}
+.rtf{margin:6px 0 10px}.rtf label{display:grid!important;gap:6px;white-space:normal;writing-mode:horizontal-tb}.rtf input{width:100%}.card .switches{margin:8px 0}
