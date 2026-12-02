@@ -138,3 +138,6 @@ body.studio .ps-side .cm-box input{box-sizing:border-box!important;width:100%!im
 .minis{display:flex!important;align-items:center;flex:none}
 .minis .mini{margin:0!important;width:22px!important;height:22px!important;flex:none}
 .minis .mini+.mini{margin-left:-9px!important}
+
+/* 사용자 아이디를 조금 더 왼쪽으로 */
+.author{padding-left:6px;gap:8px}

@@ -1,12 +1,12 @@
 (function(){
   var $=function(id){return document.getElementById(id)};
   var DEF={user:'minji.log',liker:'_haru_k',like:'8.4만',cmt:'1,873',rep:'6,215',shr:'9,402',
-    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:3};
+    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:3,likeOn:true};
   var S={},bimg=[null,null,null],avatar=null,photos=[],idx=0;
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=3;photos=[];idx=0;cmts=[{id:'_haru_k',text:'여기 분위기 너무 좋아요 ☕'}];drawCmtEditor();
     ['user','liker','like','cmt','rep','shr','cap','date','count','artist','song'].forEach(function(k){$('i'+k.charAt(0).toUpperCase()+k.slice(1)).value=S[k]});
-    $('iMusicOn').checked=S.musicOn;$('iAvatar').value='';$('iPhotos').value='';render()}
+    $('iMusicOn').checked=S.musicOn;$('iLikeOn').checked=S.likeOn;$('iAvatar').value='';$('iPhotos').value='';render()}
   // 댓글: 개수 제한 없음, 아이디와 내용만 입력
   var cmts=[];
   var HEART='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#8e8e8e" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4 2.5 5.6 4.7 3.500 7.400 3.500c1.900 0 3.600 1.100 4.600 2.700 1-1.600 2.700-2.700 4.600-2.700 2.700 0 4.900 2.100 4.900 4.900 0 3.600-2.500 7.100-9.500 12.100z"/></svg>';
@@ -23,7 +23,7 @@
   function read(){
     S.user=$('iUser').value;S.liker=$('iLiker').value;S.like=$('iLike').value;S.cmt=$('iCmt').value;
     S.rep=$('iRep').value;S.shr=$('iShr').value;S.cap=$('iCap').value;S.date=$('iDate').value;
-    S.count=Math.max(0,Math.min(20,parseInt($('iCount').value)||0));S.musicOn=$('iMusicOn').checked;S.artist=$('iArtist').value;S.song=$('iSong').value;S.badge=$('iBadge').checked;S.bubN=Math.max(1,Math.min(3,parseInt($('iBubN').value)||1))}
+    S.count=Math.max(0,Math.min(20,parseInt($('iCount').value)||0));S.musicOn=$('iMusicOn').checked;S.likeOn=$('iLikeOn').checked;S.artist=$('iArtist').value;S.song=$('iSong').value;S.badge=$('iBadge').checked;S.bubN=Math.max(1,Math.min(3,parseInt($('iBubN').value)||1))}
   function render(){
     $('vHead').textContent=S.user;$('vName').textContent=S.user;
     var m=$('vMusic');var musicText=[S.artist.trim(),S.song.trim()].filter(Boolean).join(' · ');m.style.display=S.musicOn&&musicText?'':'none';$('vMusicTxt').textContent=musicText;
@@ -31,7 +31,7 @@
     $('vAvatar').style.backgroundImage=avatar?'url('+avatar+')':'';
     $('vAvatar').classList.toggle('has',!!avatar);
     $('vLike').textContent=S.like;$('vCmt').textContent=S.cmt;$('vRep').textContent=S.rep;$('vShr').textContent=S.shr;
-    $('vLikedRow').style.display=S.liker.trim()?'':'none';
+    $('vLikedRow').style.display=(S.likeOn&&S.liker.trim())?'':'none';
     $('vLiked').innerHTML='<b>'+esc(S.liker)+'</b>님 외 <b>여러 명</b>이 좋아합니다';
     $('vCap').innerHTML='<b>'+esc(S.user)+'</b> '+esc(S.cap).replace(/([#@][^\s#@<]+)/g,'<span class="tag">$1</span>');
     $('vDate').textContent=S.date;renderCmts();
