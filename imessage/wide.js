@@ -68,7 +68,7 @@
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"' + (m.me ? "" : " selected") + '>상대</option><option value="1"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>아래 문구(읽음 등)<input data-f="rd" value="' + esc(m.rd) + '"></label></div>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
-        '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>' +
+        '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>' +
         (m.img ? '<button type="button" class="xb sm" data-a="ri">사진 빼기</button>' : "") + ops + "</div>";
     }).join("");
   }

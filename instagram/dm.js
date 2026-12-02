@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var PH='메시지 보내기…',DEF={nick:'상대 이름',id:'username',ph:'',m:[
+  var PH='메시지 보내기…',DEF={nick:'상대 이름',id:'username',ph:'',myColor:null,m:[
     ['r','안녕!'],['s','안녕~ 뭐해?'],['s','이 영상 봤어?'],['r','아직 못 봤어ㅠㅠ'],['r','지금 볼게'],['s','ㅋㅋㅋㅋㅋㅋ']].map(function(a){return{k:'t',s:a[0],t:a[1]}})};
   var SH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M22 3 2.5 10.3l7.300 3 3 7.200z"/><path d="m9.800 13.300 12.200-10.300"/></svg>',
     BK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.200" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>',
@@ -27,7 +27,7 @@
       var a=x.s==='r'?'<div class="mav'+(last?'':' hid')+'" style="'+bgi(av)+'"></div>':'';
       h+='<div class="m '+x.s+(gap?' gap':'')+(x.h?' hh':'')+'" data-i="'+i+'">'+(x.s==='s'?sc+w:a+w+sc)+'</div>'});
     var c=$('chat');c.innerHTML=h;var H=c.offsetHeight||1;
-    c.querySelectorAll('.m.s .b').forEach(function(b){var t=Math.max(0,Math.min(1,(b.offsetTop+b.offsetHeight/2)/H));
+    c.querySelectorAll('.m.s .b').forEach(function(b){if(S.myColor){b.style.background=S.myColor;return}var t=Math.max(0,Math.min(1,(b.offsetTop+b.offsetHeight/2)/H));
       b.style.background='rgb('+Math.round(160-55*t)+','+Math.round(56+4*t)+','+Math.round(210+30*t)+')'})}
   function list(){var h='';S.m.forEach(function(x,i){
     var opt=function(v,l){return '<option value="'+v+'"'+(x.s===v?' selected':'')+'>'+l+'</option>'};
@@ -40,14 +40,15 @@
       '<label class="file">프로필 사진<input type="file" accept="image/*" data-f="rav"></label>'+
       '<label class="chk"><input type="checkbox" data-f="vb"'+(x.vb?' checked':'')+'>파란딱지</label>';
     else body='<div class="r2">'+sel+'</div>'+(x.k==='t'?'<label>내용<textarea rows="2" data-f="t">'+esc(x.t)+'</textarea></label>':'')+
-      '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>'+
+      '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>'+
       (x.img?'<div class="imgc"><div class="ops"><button type="button" class="xb" data-a="ri">사진 빼기</button></div></div>':'');
     h+='<div class="pe" data-i="'+i+'">'+body+ops+'</div>'});
     $('mlist').innerHTML=h}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=null;$('iAv').value='';bgImg=null;$('iBgImg').value='';
-    $('iNick').value=S.nick;$('iId').value=S.id;$('iPh').value=S.ph;$('iBarOff').checked=false;list();bgApply()}
+    $('iNick').value=S.nick;$('iId').value=S.id;$('iPh').value=S.ph;$('iBarOff').checked=false;$('iMyColor').value='#7a3be0';list();bgApply()}
   function bgApply(){$('dm').classList.toggle('nobar',$('iBarOff').checked);chat()}
   $('iBarOff').onchange=bgApply;
+  $('iMyColor').addEventListener('input',function(){S.myColor=this.value;chat()});
   $('iBgImg').onchange=function(){var f=this.files[0];if(f)IGImg.read(f,function(d){bgImg=d;chat()})};
   [['iNick','nick'],['iId','id'],['iPh','ph']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;chat()})});
   $('iAv').onchange=function(){var f=this.files[0];if(!f)return;IGImg.read(f,function(d){av=d;chat()})};

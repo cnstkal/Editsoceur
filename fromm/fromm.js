@@ -33,7 +33,7 @@ function edRows(){
    (it.type==='date'?'<label class="ed-field ed-full"><span>날짜</span><input class="t" data-k="text" value="'+esc(it.text)+'" placeholder="날짜"></label>':
     (it.me?'<label class="ed-unread"><input type="checkbox" data-k="read" '+(it.read?'checked':'')+'><span>읽음 표시</span></label>':'')+
     '<label class="ed-field ed-full"><span>내용</span><textarea data-k="text" rows="3" placeholder="메시지를 입력하세요">'+esc(it.text||'')+'</textarea></label>'+
-    (it.type==='photo'?'<div class="ed-field ed-full"><span>사진 보내기(올리면 말풍선 대신 사진)</span><div class="photo-preview"><label class="file-pick">파일 선택<input type="file" accept="image/*" data-f="img"></label>'+(it.img?'<img class="photo-thumb" src="'+it.img+'" alt="첨부 미리보기">':'<span class="hint">선택된 파일 없음</span>')+'</div></div>':'')+
+    (it.type==='photo'?'<div class="ed-field ed-full"><span>사진 보내기</span><div class="photo-preview"><label class="file-pick">파일 선택<input type="file" accept="image/*" data-f="img"></label>'+(it.img?'<img class="photo-thumb" src="'+it.img+'" alt="첨부 미리보기">':'<span class="hint">선택된 파일 없음</span>')+'</div></div>':'')+
     '<label class="ed-field ed-full ed-type"><span>메시지 종류</span><select data-k="type">'+opts+'</select></label>')+
    '<div class="ed-actions"><button type="button" data-move="-1" '+(i===0?'disabled':'')+'>↑</button><button type="button" data-move="1" '+(i===S.items.length-1?'disabled':'')+'>↓</button><button type="button" class="del" data-d="'+i+'">✕ 삭제</button></div></div>';
  }).join('');

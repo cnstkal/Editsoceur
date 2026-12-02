@@ -111,7 +111,7 @@
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음 1</label>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
-        '<label class="file">사진 보내기(올리면 말풍선 대신 사진)<input type="file" accept="image/*" data-f="img"></label>' +
+        '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>' +
         (m.img ? '<div class="imgc">' +
           '<label>사진 크기 <b>' + (+m.isz || 100) + '%</b><input type="range" data-f="isz" min="20" max="300" step="5" value="' + (+m.isz || 100) + '"></label>' +
           '<label>가로 위치 <b>' + (+m.ix || 0) + '</b><input type="range" data-f="ix" min="-60" max="60" step="0.5" value="' + (+m.ix || 0) + '"></label>' +
