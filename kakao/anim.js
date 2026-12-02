@@ -5,7 +5,9 @@
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var LONGK = 2;                                   // "길게" 모드 고정 배율: 가로 960*2 = 1920px 고정, 세로만 대화 길이만큼
-  var GAP = 23;                                   // 상단바와 첫 말풍선 사이 간격(960x540 기준)
+  var BOTPAD = 14;                                 // 16:9 고정: 마지막 말풍선 아래 여백(960x540 기준, 말풍선 꼬리 12px 포함해서 이 정도는 필요)
+  var TOPM = 4, FADE = 18;                         // 16:9 고정: 위로 올라가는 말풍선은 반쯤 잘리지 않고, 위쪽 경계 근처에서 통째로 사라짐
+  var GAP = 23;                                  // 상단바와 첫 말풍선 사이 간격(960x540 기준)
   var MINGAP = 8, MINPAD = 10;                     // 짧은 대화를 상단바째 담을 때 줄일 수 있는 위·아래 여백
   var OPT = window.CHAT_ANIM || { bg: "#9dbfd5", file: "kakao-chat" };   // 아이메시지도 같이 씀
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
@@ -73,11 +75,13 @@
     });
   }
   // 입력중 말풍선(점 세 개가 차례로 튀어오름)
-  function drawTyp(g, s, tl, t, shift, dy) {
+  function drawTyp(g, s, tl, t, shift, dy, fade) {
     (tl.typ || []).forEach(function (e) {
       var x = e.x; if (t < e.a || t > e.b + RISE) return;
       // 등장의 반대로: 나올 땐 아래에서 올라오며 나타나고, 들어갈 땐 아래로 내려가며 사라짐
       var p = ease((t - e.a) / RISE), q = ease((t - e.b) / RISE), a = p * (1 - q), y = x.top + shift + dy + (1 - p) * 14 + q * 14;
+      if (fade) a *= topFade(x.top + shift + dy);   // 위로 밀려 올라가는 중이면 반쯤 잘리지 않고 통째로 사라짐
+      if (a <= 0) return;
       g.save(); g.globalAlpha = a;
       g.drawImage(x.cv, 0, 0, x.cv.width, x.cv.height, (x.x - x.pad) * K, (y - x.pad) * K, (x.w + x.pad * 2) * K, (x.h + x.pad * 2) * K);
       x.dots.forEach(function (d, k) {
@@ -234,6 +238,8 @@
     }
     return tl;
   }
+  // 화면 위쪽 경계: 말풍선 윗면이 TOPM 아래로 FADE만큼 들어오기 전까지는 보이지 않고, 그 위에서만 완전히 보임
+  function topFade(top) { return Math.max(0, Math.min(1, (top - TOPM) / FADE)); }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
   // ----- 길게: 세로를 고정하지 않고 위에서부터 대화 길이만큼 쌓음 -----
@@ -280,7 +286,7 @@
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
     if (s.long) return drawLong(g, s, tl, t);
-    var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - s.pad, q = s.ratio;
+    var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - Math.min(s.pad, BOTPAD), q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
@@ -298,13 +304,20 @@
       var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, next = s.items[i + 1];
       // 아직 안 나온 아래 말풍선의 윗부분이 같이 잘려 찍히지 않도록 다음 말풍선 시작 전까지만 그림
       var h = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity) - y;
-      g.globalAlpha = p;
+      // 위로 올라가다 화면 위쪽에 걸치는 말풍선은 반쯤 잘려 보이지 않게 통째로 사라짐(말풍선 단위로 자름)
+      var a = p * topFade(m.top + shift);
+      if (a <= 0) return;
+      g.globalAlpha = a;
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
     });
-    g.globalAlpha = 1; drawTyp(g, s, tl, t, shift || 0, 0);
-    // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
+    g.globalAlpha = 1; drawTyp(g, s, tl, t, shift || 0, 0, true);
+    // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 첫 말풍선과 함께 사라짐
     var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
-    if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
+    if (headY > -s.head) {
+      g.globalAlpha = shift === null ? 1 : topFade(s.items[0].top + shift);
+      g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
+      g.globalAlpha = 1;
+    }
     if (s.bar) drawBar(g, s, tl, t);
   }
 
