@@ -59,11 +59,17 @@ function render(){
  document.getElementById('capture').innerHTML=h;
 }
 function readFile(f,cb){if(!f)return;if(window.IGImg)return IGImg.read(f,cb);var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
-var ids=['title','name','handle','text','time','date','views','reply','rt','like','qname','qhandle','qtime','qtext','notice'];
-var sw=['showBtn','lockT','showQuote'];
+var ids=['name','handle','text','time','date','views','reply','rt','like','qname','qhandle','qtime','qtext','notice'];
+var sw=['showBtn','lockT'];
+function syncQuote(){
+ var f=document.getElementById('quoteFields'),b=document.getElementById('quoteBtn');
+ if(f)f.hidden=!S.showQuote;
+ if(b)b.textContent=S.showQuote?'− 인용 트윗 닫기':'+ 인용 트윗';
+}
 function sync(){
  ids.forEach(function(k){var el=document.getElementById(k);if(el)el.value=S[k]});
  sw.forEach(function(k){document.getElementById(k).checked=S[k]});
+ syncQuote();
 }
 function renderList(){
  var box=document.getElementById('replyList');box.innerHTML='';
@@ -98,6 +104,7 @@ function addR(chain){
 function bind(){
  ids.forEach(function(k){var el=document.getElementById(k);if(!el)return;el.oninput=function(){S[k]=el.value;render()}});
  sw.forEach(function(k){var el=document.getElementById(k);el.onchange=function(){S[k]=el.checked;render()}});
+ document.getElementById('quoteBtn').onclick=function(){S.showQuote=!S.showQuote;syncQuote();render()};
  document.getElementById('avatarFile').onchange=function(e){readFile(e.target.files[0],function(u){S.avatar=u;render()})};
  document.getElementById('qavatarFile').onchange=function(e){readFile(e.target.files[0],function(u){S.qavatar=u;render()})};
 document.getElementById('qavatarFile_del').onclick=function(){S.qavatar=''; document.getElementById('qavatarFile').value=''; render();};
