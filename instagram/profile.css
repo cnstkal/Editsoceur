@@ -34,3 +34,7 @@
 #btnFields .f1tabs span{display:flex;align-items:center;justify-content:center;height:42px;border-radius:12px;border:1px solid #e3e5e8;background:#f5f5f7;font-weight:600;font-size:14px;color:#333}
 #btnFields .f1tabs input:checked+span{background:#0095f6;border-color:#0095f6;color:#fff}
 #btnFields[hidden]{display:none!important}
+/* 친구 사진 3개를 한 줄에 (1·2·3 순서, 3이 맨 오른쪽) */
+#mutFields .pf-friends{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#mutFields .pf-friends label.file{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;min-width:0!important;font-size:12px!important}
+#mutFields .pf-friends label.file input[type=file]{width:100%!important;max-width:100%!important;flex:none!important;min-width:0!important;font-size:11px!important;padding:0!important}
