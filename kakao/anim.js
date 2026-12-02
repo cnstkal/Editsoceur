@@ -4,7 +4,8 @@
   var $ = function (i) { return document.getElementById(i); };
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
-  var GAP = 23;                                    // 상단바와 첫 말풍선 사이 간격(960x540 기준)
+  var LONGK = 2;                                   // "길게" 모드 고정 배율: 가로 960*2 = 1920px 고정, 세로만 대화 길이만큼
+  var GAP = 23;                                   // 상단바와 첫 말풍선 사이 간격(960x540 기준)
   var MINGAP = 8, MINPAD = 10;                     // 짧은 대화를 상단바째 담을 때 줄일 수 있는 위·아래 여백
   var OPT = window.CHAT_ANIM || { bg: "#9dbfd5", file: "kakao-chat" };   // 아이메시지도 같이 씀
   var SPEEDS = [["느리게", 1.35], ["보통", 1], ["빠르게", 0.75]];
@@ -239,8 +240,8 @@
   function longLayout(s) {
     var offset = Math.min(0, s.head + GAP - s.items[0].top);   // 짧은 대화의 위쪽 빈칸 제거
     var h = Math.max(H / K, s.items[s.items.length - 1].bottom + offset + s.pad + (s.bar ? s.bar.h : 0));
-    // 동영상 인코더 한계(세로 4096px)에 맞춰 배율 조정
-    var k = Math.min(K, 4096 / h);
+    // 가로 폭은 항상 고정(LONGK 배율), 대화가 길어지면 세로만 길어짐 (배율을 줄여서 가로가 좁아지지 않음)
+    var k = LONGK;
     return { offset: offset, h: h, k: k, W: Math.round(960 * k / 2) * 2, H: Math.round(h * k / 2) * 2 };
   }
   function drawLong(g, s, tl, t) {
@@ -323,7 +324,10 @@
   function encodeMp4(cv, frame, total, onP, alive) {
     if (!window.VideoEncoder || !window.VideoFrame) return Promise.reject(new Error("no webcodecs"));
     var W0 = cv.width, H0 = cv.height, half = function (v) { return Math.round(v / 4) * 2; };
-    var tiers = OPT.root || cv.dataset.long ? [
+    // 길게 모드: 가로 폭을 줄이는 단계는 두지 않음(세로가 아주 길면 높은 레벨 코덱을 시도하고, 그래도 안 되면 화면 녹화 방식으로 같은 크기 저장)
+    var tiers = cv.dataset.long ? [
+      { w: W0, h: H0, br: 16000000, codecs: ["avc1.640034", "avc1.64003c", "avc1.64003e", "avc1.640033"] }
+    ] : OPT.root ? [
       { w: W0, h: H0, br: 24000000, codecs: ["avc1.640034", "avc1.640033"] },
       { w: half(W0), h: half(H0), br: 12000000, codecs: ["avc1.640028", "avc1.4d0028"] }
     ] : TIERS;
@@ -432,8 +436,9 @@
       s.long = +b.dataset.m ? longLayout(s) : null;
       cv.width = s.long ? s.long.W : W; cv.height = s.long ? s.long.H : H;
       if (s.long) cv.dataset.long = "1"; else delete cv.dataset.long;
-      // 긴 영상도 미리보기 창 안에 전체가 보이게
-      cv.style.aspectRatio = cv.width + "/" + cv.height; cv.style.maxHeight = "55vh"; cv.style.objectFit = "contain";
+      // 긴 영상은 가로 폭 비율 그대로, 세로로만 길게 보이게 (미리보기 창 높이 안에서 비율 유지)
+      if (s.long) { cv.style.width = "auto"; cv.style.maxWidth = "100%"; cv.style.maxHeight = "55vh"; cv.style.margin = "0 auto"; cv.style.aspectRatio = cv.width + "/" + cv.height; }
+      else { ["width", "maxWidth", "maxHeight", "margin", "aspectRatio"].forEach(function (p) { cv.style[p] = ""; }); }
       [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); play();
     };
     q(".an-save").onclick = function () {
