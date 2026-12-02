@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porcelain Blur · 도자기 블러</title>
+<link rel="stylesheet" href="topaz.css">
+</head>
+<body class="studio">
+<div class="editor">
+ <main class="ps-main">
+  <div id="cvWrap"><canvas id="out" width="640" height="640"></canvas></div>
+  <p class="info" id="info"></p>
+ </main>
+ <aside class="ps-side">
+  <h1>Porcelain Blur <small>도자기 블러</small></h1>
+  <p class="sub">피부는 인형처럼 매끈하게, 눈·입술·머리카락은 선명하게</p>
+  <label class="file">사진 올리기<input type="file" id="iImg" accept="image/*"></label>
+
+  <label>피부 뭉개기 강도 <output data-for="iSmooth"></output><input type="range" id="iSmooth" min="0" max="100" value="80"></label>
+  <label>피부 밝기 <output data-for="iBri"></output><input type="range" id="iBri" min="0" max="100" value="60"></label>
+  <label>하이라이트 과노출 <output data-for="iHi"></output><input type="range" id="iHi" min="0" max="100" value="50"></label>
+  <label>입술 채도 <output data-for="iLip"></output><input type="range" id="iLip" min="0" max="100" value="50"></label>
+  <label>머리·눈 블랙 대비 <output data-for="iBlack"></output><input type="range" id="iBlack" min="0" max="100" value="60"></label>
+  <label>쿨화이트 / 핑크 톤 <output data-for="iTint"></output><input type="range" id="iTint" min="0" max="100" value="40"></label>
+  <label>피부 인식 민감도 <output data-for="iSens"></output><input type="range" id="iSens" min="0" max="100" value="50"></label>
+  <label class="chk"><input type="checkbox" id="iMask"> 피부 마스크 보기 (초록=입술)</label>
+  <label class="chk"><input type="checkbox" id="iCmp"> 전/후 비교</label>
+  <label id="lSplit" hidden>비교 위치 <output data-for="iSplit"></output><input type="range" id="iSplit" min="0" max="100" value="50"></label>
+
+  <div class="ps-acts">
+   <button id="reset" type="button">초기화</button>
+   <button id="share" type="button">공유</button>
+   <button id="savePng" type="button">PNG 저장</button>
+  </div>
+ </aside>
+</div>
+<script src="topaz.js"></script>
+</body>
+</html>
