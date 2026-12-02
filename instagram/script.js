@@ -1,7 +1,7 @@
 (function(){
   var $=function(id){return document.getElementById(id)};
   var DEF={user:'minji.log',liker:'_haru_k',like:'8.4만',cmt:'1,873',rep:'6,215',shr:'9,402',
-    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:8,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:2};
+    cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:2};
   var S={},bimg=[null,null,null],avatar=null,photos=[],idx=0;
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;cmts=[];drawCmtEditor();
@@ -22,7 +22,7 @@
   function read(){
     S.user=$('iUser').value;S.liker=$('iLiker').value;S.like=$('iLike').value;S.cmt=$('iCmt').value;
     S.rep=$('iRep').value;S.shr=$('iShr').value;S.cap=$('iCap').value;S.date=$('iDate').value;
-    S.count=Math.max(1,Math.min(20,parseInt($('iCount').value)||1));S.musicOn=$('iMusicOn').checked;S.artist=$('iArtist').value;S.song=$('iSong').value;S.badge=$('iBadge').checked;S.bubN=Math.max(1,Math.min(3,parseInt($('iBubN').value)||1))}
+    S.count=Math.max(0,Math.min(20,parseInt($('iCount').value)||0));S.musicOn=$('iMusicOn').checked;S.artist=$('iArtist').value;S.song=$('iSong').value;S.badge=$('iBadge').checked;S.bubN=Math.max(1,Math.min(3,parseInt($('iBubN').value)||1))}
   function render(){
     $('vHead').textContent=S.user;$('vName').textContent=S.user;
     var m=$('vMusic');var musicText=[S.artist.trim(),S.song.trim()].filter(Boolean).join(' · ');m.style.display=S.musicOn&&musicText?'':'none';$('vMusicTxt').textContent=musicText;
@@ -34,8 +34,8 @@
     $('vLiked').innerHTML='<b>'+esc(S.liker)+'</b>님 외 <b>여러 명</b>이 좋아합니다';
     $('vCap').innerHTML='<b>'+esc(S.user)+'</b> '+esc(S.cap).replace(/([#@][^\s#@<]+)/g,'<span class="tag">$1</span>');
     $('vDate').textContent=S.date;renderCmts();
-    if(idx>=S.count)idx=S.count-1;
-    var h='';for(var i=0;i<S.count;i++)h+=photos[i]?'<div class="slide" style="background-image:url('+photos[i]+')"></div>':'<div class="slide ph'+(i%5)+'"></div>';
+    if(idx>=S.count)idx=Math.max(0,S.count-1);
+    var h='';for(var i=0;i<Math.max(1,S.count);i++)h+=photos[i]?'<div class="slide" style="background-image:url('+photos[i]+')"></div>':'<div class="slide ph'+(i%5)+'"></div>';
     $('slides').innerHTML=h;go(idx)}
   var BG=['#9a9a9a','#111111','#9a9a9a'];
   function renderBub(){var h='';
@@ -45,7 +45,7 @@
   function go(k){
     idx=Math.max(0,Math.min(S.count-1,k));
     $('slides').style.transform='translateX('+(-100*idx)+'%)';
-    $('counter').textContent=(idx+1)+'/'+S.count;$('counter').style.display=S.count>1?'':'none';
+    $('counter').textContent=(idx+1)+'/'+S.count;$('counter').style.display=S.count>=1?'':'none';
     var d='',n=Math.min(S.count,5);
     for(var i=0;i<n;i++){var c=i===Math.min(idx,n-1)?'on':(S.count>5&&i===3?'sm':(S.count>5&&i===4?'xs':''));d+='<i class="'+c+'"></i>'}
     $('dots').innerHTML=d;$('dots').style.display=S.count>1?'':'none'}
@@ -55,7 +55,6 @@
   file($('iAvatar'),function(o){avatar=o[0];render()},1);
   $('iAvatarDel').onclick=function(){avatar=null;$('iAvatar').value='';$('iAvatar').dispatchEvent(new Event('change'));render()};
   file($('iPhotos'),function(o){photos=o;if(S.count<o.length){S.count=o.length;$('iCount').value=o.length}idx=0;render()});
-  $('clearPhotos').onclick=function(){photos=[];$('iPhotos').value='';render()};
   document.querySelectorAll('.editor input:not([type=file]),.editor textarea').forEach(function(e){
     e.addEventListener('input',function(){read();render()})});
   var x0=null,m=$('media');

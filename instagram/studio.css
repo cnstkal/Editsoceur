@@ -299,3 +299,12 @@ body.studio .ps-main .ps-stage{background:none!important;width:100%;max-width:43
 body.studio .ps-main .ps-frame{display:block;width:100%}
 body.studio .ps-main .ps-frame>.phone{width:100%!important;max-width:100%!important;margin:0!important}
 .avatar,.hav,.mav,.mav i,.mini,.av,.av i,.rlav i,.rlring i,.me,.rh i{background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:50%}
+
+/* 사진 추가 버튼: 점선 카드 */
+.ps-edwrap .editor .ps-drop,.ps-drop{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px;border:1.5px dashed #d5d9e0;border-radius:16px;background:#fafbfc;cursor:pointer;transition:border-color .15s,background .15s}
+.ps-drop:hover{border-color:#e8457a;background:#fff5f8}
+.ps-drop:focus-within{border-color:#e8457a}
+.ps-drop-ic{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff;border:1px solid #e3e5e8;font-size:22px;line-height:1;color:#e8457a}
+.ps-drop-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ps-drop-tx b{font-size:15px;font-weight:600;color:#111}
+.ps-drop-tx small{font-size:12px;color:#8b9099}

@@ -6,7 +6,7 @@
 <title>Instagram 게시물</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="studio.css?v=9">
+<link rel="stylesheet" href="studio.css?v=10">
 <style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
@@ -66,13 +66,12 @@
         <div class="ps-tg"><span>인증 배지</span><label class="sw"><input id="iBadge" type="checkbox"><i></i></label></div>
         <div class="ps-tg"><span>음악 표시</span><label class="sw"><input id="iMusicOn" type="checkbox"><i></i></label></div>
         <div id="musicFields"><div class="row"><label>가수<input id="iArtist"></label><label>노래 제목<input id="iSong"></label></div></div>
+        <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">프로필 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iAvatar" type="file" accept="image/*"></label><button class="upl-del" id="iAvatarDel" type="button">삭제</button></div></div>
       </div>
       <div class="ps-pn" data-t="이미지" hidden>
-        <label>첨부 사진 장수<input id="iCount" type="number" min="1" max="20"></label>
+        <label>첨부 사진 장수<input id="iCount" type="number" min="0" max="20"></label>
         <div class="ps-pic"><div class="th"></div><div><b id="picTxt">사진 0장</b><span>미리보기에 반영됩니다</span></div></div>
-        <label class="ps-addp">+ 사진 추가<input class="ps-sr" id="iPhotos" type="file" accept="image/*" multiple></label>
-        <button class="ps-ghost" id="clearPhotos" type="button">첨부 사진 비우기</button>
-        <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">프로필 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iAvatar" type="file" accept="image/*"></label><button class="upl-del" id="iAvatarDel" type="button">삭제</button></div></div>
+        <label class="ps-drop"><span class="ps-drop-ic">+</span><span class="ps-drop-tx"><b>사진 추가</b><small>여러 장을 한 번에 선택할 수 있어요</small></span><input class="ps-sr" id="iPhotos" type="file" accept="image/*" multiple></label>
       </div>
       <div class="ps-pn" data-t="댓글" hidden>
         <div id="cmtList"></div>
@@ -93,7 +92,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="img.js?v=2"></script><script src="script.js?v=10"></script>
+<script src="img.js?v=2"></script><script src="script.js?v=11"></script>
 <script>
 (function(){
   var tabs=document.querySelectorAll('#seg button'),pns=document.querySelectorAll('.ps-pn');
@@ -101,7 +100,6 @@
   document.getElementById('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
   var pt=document.getElementById('picTxt');
   document.getElementById('iPhotos').addEventListener('change',function(){pt.textContent='사진 '+this.files.length+'장 선택됨'});
-  document.getElementById('clearPhotos').addEventListener('click',function(){pt.textContent='사진 0장'});
 })();
 </script>
 <script src="studio.js?v=2"></script>
