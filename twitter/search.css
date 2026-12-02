@@ -64,3 +64,4 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font
 body.studio .ps-stage{background:none!important}
 body.studio .ps-frame .phone{width:100%!important;max-width:none!important;border-radius:0!important}
 body.studio .ps-frame,body.studio .ps-frame>*{max-width:none!important}
+.pt b.hl{font-weight:800}

@@ -1,8 +1,8 @@
 (function(){
 function pic(bg,fg){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+bg+'"/><circle cx="50" cy="42" r="20" fill="'+fg+'"/><path d="M14 100Q18 68 50 66Q82 68 86 100Z" fill="'+fg+'"/></svg>')}
-function T(n,h,t,x,r,rt,l,v,a,m){return{name:n,handle:h,time:t,text:x,reply:r,rt:rt,like:l,view:v,avatar:a,more:!!m}}
+function T(n,h,t,x,r,rt,l,v,a,m){return{name:n,handle:h,time:t,text:x,reply:r,rt:rt,like:l,view:v,avatar:a,more:!!m,lock:true,photos:[]}}
 function defaults(){return{
- query:'예시 검색어',tabs:'인기,최근,사용자,동영상,사진',sel:'1',fab:true,
+ query:'검색어',tabs:'인기,최근,사용자,동영상,사진',sel:'1',fab:true,
  items:[
   T('예시 계정1','example_01','4시','예시 검색 결과입니다.\n\n여러 줄로 된 본문 예시입니다.','1','21','38','1197',pic('#c58f8f','#f3d9d9')),
   T('예시 계정2','example_02','55분','두 번째 예시 게시글입니다.\n\n본문이 길어지면 이렇게 줄바꿈돼요.','1','','5','142',pic('#555','#999'),true),
@@ -14,6 +14,7 @@ var I={
  back:'<svg viewBox="0 0 24 24"><path d="M20 12H4M10 5l-7 7 7 7"/></svg>',
  sr:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
  flt:'<svg class="flt" viewBox="0 0 24 24"><path d="M12 3v5M12 12v9M5 3v9M5 16v5M19 3v9M19 16v5M9 8h6M2 12h6M16 12h6"/><path d="M9 8h6M2 16h6M16 16h6" style="display:none"/></svg>',
+ lk:'<svg width="18" height="18" viewBox="0 0 24 24" fill="#536471" style="margin-left:4px"><path d="M7 10V7.500a5 5 0 0 1 10 0V10h1.500a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19.500v-8A1.500 1.500 0 0 1 5.500 10zm2 0h6V7.500a3 3 0 0 0-6 0z"/></svg>',
  x:'<svg class="xl" viewBox="0 0 24 24"><path d="M18.200 2.300h3.300l-7.200 8.300 8.500 11.200h-6.700l-5.200-6.800-6 6.800H1.600l7.700-8.800L1.200 2.300h6.800l4.700 6.200 5.500-6.200Zm-1.200 17.500h1.800L7.100 4.100H5.200L17 19.800Z"/></svg>',
  rep:'<svg viewBox="0 0 24 24"><path d="M12 4c-5 0-8.500 3-8.500 7 0 2.200 1.200 4.100 3 5.300L5.500 20l4.300-2.500c.7.100 1.500.2 2.200.2 5 0 8.500-3 8.500-7S17 4 12 4Z"/></svg>',
  rt:'<svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h11M15 2.500L18.500 6 15 9.500M20 12v3a3 3 0 0 1-3 3H6M9 14.500L5.500 18 9 21.500"/></svg>',
@@ -33,7 +34,7 @@ function bold(text){
  var out=esc(text),q=S.query.trim();
  if(!q)return out;
  var re=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
- return out.replace(re,function(m){return '<b>'+m+'</b>'});
+ return out.replace(re,function(m){return '<b class="hl">'+m+'</b>'});
 }
 function render(){
  var h='<div class="top"><div class="back">'+I.back+'</div><div class="sb">'+I.sr+'<span>'+esc(S.query)+'</span></div>'+I.flt+'</div><div class="tabs">';
@@ -42,7 +43,7 @@ function render(){
  h+='</div><div class="items">';
  S.items.forEach(function(t){
   var body=bold(t.text)+(t.more?'… <span class="more">더 보기</span>':'');
-  h+='<div class="post"><div class="av"><img src="'+esc(t.avatar)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b><span class="m">@'+esc(String(t.handle).replace(/^@/,''))+'</span><span class="tm">· '+esc(t.time)+'</span></div><div class="pt">'+body+'</div>';
+  h+='<div class="post"><div class="av"><img src="'+esc(t.avatar)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b>'+(t.lock?I.lk:'')+'<span class="m">@'+esc(String(t.handle).replace(/^@/,''))+'</span><span class="tm">· '+esc(t.time)+'</span></div><div class="pt">'+body+'</div>'+(t.photos&&t.photos.length?'<div style="display:grid;grid-template-columns:'+(t.photos.length>1?'1fr 1fr':'1fr')+';gap:4px;margin:8px 0;border-radius:16px;overflow:hidden">'+t.photos.slice(0,4).map(function(p){return '<img src="'+p+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">'}).join('')+'</div>':'');
   h+='<div class="ac"><span>'+I.rep+esc(t.reply)+'</span><span>'+I.rt+esc(t.rt)+'</span><span>'+I.heart+esc(t.like)+'</span><span>'+I.view+esc(t.view)+'</span><span class="s">'+I.bm+'</span><span class="s">'+I.sh+'</span></div></div>'+I.x+'</div>';
  });
  h+='</div>';
@@ -60,7 +61,8 @@ function renderList(){
   c.innerHTML='<div class="grid3"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label><label>시간<input type="text" data-k="time"></label></div>'+
   '<label>내용 (줄바꿈 가능)<textarea data-k="text"></textarea></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
-  '<label>프로필 사진<input type="file" accept="image/*" data-f="1"></label>'+
+  '<label>프로필 사진<input type="file" accept="image/*" data-f="1"></label><label>사진 첨부 (여러 장)<input type="file" accept="image/*" multiple data-f="photos"></label>'+
+  '<div class="switches"><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
   '<div class="switches" style="margin-bottom:12px"><label class="sw"><input type="checkbox" data-k="more"><span class="knob"></span>"더 보기" 표시</label></div>'+
   '<div class="row3"><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">× 삭제</button></div>';
   c.querySelectorAll('[data-k]').forEach(function(el){
@@ -68,7 +70,9 @@ function renderList(){
    if(el.type==='checkbox'){el.checked=!!t[k];el.onchange=function(){t[k]=el.checked;render()}}
    else{el.value=t[k];el.oninput=function(){t[k]=el.value;render()}}
   });
-  c.querySelector('[data-f]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
+  c.querySelector('[data-f="1"]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
+  c.querySelector('[data-f="photos"]').onchange=function(e){var fs=[].slice.call(e.target.files||[]);if(!fs.length)return;Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)})})).then(function(ds){t.photos=(t.photos||[]).concat(ds);renderList();render()})};
+  var clr=document.createElement('button');clr.type='button';clr.textContent='사진 비우기';clr.style.cssText='margin:6px 0 12px';clr.onclick=function(){t.photos=[];renderList();render()};c.appendChild(clr);
   c.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){
    var a=b.dataset.a;
    if(a==='up'&&i>0){var x=S.items.splice(i,1)[0];S.items.splice(i-1,0,x)}
