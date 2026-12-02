@@ -123,9 +123,9 @@
     drawBars(g, X.bars, frac);
   }
   // 각 스토리가 시작하는 시각과 전체 길이
-  function timeline(imgs, cube) {
+  function timeline(imgs, fx) {
     var starts = [], t = 0;
-    imgs.forEach(function (m, i) { starts.push(t); t += m.hold + (cube && i < imgs.length - 1 ? m.gap : 0); });   // 슬라이드는 전환 시간 없이 바로 넘어감
+    imgs.forEach(function (m, i) { starts.push(t); t += m.hold + (fx && i < imgs.length - 1 ? m.gap : 0); });   // 슬라이드는 전환 시간 없이 바로 넘어감
     return { starts: starts, total: t };
   }
   function draw(g, imgs, o, t) {
@@ -137,7 +137,14 @@
     var local = Math.max(0, Math.min(1, (t - T.starts[i]) / A.hold));
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
     var slide = A.slide && A.chrome && A.bars && (!B || (B.slide && B.chrome && B.bars));
-    if (o.cube) {   // 큐브: 면은 입체로 돌고, 막대는 화면 위에 평면으로 고정
+    if (o.fx === 2 || o.fx === 3) {   // 슬라이드(밀기) · 페이드: 막대는 화면 위에 고정
+      if (p <= 0 || !B) { g.drawImage(A.full, 0, 0, W, H); return A.bars && drawBars(g, A.bars, local); }
+      if (o.fx === 2) { var x = p * W; g.drawImage(A.full, -x, 0, W, H); g.drawImage(B.full, W - x, 0, W, H); }
+      else { g.globalAlpha = 1 - p; g.drawImage(A.full, 0, 0, W, H); g.globalAlpha = p; g.drawImage(B.full, 0, 0, W, H); g.globalAlpha = 1; }
+      if (A.bars && B.bars) { g.globalAlpha = 1 - p; drawBars(g, A.bars, 1); g.globalAlpha = p; drawBars(g, B.bars, null); g.globalAlpha = 1; }
+      return;
+    }
+    if (o.fx === 1) {   // 큐브: 면은 입체로 돌고, 막대는 화면 위에 평면으로 고정
       if (p <= 0) { g.drawImage(A.full, 0, 0, W, H); return A.bars && drawBars(g, A.bars, local); }
       var a = p * Math.PI / 2, push = W / 2 * (Math.cos(a) + Math.sin(a) - 1), f = cubeFit(W, a, push);
       g.save(); g.translate(W / 2, 0); g.scale(f, f); g.translate(-W / 2, 0);
@@ -186,19 +193,19 @@
   function open(imgs) {
     var box = document.createElement("div"); box.className = "st-an";
     box.innerHTML = '<div class="st-box"><canvas></canvas>' +
-      '<div class="st-row" data-k="cube"><button type="button" data-v="1" class="on">큐브</button><button type="button" data-v="0">슬라이드</button></div>' +
+      '<div class="st-row" data-k="fx"><button type="button" data-v="1" class="on">큐브</button><button type="button" data-v="2">슬라이드</button><button type="button" data-v="3">페이드</button><button type="button" data-v="0">없음</button></div>' +
       '<p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
     document.body.appendChild(box);
-    var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { cube: 1 }, raf, alive = true, total;
+    var q = function (s) { return box.querySelector(s); }, cv = q("canvas"), g = cv.getContext("2d"), o = { fx: 1 }, raf, alive = true, total;
     cv.width = 2160; cv.height = Math.round(2160 * imgs[0].full.height / imgs[0].full.width / 2) * 2;
     var frame = function (t) { draw(g, imgs, o, t); };
     function lock(on) { [].forEach.call(box.querySelectorAll("button:not(.st-close)"), function (b) { b.disabled = on; }); }
     function play() {
-      cancelAnimationFrame(raf); o.T = timeline(imgs, o.cube); total = o.T.total;
+      cancelAnimationFrame(raf); o.T = timeline(imgs, o.fx); total = o.T.total;
       q(".st-info").textContent = "영상 길이 " + total.toFixed(1) + "초";
       var t0; raf = requestAnimationFrame(function step(now) { t0 = t0 || now; var t = (now - t0) / 1000; frame(Math.min(t, total)); if (t < total) raf = requestAnimationFrame(step); });
     }
-    box.onclick = function (e) { var b = e.target.closest("[data-v]"); if (!b) return; o.cube = +b.dataset.v; [].forEach.call(b.parentNode.children, function (c) { c.classList.toggle("on", c === b); }); play(); };
+    box.onclick = function (e) { var b = e.target.closest("[data-v]"); if (!b) return; o.fx = +b.dataset.v; [].forEach.call(b.parentNode.children, function (c) { c.classList.toggle("on", c === b); }); play(); };
     q(".st-close").onclick = function () { alive = false; cancelAnimationFrame(raf); box.remove(); };
     q(".st-re").onclick = play;
     q(".st-save").onclick = function () {
@@ -212,7 +219,7 @@
   }
   // 기본 탭: 지금 화면에서 현재 막대만 0%부터 끝까지 차오르는 영상
   $("barSave").onclick = function () {
-    var b = this, msg = $("barMsg"), sec = Math.max(1, Math.min(30, +$("barSec").value || 11));
+    var b = this, msg = $("barMsg"), sec = 11;   // 길이는 11초 고정
     b.disabled = true; msg.textContent = "준비 중...";
     document.fonts.ready.then(function () { return capLayers($("story")); }).then(function (o) {
       var im = new Image(); im.src = o.full;

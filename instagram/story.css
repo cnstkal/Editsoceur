@@ -58,3 +58,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 /* 16:9: 입력창은 검은 배경 없이 화면 위에 얹음 */
 #story.wide{position:relative}
 #story.wide .foot{position:absolute;left:0;right:0;bottom:0;background:none}
+
+/* 기본 화면은 완전 투명: 하단 바는 그린스크린일 때만 검은색 */
+#story .foot{background:none}
+#story.green .foot{background:#000}

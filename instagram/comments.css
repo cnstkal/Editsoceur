@@ -2,7 +2,7 @@
 body{background:#fff;font-family:'Pretendard',-apple-system,sans-serif;letter-spacing:-0.02em;color:#000;display:flex;justify-content:center}
 button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 .wrap{width:100%;max-width:430px}
-.dim{background:#54585c;padding-top:44px}
+.dim{background:transparent;padding-top:44px}
 .sheet{background:#fff;border-radius:28px 28px 0 0;padding-bottom:28px}
 .top{position:relative;height:64px;display:flex;align-items:center;justify-content:center}
 .top strong{font-size:17px;font-weight:700;margin-top:6px}
@@ -48,3 +48,7 @@ input,textarea,select{font-size:16px!important}
 
 .navbar{height:44px;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid #efefef}
 .navbar a{color:#0095f6;font-weight:600;font-size:16px;text-decoration:none}
+
+/* 좋아요(하트) 누르면 빨간색 */
+.lk{cursor:pointer}
+.lk.on svg path{fill:#ed4956;stroke:#ed4956}

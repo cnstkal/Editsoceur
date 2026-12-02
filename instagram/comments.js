@@ -14,10 +14,10 @@
   function render(){
     $('vMe').style.backgroundImage=S.me?'url('+S.me+')':'';
     $('vPh').textContent=S.target+'님에게 댓글 추가';
-    $('list').innerHTML=S.list.map(function(c){
+    $('list').innerHTML=S.list.map(function(c,i){
       var av=c.ring?'<div class="av ring"><i style="'+bg(c.av)+'"></i></div>':'<div class="av" style="'+bg(c.av)+'"></div>';
       var more=c.rep>0?'<div class="more"><i></i>답글 '+c.rep+'개 더 보기</div>':'';
-      return '<div class="cm">'+av+'<div class="body"><div class="hd">'+esc(c.id)+(c.ver?BADGE:'')+'<small>'+esc(c.time)+'</small></div><div class="tx">'+esc(c.text)+'</div><div class="rp">답글 달기</div>'+more+'</div><div class="lk">'+HEART+esc(c.likes)+'</div></div>'}).join('')}
+      return '<div class="cm">'+av+'<div class="body"><div class="hd">'+esc(c.id)+(c.ver?BADGE:'')+'<small>'+esc(c.time)+'</small></div><div class="tx">'+esc(c.text)+'</div><div class="rp">답글 달기</div>'+more+'</div><div class="lk'+(c.liked?' on':'')+'" data-i="'+i+'">'+HEART+esc(c.likes)+'</div></div>'}).join('')}
   function build(){
     $('iTarget').value=S.target;
     $('eList').innerHTML=S.list.map(function(c,i){
@@ -46,5 +46,6 @@ $('iMe_del').onclick=function(){S.me=''; $('iMe').value=''; render();};
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='instagram-comments.png';
         document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
     }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
+  $('list').addEventListener('click',function(e){var l=e.target.closest('.lk');if(!l)return;var c=S.list[+l.dataset.i];c.liked=!c.liked;render()});
   build();render();
 })();
