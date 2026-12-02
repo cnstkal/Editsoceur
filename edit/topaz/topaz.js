@@ -129,8 +129,20 @@ var drag=false;out.addEventListener('pointerdown',function(e){drag=true;out.setP
 out.addEventListener('pointermove',function(e){if(drag)moveSplit(e)});out.addEventListener('pointerup',function(){drag=false});
 function blob(cb){if(!res)return;res.toBlob(cb,'image/png')}
 $('savePng').onclick=function(){blob(function(b){var a=document.createElement('a');a.download='porcelain-blur.png';a.href=URL.createObjectURL(b);a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)})};
-$('share').onclick=function(){blob(function(b){if(!b)return;var f=new File([b],'porcelain-blur.png',{type:'image/png'});
+if($('share'))$('share').onclick=function(){blob(function(b){if(!b)return;var f=new File([b],'porcelain-blur.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else $('savePng').onclick()})};
 $('reset').onclick=function(){img=null;$('iImg').value='';EL.forEach(function(e){if(e.type==='checkbox')e.checked=DEFS[e.id];else e.value=DEFS[e.id]});vis();sched()};
+
+// ---- tabs / upload card ----
+[].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){
+ [].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===t)});
+ [].forEach.call(document.querySelectorAll('.pane'),function(p){p.hidden=p.dataset.p!==t.dataset.t})}});
+var thumbUrl=null;
+function setFile(f){if(thumbUrl){URL.revokeObjectURL(thumbUrl);thumbUrl=null}
+ if(f){thumbUrl=URL.createObjectURL(f);$('thumb').style.backgroundImage='url('+thumbUrl+')';$('thumb').textContent='';$('fname').textContent=f.name}
+ else{$('thumb').style.backgroundImage='';$('thumb').textContent='없음';$('fname').textContent='선택된 파일 없음'}}
+$('pick').onclick=function(){$('iImg').click()};
+$('iImg').addEventListener('change',function(){setFile(this.files&&this.files[0])});
+$('reset').addEventListener('click',function(){setFile(null)});
 vis();render();
 })();
