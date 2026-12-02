@@ -10,7 +10,7 @@
       [].slice.call(body.children).forEach(function(x){if(x.classList.contains('upl-btn')||x.classList.contains('upl-del'))acts.appendChild(x)})}
     function clear(){img.removeAttribute('src');tag.hidden=false;nm.textContent=NONE}
     inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f){clear();return}img.src=URL.createObjectURL(f);tag.hidden=true;nm.textContent=inp.files.length>1?inp.files.length+'개 선택됨':f.name},true);
-    var del=card.querySelector('.upl-del');if(del)del.addEventListener('click',clear);
+    var del=card.querySelector('.upl-del');if(del)del.addEventListener('click',function(){inp.value='';inp.dispatchEvent(new Event('change'));clear()});
     card._clear=clear;
   }
   function build(inp){
@@ -23,7 +23,7 @@
     card.innerHTML='<div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label"></span><b class="upl-name">'+NONE+'</b><div class="upl-acts"><label class="upl-btn">변경</label></div></div>';
     card.querySelector('.upl-label').textContent=title||'이미지';
     var acts=card.querySelector('.upl-acts');acts.firstChild.appendChild(inp);
-    var del=inp.id&&document.getElementById(inp.id+'_del');if(del)acts.appendChild(del);
+    var del=inp.id&&document.getElementById(inp.id+'_del');if(del)acts.appendChild(del);else{del=document.createElement('button');del.type='button';del.className='upl-del';del.textContent='삭제';acts.appendChild(del)}
     label.parentNode.replaceChild(card,label);
     bind(card);
   }
