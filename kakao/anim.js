@@ -282,18 +282,6 @@
     (tl.typ || []).forEach(function (e) { if (e.x.idx === s.items.length) typ(e); });
     return out;
   }
-  // 위로 올라가는 말풍선은 화면 위 경계 밖으로 그냥 빠져나감(화면 안에 가림막 없음).
-  // 다만 멈췄을 때 경계에 반쯤 걸친 말풍선이 남지 않도록, 걸친 말풍선이 통째로 화면 밖으로 나가게 대화를 그만큼 더 올림
-  // → 화면 맨 위는 항상 말풍선 시작점에서 끊김
-  function snapTop(s, tl, at, target) {
-    var n = 0; while (n < s.items.length && tl.at[n] <= at) n++;   // 이 시점까지 나온 말풍선 수
-    for (var i = 0; i < n; i++) {
-      var m = s.items[i], next = s.items[i + 1], vis = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity);
-      if (m.top + target >= 0) return target;                        // 이 말풍선부터는 온전히 화면 안
-      if (vis + target > 0) return i + 1 < n ? target - (vis + target) : target;   // 걸쳐 있으면 통째로 밖으로(마지막 하나뿐이면 그대로)
-    }
-    return target;
-  }
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
     if (s.long) return drawLong(g, s, tl, t);
@@ -307,7 +295,6 @@
       // 아래 여백을 줄여서 상단바가 안 잘리고 다 들어가면 그렇게 배치
       var top = s.head - s.items[0].top, limit = floor - Math.min(MINPAD, s.pad) - m.bottom;
       if (target < top + GAP && limit >= top + MINGAP) target = Math.min(top + GAP, limit);
-      target = snapTop(s, tl, m.at, target);
       if (shift === null) shift = target + (m.bottom - m.top);
       shift += (target - shift) * ease((t - m.at) / RISE);
     });
