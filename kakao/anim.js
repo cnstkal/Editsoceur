@@ -6,7 +6,6 @@
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var LONGK = 2;                                   // "길게" 모드 고정 배율: 가로 960*2 = 1920px 고정, 세로만 대화 길이만큼
   var BOTPAD = 14;                                 // 16:9 고정: 마지막 말풍선 아래 여백(960x540 기준, 말풍선 꼬리 12px 포함해서 이 정도는 필요)
-  var TOPM = 4;                                    // 16:9 고정: 이 선(위에서 4칸)보다 위로 걸치는 말풍선은 가림막 뒤로 올라가며 사라지고, 멈췄을 땐 반쯤 잘린 말풍선이 없음
   var GAP = 23;                                  // 상단바와 첫 말풍선 사이 간격(960x540 기준)
   var MINGAP = 8, MINPAD = 10;                     // 짧은 대화를 상단바째 담을 때 줄일 수 있는 위·아래 여백
   var OPT = window.CHAT_ANIM || { bg: "#9dbfd5", file: "kakao-chat" };   // 아이메시지도 같이 씀
@@ -283,29 +282,35 @@
     (tl.typ || []).forEach(function (e) { if (e.x.idx === s.items.length) typ(e); });
     return out;
   }
+  // 위로 올라가는 말풍선은 화면 위 경계 밖으로 그냥 빠져나감(화면 안에 가림막 없음).
+  // 다만 멈췄을 때 경계에 반쯤 걸친 말풍선이 남지 않도록, 걸친 말풍선이 통째로 화면 밖으로 나가게 대화를 그만큼 더 올림
+  // → 화면 맨 위는 항상 말풍선 시작점에서 끊김
+  function snapTop(s, tl, at, target) {
+    var n = 0; while (n < s.items.length && tl.at[n] <= at) n++;   // 이 시점까지 나온 말풍선 수
+    for (var i = 0; i < n; i++) {
+      var m = s.items[i], next = s.items[i + 1], vis = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity);
+      if (m.top + target >= 0) return target;                        // 이 말풍선부터는 온전히 화면 안
+      if (vis + target > 0) return i + 1 < n ? target - (vis + target) : target;   // 걸쳐 있으면 통째로 밖으로(마지막 하나뿐이면 그대로)
+    }
+    return target;
+  }
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
     if (s.long) return drawLong(g, s, tl, t);
     var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - Math.min(s.pad, BOTPAD), q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
-    var shift = null, cut = null;
+    var shift = null;
     evs(s, tl).forEach(function (m) {
       if (t < m.at) return;
       var target = base - m.bottom;
       // 아래 여백을 줄여서 상단바가 안 잘리고 다 들어가면 그렇게 배치
       var top = s.head - s.items[0].top, limit = floor - Math.min(MINPAD, s.pad) - m.bottom;
       if (target < top + GAP && limit >= top + MINGAP) target = Math.min(top + GAP, limit);
+      target = snapTop(s, tl, m.at, target);
       if (shift === null) shift = target + (m.bottom - m.top);
       shift += (target - shift) * ease((t - m.at) / RISE);
-      // 가림막 선: 멈췄을 때 위쪽 경계 안에 통째로 들어오는 첫 말풍선의 윗면(그보다 위의 말풍선은 전부 가려짐).
-      // 선도 같은 속도로 부드럽게 옮겨서, 지난 말풍선이 위로 올라가며 선 뒤로 가려지는 것처럼 보이게 함
-      var ct = TOPM;
-      for (var k = 0; k < s.items.length && tl.at[k] <= m.at; k++) if (s.items[k].top + target >= TOPM - 0.5) { ct = s.items[k].top - 2 + target; break; }
-      if (cut === null) cut = ct;
-      cut += (ct - cut) * ease((t - m.at) / RISE);
     });
-    g.save(); g.beginPath(); g.rect(0, Math.max(0, cut === null ? 0 : cut) * K, W, H); g.clip();
     s.items.forEach(function (m, i) {
       if (t < tl.at[i]) return;
       var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, next = s.items[i + 1];
@@ -315,7 +320,6 @@
       g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
     });
     g.globalAlpha = 1; drawTyp(g, s, tl, t, shift || 0, 0);
-    g.restore();
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
     var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
     if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
