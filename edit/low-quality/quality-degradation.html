@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화질 저하 · Quality Degradation</title>
+<!-- Editsoceur 공용 스타일이 있다면 style.css 앞에 연결하세요. 예: <link rel="stylesheet" href="../shared/editor.css"> -->
+<link rel="stylesheet" href="quality-degradation.css">
+</head>
+<body>
+<div class="pd-window" id="win">
+  <header class="pd-title">
+    <div class="pd-title__text"><strong>사진 편집</strong><span>Quality Degradation</span></div>
+    <div class="pd-title__actions">
+      <button class="pd-btn" id="btnReset" type="button">초기화</button>
+      <select class="pd-select" id="fmt" aria-label="저장 형식">
+        <option value="png">PNG</option>
+        <option value="jpg">JPG</option>
+      </select>
+      <button class="pd-btn pd-btn--primary" id="btnExport" type="button" disabled>저장</button>
+    </div>
+  </header>
+
+  <div class="pd-body">
+    <section class="pd-stage">
+      <div class="pd-canvas-wrap" id="drop">
+        <canvas id="view" hidden></canvas>
+        <div class="pd-empty" id="empty">
+          <div class="pd-empty__icon">🖼</div>
+          <p>사진을 끌어다 놓거나</p>
+          <button class="pd-btn pd-btn--primary" id="btnPick" type="button">사진 선택</button>
+        </div>
+        <span class="pd-badge" id="badge" hidden>원본</span>
+      </div>
+      <div class="pd-toolbar">
+        <div class="pd-seg" role="group" aria-label="비교">
+          <button type="button" id="segEdit" class="is-on">편집본</button>
+          <button type="button" id="segOrig">원본</button>
+        </div>
+        <span class="pd-hint">원본 버튼을 누르고 있어도 비교할 수 있어요</span>
+        <button class="pd-btn pd-btn--ghost" id="btnReroll" type="button">노이즈 새로고침</button>
+        <button class="pd-btn pd-btn--ghost" id="btnChange" type="button">사진 변경</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </section>
+
+    <aside class="pd-panel">
+      <div class="pd-panel__scroll">
+        <div class="pd-group">
+          <h3>프리셋</h3>
+          <div class="pd-presets" id="presets"></div>
+          <label class="pd-check"><input type="checkbox" id="stack"> 프리셋 겹쳐서 적용</label>
+        </div>
+        <div id="groups"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="quality-degradation.js"></script>
+</body>
+</html>
