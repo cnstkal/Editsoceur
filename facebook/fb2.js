@@ -1,16 +1,17 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={Name:'김지안',Fol:'팔로우',Time:'3일',Music:'오늘의 노래 · 잔잔한 하루',muOn:true,Text:'오늘 하루도 고생 많았어요.\n따뜻한 차 한 잔 마시고 푹 쉬어요.\n\n내일은 더 좋은 일이 있을 거예요.\n다들 파이팅!!',Like:'5.7천명',L2:'5.7천개',Cmt:'190',Shr:'177',Ph:'댓글을 입력하세요...',cmOn:true,ibOn:true,
+var DEF={Name:'김지안',Fol:'팔로우',Time:'3일',Artist:'오늘의 노래',Song:'잔잔한 하루',muOn:true,Text:'오늘 하루도 고생 많았어요.\n따뜻한 차 한 잔 마시고 푹 쉬어요.\n\n내일은 더 좋은 일이 있을 거예요.\n다들 파이팅!!',Like:'5.7천명',L2:'5.7천개',Cmt:'190',Shr:'177',Ph:'댓글을 입력하세요...',cmOn:true,ibOn:true,
 cms:[{n:'이도윤',bd:'우수 팬',t:'항상 좋은 글 감사합니다\n오늘도 힘내세요',tm:'3일',lk:'46',rp:false},{n:'한서윤',bd:'',t:'응원합니다 ^^',tm:'3일',lk:'12',rp:true}]};
 var S,av=null,ph=null,cav={};
-var map={Name:'vName',Fol:'vFol',Time:'vTime',Music:'vMusic',Text:'vText',Like:'vLike',L2:'vL2',Cmt:'vCmt',Shr:'vShr',Ph:'vPh'};
-var inputs=['Name','Time','Music','Text','L2','Cmt','Shr','Ph'];
+var map={Name:'vName',Fol:'vFol',Time:'vTime',Text:'vText',Like:'vLike',L2:'vL2',Cmt:'vCmt',Shr:'vShr',Ph:'vPh'};
+var inputs=['Name','Time','Artist','Song','Text','L2','Cmt','Shr','Ph'];
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var thumb='<svg viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 10l4-8c2 0 3 1 3 3l-1 4h6c1.5 0 2.5 1.3 2 2.7l-2 7c-.3 1-1.2 1.8-2.3 1.8H8z"/></svg>';
 var gem='<svg viewBox="0 0 24 24"><path d="M12 20 3 9l3-5h12l3 5zM3 9h18M9 9l3 11 3-11"/></svg>';
 function draw(){
  for(var k in map)$(map[k]).textContent=S[k];
  $('vTitle').textContent=(S.Name||'')+'님의 게시물';
+ $('vMusic').textContent=(S.Artist||'')+' · '+(S.Song||'');
  [].forEach.call(document.querySelectorAll('#folSeg button'),function(b){b.classList.toggle('on',b.dataset.v===S.Fol)});
  $('muWrap').hidden=!S.muOn;$('musicRow').hidden=!S.muOn;
  $('vAv').style.backgroundImage=av?'url('+av+')':'';
