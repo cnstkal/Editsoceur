@@ -1,9 +1,11 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var DEF={un:'hyunwoo.film',nm:'현우 | film & road',po:'72',fr:'3.1만',fg:'412',bio:'필름 카메라로 찍는 여행 기록 🎞️\n느리게 걷는 하루\n📍 Busan',m1:'soo.lens',m2:'trip_yeonji',mn:'27',mutOn:true,mi:[],f1:'팔로잉',f2:'메시지',badge:true,cnt:9};
+  var DEF={un:'hyunwoo.film',nm:'현우 | film & road',po:'72',fr:'3.1만',fg:'412',bio:'필름 카메라로 찍는 여행 기록 🎞️\n느리게 걷는 하루\n📍 Busan',m1:'soo.lens',m2:'trip_yeonji',mn:'27',mutOn:true,mi:[],f1:'팔로잉',btnOn:true,badge:true,cnt:9};
   var S,av,mav,ph;
   var ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="8" y="3" width="13" height="13" rx="3.5" fill="#fff"/><path d="M4 8v9a3 3 0 0 0 3 3h9"/></svg>';
-  var K=['un','nm','po','fr','fg','bio','f1','f2','m1','m2','mn'],I={un:'iUn',nm:'iNm',po:'iPo',fr:'iFr',fg:'iFg',bio:'iBio',f1:'iF1',f2:'iF2',m1:'iM1',m2:'iM2',mn:'iMn'};
+  var K=['un','nm','po','fr','fg','bio','m1','m2','mn'],I={un:'iUn',nm:'iNm',po:'iPo',fr:'iFr',fg:'iFg',bio:'iBio',m1:'iM1',m2:'iM2',mn:'iMn'};
+  function f1Radio(v){var r=document.querySelector('input[name=iF1][value="'+v+'"]');if(r)r.checked=true}
+  function f1Read(){var r=document.querySelector('input[name=iF1]:checked');return r?r.value:'팔로잉'}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function rd(file,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(file)}
   function buildInputs(){
@@ -12,14 +14,16 @@
     document.querySelectorAll('#pInputs [data-c]').forEach(function(c){c.onchange=function(){S.mi[+this.dataset.c]=this.checked;render()}});
     document.querySelectorAll('#pInputs input[type=file]').forEach(function(inp){
       inp.onchange=function(){var i=+this.dataset.i;if(!this.files[0])return;rd(this.files[0],function(d){ph[i]=d;render()})}})}
-  function set(){K.forEach(function(k){$(I[k]).value=S[k]});$('iBadge').checked=S.badge;$('iMutOn').checked=S.mutOn;$('iCnt').value=S.cnt}
-  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.badge=$('iBadge').checked;S.mutOn=$('iMutOn').checked;
+  function set(){K.forEach(function(k){$(I[k]).value=S[k]});f1Radio(S.f1);$('iBtnOn').checked=S.btnOn;$('iBadge').checked=S.badge;$('iMutOn').checked=S.mutOn;$('iCnt').value=S.cnt}
+  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.f1=f1Read();S.btnOn=$('iBtnOn').checked;S.badge=$('iBadge').checked;S.mutOn=$('iMutOn').checked;
     var c=Math.max(3,Math.min(30,parseInt($('iCnt').value)||9));if(c!==S.cnt){S.cnt=c;buildInputs()}else S.cnt=c}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=null;mav=[];ph=[];set();buildInputs();render()}
   function render(){
-    var m={vUn:'un',vNm:'nm',vPo:'po',vFr:'fr',vFg:'fg',vBio:'bio',vF1:'f1',vF2:'f2'};
+    var m={vUn:'un',vNm:'nm',vPo:'po',vFr:'fr',vFg:'fg',vBio:'bio'};
     for(var id in m)$(id).textContent=S[m[id]];
     $('vMut').innerHTML='<b>'+esc(S.m1)+'</b>님, <b>'+esc(S.m2)+'</b>님 외 '+esc(S.mn)+'명이 팔로우합니다';
+    $('vF1').textContent=S.f1;var fol=S.f1==='팔로우';$('vF1').parentNode.classList.toggle('follow',fol);$('vArr').style.display=fol?'none':'';
+    $('btns').style.display=S.btnOn?'':'none';$('btnFields').hidden=!S.btnOn;
     $('vBadge').style.display=S.badge?'':'none';
     $('vBio').style.display=S.bio?'':'none';
     $('vMutBox').style.display=S.mutOn?'':'none';$('mutFields').hidden=!S.mutOn;
