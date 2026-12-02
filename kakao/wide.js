@@ -78,10 +78,12 @@
   if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe($("cap"));
 
   // 사진 크기(%)와 위치(가로·세로): 기본 크기는 예전처럼 288px 안에 맞추고(작은 사진은 원래 크기), 거기에 배율을 곱함.
-  // 크기는 자리를 차지하고, 위치는 자리를 바꾸지 않고 그림만 옮김(대화 높이가 변하지 않음). 단위는 화면 폭 960px 기준 칸(--u = 9.6px)
+  // 크기는 자리를 차지하고, 가로 위치는 그림만 옮김(화면 밖으로 나가면 잘림), 아래로 옮기면 그만큼 높이가 늘어남. 단위는 화면 폭 960px 기준 칸(--u = 9.6px)
   function sizeImg(im, m) {
     im.style.position = "relative";
     im.style.left = "calc(var(--u)*" + (+m.ix || 0) + ")"; im.style.top = "calc(var(--u)*" + (+m.iy || 0) + ")";
+    // 아래로 옮긴 만큼 말풍선 높이를 늘려서, 대화 영역이 같이 늘어나고 사진이 아래에서 잘리지 않게 함
+    if (im.parentNode) im.parentNode.style.paddingBottom = (+m.iy || 0) > 0 ? "calc(var(--u)*" + (+m.iy) + ")" : "";
     var w = m.iw || im.naturalWidth, h = m.ih || im.naturalHeight, s = (+m.isz || 100) / 100;
     if (!w || !h) { im.onload = function () { m.iw = im.naturalWidth; m.ih = im.naturalHeight; sizeImg(im, m); persist(); fit(); }; return; }   // 예전에 올린 사진은 크기를 읽은 뒤 적용
     var f = Math.min(1, 288 / w, 288 / h) / 9.6 * s;
