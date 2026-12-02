@@ -20,6 +20,7 @@ body.studio{display:block;background:#f2f3f5;color:#111;min-height:100vh}
 .ps-seg button.on{background:var(--pk-bg);color:var(--pk);font-weight:700}
 .ps-pn[hidden]{display:none!important}
 .editor{flex:1;padding:4px 2px 0}
+.editor [hidden]{display:none!important}
 .editor label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;font-size:14px;font-weight:500;color:#222}
 .editor input:not([type=file]),.editor textarea{flex:0 0 56%;width:56%;height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:#fff;font-size:16px;color:#111}
 .editor textarea{height:auto;min-height:84px;padding:11px 14px;resize:vertical}
@@ -96,7 +97,7 @@ body.studio{background:#fff;overflow-x:hidden}
 .fb .so{padding:12px 10px;font-size:17px;display:flex;align-items:center;gap:6px}
 .fb .so svg{width:13px;height:13px;stroke:#333;fill:none;stroke-width:2.6}
 .fb .cm{display:flex;gap:9px;padding:6px 8px 10px;position:relative}
-.fb .cm.rp{margin-left:42px}.fb .cm.rp:before{content:"";position:absolute;left:-32px;top:-6px;bottom:20px;width:3px;background:#d8dadf;border-radius:2px}
+.fb .cm.rp{margin-left:42px}
 .fb .cm .av{width:40px;height:40px}
 .fb .cm>div:last-child{flex:1;min-width:0}
 .fb .bb{background:#f0f2f5;border-radius:20px;padding:8px 14px 10px;display:inline-block;max-width:100%}
@@ -117,7 +118,7 @@ body.studio{background:#fff;overflow-x:hidden}
 
 /* Desktop: compact 4:3 preview canvas with a centered, naturally tall post */
 @media(min-width:1100px){
- .ps-frame{width:100%;aspect-ratio:4/3;max-height:min(72vh,760px);overflow:auto;align-items:flex-start;justify-content:center;padding:24px;background:#e6e9ef;border-radius:18px}
+ .ps-frame{width:100%;aspect-ratio:auto;max-height:none;overflow:visible;align-items:flex-start;justify-content:center;padding:24px;background:#e6e9ef;border-radius:18px}
  .fb-canvas{width:100%;min-height:100%;display:flex;justify-content:center;align-items:flex-start}
  .preview-stack{width:393px;max-width:100%;flex:none;box-shadow:0 2px 12px rgba(0,0,0,.08)}
  .fb{width:100%;height:auto;min-height:699px;overflow:visible}

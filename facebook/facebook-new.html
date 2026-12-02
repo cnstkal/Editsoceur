@@ -20,7 +20,7 @@
  <div class="hd"><svg viewBox="0 0 24 24"><path d="M16 3 7 12l9 9"/></svg><b id="vTitle"></b><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 6 6"/></svg></div>
  <div class="rule"></div>
  <div class="sc"><div class="in" id="in">
-  <div class="au"><div class="av" id="vAv"></div><div><div class="l1"><span id="vName"></span><i></i><em id="vFol"></em></div><div class="l2"><span id="vTime"></span><span>·</span><span class="mu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/></svg><span id="vMusic"></span></span><span>·</span><svg viewBox="0 0 24 24" fill="none" stroke="#65676b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg></div></div><svg class="dots" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="20" cy="12" r="2.200"/></svg></div>
+  <div class="au"><div class="av" id="vAv"></div><div><div class="l1"><span id="vName"></span><i></i><em id="vFol"></em></div><div class="l2"><span id="vTime"></span><span id="muWrap"><span>·</span><span class="mu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/></svg><span id="vMusic"></span></span></span><span>·</span><svg viewBox="0 0 24 24" fill="none" stroke="#65676b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg></div></div><svg class="dots" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="20" cy="12" r="2.200"/></svg></div>
   <p class="tx" id="vText"></p>
   <div class="ph" id="vPhoto"><div class="mute"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z" stroke="none"/><path d="m16 9 5 6m0-6-5 6" fill="none"/></svg></div></div>
   <div class="lk"><span class="lb"><svg viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 10l4-8c2 0 3 1 3 3l-1 4h6c1.5 0 2.5 1.3 2 2.7l-2 7c-.3 1-1.2 1.8-2.3 1.8H8z"/></svg></span><span id="vLike"></span></div>
@@ -36,13 +36,13 @@
 <h2>신 페이스북 수정</h2>
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="게시물">
-<label>상단 제목<input id="iTitle"></label>
-<div class="row"><label>작성자<input id="iName"></label><label>팔로우 문구<input id="iFol"></label></div>
-<div class="row"><label>시간<input id="iTime"></label><label>음악 문구<input id="iMusic"></label></div>
-<label>본문<textarea id="iText" rows="6"></textarea></label>
+<div class="row"><label>작성자<input id="iName"></label><label>시간<input id="iTime"></label></div>
 <label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAv" type="file" accept="image/*"></label>
 <label class="ps-addp">+ 게시물 사진<input class="ps-sr" id="iPhoto" type="file" accept="image/*"></label>
-<div class="ps-tg"><span>게시물 사진 표시</span><label class="sw"><input id="iPhOn" type="checkbox"><i></i></label></div>
+<div class="ps-tg"><span>음악</span><label class="sw"><input id="iMuOn" type="checkbox" checked><i></i></label></div>
+<label id="musicRow">음악 문구<input id="iMusic"></label>
+<div class="ps-seg" id="folSeg"><button type="button" data-v="팔로우" class="on">팔로우</button><button type="button" data-v="팔로잉">팔로잉</button></div>
+<label>본문<textarea id="iText" rows="6"></textarea></label>
 </div>
 <div class="ps-pn" data-t="반응" hidden>
 <label>좋아요 문구<input id="iLike"></label>
@@ -56,7 +56,6 @@
 <div class="ps-pn" data-t="기타" hidden>
 <div class="ps-tg"><span>하단 댓글 입력창 표시</span><label class="sw"><input id="iIbOn" type="checkbox" checked><i></i></label></div>
 <div class="ps-tg"><span>댓글 켜기</span><label class="sw"><input id="iCmOn" type="checkbox"><i></i></label></div>
-<label>스크롤 위치<input id="iOff" type="range" min="0" max="1200" value="0"></label>
 </div>
 </div></div>
 <div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
