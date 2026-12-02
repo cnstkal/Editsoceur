@@ -19,6 +19,11 @@ var DT='<svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="#8e8e8e"
 function draw(){
 $('snap').classList.toggle('nobg',!S.tbg);$('snap').classList.toggle('notop',!S.ttop);
 $('vCnt').textContent=S.cnt;$('vPh').textContent=S.ph;$('vBg').src=S.bg;$('vMe').src=S.me;
+var listH=$('list').offsetHeight,sheetH=Math.max(322,25+listH+40);
+document.querySelector('.sheet').style.height=sheetH+'px';
+document.querySelector('.bar').style.top=(sheetH-34)+'px';
+var snapH=Math.max(480,158+sheetH);$('snap').style.height=snapH+'px';
+document.querySelector('.stage').style.height='calc('+snapH+'px * var(--pv) + 24px)';
 $('list').innerHTML=S.M.map(function(x){return '<div class="cm"><img src="'+x.a+'"><div class="bd"><b>'+e(x.n)+'</b><p>'+e(x.t)+'</p>'+(x.i?'<img class="im" src="'+x.i+'">':'')+'<div class="mt">'+e(x.d)+'<b>Reply</b><div class="r">'+HT+'<span>'+e(x.l)+'</span>'+DT+'</div></div>'+(x.r?'<div class="rpl"><i></i>'+e(x.r)+'</div>':'')+'</div></div>'}).join('');
 }
 function ed(){

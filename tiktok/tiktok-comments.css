@@ -16,7 +16,7 @@ h2{font-size:24px;font-weight:700;margin:8px 0 20px}
 .sheet{position:absolute;left:0;top:158px;width:270px;height:322px;background:#202020;border-radius:16px 16px 0 0;overflow:hidden}
 .sh{position:absolute;left:0;right:0;top:7px;display:flex;justify-content:center;align-items:center;gap:3px;font-size:8.500px;line-height:12px}
 .cl{position:absolute;left:246px;top:9px}
-.list{position:absolute;left:8px;right:8px;top:25px;height:263px;overflow:hidden}
+.list{position:absolute;left:8px;right:8px;top:25px}
 .cm{display:flex;gap:5px;margin-bottom:8px}
 .cm>img{flex:none;width:24px;height:24px;border-radius:50%;object-fit:cover;margin-top:2px}
 .bd{flex:1;min-width:0;font-size:8.500px}
