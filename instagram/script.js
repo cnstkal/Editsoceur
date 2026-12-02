@@ -31,7 +31,7 @@
     $('vAvatar').style.backgroundImage=avatar?'url('+avatar+')':'';
     $('vAvatar').classList.toggle('has',!!avatar);
     $('vLike').textContent=S.like;$('vCmt').textContent=S.cmt;$('vRep').textContent=S.rep;$('vShr').textContent=S.shr;
-    $('vLikedRow').style.display=(S.likeOn&&S.liker.trim())?'':'none';
+    $('vLikedRow').style.display=(S.likeOn&&S.liker.trim())?'':'none';$('likeFields').hidden=!S.likeOn;
     $('vLiked').innerHTML='<b>'+esc(S.liker)+'</b>님 외 <b>여러 명</b>이 좋아합니다';
     $('vCap').innerHTML='<b>'+esc(S.user)+'</b> '+esc(S.cap).replace(/([#@][^\s#@<]+)/g,'<span class="tag">$1</span>');
     $('vDate').textContent=S.date;renderCmts();
