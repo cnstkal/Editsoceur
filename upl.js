@@ -9,12 +9,12 @@
     if(!acts){acts=document.createElement('div');acts.className='upl-acts';body.appendChild(acts);
       [].slice.call(body.children).forEach(function(x){if(x.classList.contains('upl-btn')||x.classList.contains('upl-del'))acts.appendChild(x)})}
     function clear(){img.removeAttribute('src');tag.hidden=false;nm.textContent=NONE}
-    inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f){clear();return}img.src=URL.createObjectURL(f);tag.hidden=true;nm.textContent=f.name},true);
+    inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f){clear();return}img.src=URL.createObjectURL(f);tag.hidden=true;nm.textContent=inp.files.length>1?inp.files.length+'개 선택됨':f.name},true);
     var del=card.querySelector('.upl-del');if(del)del.addEventListener('click',clear);
     card._clear=clear;
   }
   function build(inp){
-    if(!inp.id||inp.closest('.upl')||inp.multiple||inp.hasAttribute('webkitdirectory'))return;
+    if(inp.closest('.upl')||inp.hasAttribute('webkitdirectory'))return;
     var acc=inp.getAttribute('accept')||'';if(acc&&acc.indexOf('image')<0)return;
     var label=inp.parentNode;if(!label||label.tagName!=='LABEL'||label.id||label.getAttribute('style'))return;
     if(label.children.length!==1)return;
