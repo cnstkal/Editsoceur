@@ -4,7 +4,7 @@
     cap:'주말 아침 카페에서 읽은 책 한 권 📖\n창가 자리가 제일 좋아요\n#카페 #독서 #주말일상',date:'2026년 11월 16일',count:0,musicOn:true,artist:'10cm',song:'오늘 같은 날',badge:true,bub:true,bubN:2};
   var S={},bimg=[null,null,null],avatar=null,photos=[],idx=0;
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;cmts=[];drawCmtEditor();
+  function load(){S=JSON.parse(JSON.stringify(DEF));avatar=null;bimg=[null,null,null];['iB0','iB1','iB2'].forEach(function(i){$(i).value=''});$('iBadge').checked=true;$('iBubN').value=2;photos=[];idx=0;cmts=[{id:'_haru_k',text:'여기 분위기 너무 좋아요 ☕'}];drawCmtEditor();
     ['user','liker','like','cmt','rep','shr','cap','date','count','artist','song'].forEach(function(k){$('i'+k.charAt(0).toUpperCase()+k.slice(1)).value=S[k]});
     $('iMusicOn').checked=S.musicOn;$('iAvatar').value='';$('iPhotos').value='';render()}
   // 댓글: 개수 제한 없음, 아이디와 내용만 입력
@@ -13,11 +13,12 @@
   function renderCmts(){$('vCmts').innerHTML=cmts.filter(function(c){return c.id.trim()||c.text.trim()}).map(function(c){
     return '<div class="cm"><div class="cm-t"><b>'+esc(c.id)+'</b> '+esc(c.text).replace(/([#@][^\s#@<]+)/g,'<span class="tag-in">$1</span>')+'</div>'+HEART+'</div>'}).join('')}
   function drawCmtEditor(){var l=$('cmtList');l.innerHTML='';cmts.forEach(function(c,i){
-    var row=document.createElement('div');row.className='cm-ed';
+    var box=document.createElement('div');box.className='cm-box';
+    var h=document.createElement('div');h.className='cm-bh';var t=document.createElement('span');t.textContent='댓글 '+(i+1);h.appendChild(t);
+    var x=document.createElement('button');x.type='button';x.textContent='삭제';x.onclick=function(){cmts.splice(i,1);drawCmtEditor();renderCmts()};h.appendChild(x);box.appendChild(h);
     [['id','아이디'],['text','내용']].forEach(function(f){var n=document.createElement('input');n.placeholder=f[1];n.setAttribute('aria-label','댓글 '+(i+1)+' '+f[1]);n.value=c[f[0]];
-      n.addEventListener('input',function(){c[f[0]]=n.value;renderCmts()});row.appendChild(n)});
-    var x=document.createElement('button');x.type='button';x.textContent='삭제';x.onclick=function(){cmts.splice(i,1);drawCmtEditor();renderCmts()};
-    row.appendChild(x);l.appendChild(row)})}
+      n.addEventListener('input',function(){c[f[0]]=n.value;renderCmts()});box.appendChild(n)});
+    l.appendChild(box)})}
   $('addCmt').onclick=function(){cmts.push({id:'',text:''});drawCmtEditor();$('cmtList').lastChild.firstChild.focus()};
   function read(){
     S.user=$('iUser').value;S.liker=$('iLiker').value;S.like=$('iLike').value;S.cmt=$('iCmt').value;
