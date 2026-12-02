@@ -83,8 +83,8 @@
     play();
   }
 
-  $("reelAnim").onclick = function () {
-    var b = this, msg = $("reelMsg");
+  $("barSave").onclick = function () {
+    var b = this, msg = $("barMsg");
     b.disabled = true; msg.textContent = "준비 중...";
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(capture).then(function (c) {
       msg.textContent = ""; preview(c);

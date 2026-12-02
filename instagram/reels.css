@@ -18,3 +18,8 @@
 .ni.on{width:64px;background:#3a3a3c;border-radius:20px}
 .me{width:30px;height:30px;border-radius:50%;background:#888 center/cover}
 #rl.nonav .rlnav{display:none}
+
+/* 팔로우 버튼 끄면 선택칸도 숨김 (label의 display 규칙보다 우선) */
+#fwField[hidden]{display:none!important}
+/* 토글 간격 좁힘 */
+.ps-edwrap .editor .musicbox{margin:6px 0!important;padding:0!important}
