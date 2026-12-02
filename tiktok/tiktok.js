@@ -13,20 +13,19 @@ $('vL').textContent=S.l;$('vC').textContent=S.c;$('vB').textContent=S.b;$('vS').
 $('vIb').style.display=S.ib?'block':'none';
 $('vVid').src=S.vid;$('vAv').src=S.av;$('vSa').src=S.sa;$('vD').src=S.d;
 $('vRpW').style.display=S.trp?'flex':'none';
-$('vFy').classList.toggle('ul',S.tfy);
+
 }
 function init(){
-S={n:'이름',t:'제목...',cp:'캡션...',m:'가수 · 곡 제목',rp:'리포스트함',sr:'검색어',l:'000',c:'000',b:'000',s:'000',ib:'00+',vid:V,av:C,sa:C,d:C,trp:true,tfy:false};
+S={n:'이름',t:'제목...',cp:'캡션...',m:'가수 · 곡 제목',rp:'리포스트함',sr:'검색어',l:'000',c:'000',b:'000',s:'000',ib:'00+',vid:V,av:C,sa:C,d:C,trp:true};
 for(var k in F)$(k).value=S[F[k]];
 for(k in G)$(k).value='';
-$('tRp').checked=true;$('tFy').checked=false;
+$('tRp').checked=true;
 draw();
 }
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 Object.keys(F).forEach(function(k){$(k).oninput=function(){S[F[k]]=this.value;draw()}});
 Object.keys(G).forEach(function(k){$(k).onchange=function(){rd(this.files[0],function(d){S[G[k]]=d;draw()})}});
 $('tRp').onchange=function(){S.trp=this.checked;draw()};
-$('tFy').onchange=function(){S.tfy=this.checked;draw()};
 $('reset').onclick=init;
 $('save').onclick=function(){
 var snap=$('snap');snap.style.transform='none';

@@ -8,19 +8,17 @@ $('vN').textContent=S.n;$('vCp').textContent=S.cp;$('vNow').textContent=S.now;
 $('vIb').textContent=S.ib;$('vIb').style.display=S.ib?'block':'none';
 $('vBg').src=S.bg;
 $('vNow').style.display=S.tnow?'inline-block':'none';
-$('vFy').classList.toggle('ul',S.tfy);
 }
 function init(){
-S={n:'이름',cp:'캡션 입력',now:'라이브 중',ib:'00+',bg:BG,tnow:true,tfy:true};
+S={n:'이름',cp:'캡션 입력',now:'라이브 중',ib:'00+',bg:BG,tnow:true};
 for(var k in F)$(k).value=S[F[k]];
-$('fBg').value='';$('tNow').checked=true;$('tFy').checked=true;
+$('fBg').value='';$('tNow').checked=true;
 draw();
 }
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 Object.keys(F).forEach(function(k){$(k).oninput=function(){S[F[k]]=this.value;draw()}});
 $('fBg').onchange=function(){rd(this.files[0],function(d){S.bg=d;draw()})};
 $('tNow').onchange=function(){S.tnow=this.checked;draw()};
-$('tFy').onchange=function(){S.tfy=this.checked;draw()};
 $('reset').onclick=init;
 $('save').onclick=function(){
 var snap=$('snap');snap.style.transform='none';
