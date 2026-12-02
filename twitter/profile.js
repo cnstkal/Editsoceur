@@ -3,7 +3,7 @@ var CORGI='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.
 function defaults(){return{
  name:'샘플 사용자',handle:'sample_user',bio:'안녕하세요! 샘플 소개 문구입니다.',job:'디자이너',birth:'1995년 1월 1일',joined:'2020년 1월',
  following:'120',followers:'350',avatar:CORGI,banner:'',
- jobOn:true,birthOn:true,lock:true,fab:true,
+ jobOn:false,birthOn:false,lock:true,fab:false,
  tweets:[
   {name:'샘플 사용자',handle:'sample_user',time:'9분',text:'첫 번째 샘플 게시물입니다',reply:'',rt:'',like:'',view:'3',avatar:'',lock:true},
   {name:'샘플 사용자',handle:'sample_user',time:'9분',text:'두 번째 샘플 게시물입니다',reply:'',rt:'',like:'',view:'4',avatar:'',lock:true},
@@ -50,10 +50,11 @@ function render(){
  h+='<div class="btns"><div>프로필 공유</div><div>프로필 수정</div></div></div>';
  h+='<div class="tabs"><div class="on">'+I.post+'게시물<svg class="ch" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div><div>'+I.rep+'</div><div>'+I.rt+'</div><div>'+I.media+'</div></div>';
  S.tweets.forEach(function(t){
-  h+='<div class="post"><div class="av"><img src="'+esc(t.avatar||S.avatar||CORGI)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b>'+(t.lock?I.lock:'')+'<span class="m">@'+esc(t.handle.replace(/^@/,''))+' · '+esc(t.time)+'</span></div><div class="pt">'+esc(t.text)+'</div>';
+  if(t.rtOn&&t.rtby)h+='<div style="display:flex;gap:8px;align-items:center;font:700 13px/1.2 system-ui;color:#536471;padding:4px 0 0 56px">↻ '+esc(t.rtby)+' 님이 재게시함</div>';
+  h+='<div class="post"><div class="av"><img src="'+esc(t.avatar||S.avatar||CORGI)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b>'+(t.lock?I.lock:'')+'<span class="m">@'+esc(t.handle.replace(/^@/,''))+' · '+esc(t.time)+'</span></div><div class="pt">'+esc(t.text)+'</div>'+((t.photos&&t.photos.length)?'<div style="display:grid;grid-template-columns:'+(t.photos.length>1?'1fr 1fr':'1fr')+';gap:4px;margin:8px 0;border-radius:16px;overflow:hidden">'+t.photos.slice(0,4).map(function(p){return '<img src="'+p+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">'}).join('')+'</div>':'');
   h+='<div class="ac"><span>'+I.rep+cnt(t.reply)+'</span><span>'+I.rt+cnt(t.rt)+'</span><span>'+I.heart+cnt(t.like)+'</span><span>'+I.view+cnt(t.view)+'</span><span style="min-width:0">'+I.bm+'</span><span style="min-width:0">'+I.sh+'</span></div></div>'+'</div>';
  });
- h+='<div class="fabbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>';
+ if(S.fab)h+='<div class="fabbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>';
 
  document.getElementById('capture').innerHTML=h;
 }
@@ -61,21 +62,28 @@ function renderList(){
  var box=document.getElementById('tweetList');box.innerHTML='';
  S.tweets.forEach(function(t,i){
   var c=document.createElement('div');c.className='card';
-  c.innerHTML='<div class="grid3"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label><label>시간<input type="text" data-k="time"></label></div>'+
+  c.innerHTML='<div class="grid2"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label></div>'+
+  '<div class="grid2"><label>시간<input type="text" data-k="time"></label><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
   '<label>내용<input type="text" data-k="text"></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
-  '<div class="grid2"><label>프로필 사진<input type="file" accept="image/*" data-f="avatar"></label><label class="chk"><input type="checkbox" data-k="lock">자물쇠</label></div>'+
+  '<div class="grid2"><label>프로필 사진<input type="file" accept="image/*" data-f="avatar"></label><label>사진 첨부 (여러 장)<input type="file" accept="image/*" multiple data-f="photos"></label></div>'+
+  '<div class="row3"><button type="button" data-a="clrp">사진 비우기</button></div>'+
+  '<label class="sw"><input type="checkbox" data-k="rtOn"><span class="knob"></span>리트윗 표시</label>'+
+  '<div class="rtf"><label>재게시한 사람 이름<input type="text" data-k="rtby"></label></div>'+
   '<div class="row3"><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">× 삭제</button></div>';
   c.querySelectorAll('[data-k]').forEach(function(el){
    var k=el.dataset.k;
-   if(el.type==='checkbox'){el.checked=!!t[k];el.onchange=function(){t[k]=el.checked;render()}}
+   if(el.type==='checkbox'){el.checked=!!t[k];el.onchange=function(){t[k]=el.checked;render();renderList()}}
    else{el.value=t[k];el.oninput=function(){t[k]=el.value;render()}}
   });
-  c.querySelector('[data-f]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
+  c.querySelector('.rtf').style.display=t.rtOn?'':'none';
+  c.querySelector('[data-f="avatar"]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
+  var pin=c.querySelector('[data-f="photos"]');pin.onchange=function(e){var fs=[].slice.call(e.target.files||[]);if(!fs.length)return;Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)})})).then(function(ds){t.photos=(t.photos||[]).concat(ds);pin.value='';render();renderList()})};
   c.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){
    var a=b.dataset.a;
    if(a==='up'&&i>0){var x=S.tweets.splice(i,1)[0];S.tweets.splice(i-1,0,x)}
    if(a==='down'&&i<S.tweets.length-1){var y=S.tweets.splice(i,1)[0];S.tweets.splice(i+1,0,y)}
+   if(a==='clrp'){delete S.tweets[i].photos}
    if(a==='del')S.tweets.splice(i,1);
    renderList();render();
   }});
@@ -84,7 +92,7 @@ function renderList(){
 }
 function readFile(f,cb){if(!f)return;if(window.IGImg)return IGImg.read(f,cb);var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 var ids=['name','handle','bio','job','birth','joined','following','followers'];
-var sw=['lock','jobOn','birthOn'];
+var sw=['lock','jobOn','birthOn','fab'];
 function sync(){
  ids.forEach(function(k){document.getElementById(k).value=S[k]});
  sw.forEach(function(k){document.getElementById(k).checked=S[k]});
