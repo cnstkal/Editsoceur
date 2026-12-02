@@ -72,7 +72,7 @@ body.studio{background:#fff;overflow-x:hidden}
 .fb .hd b{font-size:17px;font-weight:700}
 .fb .hd svg{width:30px;height:30px;stroke:#050505;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fb .rule{height:3px;background:#ced0d4;flex:none}
-.fb .sc{flex:1 0 auto;overflow:visible;position:relative}
+.fb .sc{flex:1 0 auto;overflow:visible;position:relative;padding-bottom:14px}
 .fb .in{will-change:transform}
 .fb .au{display:flex;align-items:center;gap:9px;padding:10px 8px 6px}
 .fb .av{width:47px;height:47px;border-radius:50%;background:#c9ccd1 center/cover;flex:none;border:1px solid rgba(0,0,0,.1)}
