@@ -18,7 +18,7 @@
     $('lvCm').innerHTML=S.cm.map(function(c){
       var j=c.t==='j';
       return '<div class="lv-r"><div class="lv-ca">'+(c.av?'<img src="'+c.av+'" alt="">':AVX)+'</div><div class="lv-t'+(j?' j':'')+'">'+
-        (j?'<b>'+esc(c.n)+' joined</b>':'<b>'+esc(c.n)+'</b><span>'+esc(c.x)+'</span>')+'</div></div>'}).join('');
+        (j?'<b>'+esc(c.n)+'</b> 님이 참여했습니다':'<b>'+esc(c.n)+'</b><span>'+esc(c.x)+'</span>')+'</div></div>'}).join('');
     live.classList.toggle('nocm',!S.showCm)}
   function cmEd(){
     $('cmList').innerHTML=S.cm.map(function(c,i){

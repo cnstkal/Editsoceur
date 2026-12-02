@@ -52,3 +52,7 @@
 .imgc{margin:8px 0 10px;padding:10px 12px;border:1px solid #eee;border-radius:10px;background:#fafafa}
 .imgc .ops{margin-top:4px}
 .adds{display:flex;gap:8px;flex-wrap:wrap}.ghost{flex:1;min-width:110px;height:42px;border:1px dashed #aaa;border-radius:10px;background:none;font-weight:600}
+/* 입력창은 항상 맨 아래: 대화가 짧아도 빈 공간은 위쪽에 두고 입력창은 아래로 */
+#dm{display:flex;flex-direction:column}
+#dm .chat{flex:1 0 auto}
+#dm .inp{margin-top:auto;flex:none}
