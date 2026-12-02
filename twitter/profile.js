@@ -51,7 +51,7 @@ function render(){
  h+='<div class="tabs"><div class="on">'+I.post+'게시물<svg class="ch" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div><div>'+I.rep+'</div><div>'+I.rt+'</div><div>'+I.media+'</div></div>';
  S.tweets.forEach(function(t){
   h+='<div class="post"><div class="av"><img src="'+esc(t.avatar||S.avatar||CORGI)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b>'+(t.lock?I.lock:'')+'<span class="m">@'+esc(t.handle.replace(/^@/,''))+' · '+esc(t.time)+'</span></div><div class="pt">'+esc(t.text)+'</div>';
-  h+='<div class="ac"><span>'+I.rep+cnt(t.reply)+'</span><span>'+I.rt+cnt(t.rt)+'</span><span>'+I.heart+cnt(t.like)+'</span><span>'+I.view+cnt(t.view)+'</span><span style="min-width:0">'+I.bm+'</span><span style="min-width:0">'+I.sh+'</span></div></div>'+I.x+'</div>';
+  h+='<div class="ac"><span>'+I.rep+cnt(t.reply)+'</span><span>'+I.rt+cnt(t.rt)+'</span><span>'+I.heart+cnt(t.like)+'</span><span>'+I.view+cnt(t.view)+'</span><span style="min-width:0">'+I.bm+'</span><span style="min-width:0">'+I.sh+'</span></div></div>'+'</div>';
  });
  h+='<div class="fabbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>';
 
