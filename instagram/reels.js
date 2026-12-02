@@ -1,14 +1,14 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var DEF={un:'username',fw:'팔로우',fwOn:true,cap:'캡션을 입력하세요 ...',c0:'17.2만',c1:'1,009',c2:'4,082',c3:'3.7만',c4:'1.9만',pg:3,ring:true,hd:true};
+  var DEF={un:'username',fw:'팔로우',fwOn:true,cap:'캡션을 입력하세요 ...',c0:'17.2만',c1:'1,009',c2:'4,082',c3:'3.7만',c4:'1.9만',pg:3,ring:true,hd:true,navOff:false};
   var K=['un','fw','cap','c0','c1','c2','c3','c4','pg'],I={un:'iUn',fw:'iFw',cap:'iCap',c0:'iC0',c1:'iC1',c2:'iC2',c3:'iC3',c4:'iC4',pg:'iPg'};
   var FI={iPhoto:'ph',iAv:'av',iMe:'me'};
   var S,G;
   function bg(e,u){$(e).style.backgroundImage=u?"url('"+u+"')":''}
-  function set(){K.forEach(function(k){$(I[k]).value=S[k]});$('iFwOn').checked=S.fwOn;$('iRing').checked=S.ring;$('iHd').checked=S.hd}
-  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.fwOn=$('iFwOn').checked;S.ring=$('iRing').checked;S.hd=$('iHd').checked}
+  function set(){K.forEach(function(k){$(I[k]).value=S[k]});$('iFwOn').checked=S.fwOn;$('iRing').checked=S.ring;$('iHd').checked=S.hd;$('iNavOff').checked=!!S.navOff}
+  function read(){K.forEach(function(k){S[k]=$(I[k]).value});S.fwOn=$('iFwOn').checked;S.ring=$('iRing').checked;S.hd=$('iHd').checked;S.navOff=$('iNavOff').checked}
   function render(){
-    $('fwField').hidden=!S.fwOn;
+    $('fwField').hidden=!S.fwOn;$('rl').classList.toggle('nonav',!!S.navOff);
     $('vUn').textContent=S.un;$('vCap').textContent=S.cap;$('vFw').textContent=S.fw;$('vFw').style.display=S.fwOn?'':'none';
     for(var i=0;i<5;i++)$('c'+i).textContent=S['c'+i];
     $('vPg').style.width=Math.max(0,Math.min(100,+S.pg||0))+'%';

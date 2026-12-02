@@ -17,3 +17,4 @@
 .ni{position:relative;width:46px;height:40px;display:flex;align-items:center;justify-content:center}
 .ni.on{width:64px;background:#3a3a3c;border-radius:20px}
 .me{width:30px;height:30px;border-radius:50%;background:#888 center/cover}
+#rl.nonav .rlnav{display:none}
