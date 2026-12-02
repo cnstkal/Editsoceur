@@ -186,3 +186,8 @@ body.studio{background:#fff}
 .ps-edwrap .editor .grid4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important;margin:0 0 16px!important}
 .ps-edwrap .editor .grid4 label{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;margin:0!important}
 .ps-edwrap .editor .grid4 input{width:100%!important;min-width:0!important}
+
+/* X 화면 공통: 미리보기 뒤 체크무늬 제거, 바탕은 흰색 + 검은색 70% 덮기, 화면 모서리 둥글게 안 함 */
+body.studio .ps-stage{background:none!important}
+.phone{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),#fff!important}
+.phone>div{border-radius:0!important}

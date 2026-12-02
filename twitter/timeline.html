@@ -6,9 +6,9 @@
 <title>X 타임라인</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/story.css?v=3">
-<link rel="stylesheet" href="timeline.css?v=5">
+<link rel="stylesheet" href="timeline.css?v=6">
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><link rel="stylesheet" href="back.css?v=1">
-<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=4">
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><script src="../chat-capture.js"></script><script src="../instagram/img.js?v=1"></script></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
@@ -29,8 +29,7 @@
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>타임라인 내용 수정</h2><div class="ps-edwrap"><section class="editor">
   <div class="ps-pn" data-t="기본">
-    <div class="row"><label>왼쪽 탭 이름<input id="iT0"></label><label>오른쪽 탭 이름<input id="iT1"></label></div>
-    <div class="row"><label>선택된 탭<select id="iAct"><option value="0">왼쪽 탭</option><option value="1">오른쪽 탭</option></select></label></div>
+    <div class="row"><label>선택된 탭<select id="iAct"><option value="0">추천탭</option><option value="1">팔로우탭</option></select></label></div>
     <div class="musicbox"><div class="trow"><span>트윗 쓰기 버튼 표시 (모든 X 화면 공통)</span><label class="sw"><input id="iCompose" type="checkbox"><i></i></label></div></div>
   </div>
   <div class="ps-pn" data-t="트윗" hidden>
@@ -40,7 +39,7 @@
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="timeline.js?v=8"></script>
+<script src="timeline.js?v=9"></script>
 <script src="common.js"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
