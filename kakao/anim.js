@@ -2,6 +2,7 @@
 (function () {
   var SELF = document.currentScript.src;
   var $ = function (i) { return document.getElementById(i); };
+  var CH = function () { return (window.CHAT_ANIM && window.CHAT_ANIM.list) ? document.querySelector(window.CHAT_ANIM.list) : $("chat"); };
   var W = 3840, H = 2160, K = W / 960, FPS = 30;   // 960x540 논리 화면을 4배(4K)로 출력
   var RISE = 0.5, LEAD = 0.5, TAIL = 2.2;          // 올라오는 시간 / 시작 전 / 마지막 정지(초)
   var LONGK = 2;                                   // "길게" 모드 고정 배율: 가로 960*2 = 1920px 고정, 세로만 대화 길이만큼
@@ -29,7 +30,7 @@
     var r = {};
     return ready.then(function () {
       cap.className = base; cap.style.transform = "none";
-      var top = cap.getBoundingClientRect().top, chat = $("chat");
+      var top = cap.getBoundingClientRect().top, chat = CH();
       r.height = cap.offsetHeight;
       r.head = cap.querySelector(".head").offsetHeight;
       r.pad = parseFloat(getComputedStyle(chat).paddingBottom);
@@ -49,7 +50,7 @@
 
   // ----- 입력중 효과: 숨겨둔 입력중 행을 잠깐 보이게 해서 말풍선만 따로 찍고, 점은 캔버스에서 움직임 -----
   function snapshotTyp(r, cap, base, shot) {
-    var chat = $("chat"), rows = [].slice.call(chat.querySelectorAll(".typ"));
+    var chat = CH(), rows = [].slice.call(chat.querySelectorAll(".typ"));
     r.typs = [];
     if (!rows.length) return Promise.resolve(r);
     cap.className = base; cap.style.transform = "none";
@@ -469,7 +470,7 @@
   btn.onclick = function () {
     var b = this, label = b.textContent;
     b.disabled = true; b.textContent = "준비 중...";
-    (OPT.root ? snapshotPhone() : $("chat").children.length ? snapshot() : Promise.reject(new Error("empty"))).then(open)
+    (OPT.root ? snapshotPhone() : CH().children.length ? snapshot() : Promise.reject(new Error("empty"))).then(open)
       .catch(function (e) { console.error(e); alert(e.message === "empty" ? "먼저 말풍선을 추가해 주세요." : "애니메이션을 준비하지 못했습니다."); })
       .then(function () { b.disabled = false; b.textContent = label; });
   };

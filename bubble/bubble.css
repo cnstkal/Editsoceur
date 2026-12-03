@@ -111,3 +111,8 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .bu.wide .bb{max-width:440px;font-size:20px;line-height:28px}
 .bu.wide .bb.ph{width:360px;height:270px}
 .bu.wide .tm{font-size:14px}
+/* 입력중 말풍선: PNG에는 안 나오고 애니메이션에서만 */
+.m.typ{display:none}
+.bb.tb{display:flex;align-items:center;justify-content:center;min-width:70px}
+.bb.tb .dots{display:flex;align-items:center;gap:6px;height:22px}
+.bb.tb .dots i{display:block;width:8px;height:8px;border-radius:50%;background:#aaa;opacity:0}

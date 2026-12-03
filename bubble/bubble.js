@@ -12,7 +12,7 @@ items:[
 ]};
 var S;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var TYPES={text:'텍스트',photo:'사진',emoji:'이모지',date:'날짜'};
+var TYPES={text:'텍스트',photo:'사진',emoji:'이모지',date:'날짜',typ:'입력중 (애니메이션 전용)'};
 function fit(){var bu=$('bu'),w=bu.parentNode.clientWidth;bu.classList.toggle('wide',S.ratio==='16:9');bu.style.zoom=S.ratio==='16:9'&&w?w/960:'';}
 function render(){
  var bu=$('bu');
@@ -26,6 +26,7 @@ function render(){
  var h='';
  S.items.forEach(function(it){
   if(it.type==='date'){h+='<div class="dt"><span>'+esc(it.text)+'</span></div>';return}
+  if(it.type==='typ'){h+='<div class="m typ'+(it.me?' me':'')+'" data-sec="'+(it.sec||1.5)+'"><div class="row"><div class="bb tb"><span class="dots"><i></i><i></i><i></i></span></div></div></div>';return}
   var tm=it.time?'<span class="tm">'+esc(it.time)+'</span>':'';
   var b=it.type==='photo'?'<div class="bb ph"'+(it.img?' style="background-image:url('+it.img+')"':'')+'></div>':
         it.type==='emoji'?'<div class="bb em">'+esc(it.text)+'</div>':'<div class="bb">'+esc(it.text)+'</div>';
@@ -43,7 +44,7 @@ function edRows(){
   return '<div class="ed-row" data-i="'+i+'">'+
    '<select data-k="me"><option value="0"'+(!it.me?' selected':'')+'>상대</option><option value="1"'+(it.me?' selected':'')+'>나</option></select>'+
    '<select data-k="type">'+opts+'</select>'+mid+
-   (it.type!=='date'?'<input class="tt" data-k="time" value="'+esc(it.time||'')+'" placeholder="시간">':'')+
+   (it.type!=='date'&&it.type!=='typ'?'<input class="tt" data-k="time" value="'+esc(it.time||'')+'" placeholder="시간">':'')+
    '<button type="button" data-d="'+i+'">✕</button></div>';
  }).join('');
 }
@@ -66,7 +67,7 @@ $('addM').onclick=function(){S.items.push({me:false,type:'text',text:'새 메시
 $('list').addEventListener('input',function(ev){var t=ev.target,r=t.closest('.ed-row');if(!r||!t.dataset.k)return;S.items[r.dataset.i][t.dataset.k]=t.value;render()});
 $('list').addEventListener('change',function(ev){var t=ev.target,r=t.closest('.ed-row');if(!r)return;var it=S.items[r.dataset.i];
  if(t.dataset.k==='me'){it.me=t.value==='1';render()}
- else if(t.dataset.k==='type'){it.type=t.value;if(it.type==='date'&&!it.text)it.text='2026년 11월 16일';edRows();render()}
+ else if(t.dataset.k==='type'){it.type=t.value;if(it.type==='typ'){it.sec=it.sec||1.5}if(it.type==='date'&&!it.text)it.text='2026년 11월 16일';edRows();render()}
  else if(t.dataset.f==='img'){rd(t.files[0],function(d){it.img=d;render()})}});
 $('list').addEventListener('click',function(ev){var d=ev.target.dataset.d;if(d!=null){S.items.splice(+d,1);edRows();render()}});
 $('reset').onclick=init;
