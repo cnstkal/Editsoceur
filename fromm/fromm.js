@@ -12,7 +12,7 @@ items:[
 var S;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var TYPES={text:'텍스트',photo:'사진',date:'날짜'};
-function fit(){var fm=$('fm');fm.classList.toggle('wide',S.ratio==='16:9');fm.style.zoom=S.ratio==='16:9'?($('fm').parentNode.clientWidth/960):'';}
+function fit(){var fm=$('fm');fm.classList.toggle('wide',S.ratio==='16:9');var w=fm.parentNode.clientWidth;fm.style.zoom=S.ratio==='16:9'&&w?w/960:'';}
 function render(){
  var fm=$('fm');fm.classList.toggle('chat-only',!!S.chat);$('ch').style.bottom=S.inputBar?'92px':'0px';
  $('vTitle').textContent=$('iTitle').value;$('vHint').textContent=$('iHint').value;$('fm').querySelector('.ib').hidden=!S.inputBar;
@@ -41,10 +41,10 @@ function edRows(){
 }
 function init(){
  S=JSON.parse(JSON.stringify(D));
- $('iR').value=S.ratio;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;
+ if($('iR'))$('iR').value=S.ratio;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;
  edRows();render();
 }
-$('iR').addEventListener('change',function(){S.ratio=this.value;render()});
+if($('iR'))$('iR').addEventListener('change',function(){S.ratio=this.value;render()});
 window.addEventListener('resize',fit);
 $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
