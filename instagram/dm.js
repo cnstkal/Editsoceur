@@ -18,7 +18,7 @@
     var h='';S.m.forEach(function(x,i){
       if(x.k==='d'){h+='<div class="dt">'+esc(x.t)+'</div>';return}
       var pv=S.m[i-1],nx=S.m[i+1],first=!pv||pv.s!==x.s,last=!nx||nx.s!==x.s,gap=first&&i&&pv.k!=='d',inner;
-      if(x.k!=='r'&&x.imgs&&x.imgs.length>1)inner='<div class="stk">'+(x.imgs[2]?'<img class="sb sb2" src="'+x.imgs[2]+'" alt="">':'')+'<img class="sb sb1" src="'+x.imgs[1]+'" alt=""><img class="pic" src="'+x.imgs[0]+'" alt=""></div>';
+      if(x.k!=='r'&&x.imgs&&x.imgs.length>1)inner='<div class="stk">'+(x.imgs[3]?'<img class="sb sbT" src="'+x.imgs[3]+'" alt="">':'')+(x.imgs[2]?'<img class="sb sbR" src="'+x.imgs[2]+'" alt="">':'')+'<img class="sb sbL" src="'+x.imgs[1]+'" alt=""><img class="pic" src="'+x.imgs[0]+'" alt=""></div>';
       else if(x.k!=='r'&&x.img)inner='<img class="pic" src="'+x.img+'" alt="">';
       else if(x.k==='t')inner='<div class="b">'+esc(x.t)+'</div>';
       else if(x.k==='p')inner='<div class="med p"></div>';
@@ -69,7 +69,7 @@
   $('addR').onclick=add(function(){return{k:'t',s:'r',t:''}});
   $('addS').onclick=add(function(){return{k:'t',s:'s',t:''}});
   $('addP').onclick=function(){$('addImg').click()};
-  $('addImg').onchange=function(){var fs=[].slice.call(this.files),out=[],n=0,el=this;if(!fs.length)return;
+  $('addImg').onchange=function(){var fs=[].slice.call(this.files),out=[],n=0,el=this;if(!fs.length)return;if(fs.length>4){alert('사진은 한 번에 최대 4장까지 첨부돼요. 앞의 4장만 넣었어요.');fs=fs.slice(0,4)}
     fs.forEach(function(f,i){var r=new FileReader();r.onload=function(){out[i]=r.result;if(++n===fs.length){if(out.length>1)S.m.push({k:'p',s:'s',img:out[0],imgs:out});else S.m.push({k:'p',s:'s',img:out[0]});el.value='';list();chat()}};r.readAsDataURL(f)})};
   $('addV').onclick=add(function(){return{k:'r',s:'s',rid:'username'}});
   $('addD').onclick=add(function(){return{k:'d',s:'d',t:'11월 4일 오전 9:56'}});

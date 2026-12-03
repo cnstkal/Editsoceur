@@ -57,14 +57,11 @@
 #dm .chat{flex:1 0 auto}
 #dm .inp{margin-top:auto;flex:none}
 
-/* 사진 여러 장: 카드가 겹쳐 쌓인 모양 */
-.w.stkw{margin-top:40px}
+/* 사진 여러 장: 앞 카드 뒤로 왼쪽·오른쪽·위쪽으로 살짝 펼쳐진 카드 (최대 4장) */
+.w.stkw{margin:38px 40px 28px}
 .stk{position:relative}
-.stk .pic{position:relative;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.stk .sb{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.stk .sb1{z-index:2;transform:translate(-12px,-6px) rotate(-5deg)}
-.stk .sb2{z-index:1;transform:translate(-24px,-10px) rotate(-10deg)}
-.m.r .stk .sb1{transform:translate(12px,-6px) rotate(5deg)}
-.m.r .stk .sb2{transform:translate(24px,-10px) rotate(10deg)}
-.m.s .w.stkw{margin-left:30px}
-.m.r .w.stkw{margin-right:30px}
+.stk .pic{position:relative;z-index:4;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.stk .sb{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.stk .sbL{z-index:3;transform:translate(-20px,-6px) rotate(-5deg)}
+.stk .sbR{z-index:2;transform:translate(20px,-2px) rotate(5deg)}
+.stk .sbT{z-index:1;transform:translate(10px,-18px) rotate(2deg)}
