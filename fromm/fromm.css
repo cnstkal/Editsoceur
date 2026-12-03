@@ -131,7 +131,7 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .fm.wide .ti{font-size:24px}
 .fm.wide .rb{width:44px;height:44px}
 .fm.wide .rp{width:110px;height:44px}
-.fm.wide .ch{position:relative;top:auto;bottom:auto;min-height:386px;padding:12px 60px 0;overflow:visible}
+.fm.wide .ch{position:relative!important;top:0!important;bottom:auto!important;min-height:386px;padding:12px 60px 0;overflow:visible}
 .fm.wide .dt{margin:10px 0 20px}
 .fm.wide .m{margin-bottom:22px}
 .fm.wide .av{width:44px;height:44px}
