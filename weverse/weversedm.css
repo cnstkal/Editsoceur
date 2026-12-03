@@ -137,3 +137,12 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .ip{flex:1;height:48px;display:flex;align-items:center;padding:0 22px;border-radius:24px;background:#f3f4f6;color:#9a9da6;font-size:16px;white-space:nowrap;overflow:hidden}
 .is{flex:none;width:40px;height:40px;border-radius:50%;background:#dfe2e7;display:flex;align-items:center;justify-content:center}
 .wd.wide .ib{position:relative;margin-top:8px;padding:12px 60px 0}
+
+/* ===== 채팅 편집 카드 (카카오 와이드 스타일) ===== */
+.dm-edit-item{padding:16px;border:1px solid #e9eaee;border-radius:18px;background:#fff}
+.dm-edit-item .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dm-edit-item em{font-style:normal;color:#e8457a;font-weight:600}
+.dm-edit-item .ops{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:4px}
+.dm-edit-item .xb{height:44px;border-radius:12px;border:1px solid #e5e7eb;background:#f5f5f7;color:#222;font-size:15px;font-weight:600}
+.dm-edit-item .xb:disabled{opacity:.35}
+.dm-edit-item .xb.del{background:#fff;color:#d9344d;border-color:#ffd3da}

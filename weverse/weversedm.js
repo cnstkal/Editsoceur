@@ -14,14 +14,16 @@ var initial=[
 var messages=initial.map(function(m){return Object.assign({},m)});
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function renderEditor(){
- var root=$('messageList');
+ var root=$('messageList'),n=messages.length;
  root.innerHTML=messages.map(function(m,i){
   return '<div class="dm-edit-item" data-index="'+i+'">'+
-   '<div class="dm-edit-head"><strong>메시지 '+(i+1)+'</strong><button type="button" class="dm-delete" data-delete="'+i+'">삭제</button></div>'+
-   '<label class="dm-sender">보낸 사람 이름'+(m.start?' (새 대화 그룹)':'')+'<input data-field="name" value="'+esc(m.name)+'" placeholder="같은 대화 이어쓰기면 비워두기"></label>'+
-   '<label>메시지 내용<textarea data-field="text" rows="2" placeholder="메시지를 입력하세요">'+esc(m.text)+'</textarea></label>'+
+   '<div class="r2"><label>보낸 사람 이름'+(m.start?' <em>(새 대화 그룹)</em>':'')+'<input data-field="name" value="'+esc(m.name)+'" placeholder="같은 대화 이어쓰기면 비워두기"></label>'+
+   '<label>시간<input data-field="time" value="'+esc(m.time)+'" placeholder="예: 22:01"></label></div>'+
+   '<label>내용<textarea data-field="text" rows="3" placeholder="메시지를 입력하세요">'+esc(m.text)+'</textarea></label>'+
    '<label>번역 (선택)<textarea data-field="translation" rows="2" placeholder="번역문을 입력하세요">'+esc(m.translation)+'</textarea></label>'+
-   '<label>시간 (선택)<input data-field="time" value="'+esc(m.time)+'" placeholder="예: 22:01"></label>'+
+   '<div class="ops"><button type="button" class="xb" data-move="-1" data-index="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
+   '<button type="button" class="xb" data-move="1" data-index="'+i+'"'+(i===n-1?' disabled':'')+'>↓</button>'+
+   '<button type="button" class="xb del" data-delete="'+i+'">✕ 삭제</button></div>'+
    '</div>';
  }).join('');
 }
@@ -61,8 +63,9 @@ $('messageList').addEventListener('input',function(e){
  renderPreview();
 });
 $('messageList').addEventListener('click',function(e){
- var i=e.target.dataset.delete;if(i===undefined)return;
- messages.splice(Number(i),1);render();
+ var b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.delete!==undefined){messages.splice(Number(b.dataset.delete),1);render();return;}
+ if(b.dataset.move!==undefined){var i=Number(b.dataset.index),t=i+Number(b.dataset.move);if(t<0||t>=messages.length)return;var x=messages[i];messages[i]=messages[t];messages[t]=x;render();}
 });
 $('addMessage').onclick=function(){messages.push({name:'',start:false,text:'',translation:'',time:''});render();var items=$('messageList').querySelectorAll('.dm-edit-item');items[items.length-1].scrollIntoView({behavior:'smooth',block:'center'});items[items.length-1].querySelector('[data-field="text"]').focus()};
 $('addGroup').onclick=function(){messages.push({name:'새 이름',start:true,text:'',translation:'',time:''});render();var items=$('messageList').querySelectorAll('.dm-edit-item');items[items.length-1].scrollIntoView({behavior:'smooth',block:'center'})};
