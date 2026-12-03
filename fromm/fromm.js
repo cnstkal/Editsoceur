@@ -40,13 +40,12 @@ function edRows(){
 }
 function init(){
  S=JSON.parse(JSON.stringify(D));
- $('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tChat').checked=false;$('tInput').checked=S.inputBar;
+ $('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;
  edRows();render();
 }
 $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
 $('iTitle').addEventListener('input',render);
-$('tChat').addEventListener('change',function(){S.chat=this.checked;render()});
 $('tInput').addEventListener('change',function(){S.inputBar=this.checked;render()});
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.target.result)};r.readAsDataURL(f)}
 $('iAvatar').addEventListener('change',function(){rd(this.files[0],function(d){S.avatar=d;render()})});
@@ -60,7 +59,7 @@ $('ed').addEventListener('change',function(ev){var t=ev.target,r=t.closest('.ed-
  else if(t.dataset.f==='img'){rd(t.files[0],function(d){it.img=d;edRows();render()})}});
 $('ed').addEventListener('click',function(ev){var d=ev.target.dataset.d,m=ev.target.dataset.move;if(d!=null){S.items.splice(+d,1);edRows();render();return}if(m!=null){var row=ev.target.closest('.ed-row'),i=+row.dataset.i,n=i+(+m);if(n>=0&&n<S.items.length){var item=S.items.splice(i,1)[0];S.items.splice(n,0,item);edRows();render()}}});
 $('reset').onclick=init;
-$('savePng').onclick=function(){if(!window.html2canvas)return;var chat=S.chat;html2canvas($('fm'),{scale:4,useCORS:true,backgroundColor:chat?null:'#fff'}).then(function(c){var a=document.createElement('a');a.download='fromm.png';a.href=c.toDataURL('image/png');a.click()})};
+$('savePng').onclick=function(){if(!window.html2canvas)return;html2canvas($('fm'),{scale:4,useCORS:true,backgroundColor:'#fff'}).then(function(c){var a=document.createElement('a');a.download='fromm.png';a.href=c.toDataURL('image/png');a.click()})};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
 var ed0=document.querySelector('.editor'),groups=[].slice.call(ed0.querySelectorAll(':scope > .ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
 groups.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){groups.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
