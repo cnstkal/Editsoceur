@@ -34,15 +34,15 @@ kn.addEventListener('pointerup',up);kn.addEventListener('pointercancel',up);
 // quick actions
 function sheet(id){$(id).hidden=false}
 $('bRemind').onclick=function(){sheet('shR')};$('bMsg').onclick=function(){sheet('shM')};
-[].forEach.call(document.querySelectorAll('.sheet button'),function(b){b.onclick=function(){var sh=b.parentNode;sh.hidden=true;if(!b.classList.contains('x')){toast('toast',sh.id==='shR'?'Reminder set: '+b.textContent:'Message sent');setTimeout(function(){secs=8},0)}}});
+[].forEach.call(document.querySelectorAll('.sheet button'),function(b){b.onclick=function(){var sh=b.parentNode;sh.hidden=true;if(!b.classList.contains('x')){toast('toast',sh.id==='shR'?'알림 설정됨: '+b.textContent:'메시지를 보냈어요');setTimeout(function(){secs=8},0)}}});
 // active controls
 $('bMute').onclick=function(){mute=!mute;this.classList.toggle('on',mute)};
 $('bSpk').onclick=function(){spk=!spk;this.classList.toggle('on',spk)};
-['bAdd','bFt','bCon'].forEach(function(id){$(id).onclick=function(){toast('toast2',id==='bAdd'?'Add call':id==='bFt'?'FaceTime unavailable':'Contacts')}});
+['bAdd','bFt','bCon'].forEach(function(id){$(id).onclick=function(){toast('toast2',id==='bAdd'?'통화 추가':id==='bFt'?'FaceTime을 사용할 수 없어요':'연락처')}});
 var keys=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
 keys.forEach(function(k){var b=document.createElement('button');b.innerHTML=k[0]+(k[1]?'<small>'+k[1]+'</small>':'');b.onclick=function(){var t=$('kd').textContent.trim();$('kd').textContent=(t+k[0]).slice(-14)};$('kk').appendChild(b)});
 $('bKey').onclick=function(){$('kd').innerHTML='&nbsp;';$('kp').hidden=false};$('kh').onclick=function(){$('kp').hidden=true};
-$('bEnd').onclick=function(){toast('toast2','Call Ended');setTimeout(function(){$('kp').hidden=true;show('in')},900)};
+$('bEnd').onclick=function(){toast('toast2','통화 종료');setTimeout(function(){$('kp').hidden=true;show('in')},900)};
 // editor inputs
 [['iInName','inName'],['iInInfo','inInfo'],['iAcName','acName']].forEach(function(a){$(a[0]).oninput=function(){S[a[1]]=this.value;render()}});
 $('iStart').onchange=function(){S.start=this.value;secs=parse(this.value);tick()};
@@ -51,6 +51,6 @@ $('iStart').onchange=function(){S.start=this.value;secs=parse(this.value);tick()
 $('iRatio').onchange=function(){S.land=this.value==='l';render()};
 function fill(){$('iInName').value=S.inName;$('iInInfo').value=S.inInfo;$('iAcName').value=S.acName;$('iStart').value=S.start;[['iPy','py'],['iPx','px'],['iZ','z'],['iAy','ay'],['iAx','ax'],['iAz','az']].forEach(function(a){$(a[0]).value=S[a[1]]});$('iRatio').value=S.land?'l':'p'}
 $('reset').onclick=function(){S=Object.assign({},DEF);imgs={};['iBg','iPfp','iAPfp'].forEach(function(i){$(i).value=''});secs=8;mute=spk=false;$('bMute').classList.remove('on');$('bSpk').classList.remove('on');fill();show('in');render()};
-$('savePng').onclick=function(){var o=post.style.transform;post.style.transform='none';var wasOff=[];html2canvas(post,{scale:2,width:W(),height:H(),backgroundColor:'#000',useCORS:true,windowWidth:W(),windowHeight:H()}).then(function(c){post.style.transform=o;var a=document.createElement('a');a.download='phone-'+(scr==='in'?'incoming':'active')+(S.land?'-16x9':'-9x16')+'.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(e){post.style.transform=o;console.error(e);alert('PNG export failed.')})};
+$('savePng').onclick=function(){var o=post.style.transform;post.style.transform='none';var wasOff=[];html2canvas(post,{scale:2,width:W(),height:H(),backgroundColor:'#000',useCORS:true,windowWidth:W(),windowHeight:H()}).then(function(c){post.style.transform=o;var a=document.createElement('a');a.download='phone-'+(scr==='in'?'incoming':'active')+(S.land?'-16x9':'-9x16')+'.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(e){post.style.transform=o;console.error(e);alert('PNG 저장에 실패했어요.')})};
 window.addEventListener('resize',fitIt);fill();render();
 })();
