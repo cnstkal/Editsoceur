@@ -106,7 +106,7 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .bu.wide{width:960px;height:auto;min-height:540px;padding-bottom:24px}
 .bu.wide .hd{height:64px}
 .bu.wide .ti{font-size:22px}
-.bu.wide .ch{position:relative;top:auto;bottom:auto;min-height:436px;overflow:visible;padding:12px 60px 0}
+.bu.wide .ch{position:relative;top:auto;bottom:auto;min-height:0;overflow:visible;padding:8px 60px 0}
 .bu.wide .av{width:44px;height:44px}
 .bu.wide .bb{max-width:440px;font-size:20px;line-height:28px}
 .bu.wide .bb.ph{width:360px;height:270px}
