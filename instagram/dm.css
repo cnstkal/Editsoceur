@@ -65,3 +65,5 @@
 .stk .sbL{z-index:3;transform:translate(-20px,-6px) rotate(-5deg)}
 .stk .sbR{z-index:2;transform:translate(20px,-2px) rotate(5deg)}
 .stk .sbT{z-index:1;transform:translate(10px,-18px) rotate(2deg)}
+/* 3:4보다 길면 3:4로 잘라서 표시 */
+.stk .pic.tall{height:auto;aspect-ratio:3/4;object-fit:cover}

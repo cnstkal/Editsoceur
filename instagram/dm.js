@@ -18,7 +18,7 @@
     var h='';S.m.forEach(function(x,i){
       if(x.k==='d'){h+='<div class="dt">'+esc(x.t)+'</div>';return}
       var pv=S.m[i-1],nx=S.m[i+1],first=!pv||pv.s!==x.s,last=!nx||nx.s!==x.s,gap=first&&i&&pv.k!=='d',inner;
-      if(x.k!=='r'&&x.imgs&&x.imgs.length>1)inner='<div class="stk">'+(x.imgs[3]?'<img class="sb sbT" src="'+x.imgs[3]+'" alt="">':'')+(x.imgs[2]?'<img class="sb sbR" src="'+x.imgs[2]+'" alt="">':'')+'<img class="sb sbL" src="'+x.imgs[1]+'" alt=""><img class="pic" src="'+x.imgs[0]+'" alt=""></div>';
+      if(x.k!=='r'&&x.imgs&&x.imgs.length>1)inner='<div class="stk">'+(x.imgs[3]?'<img class="sb sbT" src="'+x.imgs[3]+'" alt="">':'')+(x.imgs[2]?'<img class="sb sbR" src="'+x.imgs[2]+'" alt="">':'')+'<img class="sb sbL" src="'+x.imgs[1]+'" alt=""><img class="pic" src="'+x.imgs[0]+'" alt="" onload="this.classList.toggle(\'tall\',this.naturalHeight/this.naturalWidth>4/3)"></div>';
       else if(x.k!=='r'&&x.img)inner='<img class="pic" src="'+x.img+'" alt="">';
       else if(x.k==='t')inner='<div class="b">'+esc(x.t)+'</div>';
       else if(x.k==='p')inner='<div class="med p"></div>';
