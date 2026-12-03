@@ -44,7 +44,7 @@ function edRows(){
 }
 function init(){
  S=JSON.parse(JSON.stringify(D));
- if($('iR'))$('iR').value=S.ratio;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;
+ if($('iR'))$('iR').value=S.ratio;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
  edRows();render();
 }
 if($('iR'))$('iR').addEventListener('change',function(){S.ratio=this.value;render()});
@@ -53,7 +53,6 @@ $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
 $('iTitle').addEventListener('input',render);
 $('tInput').addEventListener('change',function(){S.inputBar=this.checked;render()});
-if($('hintRow'))$('hintRow').hidden=!S.inputBar;
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.target.result)};r.readAsDataURL(f)}
 $('iAvatar').addEventListener('change',function(){rd(this.files[0],function(d){S.avatar=d;render()})});
 if($('clearAv'))$('clearAv').onclick=function(){S.avatar='';$('iAvatar').value='';render()};
