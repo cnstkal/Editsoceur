@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var D={ratio:'9:16',name:'민지',title:'민지',hint:'메시지 입력',avatar:'',chat:false,inputBar:true,
+var D={ratio:'9:16',bg:'#ffffff',me:'#e8546a',other:'#f3f3f5',name:'민지',title:'민지',hint:'메시지 입력',avatar:'',chat:false,inputBar:true,
 items:[
  {me:false,type:'date',text:'2026년 11월 15일'},
  {me:false,type:'text',text:'오늘 시간 괜찮아?',time:'오전 10:51'},
@@ -13,7 +13,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&
 function fit(){var fm=$('fm');fm.classList.toggle('wide',S.ratio==='16:9');var w=fm.parentNode.clientWidth;fm.style.zoom=S.ratio==='16:9'&&w?w/960:'';}
 function picStyle(it){var w=220*(+it.isz||100)/100,r=(it.iw&&it.ih)?it.ih/it.iw:1.18;return 'background-image:url('+it.img+');width:'+w+'px;height:'+Math.round(w*r)+'px;transform:translate('+(+it.ix||0)+'%,'+(+it.iy||0)+'%)'}
 function render(){
- var fm=$('fm');fm.classList.toggle('chat-only',!!S.chat);$('ch').style.bottom=S.inputBar?'92px':'0px';
+ var fm=$('fm');fm.style.background=S.bg;fm.style.setProperty('--me',S.me);fm.style.setProperty('--ot',S.other);fm.classList.toggle('chat-only',!!S.chat);$('ch').style.bottom=S.inputBar?'92px':'0px';
  $('vTitle').textContent=$('iTitle').value;$('vHint').textContent=$('iHint').value;$('fm').querySelector('.ib').hidden=!S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
  var h='';
  S.items.forEach(function(it){
@@ -44,11 +44,12 @@ function edRows(){
 }
 function init(){
  S=JSON.parse(JSON.stringify(D));
- if($('iR'))$('iR').value=S.ratio;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
+ if($('iR'))$('iR').value=S.ratio;$('iBg').value=S.bg;$('iMe').value=S.me;$('iOther').value=S.other;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
  edRows();render();
 }
 if($('iR'))$('iR').addEventListener('change',function(){S.ratio=this.value;render()});
 window.addEventListener('resize',fit);
+[['iBg','bg'],['iMe','me'],['iOther','other']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;render()})});
 $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
 $('iTitle').addEventListener('input',render);
