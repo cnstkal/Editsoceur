@@ -46,20 +46,15 @@
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="기본">
 <label>작성자 이름<input id="iName"></label>
+<label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
 <label>작성 날짜<input id="iDate"></label>
 <label class="col">스토리 문구<textarea id="iText" rows="6"></textarea></label>
-</div>
-<div class="ps-pn" data-t="수치" hidden>
 <div class="row"><label>댓글 수<input id="iCmt"></label><label>좋아요 수<input id="iLike"></label></div>
 <label class="range-label">재생 진행 <input id="iPg" type="range" min="0" max="100" step="1"></label>
 </div>
 <div class="ps-pn" data-t="이미지" hidden>
-<label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
 <label class="ps-addp">+ 배경 이미지<input class="ps-sr" id="iBg" type="file" accept="image/*"></label>
-<button class="ps-ghost" id="clearImg" type="button">기본 이미지로</button>
-</div>
-<div class="ps-pn" data-t="꾸미기" hidden>
-<label>배경색<input id="iColor" type="color" value="#96332f"></label>
+<button class="ps-ghost" id="clearImg" type="button">배경 기본 이미지로</button>
 </div>
 </div></div>
 <div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
@@ -67,7 +62,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="weversestory.js?v=1"></script>
+<script src="weversestory.js?v=2"></script>
 
 <script src="../upl.js?v=6" defer></script></body>
 </html>
