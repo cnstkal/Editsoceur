@@ -27,8 +27,19 @@ function renderEditor(){
 }
 function fitWide(){var wd=$('wd'),w=wd.parentNode.clientWidth;wd.classList.toggle('wide',$('iR').value==='16:9');wd.style.zoom=wd.classList.contains('wide')&&w?w/960:'';}
 window.addEventListener('resize',fitWide);
+var SVG_BACK='<svg class="tbk" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7.500 12l7.500 7.500"/></svg>',
+SVG_STAR='<svg class="tst" width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="wsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5b82e"/></linearGradient></defs><path d="M12 2l2.600 6.400L21 10.500l-5 4.300 1.600 6.700L12 17.800 6.400 21.500 8 14.800 3 10.500l6.400-2.100z" fill="url(#wsg)" stroke="#e8a420" stroke-width="1" stroke-linejoin="round"/></svg>',
+SVG_VER='<svg class="tvf" width="22" height="22" viewBox="0 0 24 24"><path d="M12 1.500l2.700 1.900 3.300-.2 1.100 3.100 2.700 1.900-1 3.100 1 3.100-2.700 1.900-1.100 3.100-3.300-.2L12 22.500l-2.700-1.900-3.300.2-1.100-3.100-2.700-1.900 1-3.100-1-3.100 2.700-1.900L6 3.200l3.300.2z" fill="#4fc3e8"/><path d="M7.800 12.200l3 3 5.400-5.800" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+SVG_SEARCH='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>',
+SVG_HEART='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.700A4.900 4.900 0 0 1 12 6.200 4.900 4.900 0 0 1 21 8.700C21 15 12 21 12 21z" fill="#5cc8c9"/></svg>';
+function topHtml(){
+ return '<div class="tp"><div class="tb">'+SVG_BACK+'<div class="tav"'+(avatar?' style="background-image:url(&quot;'+avatar+'&quot;)"':'')+'></div><b class="tn">'+esc($('iName').value)+'</b>'+SVG_STAR+SVG_VER+'<span class="sp"></span>'+SVG_SEARCH+'<span class="dots"><i></i><i></i><i></i></span></div>'+
+ '<div class="rx"><span class="rxc">'+SVG_HEART+'+1</span></div>'+
+ '<div class="dt"><i></i><span>'+esc($('iDate').value)+'</span><i></i></div></div>';
+}
 function renderPreview(){
  var html='',lastGroup=false,showTr=$('iTr').checked,color=$('iColor').value;
+ if($('iTop').checked&&!$('iChatOnly').checked)html+=topHtml();
  messages.forEach(function(m,i){
   if(m.start||!lastGroup){
    if(m.start||!lastGroup) html+='<div class="g"><div class="av"'+(avatar?' style="background-image:url(&quot;'+avatar+'&quot;)"':'')+'></div><div class="gb">'+(m.name?'<div class="nm">'+esc(m.name)+'</div>':'');
@@ -60,9 +71,10 @@ $('iR').addEventListener('change',function(){renderPreview()});
 $('iColor').addEventListener('input',renderPreview);
 $('iTr').addEventListener('change',renderPreview);
 $('iChatOnly').addEventListener('change',renderPreview);
+['iTop','iName','iDate'].forEach(function(i){$(i).addEventListener($(i).type==='checkbox'?'change':'input',renderPreview)});
 $('iAvatar').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){avatar=e.target.result;renderPreview()};r.readAsDataURL(f)});
 $('clearImg').onclick=function(){avatar='';$('iAvatar').value='';renderPreview()};
-$('reset').onclick=function(){messages=initial.map(function(m){return Object.assign({},m)});avatar='';$('iAvatar').value='';$('iColor').value='#c6eff5';$('iTr').checked=false;$('iChatOnly').checked=false;render()};
+$('reset').onclick=function(){messages=initial.map(function(m){return Object.assign({},m)});avatar='';$('iAvatar').value='';$('iColor').value='#c6eff5';$('iTr').checked=false;$('iChatOnly').checked=false;$('iTop').checked=true;$('iName').value='WooSeok';$('iDate').value='2024.05.09. 목요일';render()};
 $('savePng').onclick=function(){if(!window.html2canvas)return;var wd=$('wd'),z=wd.style.zoom,wide=$('iR').value==='16:9';wd.style.zoom='';capChat(wd,{scale:8,useCORS:true,backgroundColor:null}).then(function(c){wd.style.zoom=z;var a=document.createElement('a');a.download='weversedm-'+(wide?'16x9':'9x16')+'.png';a.href=c.toDataURL('image/png');a.click()})};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
 var ed=document.querySelector('.editor'),groups=[].slice.call(ed.querySelectorAll(':scope > .ps-pn')),bar=document.createElement('div');bar.className='ps-seg dm-tabs';

@@ -109,3 +109,21 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .wd.wide .b{max-width:520px;font-size:20px;line-height:28px}
 .wd.wide .nm{font-size:16px}
 .wd.wide .tm{font-size:15px}
+
+
+/* ===== 상단바 / 날짜바 ===== */
+.tp{margin:-8px -16px 18px;padding:0 16px}
+.tb{display:flex;align-items:center;gap:8px;height:76px;padding-top:8px}
+.tbk{flex:none;margin-left:-4px}
+.tav{width:44px;height:44px;flex:none;border-radius:50%;background-color:#8a6a5a;background-image:radial-gradient(circle at 50% 40%,#f0d4bf 0 26%,transparent 28%),linear-gradient(160deg,#a34a4a,#2a2020);background-size:cover;background-position:center}
+.tn{font-size:23px;font-weight:700;color:#111;margin-left:2px;white-space:nowrap}
+.tst,.tvf{flex:none}
+.tb .sp{flex:1}
+.dots{display:flex;flex-direction:column;gap:5px;margin:0 8px 0 18px}
+.dots i{width:5.500px;height:5.500px;border-radius:50%;background:#111;display:block}
+.rx{display:flex;justify-content:flex-end;margin:4px 0 26px}
+.rxc{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:21px;background:#fff;box-shadow:0 1px 10px rgba(0,0,0,.13);font-size:16px;font-weight:700;color:#444}
+.dt{display:flex;align-items:center;gap:14px;margin:0 0 26px;color:#7a7a7f;font-size:16px;font-weight:500}
+.dt i{flex:1;height:1px;background:#e3e4e8}
+.dt span{flex:none}
+.wd.wide .tp{margin:-20px -60px 22px;padding:0 60px}
