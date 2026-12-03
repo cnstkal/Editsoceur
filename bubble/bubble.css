@@ -91,7 +91,7 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .bg{height:18px;line-height:18px;padding:0 6px;font-size:9px;border-radius:9px}
 .art .nm{font-size:14px}
 .bu.noring .art .av{border:0;box-shadow:none;width:44px;height:44px}
-.bu.noround .av{border-radius:8px}
+.bu .av{border-radius:50%!important}
 .bu.dday .bn svg path{fill:#ff4f8b}
 .bu.dday .fab svg path:first-child{fill:#ff4f8b}
 .ed-row{border:1px solid #e9eaee;border-radius:14px;padding:10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
