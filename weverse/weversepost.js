@@ -11,7 +11,6 @@ var av='',aav='',ph=[];
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function bg(u){return u?' style="background-image:url('+u+')"':''}
 function render(){
- if($('vClock'))$('vClock').textContent=$('iClock').value;if($('vBat'))$('vBat').textContent=$('iBat').value;$('vSub').textContent=$('iSub').value;
  var ver=$('iVer').checked,h='';
  h+='<div class="au"><div class="av"'+bg(av)+'></div><div class="w"><div class="nm">'+esc($('iName').value)+(ver?VF:'')+'</div><div class="dtt">'+esc($('iDate').value)+'</div></div>'+($('iFol').checked?'<div class="fo">＋ 팔로우</div>':'')+KB+'</div>';
  if($('iTrn').checked)h+='<div class="tr"><span>번역 보기</span></div>';
@@ -30,11 +29,11 @@ function render(){
  h+='<div class="sec"><div>전체 댓글<s>'+esc($('iCmt').value)+'</s></div></div>';
  h+='<div class="mr"><i>＋</i>최신 댓글 더 보기</div>';
  all.forEach(function(o){h+=card(o)});
- $('in').innerHTML=h;$('in').style.transform='translateY(-'+(parseInt($('iScroll').value)||0)+'px)';
+ $('in').innerHTML=h;
  $('wp').classList.toggle('chat-only',!!$('iChatOnly').checked);
 }
-function fill(){$('iClock').value=D.clock;$('iBat').value=D.bat;$('iSub').value=D.sub;$('iScroll').value=0;$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;$('iChatOnly').checked=false;buildRows();render()}
-['iClock','iBat','iSub','iScroll','iName','iDate','iBody','iLike','iCmt'].forEach(function(i){$(i).addEventListener('input',render)});
+function fill(){$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;$('iChatOnly').checked=false;buildRows();render()}
+['iName','iDate','iBody','iLike','iCmt'].forEach(function(i){$(i).addEventListener('input',render)});
 ['iVer','iFol','iTrn','iChatOnly'].forEach(function(i){$(i).addEventListener('change',render)});
 var CMS=[];
 function parseCms(){CMS=$('iCms').value.split('\n').filter(function(l){return l.trim()}).map(function(l){var a=false;if(l[0]==='^')l=l.slice(1);if(l[0]==='*'){a=true;l=l.slice(1)}var p=l.split('|').map(function(s){return s.trim()});return{a:a,n:p[0]||'',d:p[1]||'',t:p[2]||'',l:p[3]||'',r:p[4]||''}})}
@@ -49,6 +48,7 @@ $('iAvatar').addEventListener('change',function(){if(this.files[0])rd(this.files
 $('iArtAv').addEventListener('change',function(){if(this.files[0])rd(this.files[0],function(v){aav=v})});
 $('iPhotos').addEventListener('change',function(){[].forEach.call(this.files,function(f){rd(f,function(v){ph.push(v)})})});
 $('clearImg').onclick=function(){av='';aav='';ph=[];['iAvatar','iArtAv','iPhotos'].forEach(function(i){$(i).value=''});render()};
+$('clearPh').onclick=function(){ph=[];$('iPhotos').value='';render()};
 $('reset').onclick=function(){av='';aav='';ph=[];fill()};
 $('savePng').onclick=function(){if(!window.html2canvas)return;html2canvas($('wp'),{scale:4,useCORS:true,backgroundColor:$('iChatOnly').checked?null:'#fff'}).then(function(c){var a=document.createElement('a');a.download='weversepost.png';a.href=c.toDataURL('image/png');a.click()})};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};

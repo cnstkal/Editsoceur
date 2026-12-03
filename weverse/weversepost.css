@@ -118,3 +118,9 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .sc{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;overflow:visible!important;margin-top:8px}
 .in{will-change:auto}
 .cm.hl{background:transparent!important;padding:0!important;margin-bottom:14px!important}
+
+/* 댓글 편집 행: 오른쪽 빈 여백 없이 가로로 채움 */
+body.studio .ps-side .ps-edwrap .editor .it{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.studio .ps-side .ps-edwrap .editor .it input:not([type=checkbox]){flex:1 1 100%;width:100%;min-width:0;height:44px}
+body.studio .ps-side .ps-edwrap .editor .it .a,body.studio .ps-side .ps-edwrap .editor .it .c{flex:1 1 calc(50% - 4px)}
+body.studio .ps-side .ps-edwrap .editor .it label.chk{flex:1 1 auto;display:flex;align-items:center;gap:6px;font-size:14px}
