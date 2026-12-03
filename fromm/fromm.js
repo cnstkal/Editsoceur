@@ -14,7 +14,7 @@ function fit(){var fm=$('fm');fm.classList.toggle('wide',S.ratio==='16:9');var w
 function picStyle(it){var w=220*(+it.isz||100)/100,r=(it.iw&&it.ih)?it.ih/it.iw:1.18;return 'background-image:url('+it.img+');width:'+w+'px;height:'+Math.round(w*r)+'px;transform:translate('+(+it.ix||0)+'%,'+(+it.iy||0)+'%)'}
 function render(){
  var fm=$('fm');fm.classList.toggle('chat-only',!!S.chat);$('ch').style.bottom=S.inputBar?'92px':'0px';
- $('vTitle').textContent=$('iTitle').value;$('vHint').textContent=$('iHint').value;$('fm').querySelector('.ib').hidden=!S.inputBar;
+ $('vTitle').textContent=$('iTitle').value;$('vHint').textContent=$('iHint').value;$('fm').querySelector('.ib').hidden=!S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
  var h='';
  S.items.forEach(function(it){
   if(it.type==='date'){h+='<div class="dt"><span>'+esc(it.text)+'</span></div>';return}
@@ -53,9 +53,10 @@ $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
 $('iTitle').addEventListener('input',render);
 $('tInput').addEventListener('change',function(){S.inputBar=this.checked;render()});
+if($('hintRow'))$('hintRow').hidden=!S.inputBar;
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.target.result)};r.readAsDataURL(f)}
 $('iAvatar').addEventListener('change',function(){rd(this.files[0],function(d){S.avatar=d;render()})});
-$('clearAv').onclick=function(){S.avatar='';$('iAvatar').value='';render()};
+if($('clearAv'))$('clearAv').onclick=function(){S.avatar='';$('iAvatar').value='';render()};
 function shrink(f,cb){rd(f,function(d){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(/png|webp|gif/.test(f.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.95),c.width,c.height)};im.src=d})}
 document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var k=b.dataset.add;S.items.push(k==='d'?{type:'date',text:'2026년 11월 15일'}:k==='t'?{type:'typ',me:false,sec:1.5}:{me:false,type:'text',text:'',time:''});edRows();render();window.scrollTo(0,document.body.scrollHeight)}});
 $('ed').addEventListener('input',function(e){var t=e.target,f=t.dataset.f,pe=t.closest('.pe');if(!pe||!f||f==='img')return;var it=S.items[+pe.dataset.i];
