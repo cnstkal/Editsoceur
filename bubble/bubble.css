@@ -116,3 +116,9 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .bb.tb{display:flex;align-items:center;justify-content:center;min-width:70px}
 .bb.tb .dots{display:flex;align-items:center;gap:6px;height:22px}
 .bb.tb .dots i{display:block;width:8px;height:8px;border-radius:50%;background:#aaa;opacity:0}
+
+/* 16:9: 프로필은 크게, 아티스트 배지는 작게 */
+.bu.wide .av{width:60px;height:60px}
+.bu.wide .art .av{width:66px;height:66px;border-width:3px}
+.bu.wide .bg{height:16px;line-height:16px;padding:0 5px;font-size:8px;border-radius:8px}
+.bu.wide .art .nm{font-size:14px}

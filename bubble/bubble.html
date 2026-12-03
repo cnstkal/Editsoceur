@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>bubble</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="bubble.css?v=7">
+<link rel="stylesheet" href="bubble.css?v=8">
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -48,17 +48,15 @@
 <div class="ps-tg"><span>상단 문구 줄</span><label class="sw"><input id="iBnOn" type="checkbox" checked><i></i></label></div>
 <div class="ps-tg"><span>하트 버튼</span><label class="sw"><input id="iFab" type="checkbox"><i></i></label></div>
 <div class="ps-tg"><span>채팅만 표시 (투명 배경)</span><label class="sw"><input id="iChatOnly" type="checkbox"><i></i></label></div>
+<div class="ps-tg"><span>아티스트 배지</span><label class="sw"><input id="iArt" type="checkbox" checked><i></i></label></div>
+<div class="ps-tg"><span>프로필 둥근 테두리</span><label class="sw"><input id="iRound" type="checkbox" checked><i></i></label></div>
+<label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
+<button class="ps-ghost" id="clearImg" type="button">기본 이미지로</button>
 </div>
 <div class="ps-pn" data-t="채팅" hidden>
 <div id="list"></div>
 <button class="addc" id="addM" type="button">+ 메시지 추가</button>
 <p class="hint">종류: 텍스트 / 사진 / 이모지 / 날짜 · 보낸 사람은 상대 또는 나</p>
-</div>
-<div class="ps-pn" data-t="이미지" hidden>
-<div class="ps-tg"><span>아티스트 배지</span><label class="sw"><input id="iArt" type="checkbox" checked><i></i></label></div>
-<div class="ps-tg"><span>프로필 둥근 테두리</span><label class="sw"><input id="iRound" type="checkbox" checked><i></i></label></div>
-<label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
-<button class="ps-ghost" id="clearImg" type="button">기본 이미지로</button>
 </div>
 <div class="ps-pn" data-t="꾸미기" hidden>
 <label>배경색<input id="iBg" type="color" value="#ededed"></label>
