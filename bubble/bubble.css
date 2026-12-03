@@ -92,7 +92,7 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .art .nm{font-size:14px}
 .bu.noring .art .av{border:0;box-shadow:none;width:44px;height:44px}
 .bu.noround .av{border-radius:8px}
-.bu.dday .bn{color:#ff4f8b;font-weight:700}
+.bu.dday .bn svg path{fill:#ff4f8b}
 .bu.dday .fab svg path:first-child{fill:#ff4f8b}
 .ed-row{border:1px solid #e9eaee;border-radius:14px;padding:10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
 .ed-row select,.ed-row input:not([type=file]){height:38px;border:1px solid #e9eaee;border-radius:10px;padding:0 10px;font-size:14px;background:#fff;min-width:0}
