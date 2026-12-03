@@ -18,11 +18,12 @@
     var h='';S.m.forEach(function(x,i){
       if(x.k==='d'){h+='<div class="dt">'+esc(x.t)+'</div>';return}
       var pv=S.m[i-1],nx=S.m[i+1],first=!pv||pv.s!==x.s,last=!nx||nx.s!==x.s,gap=first&&i&&pv.k!=='d',inner;
-      if(x.k!=='r'&&x.img)inner='<img class="pic" src="'+x.img+'" alt="">';
+      if(x.k!=='r'&&x.imgs&&x.imgs.length>1)inner='<div class="stk">'+(x.imgs[2]?'<img class="sb sb2" src="'+x.imgs[2]+'" alt="">':'')+'<img class="sb sb1" src="'+x.imgs[1]+'" alt=""><img class="pic" src="'+x.imgs[0]+'" alt=""></div>';
+      else if(x.k!=='r'&&x.img)inner='<img class="pic" src="'+x.img+'" alt="">';
       else if(x.k==='t')inner='<div class="b">'+esc(x.t)+'</div>';
       else if(x.k==='p')inner='<div class="med p"></div>';
       else inner='<div class="med r" style="'+bgi(x.img)+'"><div class="rs"></div><div class="rh"><i style="'+bgi(x.rav)+'"></i><span>'+esc(x.rid)+'</span>'+(x.vb?VB:'')+'</div><div class="rc">'+PL+'</div><div class="rp">'+PS+'</div></div>';
-      var w='<div class="w '+x.s+(x.k==='r'?' mw':(x.k==='p'||x.img)?' pw':'')+'">'+inner+(x.h?'<span class="hrt">❤️</span>':'')+'</div>';
+      var w='<div class="w '+x.s+(x.k==='r'?' mw':(x.k==='p'||x.img)?' pw':'')+(x.imgs&&x.imgs.length>1?' stkw':'')+'">'+inner+(x.h?'<span class="hrt">❤️</span>':'')+'</div>';
       var sc=x.k==='p'?'<div class="sc cen">'+SH+'</div>':x.k==='r'?'<div class="scs"><div class="sc">'+SH+'</div><div class="sc">'+BK+'</div></div>':'';
       var a=x.s==='r'?'<div class="mav'+(last?'':' hid')+'" style="'+bgi(av)+'"></div>':'';
       h+='<div class="m '+x.s+(gap?' gap':'')+(x.h?' hh':'')+'" data-i="'+i+'">'+(x.s==='s'?sc+w:a+w+sc)+'</div>'});
@@ -41,7 +42,7 @@
       '<label class="chk"><input type="checkbox" data-f="vb"'+(x.vb?' checked':'')+'>파란딱지</label>';
     else body='<div class="r2">'+sel+'</div>'+(x.k==='t'?'<label>내용<textarea rows="2" data-f="t">'+esc(x.t)+'</textarea></label>':'')+
       '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>'+
-      (x.img?'<div class="imgc"><div class="ops"><button type="button" class="xb" data-a="ri">사진 빼기</button></div></div>':'');
+      (x.img?'<div class="imgc">'+(x.imgs&&x.imgs.length>1?'<p class="note">사진 '+x.imgs.length+'장이 겹쳐서 표시돼요</p>':'')+'<div class="ops"><button type="button" class="xb" data-a="ri">사진 빼기</button></div></div>':'');
     h+='<div class="pe" data-i="'+i+'">'+body+ops+'</div>'});
     $('mlist').innerHTML=h}
   function load(){S=JSON.parse(JSON.stringify(DEF));av=null;$('iAv').value='';bgImg=null;$('iBgImg').value='';
@@ -57,9 +58,9 @@
   ml.addEventListener('change',function(e){var t=e.target,m=S.m[+t.closest('.pe').dataset.i];
     if(t.tagName==='SELECT'){m.s=t.value;chat()}
     else if(t.type==='checkbox'){m[t.dataset.f]=t.checked;chat()}
-    else if(t.type==='file'&&t.files[0]){var fn=function(d){m[t.dataset.f]=d;chat()};if(t.dataset.f==='rav')IGImg.read(t.files[0],fn);else{var r=new FileReader();r.onload=function(){fn(r.result)};r.readAsDataURL(t.files[0])}}});
+    else if(t.type==='file'&&t.files[0]){var fn=function(d){m[t.dataset.f]=d;if(t.dataset.f==='img')delete m.imgs;chat()};if(t.dataset.f==='rav')IGImg.read(t.files[0],fn);else{var r=new FileReader();r.onload=function(){fn(r.result)};r.readAsDataURL(t.files[0])}}});
   ml.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,i=+b.closest('.pe').dataset.i,m=S.m;
-    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}else if(a==='ri')delete m[i].img;
+    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}else if(a==='ri'){delete m[i].img;delete m[i].imgs}
     list();chat()});
   $('chat').addEventListener('click',function(e){var m=e.target.closest('.m');if(!m||!e.target.closest('.w'))return;
     var i=+m.dataset.i,n=Date.now();
@@ -69,7 +70,7 @@
   $('addS').onclick=add(function(){return{k:'t',s:'s',t:''}});
   $('addP').onclick=function(){$('addImg').click()};
   $('addImg').onchange=function(){var fs=[].slice.call(this.files),out=[],n=0,el=this;if(!fs.length)return;
-    fs.forEach(function(f,i){var r=new FileReader();r.onload=function(){out[i]=r.result;if(++n===fs.length){out.forEach(function(d){S.m.push({k:'p',s:'s',img:d})});el.value='';list();chat()}};r.readAsDataURL(f)})};
+    fs.forEach(function(f,i){var r=new FileReader();r.onload=function(){out[i]=r.result;if(++n===fs.length){if(out.length>1)S.m.push({k:'p',s:'s',img:out[0],imgs:out});else S.m.push({k:'p',s:'s',img:out[0]});el.value='';list();chat()}};r.readAsDataURL(f)})};
   $('addV').onclick=add(function(){return{k:'r',s:'s',rid:'username'}});
   $('addD').onclick=add(function(){return{k:'d',s:'d',t:'11월 4일 오전 9:56'}});
   $('reset').onclick=load;
