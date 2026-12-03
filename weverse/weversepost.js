@@ -24,11 +24,11 @@ function render(){
  h+='<div class="sec"><div>전체 댓글<s>'+esc($('iCmt').value)+'</s></div></div>';
  h+='<div class="mr"><i>＋</i>최신 댓글 더 보기</div>';
  all.forEach(function(o){h+=card(o)});
- $('in').innerHTML=h;
+ $('vHint').textContent=$('iHint').value;$('in').innerHTML=h;
 
 }
-function fill(){$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;parseCms();buildRows();render()}
-['iName','iDate','iBody','iLike','iCmt'].forEach(function(i){$(i).addEventListener('input',render)});
+function fill(){$('iHint').value=D.hint;$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;parseCms();buildRows();render()}
+['iHint','iName','iDate','iBody','iLike','iCmt'].forEach(function(i){$(i).addEventListener('input',render)});
 ['iVer','iFol','iTrn'].forEach(function(i){$(i).addEventListener('change',render)});
 var CMS=[];
 function parseCms(){CMS=$('iCms').value.split('\n').filter(function(l){return l.trim()}).map(function(l){var a=false;if(l[0]==='^')l=l.slice(1);if(l[0]==='*'){a=true;l=l.slice(1)}var p=l.split('|').map(function(s){return s.trim()});return{a:a,n:p[0]||'',d:p[1]||'',t:p[2]||'',l:p[3]||'',r:p[4]||''}})}

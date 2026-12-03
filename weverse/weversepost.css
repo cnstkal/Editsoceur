@@ -124,3 +124,8 @@ body.studio .ps-side .ps-edwrap .editor .it{display:flex;flex-wrap:wrap;gap:8px;
 body.studio .ps-side .ps-edwrap .editor .it input:not([type=checkbox]){flex:1 1 100%;width:100%;min-width:0;height:44px}
 body.studio .ps-side .ps-edwrap .editor .it .a,body.studio .ps-side .ps-edwrap .editor .it .c{flex:1 1 calc(50% - 4px)}
 body.studio .ps-side .ps-edwrap .editor .it label.chk{flex:1 1 auto;display:flex;align-items:center;gap:6px;font-size:14px}
+
+/* 하단 입력창 */
+.wp .ib{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #efeff1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:3}
+.wp .ib #vHint{font-size:15px;color:#9a9aa0}
+@media(max-width:1099px){.wp .sc{padding-bottom:70px}}

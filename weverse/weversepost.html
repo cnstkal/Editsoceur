@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>위버스 게시글</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="weversepost.css?v=3">
+<link rel="stylesheet" href="weversepost.css?v=4">
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -23,6 +23,7 @@
   <svg class="sh" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.500l7 6-7 6v-3.500c-5 0-8.500 1.500-11 5.500 .8-6.500 4.500-9.500 11-9.500z"/></svg>
  </div>
  <div class="sc"><div class="in" id="in"></div></div>
+<div class="ib"><span id="vHint"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.700" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/><circle cx="8.7" cy="9.5" r=".6" fill="#333"/><circle cx="15.3" cy="9.5" r=".6" fill="#333"/></svg></div>
  </div>
 </div></div>
 </section>
@@ -31,6 +32,7 @@
 <h2>위버스 게시글 내용 수정</h2>
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="게시글" hidden>
+<label>입력창 문구<input id="iHint"></label>
 <label class="ps-addp">+ 작성자 프로필<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
 <label>작성자 이름<input id="iName"></label>
 <label>작성 날짜<input id="iDate"></label>
@@ -54,7 +56,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="weversepost.js?v=3"></script>
+<script src="weversepost.js?v=4"></script>
 
 <script src="../upl.js?v=6" defer></script></body>
 </html>
