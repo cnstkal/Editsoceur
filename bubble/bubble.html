@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>bubble</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="bubble.css?v=11">
+<link rel="stylesheet" href="bubble.css?v=12">
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -45,7 +45,7 @@
 <label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
 <button class="ps-ghost" id="clearImg" type="button">기본 이미지로</button>
 <div class="ps-tg"><span>디데이 영역</span><label class="sw"><input id="iBnOn" type="checkbox" checked><i></i></label></div>
-<div id="subBox"><div class="ps-seg" id="subSeg"><button type="button" id="subOn">구독중</button><button type="button" id="subOff" class="on">구독종료</button></div>
+<div id="subBox"><div id="subSeg" class="sub-seg"><button type="button" id="subOn">구독중</button><button type="button" id="subOff" class="on">구독종료</button></div>
 <div id="ddayRow"><label>디데이 (며칠)<input id="iDdayNum" value="1000"></label></div></div>
 <div class="ps-tg"><span>아티스트 배지 (프로필 둥근 링 포함)</span><label class="sw"><input id="iArt" type="checkbox" checked><i></i></label></div>
 </div>
