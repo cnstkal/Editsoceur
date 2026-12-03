@@ -161,7 +161,7 @@
     return (window.htmlToImage ? Promise.resolve() : loadScript(H2I))
       .then(function () { return Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i.decode().catch(function () {}); }))); })
       .then(function () {
-        root.style.transform = "none";
+        root.style.transform = "none"; root.style.zoom = "1";
         chrome.forEach(function (n) { n.style.boxShadow = "none"; });
         // 화면에서 폭이 0에 가깝게 접혀 있으면 휴대폰 기본 폭으로 펼쳐서 캡처
         if (root.offsetWidth < 200) { root.style.width = root.style.minWidth = "405px"; root.style.maxWidth = "none"; }
