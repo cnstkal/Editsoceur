@@ -12,12 +12,12 @@ function render(){dims();
  ks.innerHTML=h}
 function fit(){var s=fr.clientWidth/W;ks.style.transform='scale('+s+')';kw.style.height=(H*s)+'px'}
 if(window.ResizeObserver)new ResizeObserver(fit).observe(fr);addEventListener('resize',fit);
-function ans(){$('ans').innerHTML=S.a.map(function(a,i){return'<div class="ans"><h3>답변 '+(i+1)+'</h3><label>이름<input data-i="'+i+'" data-k="n" value="'+esc(a.n)+'"></label><label>내용<input data-i="'+i+'" data-k="t" value="'+esc(a.t)+'"></label><button class="ps-ghost" data-del="'+i+'" type="button">삭제</button></div>'}).join('')}
+function ans(){$('ans').innerHTML=S.a.map(function(a,i){return'<div class="ans"><h3>답변 '+(i+1)+'</h3><label>이름<input data-i="'+i+'" data-k="n" value="'+esc(a.n)+'"></label><label>내용<input data-i="'+i+'" data-k="t" value="'+esc(a.t)+'"></label><button class="ps-ghost ans-del" data-del="'+i+'" type="button">이 답변 삭제</button></div>'}).join('')}
 $('ans').addEventListener('input',function(e){var el=e.target,i=el.dataset.i;if(i==null)return;S.a[i][el.dataset.k]=el.value;render()});
-$('ans').addEventListener('click',function(e){var d=e.target.dataset.del;if(d==null)return;S.a.splice(d,1);ans();render()});
+$('ans').addEventListener('click',function(e){var d=e.target.dataset.del;if(d==null)return;S.a.splice(d,1);ans();render();cap()});
 function cap(){$('add').disabled=S.a.length>=2;$('add').textContent=S.a.length>=2?'답변은 최대 2개':'+ 답변 추가'}
 $('add').onclick=function(){if(S.a.length>=2)return;S.a.push({n:'이름',t:'내용'});ans();render();cap()};
-var F=[['iLg','lg'],['iSb','sb'],['iQ','q'],['iD','d']];
+var F=[['iSb','sb'],['iQ','q'],['iD','d']];
 function sync(){$('iR').value=S.r||'9:16';$('iAx').value=S.ax||0;$('iAy').value=S.ay||0;F.forEach(function(f){$(f[0]).value=S[f[1]]});ans();render();cap()}
 $('iAx').addEventListener('input',function(){S.ax=+this.value;render()});
 $('iAy').addEventListener('input',function(){S.ay=+this.value;render()});

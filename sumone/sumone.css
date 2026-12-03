@@ -8,8 +8,10 @@
 .an *{position:static;display:block}
 .an b{font-family:'Noto Serif KR',serif!important;font-size:57px;line-height:80px;font-weight:700;color:#000;letter-spacing:0!important;text-decoration:none}
 .an p{margin:16px 0 90px;font-family:'Noto Serif KR',serif!important;font-size:51.7px;line-height:84px;color:#3a3a3a;font-weight:400;letter-spacing:0!important;word-break:keep-all}
-.ans{border-top:1px solid var(--ln);padding-top:6px}
-.ans .ps-ghost{margin:0 0 10px;height:38px}
+.ans{border:1px solid var(--ln);border-radius:16px;padding:16px;margin:0 0 14px;background:#fff}
+.ans h3{margin:0 0 12px!important;font-size:15px!important;font-weight:700;color:#111}
+.ans label{margin:0 0 12px}
+.ans .ps-ghost{margin:4px 0 0;height:42px;color:#e0245e;background:#fff}
 
 /* Keep reset/export actions anchored inside the editor card */
 body.studio .ps-side{display:flex;flex-direction:column;min-width:0}
