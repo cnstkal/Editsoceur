@@ -146,3 +146,5 @@ body.studio .ps-edwrap .editor .adds>button{flex:1 1 110px;height:44px;border:1p
 #subSeg[hidden]{display:none!important}
 #subSeg button{height:34px;padding:0 14px;border:1px solid #e3e5e8;border-radius:17px;background:#fff;color:#777;font-size:13px;font-weight:500;cursor:pointer}
 #subSeg button.on{border-color:#e8457a;color:#e8457a;font-weight:600}
+/* 상대 프로필: 왼쪽 가장자리에서 조금 띄움 */
+.bu .m:not(.me) .av{margin-left:10px}
