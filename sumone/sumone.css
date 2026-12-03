@@ -27,7 +27,9 @@ body.studio .ps-side>.ps-acts button{height:52px;min-width:0}
 .w .an>div:last-child p{margin-bottom:0}
 
 /* 프리뷰 영역 넓히기 (이 페이지만) */
-body.studio .ps-grid{grid-template-columns:minmax(0,2.6fr) minmax(340px,1fr)}
+@media(min-width:1100px){body.studio .ps-grid{grid-template-columns:minmax(0,2.6fr) minmax(340px,1fr)}}
+/* 모바일: 프리뷰 위, 수정창 아래 */
+@media(max-width:1099px){body.studio .ps-grid{grid-template-columns:1fr!important;gap:16px}body.studio .ps-main{order:0}body.studio .ps-side{order:1}}
 
 /* 프리뷰 칸을 가로 끝까지 채워서 캔버스를 키움 (여백 제거) */
 body.studio .ps-frame{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
