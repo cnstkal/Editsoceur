@@ -139,3 +139,27 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .fm.wide .bb{max-width:480px;font-size:20px;line-height:28px;padding:12px 20px;min-height:50px}
 .fm.wide .tm{font-size:15px}
 .fm.wide .ib{left:60px;right:60px;bottom:20px;height:50px;font-size:20px}
+
+/* ===== 채팅탭: 카카오톡 16:9와 동일한 편집 카드 ===== */
+body.studio .ps-edwrap .editor .pe{padding:18px;margin:0 0 16px;border:1px solid #e6e8ed;border-radius:18px;background:#fff}
+body.studio .ps-edwrap .editor .pe .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+body.studio .ps-edwrap .editor .pe label{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;margin:0 0 14px;font-size:13px;color:#6b717b}
+body.studio .ps-edwrap .editor .pe .r2 label{margin:0}
+body.studio .ps-edwrap .editor .pe label>input:not([type=checkbox]):not([type=file]):not([type=range]),body.studio .ps-edwrap .editor .pe label>select{display:block;width:100%;flex:none;height:48px;margin:0;padding:0 14px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font-size:16px;color:#111}
+body.studio .ps-edwrap .editor .pe label>textarea{display:block;width:100%;flex:none;min-height:92px;margin:0;padding:12px 14px;border:1px solid #e3e5e8;border-radius:12px;font-size:16px}
+body.studio .ps-edwrap .editor .pe label>input[type=file]{width:100%;flex:none;height:auto;border:0;padding:0;font-size:14px}
+body.studio .ps-edwrap .editor .pe label.chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:#222}
+body.studio .ps-edwrap .editor .pe label.chk input{width:22px;height:22px;flex:none;margin:0}
+.pe .ops{display:flex;gap:10px;margin-top:4px}
+.xb{flex:1;height:38px;border:1px solid #dbdbdb;border-radius:10px;background:#f6f6f6;color:#222;font-weight:600}
+.xb.sm{flex:none;width:100%;margin-bottom:8px}
+.imgc{margin:8px 0 10px;padding:10px 12px;border:1px solid #eee;border-radius:10px;background:#fafafa}
+.imgc label{display:block!important;margin:0 0 6px!important;font-size:13px;color:#555}.imgc label b{float:right;font-weight:700;color:#e8457a}
+.imgc input[type=range]{display:block;width:100%!important;height:24px;margin-top:2px;padding:0;border:0;accent-color:#e8457a}
+body.studio .ps-edwrap .editor .adds{display:flex;flex-wrap:wrap;gap:10px}
+body.studio .ps-edwrap .editor .adds>button{flex:1 1 110px;height:44px;border:1px dashed #aaa;border-radius:12px;background:none;color:#222;font-weight:600}
+/* 입력중 말풍선: PNG에는 안 나오고 애니메이션에서만 */
+.m.typ{display:none}.m.typ.show{display:flex}
+.bb.tb{display:flex;align-items:center;justify-content:center;min-width:70px}
+.bb.tb .dots{display:flex;align-items:center;gap:6px;height:22px}
+.bb.tb .dots i{display:block;width:8px;height:8px;border-radius:50%;background:#aaa;opacity:0}
