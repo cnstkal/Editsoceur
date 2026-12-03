@@ -100,3 +100,12 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .dm-tabs{display:flex!important;gap:4px;margin:0 0 14px;padding:5px;background:#f5f5f7;border:1px solid #e9eaee;border-radius:16px}
 .dm-tabs button{flex:1;height:40px;border-radius:12px;color:#333;font-size:14px;font-weight:500}
 .dm-tabs button.on{background:#fde8ef;color:#e8457a;font-weight:700}
+
+/* ===== 16:9 가로 (960x540, 미리보기 칸에 맞춰 zoom). 세로는 대화 길이만큼 늘어남 ===== */
+.ps-frame:has(.wd.wide){display:block;width:100%}
+.wd.wide{width:960px;height:auto;min-height:540px;padding-bottom:24px;background:#fff}
+.wd.wide .ch{position:relative;top:auto;bottom:auto;min-height:516px;overflow:visible;padding:20px 60px 0}
+.wd.wide .av{width:44px;height:44px}
+.wd.wide .b{max-width:520px;font-size:20px;line-height:28px}
+.wd.wide .nm{font-size:16px}
+.wd.wide .tm{font-size:15px}
