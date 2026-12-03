@@ -128,8 +128,6 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .dt span{flex:none}
 .wd.wide .tp{margin:-20px -60px 22px;padding:0 60px}
 
-/* 날짜 입력칸 글자 크기 */
-#iDate{font-size:13px!important}
 
 /* 상단바 크기 축소 */
 .tb svg:not(.tbk):not(.tst):not(.tvf){width:24px;height:24px}

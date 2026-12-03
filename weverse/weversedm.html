@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>위버스 DM</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="weversedm.css?v=8">
+<link rel="stylesheet" href="weversedm.css?v=9">
 <link rel="stylesheet" href="../ps-editor.css?v=14"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -33,9 +33,7 @@
 <label>비율<select id="iR"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>
 <label>기본 말풍선 색<input id="iColor" type="color" value="#c6eff5"></label>
 <label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
-<button class="ps-ghost" id="clearImg" type="button">프로필 사진 기본으로</button>
 <div class="ps-tg"><span>번역 줄 표시</span><label class="sw"><input id="iTr" type="checkbox"><i></i></label></div>
-<div class="ps-tg"><span>채팅만 저장 (배경 투명)</span><label class="sw"><input id="iChatOnly" type="checkbox"><i></i></label></div>
 </div>
 <div class="ps-pn" data-t="채팅" hidden>
 <div id="messageList" class="dm-message-list"></div>
@@ -48,7 +46,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="../chat-capture.js"></script>
-<script src="weversedm.js?v=7"></script>
+<script src="weversedm.js?v=8"></script>
 <script src="../upl.js?v=6" defer></script><script>window.CHAT_ANIM={root:"#wd",list:"#ch",file:"weverse-chat"};</script>
 <script src="../kakao/anim.js?v=3"></script></body>
 </html>
