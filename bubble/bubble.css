@@ -103,10 +103,10 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 
 /* ===== 16:9 가로 (960x540, 미리보기 칸에 맞춰 zoom) ===== */
 .ps-frame:has(.bu.wide){display:block;width:100%}
-.bu.wide{width:960px;height:540px}
+.bu.wide{width:960px;height:auto;min-height:540px;padding-bottom:24px}
 .bu.wide .hd{height:64px}
 .bu.wide .ti{font-size:22px}
-.bu.wide .ch{top:104px;padding:12px 60px 0}
+.bu.wide .ch{position:relative;top:auto;bottom:auto;min-height:436px;overflow:visible;padding:12px 60px 0}
 .bu.wide .av{width:44px;height:44px}
 .bu.wide .bb{max-width:440px;font-size:20px;line-height:28px}
 .bu.wide .bb.ph{width:360px;height:270px}

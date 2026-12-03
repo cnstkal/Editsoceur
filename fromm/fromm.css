@@ -125,20 +125,20 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 
 /* ===== 16:9 가로 (960x540, 미리보기 칸에 맞춰 zoom) ===== */
 .ps-frame:has(.fm.wide){display:block;width:100%}
-.fm.wide{width:960px;height:540px}
+.fm.wide{width:960px;height:auto;min-height:540px;padding-bottom:20px}
 .fm.wide .sb{display:none}
 .fm.wide .hd{height:70px;padding:0 28px}
 .fm.wide .ti{font-size:24px}
 .fm.wide .rb{width:44px;height:44px}
 .fm.wide .rp{width:110px;height:44px}
-.fm.wide .ch{top:70px;bottom:84px;padding:0 60px}
+.fm.wide .ch{position:relative;top:auto;bottom:auto;min-height:386px;padding:12px 60px 0;overflow:visible}
 .fm.wide .dt{margin:10px 0 20px}
 .fm.wide .m{margin-bottom:22px}
 .fm.wide .av{width:44px;height:44px}
 .fm.wide .nm{font-size:16px}
 .fm.wide .bb{max-width:480px;font-size:20px;line-height:28px;padding:12px 20px;min-height:50px}
 .fm.wide .tm{font-size:15px}
-.fm.wide .ib{left:60px;right:60px;bottom:20px;height:50px;font-size:20px}
+.fm.wide .ib{position:relative;left:auto;right:auto;bottom:auto;margin:16px 60px 0;height:50px;font-size:20px}
 
 /* ===== 채팅탭: 카카오톡 16:9와 동일한 편집 카드 ===== */
 body.studio .ps-edwrap .editor .pe{padding:18px;margin:0 0 16px;border:1px solid #e6e8ed;border-radius:18px;background:#fff}
