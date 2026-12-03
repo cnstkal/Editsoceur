@@ -142,7 +142,7 @@ body.studio .ps-edwrap .editor .pe label>input[type=file]{width:100%;flex:none;h
 body.studio .ps-edwrap .editor .adds{display:flex;flex-wrap:wrap;gap:10px}
 body.studio .ps-edwrap .editor .adds>button{flex:1 1 110px;height:44px;border:1px dashed #aaa;border-radius:12px;background:none;color:#222;font-weight:600}
 /* 구독 탭: 가벼운 칩 스타일, 디데이 영역을 끄면 완전히 숨김 */
-#subSeg{display:flex;gap:6px;margin:2px 0 12px}
+#subSeg{display:flex;gap:6px;margin:2px 0 12px;justify-content:flex-end}
 #subSeg[hidden]{display:none!important}
 #subSeg button{height:34px;padding:0 14px;border:1px solid #e3e5e8;border-radius:17px;background:#fff;color:#777;font-size:13px;font-weight:500;cursor:pointer}
 #subSeg button.on{border-color:#e8457a;color:#e8457a;font-weight:600}
