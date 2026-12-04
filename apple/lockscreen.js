@@ -8,12 +8,14 @@ function v(id){return $(id).value}
 function n(id){return Number($(id).value)}
 function is16(){return v('iVer')==='16'}
 function is1(){return v('iVer')==='1'}
+function is7(){return v('iVer')==='7'}
 
 /* 둥근 사각형 (구형 브라우저 대응) */
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 
 function drawBg(){
  ctx.fillStyle=v('iCol');ctx.fillRect(0,0,W,H);
+ if(is7()&&!bg){var g7=ctx.createLinearGradient(0,0,0,H);g7.addColorStop(0,'#0b1330');g7.addColorStop(.45,'#1d2a55');g7.addColorStop(.75,'#1f6b5d');g7.addColorStop(1,'#3fe08a');ctx.fillStyle=g7;ctx.fillRect(0,0,W,H)}
  if(is1()&&!bg){var g=ctx.createRadialGradient(W/2,H*.55,80,W/2,H*.55,H*.7);g.addColorStop(0,'#7da24a');g.addColorStop(.6,'#3d5a2a');g.addColorStop(1,'#101a0e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  if(bg){
   var s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight)*n('iZoom')/100,w=bg.naturalWidth*s,h=bg.naturalHeight*s;
@@ -155,6 +157,27 @@ function drawStatus(){
  ctx.restore();
 }
 
+/* iOS 7 잠금화면: 아주 얇은 시계, 상단 손잡이, 하단 손잡이 + 카메라 */
+function drawV7(){
+ var t=n('iTop'),ink=v('iInk');
+ ctx.save();ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.textBaseline='alphabetic';
+ text(v('iTime'),381+t,270,200,1000);
+ text(v('iDate'),478+t,55,400,980);
+ /* 상단바 */
+ ctx.font='500 40px '+FONT;ctx.textAlign='left';
+ var cr=v('iCarrier');ctx.fillText(cr,22,54);
+ var x=22+ctx.measureText(cr).width+38,wf=n('iWifi'),i;
+ if(wf){ctx.lineWidth=6;for(i=0;i<3;i++){ctx.globalAlpha=i<wf?1:.35;ctx.beginPath();ctx.arc(x,60,9+i*9,Math.PI*1.25,Math.PI*1.75);ctx.stroke()}ctx.globalAlpha=1}
+ ctx.globalAlpha=.6;rr(ctx,W/2-64,34,128,20,10);ctx.fill();ctx.globalAlpha=1;
+ var bx=W-24-70;ctx.globalAlpha=.55;ctx.lineWidth=3;rr(ctx,bx,29,66,30,7);ctx.stroke();rr(ctx,bx+68,38,5,12,2);ctx.fill();ctx.globalAlpha=1;
+ rr(ctx,bx+5,34,Math.max(4,56*n('iBat')/100),20,3);ctx.fill();
+ var ax=bx-44,ay=44;ctx.beginPath();ctx.moveTo(ax+14,ay-14);ctx.lineTo(ax-14,ay-2);ctx.lineTo(ax-1,ay+1);ctx.lineTo(ax+2,ay+14);ctx.closePath();ctx.fill();
+ /* 하단 */
+ ctx.globalAlpha=.6;rr(ctx,W/2-60,1850,120,20,10);ctx.fill();
+ if($('iBtn').checked){ctx.lineWidth=4;rr(ctx,980,1844,66,46,9);ctx.stroke();ctx.beginPath();ctx.arc(1013,1867,12,0,7);ctx.stroke();rr(ctx,996,1836,20,10,3);ctx.fill()}
+ ctx.restore();
+}
+
 /* iOS 1 잠금화면: 검은 상단바, 반투명 시계 띠, slide to unlock 슬라이더 */
 function drawV1(){
  var t=n('iTop'),ink=v('iInk');
@@ -195,6 +218,7 @@ function render(){
  $('vBat').textContent=n('iBat')+'%';
  drawBg();
  if(is1()){drawV1();return}
+ if(is7()){drawV7();return}
  if(is16())glassTime(535+n('iTop'),264,600); /* 유리 효과 시계는 iOS 16 */
  ctx.save();ctx.fillStyle=v('iInk');ctx.textBaseline='alphabetic';
  if(is16()){ /* 날짜가 위, 굵고 큰 시계 */
@@ -220,25 +244,28 @@ function fillDate(){
 function loadFonts(){
  if(!document.fonts)return Promise.resolve();
  var t=v('iTime')+v('iDate')+v('iSwipe')+v('iCarrier');
- return Promise.all(['300','400','600'].map(function(w){return document.fonts.load(w+' 56px Pretendard',t)})).catch(function(){});
+ return Promise.all(['200','300','400','500','600'].map(function(w){return document.fonts.load(w+' 56px Pretendard',t)})).catch(function(){});
 }
 
 /* iOS 1 기본 문구 */
 function applyV1(){$('iTime').value='9:41';$('iPick').value='2007-01-09';$('iLang').value='en';$('iDate').value='Tuesday, January 9';$('iSwipe').value='slide to unlock'}
 
+/* iOS 7 기본 문구 (한국어) */
+function applyV7(){$('iTime').value='9:41';$('iPick').value='2013-09-20';$('iLang').value='ko';$('iDate').value='9월 20일 금요일';$('iCarrier').value='SIM 없음'}
+
 /* iOS 버전 버튼 상태 맞추기 */
 function syncVer(){
  [].forEach.call($('verSeg').children,function(b){var on=b.getAttribute('data-v')===v('iVer');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- $('swipeRow').hidden=is16();
- [].forEach.call(document.querySelectorAll('.only1'),function(e){e.hidden=!is1()});
+ $('swipeRow').hidden=is16()||is7();
+ [].forEach.call(document.querySelectorAll('.only1'),function(e){e.hidden=!(is1()||is7())});
  [].forEach.call(document.querySelectorAll('.only16'),function(e){e.hidden=!is16()});
 }
-[].forEach.call($('verSeg').children,function(b){b.onclick=function(){var was=is1();$('iVer').value=b.getAttribute('data-v');if(is1())applyV1();else if(was)['iTime','iPick','iLang','iDate','iSwipe'].forEach(function(k){$(k).value=DEF[k]});syncVer();render()}});
+[].forEach.call($('verSeg').children,function(b){b.onclick=function(){var was=is1()||is7();$('iVer').value=b.getAttribute('data-v');if(is1())applyV1();else if(is7())applyV7();else if(was)['iTime','iPick','iLang','iDate','iSwipe','iCarrier'].forEach(function(k){$(k).value=DEF[k]});syncVer();render()}});
 
 function reset(){
  for(var k in DEF)$(k).value=DEF[k];
  for(var c in CHK)$(c).checked=CHK[c];
- seq++;bg=null;$('iBg').value='';if(is1())applyV1();syncVer();render();
+ seq++;bg=null;$('iBg').value='';if(is1())applyV1();else if(is7())applyV7();syncVer();render();
 }
 
 Object.keys(DEF).concat(Object.keys(CHK)).forEach(function(id){
