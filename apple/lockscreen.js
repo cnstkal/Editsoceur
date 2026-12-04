@@ -2,17 +2,19 @@
 var $=function(i){return document.getElementById(i)};
 var W=1080,H=1920,cv=$('cv'),ctx=cv.getContext('2d'),bg=null,seq=0;
 var FONT='Pretendard,sans-serif',LS=-0.02; /* 자간 -20 */
-var DEF={iAlpha:55,iBlur:60,iZoom:100,iX:50,iY:50,iDim:0,iCol:'#8d9aa6',iTime:'9:41',iPick:'2021-06-07',iLang:'ko',iDate:'6월 7일 월요일',iTop:0,iInk:'#ffffff',iSig:'4',iWifi:'3',iBat:100,iSbX:0,iSbY:0,iSwipe:'위로 쓸어올려 잠금 해제'};
+var DEF={iAlpha:55,iBlur:60,iZoom:100,iX:50,iY:50,iDim:0,iCol:'#8d9aa6',iTime:'9:41',iPick:'2021-06-07',iLang:'ko',iDate:'6월 7일 월요일',iTop:0,iInk:'#ffffff',iSig:'4',iWifi:'3',iBat:100,iSbX:0,iSbY:0,iSwipe:'위로 쓸어올려 잠금 해제',iCarrier:'cingular'};
 var CHK={iChg:false,iBtn:true,iHome:true};
 function v(id){return $(id).value}
 function n(id){return Number($(id).value)}
 function is16(){return v('iVer')==='16'}
+function is1(){return v('iVer')==='1'}
 
 /* 둥근 사각형 (구형 브라우저 대응) */
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 
 function drawBg(){
  ctx.fillStyle=v('iCol');ctx.fillRect(0,0,W,H);
+ if(is1()&&!bg){var g=ctx.createRadialGradient(W/2,H*.55,80,W/2,H*.55,H*.7);g.addColorStop(0,'#7da24a');g.addColorStop(.6,'#3d5a2a');g.addColorStop(1,'#101a0e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  if(bg){
   var s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight)*n('iZoom')/100,w=bg.naturalWidth*s,h=bg.naturalHeight*s;
   ctx.drawImage(bg,(W-w)*n('iX')/100,(H-h)*n('iY')/100,w,h);
@@ -153,9 +155,46 @@ function drawStatus(){
  ctx.restore();
 }
 
+/* iOS 1 잠금화면: 검은 상단바, 반투명 시계 띠, slide to unlock 슬라이더 */
+function drawV1(){
+ var t=n('iTop'),ink=v('iInk');
+ /* 시계 띠 + 시계/날짜 */
+ ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,90+t,W,310);
+ ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(0,90+t,W,2);ctx.fillRect(0,398+t,W,2);
+ ctx.save();ctx.fillStyle=ink;ctx.textBaseline='alphabetic';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+ text(v('iTime'),318+t,270,400,1000);
+ text(v('iDate'),380+t,44,400,980);
+ ctx.restore();
+ /* 상단바 */
+ ctx.save();ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,68);
+ ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(0,67,W,1);
+ ctx.fillStyle=ink;ctx.strokeStyle=ink;
+ var sig=n('iSig'),on=Math.min(5,Math.ceil(sig*5/4)),i;
+ for(i=0;i<5;i++){ctx.globalAlpha=i<on?1:.35;ctx.fillRect(24+i*14,48-(8+i*5),9,8+i*5)}
+ ctx.globalAlpha=1;ctx.font='700 34px '+FONT;ctx.textAlign='left';
+ var cr=v('iCarrier');ctx.fillText(cr,24+5*14+10,50);
+ var x=24+5*14+10+ctx.measureText(cr).width+34,wf=n('iWifi');
+ if(wf){ctx.lineWidth=5;for(i=0;i<3;i++){ctx.globalAlpha=i<wf?1:.35;ctx.beginPath();ctx.arc(x,50,8+i*8,Math.PI*1.25,Math.PI*1.75);ctx.stroke()}ctx.globalAlpha=1}
+ rr(ctx,W/2-14,32,28,22,4);ctx.fill();ctx.lineWidth=4;ctx.beginPath();ctx.arc(W/2,33,9,Math.PI,0);ctx.stroke();
+ var bx=W-24-66;ctx.lineWidth=3;rr(ctx,bx,24,58,28,6);ctx.stroke();rr(ctx,bx+60,32,5,12,2);ctx.fill();
+ ctx.fillRect(bx+5,29,Math.max(4,48*n('iBat')/100),18);
+ ctx.restore();
+ /* 하단 슬라이더 */
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,1594,W,326);
+ ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(0,1594,W,2);
+ rr(ctx,72,1668,936,172,30);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=3;ctx.stroke();
+ var kg=ctx.createLinearGradient(0,1676,0,1832);kg.addColorStop(0,'#fafafa');kg.addColorStop(1,'#a9a9a9');
+ rr(ctx,80,1676,236,156,24);ctx.fillStyle=kg;ctx.fill();
+ ctx.fillStyle='#707070';ctx.beginPath();
+ [[-55,-18],[5,-18],[5,-40],[55,0],[5,40],[5,18],[-55,18]].forEach(function(p,j){ctx[j?'lineTo':'moveTo'](198+p[0],1754+p[1])});
+ ctx.closePath();ctx.fill();
+ ctx.save();ctx.translate(130,0);ctx.fillStyle='rgba(255,255,255,.55)';ctx.textBaseline='alphabetic';text(v('iSwipe'),1778,80,400,600);ctx.restore();
+}
+
 function render(){
  $('vBat').textContent=n('iBat')+'%';
  drawBg();
+ if(is1()){drawV1();return}
  if(is16())glassTime(535+n('iTop'),264,600); /* 유리 효과 시계는 iOS 16 */
  ctx.save();ctx.fillStyle=v('iInk');ctx.textBaseline='alphabetic';
  if(is16()){ /* 날짜가 위, 굵고 큰 시계 */
@@ -180,22 +219,26 @@ function fillDate(){
 /* 프리텐다드가 늦게 도착해도 다시 그림 */
 function loadFonts(){
  if(!document.fonts)return Promise.resolve();
- var t=v('iTime')+v('iDate')+v('iSwipe');
+ var t=v('iTime')+v('iDate')+v('iSwipe')+v('iCarrier');
  return Promise.all(['300','400','600'].map(function(w){return document.fonts.load(w+' 56px Pretendard',t)})).catch(function(){});
 }
+
+/* iOS 1 기본 문구 */
+function applyV1(){$('iTime').value='9:41';$('iPick').value='2007-01-09';$('iLang').value='en';$('iDate').value='Tuesday, January 9';$('iSwipe').value='slide to unlock'}
 
 /* iOS 버전 버튼 상태 맞추기 */
 function syncVer(){
  [].forEach.call($('verSeg').children,function(b){var on=b.getAttribute('data-v')===v('iVer');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('swipeRow').hidden=is16();
+ [].forEach.call(document.querySelectorAll('.only1'),function(e){e.hidden=!is1()});
  [].forEach.call(document.querySelectorAll('.only16'),function(e){e.hidden=!is16()});
 }
-[].forEach.call($('verSeg').children,function(b){b.onclick=function(){$('iVer').value=b.getAttribute('data-v');syncVer();render()}});
+[].forEach.call($('verSeg').children,function(b){b.onclick=function(){var was=is1();$('iVer').value=b.getAttribute('data-v');if(is1())applyV1();else if(was)['iTime','iPick','iLang','iDate','iSwipe'].forEach(function(k){$(k).value=DEF[k]});syncVer();render()}});
 
 function reset(){
  for(var k in DEF)$(k).value=DEF[k];
  for(var c in CHK)$(c).checked=CHK[c];
- seq++;bg=null;$('iBg').value='';syncVer();render();
+ seq++;bg=null;$('iBg').value='';if(is1())applyV1();syncVer();render();
 }
 
 Object.keys(DEF).concat(Object.keys(CHK)).forEach(function(id){

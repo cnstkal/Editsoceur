@@ -12,3 +12,5 @@ body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forward
 /* iOS 버전 선택 */
 #swipeRow[hidden],.ps-side label.only16[hidden]{display:none!important}
 body.studio .ps-side .editor label.only16[hidden]{display:none!important}
+
+body.studio .ps-side .editor label.only1[hidden]{display:none!important}
