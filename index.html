@@ -262,12 +262,20 @@ nav .btn[href="featurephone/oldphone.html"]{background:linear-gradient(125deg,#e
     "featurephone/oldphone.html":"피처폰 폴더폰 휴대폰",
     "Old/Phone/phone.html":"옛날 폰 구형 휴대폰"
   };
-  // etc 폴더 안의 앱 목록 (홈 버튼에는 없으므로 별도 색인)
+  // 홈 버튼에 없는 앱 목록 (etc 폴더 등 다른 화면에서 연결되는 앱)
   var ETC_APPS = [
     {name:"Snapchat", href:"etc/스냅챗.html", aliases:"스냅챗 스냅 스냅쳇 자막바 스낵"},
     {name:"BeReal", href:"etc/bereal.html", aliases:"비리얼 베리얼 비리얼 리얼"},
     {name:"일본 증명사진", href:"etc/shomei_shashin.html", aliases:"증명사진 여권사진 사진 셔명 일본"},
-    {name:"ID Photo Guideline", href:"etc/guideline_ko.html", aliases:"증명사진 가이드 가이드라인 아이디 사진 신분증 사진"}
+    {name:"ID Photo Guideline", href:"etc/guideline_ko.html", aliases:"증명사진 가이드 가이드라인 아이디 사진 신분증 사진"},
+    // 홈 버튼에는 없지만 다른 화면에서 연결되는 앱
+    {name:"쇼미더머니 자막바", href:"ShowMeTheMoney/ShowMeTheMoney.html", aliases:"쇼미더머니 쇼미 자막 자막바 힙합 서바이벌 SMTM"},
+    {name:"버디버디", href:"buddy/buddybuddy.html", aliases:"버디 버디버디 메신저 옛날 메신저 싸이 메신저 그래픽"},
+    {name:"카메라", href:"camera/index.html", aliases:"카메라 사진 촬영 카메라앱 셔터"},
+    {name:"홈 화면 (아이폰)", href:"homescreen/index.html", aliases:"홈 화면 홈화면 아이폰 홈 스크린 아이폰 홈"},
+    {name:"아이패드 홈 화면", href:"ipad/index.html", aliases:"아이패드 패드 태블릿 홈 화면 홈화면 ipad"},
+    {name:"맥북 포토부스", href:"macbook/photo-booth.html", aliases:"맥북 포토부스 photo booth 맥 사진 맥북"},
+    {name:"뉴스 표", href:"news-table/index.html", aliases:"뉴스 표 뉴스표 뉴스 테이블 news table 신문 표"}
   ];
   // 앱 안의 기능(버튼·입력 항목) 색인: 검색하면 해당 앱 페이지로 이동
   var FEATURES = [
@@ -294,7 +302,7 @@ nav .btn[href="featurephone/oldphone.html"]{background:linear-gradient(125deg,#e
         a.href=e.href;
         a.innerHTML='<span><b></b></span><span class="fa"></span>';
         a.querySelector("b").textContent=e.name;
-        a.querySelector(".fa").textContent="Etc · 앱";
+        a.querySelector(".fa").textContent="앱";
         feats.appendChild(a);
         n++;
       }
