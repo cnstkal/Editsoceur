@@ -89,11 +89,25 @@ nav .btn[href="old-instagram/index.html"]{background:linear-gradient(125deg,#c5f
 nav .btn[href="facebook/facebook.html"]{background:linear-gradient(125deg,#eac5f1,#da9ee5)!important;color:#30384a!important;text-shadow:0 1px 1px rgba(255,255,255,.22)!important;box-shadow:0 8px 20px rgba(20,24,40,.2),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(70,80,110,.1)!important}
 nav .btn[href="featurephone/oldphone.html"]{background:linear-gradient(125deg,#ecf1c5,#dce59e)!important;color:#30384a!important;text-shadow:0 1px 1px rgba(255,255,255,.22)!important;box-shadow:0 8px 20px rgba(20,24,40,.2),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(70,80,110,.1)!important}
 </style>
-<style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style id="app-search-style">
+.app-search{position:relative;margin:4px 0 18px}
+.app-search input{width:100%;box-sizing:border-box;height:52px;border-radius:18px;border:1px solid rgba(130,120,105,.18);background:rgba(255,255,255,.9);padding:0 18px 0 46px;font-size:16px;color:#30384a;outline:none;box-shadow:0 6px 18px rgba(78,66,48,.07)}
+.app-search input:focus{border-color:rgba(120,110,160,.45);box-shadow:0 0 0 3px rgba(169,155,233,.25)}
+.app-search::before{content:"";position:absolute;left:18px;top:19px;width:14px;height:14px;border:2px solid #8a8577;border-radius:50%}
+.app-search::after{content:"";position:absolute;left:31px;top:33px;width:7px;height:2px;background:#8a8577;transform:rotate(45deg)}
+.app-search-empty{display:none;text-align:center;color:#8a8577;font-size:14px;padding:24px 0}
+.category.is-hidden{display:none}
+.btn.is-hidden{display:none}
+</style>
+</head>
 <body>
 <main id="home">
   <h1>Editsoceur</h1>
   <p>카테고리를 눌러 앱을 펼쳐보세요</p>
+  <div class="app-search" role="search">
+    <input id="appSearch" type="search" placeholder="앱 검색 (예: 인스타, 카톡, 유튜브)" autocomplete="off" aria-label="앱 검색">
+  </div>
+  <p class="app-search-empty" id="appSearchEmpty">검색 결과가 없어요</p>
   <div class="category-list">
     <details class="category">
       <summary><span class="cat-copy"><strong>소셜</strong><small>SNS · 커뮤니티</small></span><span class="cat-meta">11개 <i aria-hidden="true"></i></span></summary>
@@ -189,5 +203,97 @@ nav .btn[href="featurephone/oldphone.html"]{background:linear-gradient(125deg,#e
 
 
 
+<script id="app-search-js">
+(function(){
+  // 한국어 별칭: 앱 href → 검색에 함께 쓰일 단어들
+  var ALIASES = {
+    "instagram/index.html":"인스타 인스타그램 사진 피드",
+    "twitter/index.html":"트위터 엑스 X 트윗",
+    "facebook/index.html":"페이스북 페북",
+    "tinder/tinder.html":"틴더 데이팅 소개팅",
+    "tiktok/index.html":"틱톡 숏폼 영상",
+    "sumone/sumone.html":"썸원 섬원 데이팅",
+    "fromm/fromm.html":"프롬 메시지",
+    "bubble/bubble.html":"버블 아이돌 채팅",
+    "weverse/index.html":"위버스 팬 커뮤니티",
+    "everytime/index.html":"에브리타임 대학 커뮤니티",
+    "community/index.html":"커뮤니티 게시판 카페",
+    "discord/discord.html":"디스코드 채팅 서버",
+    "imessage/message.html":"아이메시지 문자 메시지 메세지",
+    "kakao/index.html":"카카오톡 카톡 카카오 메신저",
+    "telegram/telegram.html":"텔레그램 메신저",
+    "call/index.html":"전화 통화 다이얼 전화기",
+    "notifications/notify.html":"알림 노티",
+    "mail/gmail.html":"메일 지메일 이메일",
+    "zoom/zoom.html":"줌 화상회의 회의",
+    "google/index.html":"구글 검색 google",
+    "naver/index.html":"네이버 검색 포털",
+    "namuwiki/wiki.html":"나무위키 위키 백과",
+    "news/index.html":"뉴스 기사 신문",
+    "chatgpt/index.html":"챗지피티 GPT 인공지능 AI",
+    "youtube/index.html":"유튜브 동영상 영상",
+    "netflix/index.html":"넷플릭스 드라마 영화 OTT",
+    "music/index.html":"음악 뮤직 노래 플레이어",
+    "soundcloud/index.html":"사운드클라우드 음악",
+    "webtoon/index.html":"웹툰 만화",
+    "manhwa/index.html":"만화 망가 manhwa 웹툰",
+    "setlog/setlog.html":"셋로그 setlist 공연 기록",
+    "pinterest/index.html":"핀터레스트 이미지 영감",
+    "gallery/index.html":"갤러리 사진첩 앨범",
+    "edit/index.html":"편집 사진 보정 에딧",
+    "apple/index.html":"애플 아이폰 기기 설정",
+    "meme/index.html":"밈 짤 짤방",
+    "letter/letter.html":"편지 레터",
+    "map/index.html":"지도 맵 길찾기",
+    "memo/index.html":"메모 노트 메모장",
+    "apple/calendar.html":"캘린더 일정 달력 스케줄",
+    "daangn/index.html":"당근 당근마켓 중고거래",
+    "etc/index.html":"기타 도구",
+    "animalcrossing/index.html":"동물의숲 모동숲 게임",
+    "logo/index.html":"로고 디자인",
+    "old-instagram/index.html":"옛날 인스타 구형",
+    "facebook/facebook.html":"옛날 페이스북 구형",
+    "featurephone/oldphone.html":"피처폰 폴더폰 휴대폰",
+    "Old/Phone/phone.html":"옛날 폰 구형 휴대폰"
+  };
+  function norm(v){
+    return String(v||"").normalize("NFC").toLowerCase().replace(/\s+/g,"");
+  }
+  var input=document.getElementById("appSearch");
+  var empty=document.getElementById("appSearchEmpty");
+  var cats=[].slice.call(document.querySelectorAll(".category"));
+  var openState=cats.map(function(c){return c.open;});
+  function run(){
+    var q=norm(input.value);
+    var any=0;
+    if(!q){
+      cats.forEach(function(c,i){
+        c.classList.remove("is-hidden");
+        c.open=openState[i];
+        c.querySelectorAll(".btn").forEach(function(b){b.classList.remove("is-hidden");});
+      });
+      empty.style.display="none";
+      return;
+    }
+    cats.forEach(function(c){
+      var catText=norm(c.querySelector("strong")?c.querySelector("strong").textContent:"")+norm(c.querySelector("small")?c.querySelector("small").textContent:"");
+      var catMatch=catText.indexOf(q)>-1;
+      var hits=0;
+      c.querySelectorAll(".btn").forEach(function(b){
+        var href=b.getAttribute("href")||"";
+        var hay=norm(b.textContent)+norm(ALIASES[href]||"");
+        var ok=catMatch||hay.indexOf(q)>-1;
+        b.classList.toggle("is-hidden",!ok);
+        if(ok)hits++;
+      });
+      c.classList.toggle("is-hidden",hits===0);
+      if(hits>0){c.open=true;any+=hits;}
+    });
+    empty.style.display=any?"none":"block";
+  }
+  input.addEventListener("input",run);
+  input.addEventListener("compositionend",run);
+})();
+</script>
 </body>
 </html>
