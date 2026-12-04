@@ -16,7 +16,7 @@
 .slider{position:absolute;left:172px;width:835px;height:232px;top:1597px;border-radius:116px;background:linear-gradient(115deg,rgba(150,120,210,.9),rgba(205,150,225,.95) 55%,rgba(190,110,190,.9));box-shadow:inset 0 0 0 10px rgba(255,255,255,.12);overflow:hidden}
 .knob{position:absolute;left:10px;top:15px;width:204px;height:204px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .knob svg{width:110px;height:110px;transform:rotate(0)}
-.stxt{position:absolute;left:224px;right:0;top:0;text-align:center;line-height:232px;font-size:56px;font-weight:400;color:transparent;background:linear-gradient(100deg,#3a0f55 35%,#fff 50%,#3a0f55 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 2.4s linear infinite;pointer-events:none}
+.stxt{position:absolute;left:224px;right:100px;top:0;text-align:center;line-height:232px;font-size:56px;font-weight:400;color:transparent;background:linear-gradient(100deg,#3a0f55 35%,#fff 50%,#3a0f55 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 2.4s linear infinite;pointer-events:none}
 @keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
 .grid{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .cb{position:absolute;width:235px;display:flex;flex-direction:column;align-items:center;gap:30px;font-size:42px;font-weight:300;cursor:pointer;pointer-events:auto;margin-left:-117px}
