@@ -28,7 +28,7 @@ const ICON = {
   menu: S('<path d="M3 6h18M3 12h18M3 18h18"/>', 'style="color:#fff"'),
   chev: S('<path d="M5 9l7 7 7-7"/>', 'style="color:#111"'),
   dots: S('<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>', 'style="color:#222"'),
-  dotsW: S('<circle cx="5" cy="12" r="1.5" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="19" cy="12" r="1.5" fill="#fff"/>'),
+  dotsW: S('<circle cx="5" cy="12" r="1.2" fill="#222" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="#222" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="#222" stroke="none"/>'),
   mark: S('<path d="M6 3h12v18l-6-4-6 4z"/>', 'style="color:#222"'),
   like: S('<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6a2 2 0 012 2l-2 7a2 2 0 01-2 1H7" fill="currentColor"/>', 'style="color:#222"'),
   flame: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 3-6 1 1 1 2 1 3 2-2 2-6 2-9z" fill="#ff5a4d"/></svg>',
