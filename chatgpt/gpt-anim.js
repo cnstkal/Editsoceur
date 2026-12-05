@@ -7,7 +7,12 @@
   window.saCustom=function(el,shot){
     return document.fonts.ready.then(function(){
       var chat=el.querySelector('.chat,.col'),fade=el.querySelector('.fade'),ph=el.querySelector('.ph');
-      var prevTf=el.style.transform;el.style.transform='none';   // 화면 맞춤 확대를 풀고 원래 크기로 찍음
+      var prevTf=el.style.transform,prevMinH=el.style.minHeight;el.style.transform='none';   // 화면 맞춤 확대를 풀고 원래 크기로 찍음
+      // 대화가 길면 화면 세로를 늘려서 전부 들어가게 함 (가로는 고정, 입력창은 아래에 그대로)
+      (function(){var inE=el.querySelector('.inp'),hdE2=el.querySelector('.hd,.ht'),hdB=hdE2?hdE2.offsetTop+hdE2.offsetHeight:0,need=0;
+        [].forEach.call(chat.children,function(m){var cs=getComputedStyle(m);need+=m.offsetHeight+(parseFloat(cs.marginBottom)||0)+(parseFloat(cs.marginTop)||0)});
+        var below=inE?el.offsetHeight-inE.offsetTop:0,want=hdB+need+PADB*2+below+60;
+        if(want>el.offsetHeight)el.style.minHeight=Math.ceil(want)+'px';})();
       var typingOn=el.dataset.typing==='1',msgs=[].slice.call(chat.children);
       var er=el.getBoundingClientRect(),k0=er.width/el.offsetWidth,sc=Math.min(6,3840/el.offsetWidth),s=sc;
       var rel=function(r){return {x:(r.left-er.left)/k0*s,y:(r.top-er.top)/k0*s,w:r.width/k0*s,h:r.height/k0*s}};
@@ -15,7 +20,7 @@
       var hid=[chat,fade].filter(Boolean),prevVis=hid.map(function(n){return n.style.visibility}),prevPh=ph?ph.style.color:'';
       hid.forEach(function(n){n.style.visibility='hidden'});if(ph)ph.style.color='transparent';
       var restore=function(){hid.forEach(function(n,i){n.style.visibility=prevVis[i]});if(ph)ph.style.color=prevPh};
-      var restoreAll=function(){restore();el.style.transform=prevTf};
+      var restoreAll=function(){restore();el.style.transform=prevTf;el.style.minHeight=prevMinH};
       return shot(el,false,sc,false).then(function(base){
         restore();
         // 2) 말풍선 각각을 투명 배경으로 찍음 (페이드도 따로)
