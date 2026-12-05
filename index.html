@@ -307,19 +307,6 @@ nav .btn[href="featurephone/oldphone.html"]{background:linear-gradient(125deg,#e
         n++;
       }
     });
-    FEATURES.forEach(function(f){
-      f.items.forEach(function(it){
-        if(norm(it).indexOf(q)>-1 || norm(f.app).indexOf(q)>-1){
-          var a=document.createElement("a");
-          a.href=f.href;
-          a.innerHTML='<span><b></b></span><span class="fa"></span>';
-          a.querySelector("b").textContent=it;
-          a.querySelector(".fa").textContent=f.app+" · 기능";
-          feats.appendChild(a);
-          n++;
-        }
-      });
-    });
     return n;
   }
   function run(){
