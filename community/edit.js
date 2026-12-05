@@ -19,8 +19,10 @@
       star:readNum(acts.children[3]),body:b.textContent,cnt:acts.querySelector('b').textContent,
       comments:orig.map(function(c){return {name:c.querySelector('b').textContent.replace(/^\d+\.\s*/,''),time:c.querySelector('span').textContent,text:c.querySelector('.tx').textContent}})};
   }
+  D.imgs=[];
   var S=JSON.parse(JSON.stringify(D));
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.comments)S=sv}catch(e){}
+  if(!S.imgs)S.imgs=[];
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
   function apply(){
@@ -35,6 +37,10 @@
       var m=$('meta').children;txt(m[0],S.author);txt(m[2],S.date);txt(m[4],'조회 수 '+S.views);
       txt(b,S.body);acts.querySelector('b').textContent=S.cnt;numNode(acts.children[3],S.star);
     }
+    var box=document.getElementById('edImgs');
+    if(!box){box=document.createElement('div');box.id='edImgs';box.style.cssText='display:flex;flex-direction:column;gap:10px;padding:0 10px 14px';b.parentNode.insertBefore(box,b.nextSibling)}
+    box.innerHTML=S.imgs.map(function(s){return '<img src="'+s+'" alt="" style="display:block;width:100%;height:auto">'}).join('');
+    box.style.display=S.imgs.length?'flex':'none';
     cmBox.innerHTML='';
     S.comments.forEach(function(c,i){
       var d=(orig[i]||orig[0]).cloneNode(true);
@@ -62,14 +68,21 @@
     var bt=document.createElement('button');bt.type='button';bt.textContent=p[0];if(!i)bt.className='on';
     bt.onclick=function(){pn.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(bt);return d});
   ed.parentNode.insertBefore(bar,ed);
+  function imgPanel(){
+    var h='<label style="display:block;text-align:center;height:44px;line-height:44px;border:1px solid #e9eaee;border-radius:12px;background:#f5f5f7;font-size:14px;font-weight:600;color:#333;margin:0 0 12px;cursor:pointer">+ 사진 추가 (여러 장 선택 가능)<input type="file" accept="image/*" multiple data-imgadd="1" hidden></label>';
+    return h+S.imgs.map(function(s,i){return '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px;border:1px solid #e5e5e5;border-radius:12px"><img src="'+s+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px"><span style="flex:1;font-size:13px">사진 '+(i+1)+'</span><button type="button" data-imgdel="'+i+'" style="height:36px;padding:0 12px;border:1px solid #e9eaee;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">삭제</button></div>'}).join('');
+  }
   function build(){
-    pn[0].innerHTML=P[0][1];pn[1].innerHTML=P[1][1];pn[2].innerHTML=cmPanel();
+    pn[1].innerHTML=P[1][1]+imgPanel();pn[0].innerHTML=P[0][1];pn[2].innerHTML=cmPanel();
     [].forEach.call(ed.querySelectorAll('[data-k]'),function(e){e.value=S[e.dataset.k]});
     [].forEach.call(ed.querySelectorAll('[data-c]'),function(e){e.value=S.comments[e.dataset.c][e.dataset.f]});
   }
   ed.addEventListener('input',function(e){var x=e.target;
     if(x.dataset.k)S[x.dataset.k]=x.value;else if(x.dataset.c)S.comments[x.dataset.c][x.dataset.f]=x.value;else return;apply()});
+  ed.addEventListener('change',function(e){var x=e.target;if(!x.dataset.imgadd)return;var fs=[].slice.call(x.files||[]);if(!fs.length)return;
+    Promise.all(fs.map(function(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})})).then(function(urls){S.imgs=S.imgs.concat(urls);build();apply()})});
   ed.addEventListener('click',function(e){var x=e.target;
+    if(x.dataset.imgdel!=null){S.imgs.splice(+x.dataset.imgdel,1);build();apply();return}
     if(x.dataset.del!=null){S.comments.splice(+x.dataset.del,1);build();apply()}
     else if(x.id==='addCm'){S.comments.push({name:IZ?'익인'+(S.comments.length+1):'무명의 더쿠',time:IZ?'방금':D.comments[0]?D.comments[0].time:'',text:'내용'});build();apply()}});
   $('reset').onclick=function(){try{localStorage.removeItem(KEY)}catch(x){}S=JSON.parse(JSON.stringify(D));build();apply()};
