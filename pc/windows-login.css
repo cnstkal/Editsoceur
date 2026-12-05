@@ -65,3 +65,7 @@ body{margin:0;background:#f2f3f5;color:#111}
 .pw .pi,.pw .ey,.pw .ar{margin:0;flex:none}
 .pw.rd{border-color:transparent}
 .pw .ar{transform:translateY(-.12cqw)}
+/* 로그인 버튼과 비밀번호 입력창을 같은 위치·같은 높이로 */
+.pw{margin-top:2.4cqw!important;border:0!important;padding:0!important}
+.pw .pi,.pw .ey,.pw .ar{height:3.5cqw!important}
+.pw .pi{width:19cqw!important}
