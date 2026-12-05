@@ -22,7 +22,6 @@
         return Promise.all([Promise.all(msgs.map(function(m){return html2canvas(m,{scale:sc,backgroundColor:null,useCORS:true})})),
           fade?html2canvas(fade,{scale:sc,backgroundColor:null,useCORS:true}):null]).then(function(res){
           var mc=res[0],fc=res[1];
-          restoreAll();
           var fr=fade?rel(fade.getBoundingClientRect()):{x:0,y:0,w:0,h:0};var ch=rel(chat.getBoundingClientRect()),mr=msgs.map(function(m){return rel(m.getBoundingClientRect())});
           var gaps=mr.slice(1).map(function(r,i){return r.y-(mr[i].y+mr[i].h)});
           var inp=el.querySelector('.inp'),hdE=el.querySelector('.hd,.ht');
@@ -45,6 +44,7 @@
           });
           var total=t+2;
           var phr=ph?rel(ph.getBoundingClientRect()):null,pcs=ph?getComputedStyle(ph):null;
+          restoreAll();
           var phText=ph?ph.textContent:'',cv=document.createElement('canvas');
           cv.width=base.width&~1;cv.height=base.height&~1;var g=cv.getContext('2d');
           var draw=function(tm){
