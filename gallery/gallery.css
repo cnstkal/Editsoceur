@@ -4,7 +4,7 @@ body{margin:0;background:#f2f3f5;color:#111;font-family:Pretendard,-apple-system
 .ps-card{background:#fff;border-radius:26px;padding:34px 36px;min-width:0}.ps-main{background:#eceef2}.ps-lbl{font-size:12px;letter-spacing:.14em;color:#8a8f98}.ps-card h2{font-size:26px;font-weight:700;margin:8px 0 6px}.ps-sub{font-size:15px;color:#8a8f98;margin:0}.ps-stage{padding-top:28px}
 .lbl{font-size:12px;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase}
 h2{font-size:24px;font-weight:700;margin:8px 0 20px}
-.stage{display:flex;justify-content:center}
+.stage{display:flex;justify-content:center;zoom:1.7}
 #snap{position:relative;width:270px;height:480px;background:#161e19;overflow:hidden;color:#fff;letter-spacing:-.02em;box-shadow:0 2px 12px rgba(0,0,0,.2)}
 .hd img.th{position:absolute;left:21px;top:11px;width:43px;height:43px;border-radius:7px;object-fit:cover}
 .tt{position:absolute;left:76px;top:10px}
