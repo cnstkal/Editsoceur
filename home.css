@@ -79,3 +79,9 @@ p{color:#77746e}
 .category .app-grid{padding:14px;gap:10px}
 .category .app-grid .btn{height:76px;min-width:0;border-radius:18px;font-size:14px;padding:6px}
 @media(max-width:360px){main{padding-left:14px;padding-right:14px}.category .app-grid{gap:8px;padding:10px}.category .app-grid .btn{height:68px;font-size:12px}}
+
+/* 색 없던 버튼 */
+.btn[href="kakaostory/kakaostory.html"]{background:linear-gradient(135deg,#ffd60a,#f5a800);color:#3c1e1e;text-shadow:none}
+.btn[href="galaxy-messages/galaxysms.html"]{background:linear-gradient(135deg,#3b8cff,#1259d6)}
+.btn[href="pc/windows-login.html"]{background:linear-gradient(135deg,#2da0f0,#0a5cc0)}
+.btn[href="darkweb/index.html"]{background:linear-gradient(135deg,#6b46c1,#2a1a5e)}

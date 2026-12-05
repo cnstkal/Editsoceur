@@ -48,4 +48,4 @@ body{margin:0;background:#f2f3f5;color:#111}
 #reset{order:1;flex:1;background:#f2f3f5;color:#222}#savePng{order:2;flex:1.6;background:var(--pk);color:#fff}
 @media(max-width:1099px){.ps-wrap{padding:14px}.ps-grid{grid-template-columns:1fr}.ps-card{padding:22px 18px;border-radius:20px}.ps-side{position:static;max-height:none}.ps-acts{position:sticky;bottom:0;background:#fff;padding:10px 0}}
 
-.gd a.video-card{display:block;color:inherit;text-decoration:none;cursor:pointer}.gd a.video-card:hover .th{outline:1px solid #8a4fc0;outline-offset:2px}
+.gd .video-card{display:block;color:inherit}
