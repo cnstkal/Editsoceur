@@ -464,7 +464,7 @@
   // 버튼이 없는 화면에는 PNG 저장 버튼 옆에 추가
   var btn = $("anim"), save = $("savePng") || $("save");
   if (OPT.root) {
-    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("anim.css?v=1", SELF).href; document.head.appendChild(css);
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("anim.css?v=2", SELF).href; document.head.appendChild(css);
     if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.id = "anim"; btn.className = "an-open"; btn.textContent = "애니메이션 모드"; save.parentNode.parentNode.insertBefore(btn, save.parentNode); }
   }
   btn.onclick = function () {
