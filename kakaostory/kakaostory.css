@@ -4,6 +4,8 @@
 .kh{position:absolute;top:0;left:0;right:0;height:13cqw;background:#f4603c;display:flex;align-items:center;padding:0 4cqw;color:#fff}
 .kh b{font-size:5.4cqw;font-weight:300}.kh u{text-decoration:none;font-weight:800}
 .kh i{width:7cqw;height:7cqw;border-radius:50%;font-style:normal;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.kh .back{width:auto;margin-right:3cqw;background:none}
+.kh .back svg{width:6cqw;height:6cqw}
 .kh .c1{margin-left:auto;border:.5cqw solid #fff;margin-right:3cqw}
 .kh .c2{background:#fff;color:#f4603c}
 .kh .c2 svg{width:4cqw;height:4cqw}
