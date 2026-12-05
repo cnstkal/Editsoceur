@@ -9,7 +9,7 @@ var DEF={r:'916',posts:[{nm:'김영우',tm:'19분 전',x:'10주년 지현이의 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function applyRatio(){
 document.querySelector('.phone').setAttribute('data-r',S.r);
-document.querySelectorAll('.rat button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-r')===S.r)})}
+$('ratio').value=S.r}
 function feed(){
 var h='';
 S.posts.forEach(function(p){
@@ -49,7 +49,7 @@ else if(t.hasAttribute('data-clear')){S.posts[+t.getAttribute('data-i')][t.getAt
 else return;
 save();render();editor()});
 $('addPost').onclick=function(){S.posts.push(newPost());save();render();editor()};
-document.querySelectorAll('.rat button').forEach(function(b){b.onclick=function(){S.r=b.getAttribute('data-r');save();applyRatio()}});
+$('ratio').onchange=function(){S.r=this.value;save();applyRatio()};
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 html2canvas($('kf'),{scale:6,useCORS:true,backgroundColor:'#fff',logging:false}).then(function(c){
