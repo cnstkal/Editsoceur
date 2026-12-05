@@ -28,6 +28,7 @@ body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
 .st-item b{position:absolute;top:4px;left:4px;padding:1px 7px;border-radius:9px;background:rgba(0,0,0,.7);color:#fff;font-size:12px}
 .st-item .bt{display:flex;gap:3px;margin-top:4px}.st-item .bt button{flex:1;height:28px;border:1px solid #ddd;border-radius:6px;background:#fff}
 .st-item label{display:block;margin-top:6px;font-size:11px;font-weight:600;color:#555}.st-item input{display:block;width:100%;height:30px;margin-top:2px;padding:0 8px;border:1px solid #ddd;border-radius:8px;font:inherit;font-size:12px}
+.pick{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid #e9eaee;border-radius:14px;margin:0 0 16px;background:#fff}.pk-th{flex:none;width:72px;height:72px;border-radius:12px;background:#f2f3f5 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#8a8f98;font-size:12px}.pk-info{min-width:0;flex:1}.pk-info small{display:block;font-size:12px;color:#8a8f98}.pk-info b{display:block;margin:2px 0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-btns{display:flex;gap:8px;align-items:center}.pk-b{height:32px;padding:0 12px;border:1px solid #e3e5e8;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.pk-b.del{border:0;background:none;color:#e8457a}
 .pbtn{display:block;width:100%;height:44px;margin:0 0 8px;border:0;border-radius:12px;background:#e8457a;color:#fff;font-size:14px;font-weight:700}.pbtn:disabled{opacity:.4}</style>
 </head>
 <body class="studio">
@@ -49,8 +50,8 @@ body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
 <div class="row"><label>날짜<input id="iD" value="오늘"></label><label>시간<input id="iT" value="오후 2:42"></label></div>
 </div>
 <div class="ps-pn" data-t="이미지" hidden>
-<label class="f">사진<input id="iP" type="file" accept="image/*"></label>
-<button class="upl-del" id="del" type="button">사진 비우기</button>
+<div class="pick"><div class="pk-th" id="pkTh">없음</div><div class="pk-info"><small>사진</small><b id="pkName">선택된 파일 없음</b><div class="pk-btns"><button type="button" class="pk-b" id="pkChange">변경</button><button type="button" class="pk-b del" id="del">삭제</button></div></div></div>
+<input id="iP" type="file" accept="image/*" hidden>
 </div>
 <div class="ps-pn" data-t="애니메이션" hidden>
 <p class="ps-sub" style="margin-bottom:10px">사진·날짜·시간을 꾸민 뒤 담고, 새로 만들어 또 담으세요. 2개 이상이면 넘기는 영상을 만들 수 있어요.</p>
@@ -69,8 +70,8 @@ var $=function(i){return document.getElementById(i)};
 var Q=function(c){return document.querySelectorAll(c)};
 var DATE='오늘',TIME='오후 2:42';
 var RATIO='portrait';
-var IMG=null;
-function layout(){Q('.ph').forEach(function(p){
+var IMG=null,NAME='';
+function layout(){var th=$('pkTh');if(IMG){th.style.backgroundImage='url('+IMG.src+')';th.textContent=''}else{th.style.backgroundImage='';th.textContent='없음';NAME=''}$('pkName').textContent=NAME||'선택된 파일 없음';Q('.ph').forEach(function(p){
   var vb=p.ownerSVGElement.viewBox.baseVal,T=+p.getAttribute('data-top'),B=+p.getAttribute('data-bottom'),G=+p.getAttribute('data-gap');
   var aw=vb.width,ah=B-T-2*G;
   if(!IMG){p.removeAttribute('href');return}
@@ -82,9 +83,9 @@ function setImg(u){
   if(!u){IMG=null;layout();return}
   var im=new Image();im.onload=function(){IMG={src:u,el:im,w:im.naturalWidth,h:im.naturalHeight};layout()};im.src=u;
 }
-function pick(f){if(!f)return;var r=new FileReader();r.onload=function(){setImg(r.result)};r.readAsDataURL(f)}
+function pick(f){if(!f)return;NAME=f.name;var r=new FileReader();r.onload=function(){setImg(r.result)};r.readAsDataURL(f)}
 function setText(c,t){Q(c).forEach(function(n){n.textContent=t})}
-$('iP').onchange=function(){pick(this.files[0])};
+$('iP').onchange=function(){pick(this.files[0])};$('pkChange').onclick=function(){$('iP').click()};
 $('del').onclick=function(){setImg(null);$('iP').value=''};
 $('iD').oninput=function(){setText('.vD',this.value)};
 $('iT').oninput=function(){setText('.vT',this.value)};
