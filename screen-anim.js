@@ -116,8 +116,8 @@
     // 알림 애니메이션 미리보기와 같은 모양: 어두운 배경 위 흰 카드, 체크무늬 캔버스, 회색 버튼 + 검정 저장 버튼
     if(!document.getElementById('sa-css')){var st=document.createElement('style');st.id='sa-css';st.textContent=
       '.sa{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6)}'
-     +'.sa-box{width:min(720px,100%);max-height:100%;overflow:auto;padding:16px;border-radius:18px;background:#fff}'
-     +'.sa canvas{display:block;max-width:100%;max-height:52vh;margin:0 auto 12px;background:repeating-conic-gradient(#d4d4d8 0 25%,#f4f4f5 0 50%) 0 0/20px 20px}'
+     +'.sa-box{width:min(1100px,96vw);max-height:100%;overflow:auto;padding:16px;border-radius:18px;background:#fff}'
+     +'.sa canvas{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;margin:0 auto 12px;background:repeating-conic-gradient(#d4d4d8 0 25%,#f4f4f5 0 50%) 0 0/20px 20px}'
      +'.sa-acts{display:flex;gap:8px;margin-top:8px}'
      +'.sa-acts button{flex:1;min-width:0;height:40px;border:0;border-radius:10px;background:#e4e4e7;color:#222;font:inherit;font-size:14px;cursor:pointer}'
      +'.sa-acts .sa-save{background:#222;color:#fff}.sa-acts button:disabled{opacity:.5;cursor:default}'
