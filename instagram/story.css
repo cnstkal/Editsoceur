@@ -70,3 +70,28 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .cav img{display:block;width:100%;height:100%;object-fit:cover}
 .cbub{max-width:100%;min-width:0;padding:7px 14px;border-radius:16px;background:rgba(244,244,240,.95);color:#111;font-size:13px;line-height:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #story.wide .cmt{left:8px;bottom:8px;gap:5px}#story.wide .cav{width:18px;height:18px}#story.wide .cbub{padding:4px 9px;font-size:9px;line-height:11px;border-radius:10px}
+
+/* 게시물 추가 */
+.pbg,.pw,.pcap{display:none}
+#story.post-on .pw{display:block}
+#story.post-on .pbg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#story.post-on .photo{visibility:hidden}
+#story.post-on .pcap:not(:empty){display:block}
+.pw{position:absolute;left:13%;top:23%;width:74%;pointer-events:none}
+.post{position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;background:#e3e3e3 center/cover}
+.post svg{position:absolute;top:8px;right:8px;filter:drop-shadow(0 0 2px rgba(0,0,0,.4))}
+.pid{margin-top:7px;color:#fff;font-size:10px;line-height:12px;font-weight:600}
+.pcap{position:absolute;right:8%;bottom:14%;color:#fff;font-size:30px;line-height:36px;font-weight:800;font-style:italic;pointer-events:none}
+#story.wide .pw{left:32%;top:12%;width:36%}#story.wide .pid{font-size:6px;line-height:8px;margin-top:3px}#story.wide .pcap{font-size:16px;line-height:20px;bottom:8%}#story.wide .post svg{width:12px;height:12px;top:5px;right:5px}
+
+/* 음악 추가 */
+.mus,.msub{display:none}
+#story.mus-on .mus{display:block;position:absolute;inset:0;background:#111}
+#story.mus-on .msub:not(:empty){display:block;position:absolute;left:52px;top:50px;color:#fff;font-size:9px;line-height:11px;font-weight:700}
+#story.mus-on .photo,#story.mus-on .empty{visibility:hidden}
+.mcard{position:absolute;left:12%;top:22.600%;width:75%;padding:3.600% 3.600% 4.500%;background:#fff;border-radius:7px;color:#000}
+.mart{width:100%;aspect-ratio:1/1;border-radius:6px;background:#e3e3e3 center/cover}
+.mti{margin-top:12px;font-size:13px;line-height:16px;font-weight:700}
+.mar{margin-top:3px;font-size:13px;line-height:16px;font-weight:400}
+.mlb{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;line-height:14px;font-weight:700}
+#story.wide .mcard{left:34%;top:10%;width:32%}#story.wide .mti,#story.wide .mar{font-size:7px;line-height:9px;margin-top:2px}#story.wide .mlb{font-size:6px;margin-top:4px}#story.wide .msub{left:30px!important;top:26px!important;font-size:5px!important}
