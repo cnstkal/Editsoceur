@@ -3,9 +3,9 @@ var $=function(i){return document.getElementById(i)};
 var cv=$('snap'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
 var FONT='Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 var GLASS='rgba(120,120,120,.5)';
-var T={iName:'사용자 이름',iLikes:'3.7만',iView:'000',iRank:'쇼핑 순위',iFollow:'팔로우',iType:'입력하세요...',iShop:'21',
+var T={iName:'사용자 이름',iLikes:'3.7만',iView:'000',iFollow:'팔로우',iType:'입력하세요...',iShop:'21',
 iC1n:'이름',iC1t:'댓글을 입력하세요',iC2n:'이름',iC2t:'댓글을 입력하세요',iC3n:'이름',iC3t:'댓글을 입력하세요',iJoin:'사용자 님이 입장했습니다',iColor:'#2f3034'};
-var C={tRank:true,tFollow:true};
+var C={tFollow:true};
 var FILES=['fBg','fAv','fV1','fV2','fA1','fA2','fA3'];
 var S,img={};
 
@@ -43,15 +43,10 @@ function header(){
  line([[1089,99],[1102,112],[1115,99]],6,'#fff');
  line([[1169,86],[1207,124]],6,'#fff');line([[1207,86],[1169,124]],6,'#fff');
 
- if(C.tRank){var rw=Math.min(width(v('iRank'),32,500),700);
-  rr(35,194,rw+110,72,22,GLASS);
-  g.beginPath();g.arc(81,222,13,Math.PI,0);g.lineWidth=6;g.strokeStyle='#ffc20e';g.stroke();
-  rr(59,221,44,36,7,'#ffc20e');dot(72,232,3.5,'#7a5a00');dot(90,232,3.5,'#7a5a00');
-  text(v('iRank'),119,242,32,500,'#fff',700)}
 }
 
 function chat(){
- var off=290;
+ var off=350;
  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6;g.shadowOffsetY=2;
  var rows=[1,2,3].filter(function(n){return v('iC'+n+'n')||v('iC'+n+'t')});
  var y=1610+(3-rows.length)*119+off;
