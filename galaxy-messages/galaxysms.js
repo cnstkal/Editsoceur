@@ -8,7 +8,7 @@ var DEF={nm:'김서은',tm:'12:45',bat:'80',av:'',m:[
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
 function render(){
-$('gT').textContent=S.tm;$('gB').textContent=S.bat+'%';$('gN').textContent=S.nm;
+$('gN').textContent=S.nm;
 var a=$('gAv');a.style.backgroundImage=S.av?"url('"+S.av+"')":'';a.textContent=S.av?'':S.nm.charAt(0);
 var h='';S.m.forEach(function(x,i){var n=S.m[i+1],e=!n||+n.s!==+x.s||n.l;
 if(x.l)h+='<div class="dd">'+esc(x.l)+'</div>';
@@ -17,11 +17,11 @@ $('gL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
 h+='<div class="mc" data-i="'+i+'"><div class="row"><label>보낸 사람<select data-f="s"><option value="0"'+(+x.s?'':' selected')+'>상대</option><option value="1"'+(+x.s?' selected':'')+'>나</option></select></label><label>시간<input data-f="t" value="'+esc(x.t)+'"></label></div><label>날짜 라벨(위에 표시)<input data-f="l" value="'+esc(x.l)+'"></label><textarea data-f="x" rows="3">'+esc(x.x)+'</textarea><div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div></div>'});
 $('mlist').innerHTML=h}
-function set(){$('iN').value=S.nm;$('iT').value=S.tm;$('iB').value=S.bat}
+function set(){$('iN').value=S.nm}
 function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
 try{var v=!r&&localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.m))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}
 set();list();render()}
-[['iN','nm'],['iT','tm'],['iB','bat']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;save();render()})});
+[['iN','nm']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;save();render()})});
 $('iAv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.av=r.result;save();render()};r.readAsDataURL(f)});
 var L=$('mlist'),ix=function(e){return +e.target.closest('.mc').dataset.i};
 L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f)return;S.m[ix(e)][f]=f==='s'?+e.target.value:e.target.value;save();render()});
