@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>스포티파이 아티스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="artist.css?v=1">
+<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=14"><link rel="stylesheet" href="../ps-shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio">
+<div class="ps-wrap"><header class="ps-top"><a href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header><div class="ps-grid">
+<section class="card main ps-card ps-main">
+<div class="lbl ps-lbl">라이브 미리보기</div>
+<h2>스포티파이 아티스트</h2>
+<div class="stage ps-stage"><canvas id="snap" width="1336" height="2896"></canvas></div>
+</section>
+<section class="card side ps-card ps-side">
+<div class="lbl ps-lbl">Edit Panel</div>
+<h2>스포티파이 수정</h2><div class="ps-edwrap"><div class="editor"><div class="ps-pn" data-t="기본">
+<label>아티스트 이름<input id="iName"></label>
+<label>월간 청취자<input id="iListen"></label>
+<label>팔로우 버튼<input id="iFollow"></label>
+<label>탭 1<input id="iTab1"></label>
+<label>탭 2<input id="iTab2"></label>
+<label>목록 제목<input id="iPop"></label>
+</div><div class="ps-pn" data-t="노래" hidden>
+<label>1번 제목<input id="iS1"></label>
+<label>1번 재생수<input id="iP1"></label>
+<label>2번 제목<input id="iS2"></label>
+<label>2번 재생수<input id="iP2"></label>
+<label>3번 제목<input id="iS3"></label>
+<label>3번 재생수<input id="iP3"></label>
+<label>4번 제목<input id="iS4"></label>
+<label>4번 재생수<input id="iP4"></label>
+<label>5번 제목<input id="iS5"></label>
+<label>5번 재생수<input id="iP5"></label>
+<label>6번 제목<input id="iS6"></label>
+<label>6번 재생수<input id="iP6"></label>
+</div><div class="ps-pn" data-t="이미지" hidden>
+<label class="f">상단 사진<input id="fHead" type="file" accept="image/*"></label>
+<label>상단 배경 색<input id="iHead" type="color"></label>
+<label>중간 분위기 색<input id="iTone" type="color"></label>
+<label class="f">작은 앨범 사진<input id="fSmall" type="file" accept="image/*"></label>
+<label class="f">1번 앨범 사진<input id="fA1" type="file" accept="image/*"></label>
+<label class="f">2번 앨범 사진<input id="fA2" type="file" accept="image/*"></label>
+<label class="f">3번 앨범 사진<input id="fA3" type="file" accept="image/*"></label>
+<label class="f">4번 앨범 사진<input id="fA4" type="file" accept="image/*"></label>
+<label class="f">5번 앨범 사진<input id="fA5" type="file" accept="image/*"></label>
+<label class="f">6번 앨범 사진<input id="fA6" type="file" accept="image/*"></label>
+</div></div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div>
+</section>
+</div></div>
+<script src="artist.js?v=1"></script>
+<script src="../ps-tabs.js?v=3"></script><script src="../upl.js?v=6" defer></script>
+</body>
+</html>
