@@ -45,14 +45,18 @@ return p.then(function(){S.md='b';render();say('프레임 만드는 중... 1');r
  S.md='b';render();var r=sbr.getBoundingClientRect(),bx=(r.left+r.width*.6-cw.left)*k,by=(r.top+r.height*.6-cw.top)*k;
  Object.assign(S,bak);render();
  var tl=[],t=0;function add(key,d){tl.push({t:t,k:key});t+=d}
- add('b',1400);add('pr',350);add('p0',700);
- for(var i=1;i<=full.length;i++)add('p'+i,i===full.length?600:150+Math.random()*130);
- add('ap',500);add('p'+full.length,500);
+ add('b',1500);add('pr',320);add('p0',650);
+ for(var i=1;i<=full.length;i++)add('p'+i,i===full.length?700:120);
+ add('ap',450);add('p'+full.length,700);
  return{fr:fr,tl:tl,T:t,W:W,H:H,bx:bx,by:by}
 }).catch(function(e){Object.assign(S,bak);render();throw e})}
-function drawAt(g,A,e){var tl=A.tl,key=tl[0].k;
- for(var i=0;i<tl.length;i++)if(tl[i].t<=e)key=tl[i].k;
- g.drawImage(A.fr[key],0,0);}
+var FADE=140;
+function drawAt(g,A,e){var tl=A.tl,i=0;
+ for(var k=0;k<tl.length;k++)if(tl[k].t<=e)i=k;
+ var key=tl[i].k,seg=e-tl[i].t,prev=i>0?tl[i-1].k:null;
+ /* 프레임이 바뀔 때 앞 프레임과 살짝 겹쳐 페이드해서 끊김 없이 보이게 */
+ if(prev&&prev!==key&&seg<FADE){var a=seg/FADE,ease=a*a*(3-2*a);g.globalAlpha=1;g.drawImage(A.fr[prev],0,0);g.globalAlpha=ease;g.drawImage(A.fr[key],0,0);g.globalAlpha=1}
+ else g.drawImage(A.fr[key],0,0)}
 function openPreview(A){
 var box=document.createElement('div');box.className='an';
 box.innerHTML='<div class="an-box" role="dialog" aria-modal="true"><canvas width="'+A.W+'" height="'+A.H+'"></canvas><div class="an-info"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
