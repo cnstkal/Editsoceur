@@ -22,11 +22,11 @@ body{background:#fff;color:#111;font-family:-apple-system,"Apple SD Gothic Neo",
 .tabs .chev{flex:none;width:50px;background:#f1f1f1;display:grid;place-items:center}
 .tabs .chev svg{width:18px;height:18px}
 
-.board{border-bottom:1px solid #e3e3e3;padding-bottom:12px}
-.board h2{font-size:15px;font-weight:700;padding:16px 10px 6px;display:flex;align-items:center;gap:5px}
+.board{border-bottom:1px solid #e3e3e3;padding-bottom:8px}
+.board h2{font-size:12px;font-weight:700;line-height:1;padding:10px 10px 4px;display:flex;align-items:center;gap:4px}
 #dots svg{width:18px;height:18px}
 #flame svg{width:14px;height:14px}
-.star{color:#f0b93a;font-size:14px}
+.star{color:#f0b93a;font-size:11px}
 
 article h1{font-size:18px;line-height:1.35;font-weight:700;padding:16px 10px 0}
 article h1 em{font-style:normal;color:#56bb6f;font-size:14px;font-weight:500;margin-left:6px}
