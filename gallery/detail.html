@@ -17,6 +17,12 @@ body.wide #snap{max-width:960px}
 body.wide .sc.portrait{display:none}
 body.wide .sc.wide{display:block;aspect-ratio:16/9}
 .ratio-seg{margin:14px 0 0}
+#anim{display:none;width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
+.sl{display:flex;gap:6px;align-items:center;margin-bottom:8px}.sl b{width:18px;font-size:12px;color:#888}
+.sl input{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid #e3e5e8;border-radius:10px;font:inherit;font-size:14px}
+.sl button{width:34px;height:34px;border:0;border-radius:10px;background:#f2f3f5}
+.ab{display:flex;gap:8px;margin:10px 0}.ab button{flex:1;height:42px;border:0;border-radius:12px;background:#fde8ef;color:#e8457a;font-weight:700}
 </style>
 </head>
 <body class="studio">
@@ -29,7 +35,7 @@ body.wide .sc.wide{display:block;aspect-ratio:16/9}
 <div class="ps-stage"><div id="snap">
 <svg class="sc portrait" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 2556" width="1179" height="2556" font-family="Pretendard,-apple-system,sans-serif" text-anchor="middle" fill="#111"><rect width="1179" height="2556" fill="#fff"/><path d="M0 198h1179M0 2158h1179" stroke="#e6e6e8" stroke-width="2"/><image class="ph" data-top="198" data-bottom="2158" data-gap="60" x="0" y="696" width="1179" height="884" preserveAspectRatio="xMidYMid meet"/><circle cx="114" cy="103" r="67" fill="#fff" stroke="#dcdcde" stroke-width="2"/><rect x="348" y="22" width="482" height="162" rx="81" fill="#fff" stroke="#dcdcde" stroke-width="2"/><circle cx="1065" cy="103" r="67" fill="#fff" stroke="#dcdcde" stroke-width="2"/><path d="M123 76 94 103l29 28" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1038" cy="103" r="7"/><circle cx="1064" cy="103" r="7"/><circle cx="1090" cy="103" r="7"/><text class="vD" x="589" y="95" font-size="46" font-weight="700">오늘</text><text class="vT" x="589" y="149" font-size="39" font-weight="500">오후 2:42</text><circle cx="156" cy="2260" r="73" fill="#fff" stroke="#dcdcde" stroke-width="2"/><rect x="337" y="2188" width="506" height="144" rx="72" fill="#fff" stroke="#dcdcde" stroke-width="2"/><circle cx="1023" cy="2260" r="73" fill="#fff" stroke="#dcdcde" stroke-width="2"/><g fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M142 2242h-6q-11 0-11 11v31q0 11 11 11h39q11 0 11-11v-31q0-11-11-11h-6M155 2265v-45M141 2232l14-14 14 14"/><path d="M421 2290c-22-16-35-29-35-45 0-23 27-25 35-6 8-19 35-17 35 6 0 16-13 29-35 45z"/><circle cx="589" cy="2260" r="34"/><path d="M582 2256h7v22M580 2278h18"/><path d="M724 2237h68M724 2260h68M724 2283h68"/><g fill="#fff"><rect x="761" y="2230" width="20" height="14" rx="7"/><rect x="735" y="2253" width="20" height="14" rx="7"/><rect x="761" y="2276" width="20" height="14" rx="7"/></g><path d="M991 2232h64M1010 2231v-11h26v11M998 2234l4 52q1 8 9 8h24q8 0 9-8l4-52M1012 2247v32M1023 2247v32M1034 2247v32"/></g><circle cx="589" cy="2243" r="5"/></svg>
 <svg class="sc wide" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Pretendard,-apple-system,sans-serif" text-anchor="middle" fill="#111"><defs><g id="orig"><circle cx="114" cy="103" r="67" fill="#fff" stroke="#dcdcde" stroke-width="2"/><rect x="348" y="22" width="482" height="162" rx="81" fill="#fff" stroke="#dcdcde" stroke-width="2"/><circle cx="1065" cy="103" r="67" fill="#fff" stroke="#dcdcde" stroke-width="2"/><path d="M123 76 94 103l29 28" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1038" cy="103" r="7"/><circle cx="1064" cy="103" r="7"/><circle cx="1090" cy="103" r="7"/><text class="vD" x="589" y="95" font-size="46" font-weight="700">오늘</text><text class="vT" x="589" y="149" font-size="39" font-weight="500">오후 2:42</text><circle cx="156" cy="2260" r="73" fill="#fff" stroke="#dcdcde" stroke-width="2"/><rect x="337" y="2188" width="506" height="144" rx="72" fill="#fff" stroke="#dcdcde" stroke-width="2"/><circle cx="1023" cy="2260" r="73" fill="#fff" stroke="#dcdcde" stroke-width="2"/><g fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M142 2242h-6q-11 0-11 11v31q0 11 11 11h39q11 0 11-11v-31q0-11-11-11h-6M155 2265v-45M141 2232l14-14 14 14"/><path d="M421 2290c-22-16-35-29-35-45 0-23 27-25 35-6 8-19 35-17 35 6 0 16-13 29-35 45z"/><circle cx="589" cy="2260" r="34"/><path d="M582 2256h7v22M580 2278h18"/><path d="M724 2237h68M724 2260h68M724 2283h68"/><g fill="#fff"><rect x="761" y="2230" width="20" height="14" rx="7"/><rect x="735" y="2253" width="20" height="14" rx="7"/><rect x="761" y="2276" width="20" height="14" rx="7"/></g><path d="M991 2232h64M1010 2231v-11h26v11M998 2234l4 52q1 8 9 8h24q8 0 9-8l4-52M1012 2247v32M1023 2247v32M1034 2247v32"/></g><circle cx="589" cy="2243" r="5"/></g></defs><rect width="1920" height="1080" fill="#fff"/><path d="M0 198h1920M0 880h1920" stroke="#e6e6e8" stroke-width="2"/><image class="ph" data-top="198" data-bottom="880" data-gap="30" x="0" y="200" width="1920" height="678" preserveAspectRatio="xMidYMid meet"/><svg x="40" y="15" width="150" height="170" viewBox="40 20 150 170" overflow="hidden"><use href="#orig"/></svg><svg x="707" y="22" width="506" height="162" viewBox="337 22 506 162" overflow="hidden"><use href="#orig"/></svg><svg x="1700" y="30" width="150" height="134" viewBox="990 36 150 134" overflow="hidden"><use href="#orig"/></svg><svg x="70" y="900" width="160" height="160" viewBox="80 2180 160 160" overflow="hidden"><use href="#orig"/></svg><svg x="700" y="900" width="520" height="160" viewBox="330 2180 520 160" overflow="hidden"><use href="#orig"/></svg><svg x="1690" y="900" width="160" height="160" viewBox="940 2180 160 160" overflow="hidden"><use href="#orig"/></svg></svg>
-</div></div>
+<canvas id="anim"></canvas></div></div>
 </section>
 <section class="ps-card ps-side">
 <div class="ps-lbl">Edit Panel</div><h2>사진 상세 수정</h2>
@@ -40,6 +46,13 @@ body.wide .sc.wide{display:block;aspect-ratio:16/9}
 <div class="ps-pn" data-t="이미지" hidden>
 <label class="f">사진<input id="iP" type="file" accept="image/*"></label>
 <button class="upl-del" id="del" type="button">사진 비우기</button>
+</div>
+<div class="ps-pn" data-t="애니메이션" hidden>
+<label class="f">사진 추가(여러 장)<input id="aP" type="file" accept="image/*" multiple></label>
+<label class="f">장당 유지(초)<input id="iH" type="number" min="0.5" step="0.1" value="1.5"></label>
+<div id="sl"></div>
+<div class="ab"><button id="aPlay" type="button">▶ 재생</button><button id="aRec" type="button">영상 저장</button></div>
+<p class="ps-sub">사진마다 날짜·시간을 지정하면 넘어갈 때 상단 문구도 바뀌어요</p>
 </div>
 </section></div>
 <div class="ps-acts"><button id="reset" type="button" class="secondary">초기화</button><button id="save" type="button" class="primary">PNG 저장</button></div>
@@ -79,6 +92,27 @@ document.body.classList.toggle('wide',r==='wide');layout();
 [].forEach.call($('ratioSeg').children,function(b){b.onclick=function(){setRatio(this.getAttribute('data-r'))}});
 (function(){var ed=document.querySelector('.editor'),g=[].slice.call(ed.querySelectorAll('.ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
 g.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){g.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});ed.parentNode.insertBefore(bar,ed)})();
+var A=[],busy=false;
+function lst(){$('sl').innerHTML=A.map(function(a,i){return '<div class="sl"><b>'+(i+1)+'</b><input data-i="'+i+'" data-k="d" value="'+a.d+'"><input data-i="'+i+'" data-k="t" value="'+a.t+'"><button data-x="'+i+'" type="button">✕</button></div>'}).join('')}
+$('aP').onchange=function(){[].forEach.call(this.files,function(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){A.push({img:im,w:im.naturalWidth,h:im.naturalHeight,d:$('iD').value,t:$('iT').value});lst()};im.src=r.result};r.readAsDataURL(f)});this.value=''};
+$('sl').oninput=function(e){var t=e.target;if(t.dataset.k)A[t.dataset.i][t.dataset.k]=t.value};
+$('sl').onclick=function(e){var x=e.target.dataset.x;if(x!==undefined){A.splice(x,1);lst()}};
+function play(rec){
+if(busy)return;if(!A.length){alert('애니메이션 탭에서 사진을 추가하세요');return}
+busy=true;
+var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait'),vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,ph=svg.querySelector('.ph'),T=+ph.dataset.top,B=+ph.dataset.bottom,G=+ph.dataset.gap;
+var cv=$('anim'),cx=cv.getContext('2d');cv.width=W;cv.height=H;
+Promise.all(A.map(function(a){return new Promise(function(r){var c=svg.cloneNode(true);[].forEach.call(c.querySelectorAll('.ph'),function(n){n.remove()});[].forEach.call(c.querySelectorAll('.vD'),function(n){n.textContent=a.d});[].forEach.call(c.querySelectorAll('.vT'),function(n){n.textContent=a.t});var im=new Image();im.onload=function(){r(im)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))})})).then(function(C){
+var hold=Math.max(300,+$('iH').value*1000),tr=400,n=A.length,total=n*hold+(n-1)*tr,ah=B-T-2*G;
+function ph_(a,ox){var k=Math.min(W/a.w,ah/a.h),w=a.w*k,h=a.h*k;cx.drawImage(a.img,ox+(W-w)/2,T+G+(ah-h)/2,w,h)}
+function frame(t){var i=0,c=t,p=0;while(i<n-1){if(c<hold)break;c-=hold;if(c<tr){p=c/tr;break}c-=tr;i++}
+var e=p*p*(3-2*p);cx.drawImage(C[p>.5?i+1:i],0,0);cx.save();cx.beginPath();cx.rect(0,T,W,B-T);cx.clip();ph_(A[i],-e*W);if(p>0)ph_(A[i+1],(1-e)*W);cx.restore()}
+var mr,ch=[];
+if(rec){var m=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(x){return MediaRecorder.isTypeSupported(x)})[0];mr=new MediaRecorder(cv.captureStream(30),{mimeType:m,videoBitsPerSecond:12e6});mr.ondataavailable=function(e){ch.push(e.data)};mr.onstop=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:m}));a.download='photo-detail'+(m.indexOf('mp4')>=0?'.mp4':'.webm');a.click()};mr.start()}
+document.body.classList.add('playing');var t0=performance.now();
+(function loop(){var t=performance.now()-t0;frame(Math.min(t,total));if(t<total)requestAnimationFrame(loop);else setTimeout(function(){if(mr)mr.stop();document.body.classList.remove('playing');busy=false},300)})();
+})}
+$('aPlay').onclick=function(){play(false)};$('aRec').onclick=function(){play(true)};
 var pv=$('pvBtn');pv.onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
 $('save').onclick=function(){
 var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait');
