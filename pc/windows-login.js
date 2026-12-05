@@ -48,11 +48,9 @@ return p.then(function(){S.md='b';render();say('프레임 만드는 중... 1');r
  add('ap',500);add('p'+full.length,500);
  return{fr:fr,tl:tl,T:t,W:W,H:H,bx:bx,by:by}
 }).catch(function(e){Object.assign(S,bak);render();throw e})}
-function cur(g,W,x,y){g.save();g.translate(x,y);g.scale(W/700,W/700);g.beginPath();g.moveTo(0,0);g.lineTo(0,17);g.lineTo(4.500,13.500);g.lineTo(7.500,20);g.lineTo(10,19);g.lineTo(7,12.500);g.lineTo(12,12.500);g.closePath();g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=1;g.fill();g.stroke();g.restore()}
 function drawAt(g,A,e){var tl=A.tl,key=tl[0].k;
  for(var i=0;i<tl.length;i++)if(tl[i].t<=e)key=tl[i].k;
- g.drawImage(A.fr[key],0,0);
- if(key==='b'||key==='pr'){var q=Math.min(1,e/900),s=1-Math.pow(1-q,3);cur(g,A.W,A.W*.72+(A.bx-A.W*.72)*s+(key==='pr'?1:0),A.H*.85+(A.by-A.H*.85)*s+(key==='pr'?1:0))}}
+ g.drawImage(A.fr[key],0,0);}
 function openPreview(A){
 var box=document.createElement('div');box.className='an';
 box.innerHTML='<div class="an-box" role="dialog" aria-modal="true"><canvas width="'+A.W+'" height="'+A.H+'"></canvas><div class="an-info"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
