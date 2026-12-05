@@ -21,7 +21,7 @@
   <main id="chat"></main>
   <footer class="comp">
     <button class="btn" id="plus" aria-label="추가"></button>
-    <span class="ph">메시지 입력</span>
+    <span class="ph" id="ph">메시지 입력</span>
     <span class="smile" id="smile"></span>
     <button class="btn" id="hash" aria-label="해시태그"></button>
   </footer>
@@ -32,9 +32,10 @@
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>카카오톡 채팅방 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
   <h2>채팅방 편집</h2>
-  <div class="row"><label>상대 이름<input id="iRoom"></label><label>뒤로가기 숫자<input id="iUn"></label></div>
+  <div class="row"><label>상대 이름<input id="iRoom"></label><label>안읽음<input id="iUn"></label></div>
   <label class="file">상대 프로필 사진<input id="iAv" type="file" accept="image/*"></label>
   <label class="chk"><input type="checkbox" id="iComp" checked>하단 입력바 표시</label>
+  <label id="ctxtBox">입력바 내용<input id="iCtxt"></label>
   </div>
 <div class="ps-pn" data-t="채팅" hidden><h2>대화</h2>
   <div id="list"></div>

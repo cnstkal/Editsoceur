@@ -1,7 +1,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, STORE = "kakao_chat_v2", S;
   // ===== 기본 데이터 =====
-  var DEF = { room: "한소율", un: "327", av: "", comp: true, items: [
+  var DEF = { room: "한소율", un: "327", av: "", comp: true, ctxt: "메시지 입력", items: [
     { k: "d", t: "2026년 11월 16일 월요일" },
     { k: "m", me: 1, t: "야 오늘 과제 제출 언제까지임" },
     { k: "m", me: 1, t: "ㅇㅈㅇㅈ", tm: "오후 11:20" },
@@ -33,6 +33,7 @@
   function render() {
     if (S.comp === undefined) S.comp = true;
     $("cap").classList.toggle("nocomp", !S.comp); if ($("iComp")) $("iComp").checked = !!S.comp;
+    $("ph").textContent = S.ctxt != null ? S.ctxt : "메시지 입력"; $("ctxtBox").hidden = !S.comp;
     $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = S.room;
     $("tools").innerHTML = IC.search + IC.call + IC.menu;
     $("plus").innerHTML = IC.plus; $("hash").innerHTML = IC.hash; $("smile").innerHTML = IC.smile;
@@ -68,11 +69,12 @@
   function load(reset) {
     if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
-    $("iRoom").value = S.room; $("iUn").value = S.un; list(); render();
+    $("iRoom").value = S.room; $("iUn").value = S.un; $("iCtxt").value = S.ctxt != null ? S.ctxt : "메시지 입력"; list(); render();
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
   $("iComp").onchange = function () { S.comp = this.checked; persist(); render(); };
+  $("iCtxt").oninput = function () { S.ctxt = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { S.av = r.result; persist(); render(); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
     var pe = e.target.closest(".pe"), f = e.target.dataset.f; if (!pe || !f) return;

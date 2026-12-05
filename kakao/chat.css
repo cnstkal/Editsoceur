@@ -4,13 +4,13 @@ svg{display:block}
 .tback{display:inline-block;margin:2px 0 8px;color:#3c1e1e;font-weight:600;text-decoration:none}
 
 /* ===== 미리보기 ===== */
-.phone{aspect-ratio:9/16;height:auto;width:100%;max-width:405px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:#afc0d0;border-radius:0}
+.phone{aspect-ratio:9/16;height:auto;width:100%;max-width:405px;margin:0 auto;display:flex;flex-direction:column;overflow:visible;background:#afc0d0;border-radius:0}
 .head{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;border-bottom:1px solid rgba(0,0,0,.08)}
 .pill{height:44px;border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.06);display:flex;align-items:center}
 .back{padding:0 16px 0 10px;gap:4px;font-size:18px;font-weight:500}.back svg{width:20px;height:20px}
 .tools{padding:0 14px;gap:20px}.tools svg{width:24px;height:24px}
 .title{position:absolute;left:0;right:0;text-align:center;font-size:19px;font-weight:700;pointer-events:none}
-#chat{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 12px 10px}
+#chat{flex:none;overflow:visible;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 12px 10px}
 .date{align-self:center;margin:16px 0 12px;height:50px;padding:0 30px 0 34px;min-width:260px;justify-content:center;border-radius:18px;background:rgba(110,130,150,.28);display:flex;align-items:center;gap:3px;font-size:13px;color:#222}
 .date svg{width:11px;height:11px}
 .row{display:flex;margin-top:4px;flex:none}
@@ -39,7 +39,7 @@ svg{display:block}
 .b.img img{display:block;max-width:230px;max-height:300px;border-radius:14px}
 .comp{flex:none;margin:6px 8px 12px;height:54px;border-radius:27px;background:rgba(255,255,255,.95);display:flex;align-items:center;gap:6px;padding:0 8px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
 .btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;display:grid;place-items:center}.btn svg{width:24px;height:24px}
-.ph{flex:1;font-size:18px;color:#b4b9bf;padding-left:6px}
+.ph{flex:1;font-size:18px;color:#111;padding-left:6px}
 .smile{flex:none;width:34px;height:34px;border-radius:50%;background:#e6e9ee;display:grid;place-items:center}.smile svg{width:22px;height:22px}
 
 /* ===== 편집기 ===== */
@@ -61,3 +61,4 @@ svg{display:block}
 .title{position:static;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px;pointer-events:auto;text-align:center}
 
 .nocomp .comp{display:none}
+#ctxtBox[hidden]{display:none!important}
