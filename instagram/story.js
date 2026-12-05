@@ -1,16 +1,17 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var DEF={ratio:'9:16',green:false,foot:true,user:'username',time:'1일',badge:true,seg:3,cur:2,pct:30,ph:'메시지 보내기...'};
-  var S,av,photo,grad,T,ratio=1,rot=0,raw=0;
+  var DEF={ratio:'9:16',green:false,foot:true,user:'username',time:'1일',badge:true,seg:3,cur:2,pct:30,ph:'메시지 보내기...',cmt:false,ctx:'댓글을 입력하세요'};
+  var S,av,cav,photo,grad,T,ratio=1,rot=0,raw=0;
   function set(){$('iUser').value=S.user;$('iTime').value=S.time;$('iPh').value=S.ph;
     $('iSeg').value=S.seg;$('iCur').value=S.cur;$('iPct').value=S.pct;$('iBadge').checked=S.badge;
-    $('iRatio').value=S.ratio;$('iGreen').checked=S.green;$('iFoot').checked=S.foot}
+    $('iRatio').value=S.ratio;$('iGreen').checked=S.green;$('iFoot').checked=S.foot;$('iCmt').checked=S.cmt;$('iCtx').value=S.ctx}
   function read(){S.user=$('iUser').value;S.time=$('iTime').value;S.ph=$('iPh').value;
     S.seg=Math.max(1,Math.min(30,parseInt($('iSeg').value)||1));S.cur=Math.max(1,Math.min(S.seg,parseInt($('iCur').value)||1));S.pct=Math.max(0,Math.min(100,parseFloat($('iPct').value)||0));S.badge=$('iBadge').checked;
-    S.ratio=$('iRatio').value;S.green=$('iGreen').checked;S.foot=$('iFoot').checked}
-  function load(){S=JSON.parse(JSON.stringify(DEF));av=photo=grad=null;rot=raw=0;$('iRot').value=0;$('rotVal').textContent='0°';T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';$('iAv').value='';$('iPhoto').value='';set();render()}
+    S.ratio=$('iRatio').value;S.green=$('iGreen').checked;S.foot=$('iFoot').checked;S.cmt=$('iCmt').checked;S.ctx=$('iCtx').value}
+  function load(){S=JSON.parse(JSON.stringify(DEF));av=cav=photo=grad=null;rot=raw=0;$('iCav').value='';$('iRot').value=0;$('rotVal').textContent='0°';T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';$('iAv').value='';$('iPhoto').value='';set();render()}
   function render(){
-    var st=$('story').classList;st.toggle('wide',S.ratio==='16:9');st.toggle('green',S.green);st.toggle('nofoot',!S.foot);$('vNm').textContent=S.user;$('vTm').textContent=S.time;$('vPh').textContent=S.ph;
+    var st=$('story').classList;st.toggle('wide',S.ratio==='16:9');st.toggle('green',S.green);st.toggle('nofoot',!S.foot);st.toggle('cmt-on',S.cmt);$('vCtx').textContent=S.ctx;$('vNm').textContent=S.user;$('vTm').textContent=S.time;$('vPh').textContent=S.ph;
+    var vc=$('vCav');if(cav){var ci=vc.querySelector('img');if(!ci){ci=document.createElement('img');ci.alt='';vc.innerHTML='';vc.appendChild(ci)}if(ci.getAttribute('src')!==cav)ci.src=cav}else vc.innerHTML='';
     $('vBadge').style.display=S.badge?'':'none';
     var va=$('vAv');if(av){var ai=va.querySelector('img');if(!ai){ai=document.createElement('img');ai.alt='';va.innerHTML='';va.appendChild(ai)}if(ai.getAttribute('src')!==av)ai.src=av;va.style.backgroundImage='none'}else{va.innerHTML='';va.style.backgroundImage=''}  // 프로필은 <img>로 그려야 저장 때 원본 화질이 유지됨
     var b='';for(var i=0;i<S.seg;i++)b+='<span><i style="width:'+(i<S.cur-1?100:i===S.cur-1?S.pct:0)+'%"></i></span>';
@@ -37,6 +38,7 @@
     grad=[avg(0),avg(h-n)];render()};im.src=src}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
   $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
+  $('iCav').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){cav=d;render()})};
   $('iPhoto').onchange=function(){if(this.files[0])rd(this.files[0],function(d){var im=new Image();im.onload=function(){ratio=im.width/im.height;photo=d;T={x:0,y:0,s:1};$('iZoom').value=100;colors(d);render()};im.src=d})};
   function setS(s){T.s=Math.max(.2,Math.min(5,s));$('iZoom').value=Math.round(T.s*100);place()}
   $('iZoom').oninput=function(){T.s=this.value/100;place()};
