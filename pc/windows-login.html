@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>윈도우 로그인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="windows-login.css"></head>
+<body><div class="ps-wrap"><div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>윈도우 로그인</h2>
+<div id="lf"><div class="bg" id="lBg"></div>
+<div class="st"><div class="av" id="lAv"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width=".7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5C4 16 7.5 14 12 14s8 2 8 5.500V21"/></svg></div>
+<div class="nm" id="lNm"></div>
+<div class="sb" id="lSb"></div>
+<div class="pw" id="lPw"><div class="pi"><span id="lPt"></span><i></i></div><div class="ey">◉</div><div class="ar">→</div></div></div>
+<div class="ic" id="lIc"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="14" height="10"/><path d="M9 13v4M5 17h8M16 8h6v9h-6"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 7v5l3 2"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg></div>
+</div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>윈도우 로그인 수정</h2>
+<div class="ps-seg"><button class="on">기본</button><button>이미지</button></div>
+<div class="ps-edwrap"><section class="editor">
+<div class="ps-pn">
+<label>비율<select id="iRt"><option value="4/3">4:3</option><option value="16/9">16:9</option></select></label>
+<label>화면<select id="iMd"><option value="b">로그인 버튼</option><option value="p">비밀번호 입력</option></select></label>
+<label>사용자 이름<input id="iNm"></label><label>버튼 문구<input id="iSb"></label>
+<label>비밀번호<input id="iPw"></label>
+<label>비밀번호 보기(눈)<select id="iSh"><option value="0">숨김 (●)</option><option value="1">표시</option></select></label>
+<label>빨간 강조 박스<select id="iRd"><option value="0">끄기</option><option value="1">켜기</option></select></label>
+<label>하단 아이콘<select id="iIc"><option value="1">표시</option><option value="0">숨김</option></select></label>
+</div>
+<div class="ps-pn" hidden>
+<label>프로필 사진<input type="file" accept="image/*" id="iAv"></label><button class="ghost" id="dAv" type="button">프로필 사진 삭제</button>
+<label>배경 사진<input type="file" accept="image/*" id="iBg"></label><button class="ghost" id="dBg" type="button">배경 사진 삭제</button>
+</div></section></div>
+<button id="mkAnim" type="button">🎬 애니메이션으로 만들기 (영상 저장)</button><div class="ps-acts"><button id="savePng">PNG 저장</button><button id="reset">초기화</button></div></section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="windows-login.js"></script>
+</body></html>
