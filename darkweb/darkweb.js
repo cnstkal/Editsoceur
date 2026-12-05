@@ -26,7 +26,7 @@ save();list();render()});
 $('addM').onclick=function(){S.v.push({t:'Video title',d:'10:00',w:'10,000',b:1});save();list();render()};
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-html2canvas($('df'),{scale:3,useCORS:true,backgroundColor:'#14121b',logging:false}).then(function(c){
+html2canvas($('df'),{scale:4,useCORS:true,backgroundColor:'#14121b',logging:false}).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='darkweb.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장 실패')})};
 var tb=document.querySelectorAll('.ps-seg button'),pn=document.querySelectorAll('.ps-pn');

@@ -83,6 +83,6 @@ init();fit();
 $('tBg').onchange=function(){var t=!this.checked;$('app').classList.toggle('tr',t);$('pw').classList.toggle('tr',t)};
 function snap(el,name,opt){var a=$('app'),t=a.style.transform;a.style.transform='none';a.classList.add('snap');var qi=$('q'),sp=document.createElement('span');sp.className='qsp';sp.textContent=qi.value||qi.placeholder;sp.style.color=qi.value?'#333':'#8e939b';qi.style.display='none';qi.parentNode.insertBefore(sp,qi);function done(){sp.remove();qi.style.display='';a.classList.remove('snap')}
  html2canvas(el,Object.assign({backgroundColor:null,useCORS:true},opt)).then(function(c){a.style.transform=t;done();var l=document.createElement('a');l.download=name;l.href=c.toDataURL('image/png');l.click();toast('저장했어요')}).catch(function(){a.style.transform=t;done();toast('저장 실패')})}
-$('savePng').onclick=function(){snap($('app'),'map.png',{width:1280,height:720,scale:1})};
-$('saveCard').onclick=function(){var s=$('sheet');if(s.style.display==='none'){toast('장소 카드를 먼저 켜주세요');return}snap(s,'place-card.png',{scale:2})};
+$('savePng').onclick=function(){snap($('app'),'map.png',{width:1280,height:720,scale:4})};
+$('saveCard').onclick=function(){var s=$('sheet');if(s.style.display==='none'){toast('장소 카드를 먼저 켜주세요');return}snap(s,'place-card.png',{scale:4})};
 })();

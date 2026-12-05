@@ -24,11 +24,11 @@ $('dAv').onclick=function(){S.av='';$('iAv').value='';save();render()};
 $('dBg').onclick=function(){S.bg='';$('iBg').value='';save();render()};
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-html2canvas($('lf'),{scale:3,useCORS:true,backgroundColor:'#000',logging:false}).then(function(c){
+html2canvas($('lf'),{scale:4,useCORS:true,backgroundColor:'#000',logging:false}).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='windows-login.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장 실패')})};
 
-function cap(){return html2canvas($('lf'),{scale:2,useCORS:true,backgroundColor:'#000',logging:false})}
+function cap(){return html2canvas($('lf'),{scale:4,useCORS:true,backgroundColor:'#000',logging:false})}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 /* 프레임을 한 번 만든 뒤 미리보기 창에서 재생하고, 거기서 저장 */
 function build(say){

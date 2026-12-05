@@ -17,7 +17,7 @@ set();render()}
 Object.keys(F).forEach(function(k){$(k).addEventListener('input',function(){S[F[k]]=this.value;save();render()})});
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-html2canvas($('wf'),{scale:3,useCORS:true,backgroundColor:'#0f0e14',logging:false}).then(function(c){
+html2canvas($('wf'),{scale:4,useCORS:true,backgroundColor:'#0f0e14',logging:false}).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='darkweb-detail.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장 실패')})};
 var tb=document.querySelectorAll('.ps-seg button'),pn=document.querySelectorAll('.ps-pn');

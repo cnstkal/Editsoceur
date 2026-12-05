@@ -87,7 +87,7 @@ $('reset').onclick=init;
 
 $('pv').onclick=()=>{document.body.classList.toggle('pvmode');$('pv').textContent=document.body.classList.contains('pvmode')?'편집으로':'미리보기';apply()};
 
-$('savePng').onclick=()=>html2canvas(paper,{scale:2,backgroundColor:null}).then(c=>{const a=document.createElement('a');a.download='letter.png';a.href=c.toDataURL();a.click()});
+$('savePng').onclick=()=>html2canvas(paper,{scale:4,backgroundColor:null}).then(c=>{const a=document.createElement('a');a.download='letter.png';a.href=c.toDataURL();a.click()});
 
 new ResizeObserver(apply).observe(paper);
 
