@@ -35,5 +35,7 @@ $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.tex
 html2canvas($('gf'),{scale:6,useCORS:true,backgroundColor:'#fff',logging:false}).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='galaxysms.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장 실패')})};
+var tb=document.querySelectorAll('.ps-seg button'),pn=document.querySelectorAll('.ps-pn');
+tb.forEach(function(b,i){b.onclick=function(){tb.forEach(function(x,k){x.classList.toggle('on',k===i);pn[k].hidden=k!==i})}});
 load(false);
 })();
