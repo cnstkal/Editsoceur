@@ -40,13 +40,13 @@
 <div class="ps-pn" data-t="기본">
   <h2>프로필 편집</h2>
   <label>이름<input id="iName"></label>
-<h2 style="margin-top:14px">게시물 사진 (3열)</h2><div id="elG"></div>
-  
+  <label class="file">프로필 사진<input id="iPa" type="file" accept="image/*"></label><button class="upl-del" id="iPa_del" type="button">삭제</button>
+  <label class="file">배경 사진 (회색 덧씌움)<input id="iBgImg" type="file" accept="image/*"></label><button class="upl-del" id="iBgImg_del" type="button">삭제</button>
 </div>
 <div class="ps-pn" data-t="이미지" hidden>
-<label class="file">배경 사진 (회색 덧씌움)<input id="iBgImg" type="file" accept="image/*"></label><button class="upl-del" id="iBgImg_del" type="button">삭제</button>
-<label class="file">프로필 사진<input id="iPa" type="file" accept="image/*"></label><button class="upl-del" id="iPa_del" type="button">삭제</button>
-<label class="file">사진 여러 장 추가<input id="iG" type="file" accept="image/*" multiple></label>
+  <h2>게시물 사진</h2>
+  <label class="file">사진 여러 장 추가 (한 번에 선택)<input id="iG" type="file" accept="image/*" multiple></label>
+  <div id="elG"></div>
 </div>
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>

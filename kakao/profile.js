@@ -8,10 +8,10 @@
     var f=$('kp');f.style.background=S.bgImg?'url('+S.bgImg+') center/cover':S.bg;$('kOv').style.display=S.bgImg?'block':'none';
     $('kPn').textContent=S.name;
     $('kPa').outerHTML='<i class="av c3 kpa" id="kPa"'+(S.pa?' style="background-image:url('+S.pa+')"':'')+'></i>';
-    var h='';for(var i=0;i<Math.max(6,S.g.length);i++)h+='<i'+(S.g[i]?' style="background-image:url('+S.g[i]+')"':'')+'></i>';
+    var h='';S.g.forEach(function(u){h+='<i style="background-image:url('+u+')"></i>'});
     $('kGrid').innerHTML=h}
   function list(){
-    $('elG').innerHTML=S.g.map(function(x,i){return '<button type="button" class="ghost" data-i="'+i+'" style="margin-bottom:8px">'+(i+1)+'번 사진 삭제</button>'}).join('')}
+    $('elG').innerHTML=S.g.map(function(x,i){return '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px;border:1px solid #e5e5e5;border-radius:12px"><img src="'+x+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px"><span style="flex:1;font-size:13px">사진 '+(i+1)+'</span><button type="button" class="ghost" data-i="'+i+'" style="width:auto;margin:0;padding:0 12px">삭제</button></div>'}).join('')}
   function load(reset){
     if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}
     else{try{var v=localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.g))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}
