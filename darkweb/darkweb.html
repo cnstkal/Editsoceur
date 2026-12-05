@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다크웹</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="darkweb.css"></head>
+<body><div class="ps-wrap"><div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>다크웹 16:9</h2>
+<div id="df">
+<div class="tb"><div class="tab"><i class="on"></i><span id="dTab"></span><em>✕</em></div><b>+</b></div>
+<div class="ub"><span>←</span><span class="d">→</span><span>⟳</span><div class="url"><i class="on"></i><span id="dUrl"></span><em>☆</em></div><span>≡</span></div>
+<div class="pg">
+<div class="hd"><div class="lg"><b id="dLg"></b><small id="dTg"></small></div>
+<nav><span class="a">Home</span><span>Videos</span><span>Categories</span><span>Upload</span></nav><div class="lj">Login<s></s>Join</div></div>
+<div class="bn"><i id="dBn"></i><small>🔒 <span id="dBs"></span></small></div>
+<div class="sh"><b id="dSc"></b><span>More ›</span></div>
+<div class="gd" id="dG"></div>
+</div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>다크웹 내용 수정</h2>
+<div class="ps-seg"><button class="on">기본</button><button>영상</button></div>
+<div class="ps-edwrap"><section class="editor">
+<div class="ps-pn">
+<label>탭 제목<input id="iTab"></label><label>주소(URL)<input id="iUrl"></label><label>사이트 이름<input id="iLg"></label><label>부제<input id="iTg"></label><label>배너 문구<input id="iBs"></label><label>섹션 제목<input id="iSc"></label>
+</div>
+<div class="ps-pn" hidden><div id="mlist"></div><button class="ghost" id="addM" type="button">+ 영상 추가</button></div>
+</section></div>
+<div class="ps-acts"><button id="savePng">PNG 저장</button><button id="reset">초기화</button></div></section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="darkweb.js"></script>
+</body></html>
