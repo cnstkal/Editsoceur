@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>윈도우 로그인</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="windows-login.css?v=3"></head>
+<link rel="stylesheet" href="windows-login.css?v=4"></head>
 <body><div class="ps-wrap"><div class="ps-grid">
 <section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>윈도우 로그인</h2>
 <div id="lf"><div class="bg" id="lBg"></div>
@@ -20,9 +20,8 @@
 <label>화면<select id="iMd"><option value="b">로그인 버튼</option><option value="p">비밀번호 입력</option></select></label>
 <label>사용자 이름<input id="iNm"></label><label>버튼 문구<input id="iSb"></label>
 <label>비밀번호<input id="iPw"></label>
-<label>비밀번호 보기(눈)<select id="iSh"><option value="0">숨김 (●)</option><option value="1">표시</option></select></label>
-<label>빨간 강조 박스<select id="iRd"><option value="0">끄기</option><option value="1">켜기</option></select></label>
-<label>하단 아이콘<select id="iIc"><option value="1">표시</option><option value="0">숨김</option></select></label>
+<div class="tgl"><span>비밀번호 보기 (눈)</span><label class="sw"><input id="iSh" type="checkbox"><i></i></label></div>
+<div class="tgl"><span>하단 아이콘</span><label class="sw"><input id="iIc" type="checkbox" checked><i></i></label></div>
 </div>
 <div class="ps-pn" hidden>
 <label>프로필 사진<input type="file" accept="image/*" id="iAv"></label><button class="ghost" id="dAv" type="button">프로필 사진 삭제</button>
@@ -31,5 +30,5 @@
 <button id="mkAnim" type="button">🎬 애니메이션으로 만들기 (미리보기 후 저장)</button><div class="ps-acts"><button id="savePng">PNG 저장</button><button id="reset">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="windows-login.js?v=3"></script>
+<script src="windows-login.js?v=4"></script>
 </body></html>

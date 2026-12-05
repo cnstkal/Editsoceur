@@ -5,18 +5,20 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
 function render(){
 var f=$('lf');f.style.aspectRatio=S.rt;f.classList.toggle('w',S.rt==='16/9');
 $('lNm').textContent=S.nm;$('lSb').textContent=S.sb;$('lSb').style.display=S.md==='b'?'flex':'none';
-var p=$('lPw');p.style.display=S.md==='p'?'flex':'none';p.classList.toggle('rd',S.rd==='1');
+var p=$('lPw');p.style.display=S.md==='p'?'flex':'none';p.classList.remove('rd');
 $('lPt').textContent=S.sh==='1'?S.pw:new Array(S.pw.length+1).join('\u25CF');
 $('lIc').style.display=S.ic==='1'?'flex':'none';
 var a=$('lAv');a.style.backgroundImage=S.av?"url('"+S.av+"')":'';a.classList.toggle('has',!!S.av);
 $('lBg').style.backgroundImage=S.bg?"url('"+S.bg+"')":'';$('lBg').style.display=S.bg?'block':'none'}
-var F={iMd:'md',iNm:'nm',iSb:'sb',iPw:'pw',iSh:'sh',iRd:'rd',iIc:'ic'};
-function set(){for(var k in F)$(k).value=S[F[k]]}
+var F={iMd:'md',iNm:'nm',iSb:'sb',iPw:'pw'};
+function set(){for(var k in F)$(k).value=S[F[k]];$('iSh').checked=S.sh==='1';$('iIc').checked=S.ic==='1'}
 function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
 try{var v=!r&&localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
-S.rt='16/9';
+S.rt='16/9';S.sh=S.sh||'0';S.ic=S.ic||'1';
 set();render()}
 Object.keys(F).forEach(function(k){var h=function(){S[F[k]]=this.value;save();render()};$(k).addEventListener('input',h);$(k).addEventListener('change',h)});
+$('iSh').addEventListener('change',function(){S.sh=this.checked?'1':'0';save();render()});
+$('iIc').addEventListener('change',function(){S.ic=this.checked?'1':'0';save();render()});
 [['iAv','av'],['iBg','bg']].forEach(function(p){$(p[0]).addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S[p[1]]=r.result;save();render()};r.readAsDataURL(f)})});
 $('dAv').onclick=function(){S.av='';$('iAv').value='';save();render()};
 $('dBg').onclick=function(){S.bg='';$('iBg').value='';save();render()};
