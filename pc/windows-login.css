@@ -9,7 +9,7 @@
 .av.has svg{display:none}
 .nm{margin-top:2cqw;font-size:2.600cqw;line-height:3.400cqw;font-weight:200;white-space:nowrap}
 .sb{margin-top:2.4cqw;min-width:12.1cqw;height:3.5cqw;padding:0 2cqw;border:.2cqw solid #fff;background:rgba(0,0,0,.1);font-size:1.4cqw;display:flex;align-items:center;justify-content:center}
-.pw{margin-top:1.6cqw;display:flex;gap:.2cqw;padding:.5cqw;border:.3cqw solid transparent}
+.pw{margin-top:1.6cqw;display:flex;gap:0;padding:0;border:.3cqw solid transparent}
 .pw.rd{border-color:#e81123}
 .pi{width:19cqw;height:3cqw;background:#fff;color:#000;display:flex;align-items:center;padding:0 .9cqw;font-size:1.3cqw;overflow:hidden;white-space:nowrap}
 .pi i{width:.1cqw;height:1.7cqw;background:#000;margin-left:.1cqw}
@@ -61,3 +61,6 @@ body{margin:0;background:#f2f3f5;color:#111}
 .sw input:checked+i{background:#e8457a}.sw input:checked+i::after{left:23px}
 .pi{letter-spacing:0!important;font-variant-ligatures:none}
 #lPt{letter-spacing:0!important;font-variant-numeric:tabular-nums}
+
+.pw .pi,.pw .ey,.pw .ar{margin:0;flex:none}
+.pw.rd{border-color:transparent}
