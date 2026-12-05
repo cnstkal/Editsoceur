@@ -23,6 +23,8 @@
 .rc .lk{color:#f4603c}
 .rc svg{width:3.4cqw;height:3.4cqw;flex:none}
 
+.ps-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ps-back{color:#0095f6;font-weight:600;font-size:15px;text-decoration:none}
 body{margin:0;background:#f2f3f5;color:#111}
 .ps-wrap{max-width:1480px;margin:0 auto;padding:28px 48px 32px;box-sizing:border-box}
 .ps-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr);gap:24px;align-items:start}
