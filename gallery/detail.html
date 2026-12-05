@@ -20,8 +20,8 @@ body.wide #snap .sc.wide{display:block;aspect-ratio:16/9}
 #anim{display:none;width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.2)}
 body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
 .sl{display:flex;gap:6px;align-items:center;margin-bottom:8px}.sl b{width:18px;font-size:12px;color:#888}
-.sl input{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid #e3e5e8;border-radius:10px;font:inherit;font-size:14px}
-.sl button{width:34px;height:34px;border:0;border-radius:10px;background:#f2f3f5}
+.sl{max-width:100%;box-sizing:border-box}.sl *{box-sizing:border-box}.sl input{flex:1 1 0;width:0!important;min-width:0;margin:0!important;height:38px;padding:0 10px;border:1px solid #e3e5e8;border-radius:10px;font:inherit;font-size:14px}
+.sl button{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:#f2f3f5}
 .ab{display:flex;gap:8px;margin:10px 0}.ab button{flex:1;height:42px;border:0;border-radius:12px;background:#fde8ef;color:#e8457a;font-weight:700}
 </style>
 </head>
@@ -40,7 +40,7 @@ body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
 <div class="ps-lbl">Edit Panel</div><h2>사진 상세 수정</h2>
 <div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
-<div class="ps-seg ratio-seg" style="margin:0 0 14px" id="ratioSeg"><button type="button" class="on" data-r="portrait">9:16</button><button type="button" data-r="wide">16:9</button></div>
+<label>비율<select id="ratioSel"><option value="portrait">9:16 (세로)</option><option value="wide">16:9 (가로)</option></select></label>
 <div class="row"><label>날짜<input id="iD" value="오늘"></label><label>시간<input id="iT" value="오후 2:42"></label></div>
 </div>
 <div class="ps-pn" data-t="이미지" hidden>
@@ -87,9 +87,9 @@ $('reset').onclick=function(){setImg(null);$('iP').value='';$('iD').value=DATE;$
 function setRatio(r){
 RATIO=r;
 document.body.classList.toggle('wide',r==='wide');layout();
-[].forEach.call($('ratioSeg').children,function(b){b.classList.toggle('on',b.getAttribute('data-r')===r)});
+
 }
-[].forEach.call($('ratioSeg').children,function(b){b.onclick=function(){setRatio(this.getAttribute('data-r'))}});
+$('ratioSel').onchange=function(){setRatio(this.value)};
 (function(){var ed=document.querySelector('.editor'),g=[].slice.call(ed.querySelectorAll('.ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
 g.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){g.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});ed.parentNode.insertBefore(bar,ed)})();
 var A=[],busy=false;
@@ -103,10 +103,10 @@ busy=true;
 var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait'),vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,ph=svg.querySelector('.ph'),T=+ph.dataset.top,B=+ph.dataset.bottom,G=+ph.dataset.gap;
 var cv=$('anim'),cx=cv.getContext('2d');cv.width=W;cv.height=H;
 Promise.all(A.map(function(a){return new Promise(function(r){var c=svg.cloneNode(true);[].forEach.call(c.querySelectorAll('.ph'),function(n){n.remove()});[].forEach.call(c.querySelectorAll('.vD'),function(n){n.textContent=a.d});[].forEach.call(c.querySelectorAll('.vT'),function(n){n.textContent=a.t});var im=new Image();im.onload=function(){r(im)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))})})).then(function(C){
-var hold=Math.max(300,+$('iH').value*1000),tr=400,n=A.length,total=n*hold+(n-1)*tr,ah=B-T-2*G;
+var hold=Math.max(300,+$('iH').value*1000),tr=700,GAP=60,n=A.length,total=n*hold+(n-1)*tr,ah=B-T-2*G;
 function ph_(a,ox){var k=Math.min(W/a.w,ah/a.h),w=a.w*k,h=a.h*k;cx.drawImage(a.img,ox+(W-w)/2,T+G+(ah-h)/2,w,h)}
 function frame(t){var i=0,c=t,p=0;while(i<n-1){if(c<hold)break;c-=hold;if(c<tr){p=c/tr;break}c-=tr;i++}
-var e=p*p*(3-2*p);cx.drawImage(C[p>.5?i+1:i],0,0);cx.save();cx.beginPath();cx.rect(0,T,W,B-T);cx.clip();ph_(A[i],-e*W);if(p>0)ph_(A[i+1],(1-e)*W);cx.restore()}
+var e=1-Math.pow(1-p,3),d=W+GAP;cx.drawImage(C[i],0,0);if(p>0){cx.globalAlpha=e;cx.drawImage(C[i+1],0,0);cx.globalAlpha=1}cx.save();cx.beginPath();cx.rect(0,T,W,B-T);cx.clip();ph_(A[i],-e*d);if(p>0)ph_(A[i+1],(1-e)*d);cx.restore()}
 var mr,ch=[];
 if(rec){var m='video/mp4';if(!MediaRecorder.isTypeSupported(m)){alert('이 브라우저는 mp4 저장을 지원하지 않아요. 최신 Chrome을 사용해 주세요');busy=false;return}mr=new MediaRecorder(cv.captureStream(30),{mimeType:m,videoBitsPerSecond:12e6});mr.ondataavailable=function(e){ch.push(e.data)};mr.onstop=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:m}));a.download='photo-detail.mp4';a.click()};mr.start()}
 document.body.classList.add('playing');var t0=performance.now();
