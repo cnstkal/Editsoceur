@@ -9,7 +9,7 @@ function render(){
 $('dTab').textContent=S.tab;$('dUrl').textContent=S.url;$('dTg').textContent=S.tg;$('dBs').textContent=S.bs;$('dSc').textContent=S.sc;
 var m=S.lg.match(/^([A-Z][a-z]+)([A-Z].*)$/);$('dLg').innerHTML=m?esc(m[1])+'<span style="color:#8a4fc0">'+esc(m[2])+'</span>':logo(S.lg);
 $('dBn').innerHTML=m?esc(m[1])+'<span style="color:#9b5fd0">'+esc(m[2])+'</span>':esc(S.lg);
-$('dG').innerHTML=S.v.map(function(x){return'<div><div class="th"><b>'+esc(x.d)+'</b></div><div class="ti'+(+x.b?' bl':'')+'">'+esc(x.t)+'</div><div class="vw">👁 '+esc(x.w)+' views</div></div>'}).join('')}
+$('dG').innerHTML=S.v.map(function(x){return'<a class="video-card" href="darkweb-detail.html"><div class="th"><b>'+esc(x.d)+'</b></div><div class="ti'+(+x.b?' bl':'')+'">'+esc(x.t)+'</div><div class="vw">👁 '+esc(x.w)+' views</div></a>'}).join('')}
 function list(){$('mlist').innerHTML=S.v.map(function(x,i){return'<div class="mc" data-i="'+i+'"><label>제목<input data-f="t" value="'+esc(x.t)+'"></label><div class="row"><label>길이<input data-f="d" value="'+esc(x.d)+'"></label><label>조회수<input data-f="w" value="'+esc(x.w)+'"></label><label>제목 블러<select data-f="b"><option value="1"'+(+x.b?' selected':'')+'>켜짐</option><option value="0"'+(+x.b?'':' selected')+'>꺼짐</option></select></label></div><div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div></div>'}).join('')}
 var F={iTab:'tab',iUrl:'url',iLg:'lg',iTg:'tg',iBs:'bs',iSc:'sc'};
 function set(){for(var k in F)$(k).value=S[F[k]]}
