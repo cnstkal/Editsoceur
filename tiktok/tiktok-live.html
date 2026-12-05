@@ -5,42 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
 <title>틱톡 라이브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="tiktok-live.css">
+<link rel="stylesheet" href="tiktok-live.css?v=3">
 <link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=14"><link rel="stylesheet" href="../ps-shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap"><header class="ps-top"><a href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header><div class="ps-grid">
 <section class="card main ps-card ps-main">
 <div class="lbl ps-lbl">라이브 미리보기</div>
 <h2>틱톡 라이브</h2>
-<div class="stage ps-stage"><div id="snap">
-<img class="bg" id="vBg">
-<svg class="live" width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><rect x="1.500" y="4" width="14" height="11" rx="2"/><path d="m5 1.500 3.500 2.500 3.500-2.500"/><text x="3.500" y="11.500" font-size="5.200" font-weight="700" fill="#fff" stroke="none">LIVE</text></svg>
-<div class="tabs"><span style="left:78px">친구</span><span style="left:131px">팔로잉</span></div>
-<svg class="srch" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"><circle cx="7" cy="7" r="5.300"/><path d="m11 11 3.500 3.500"/></svg>
-<div class="inf"><i id="vNow"></i><b id="vN"></b><span id="vCp"></span></div>
-<div class="nav">
-<div style="left:27px" class="on"><svg width="13" height="12" viewBox="0 0 13 12"><path d="M6.500.5 0 6h1.800v5.500h3.400V8h2.600v3.500h3.400V6H13z" fill="#fff"/></svg><span>홈</span></div>
-<div style="left:81px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#ccc" stroke-width="1.100"><path d="M1.500 3.500h9l.8 7.500H.7z"/><path d="M4 5V3a2 2 0 0 1 4 0v2"/></svg><i class="rd"></i><span>샵</span></div>
-<div style="left:134px" class="pl"><b></b><s></s><em>+</em></div>
-<div style="left:188px"><svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="#ccc" stroke-width="1.100" stroke-linejoin="round"><path d="M1 1h11v7.500H6.500L3.500 11V8.500H1z"/></svg><i class="bg2" id="vIb"></i><span>메시지</span></div>
-<div style="left:242px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#ccc" stroke-width="1.100"><circle cx="6" cy="3.500" r="2.500"/><path d="M1.500 11.500c0-3 2-4.300 4.500-4.300s4.500 1.300 4.500 4.300z"/></svg><span>프로필</span></div>
-</div>
-</div></div>
+<div class="stage ps-stage"><canvas id="snap" width="1265" height="2535"></canvas></div>
 </section>
 <section class="card side ps-card ps-side">
 <div class="lbl ps-lbl">Edit Panel</div>
 <h2>틱톡 라이브 수정</h2><div class="ps-edwrap"><div class="editor"><div class="ps-pn" data-t="기본">
-<div class="row"><label>이름<input id="iN"></label><label>캡션<input id="iCp"></label></div>
-<div class="row"><label>LIVE 배지 문구<input id="iNow"></label></div>
-<label>인박스 배지<input id="iIb"></label>
-<label class="tg">LIVE now 배지 표시<input id="tNow" type="checkbox"></label>
+<label>이름<input id="iName"></label>
+<label>하트 수<input id="iLikes"></label>
+<label>시청자 수<input id="iView"></label>
+<label>순위 배지 문구<input id="iRank"></label>
+<label>팔로우 버튼<input id="iFollow"></label>
+<label>입력창 문구<input id="iType"></label>
+<label>쇼핑백 숫자<input id="iShop"></label>
+<label class="tg">순위 배지 표시<input id="tRank" type="checkbox"></label>
+<label class="tg">팔로우 버튼 표시<input id="tFollow" type="checkbox"></label>
+</div><div class="ps-pn" data-t="채팅" hidden>
+<label>댓글 1 이름<input id="iC1n"></label>
+<label>댓글 1 내용<input id="iC1t"></label>
+<label>댓글 2 이름<input id="iC2n"></label>
+<label>댓글 2 내용<input id="iC2t"></label>
+<label>댓글 3 이름<input id="iC3n"></label>
+<label>댓글 3 내용<input id="iC3t"></label>
+<label>입장 알림<input id="iJoin"></label>
+<p class="panel-note">이름과 내용을 모두 비우면 그 댓글은 숨겨져</p>
 </div><div class="ps-pn" data-t="이미지" hidden>
+<label>배경 색<input id="iColor" type="color"></label>
 <label class="f">배경 사진<input id="fBg" type="file" accept="image/*"></label>
+<label class="f">프로필 사진<input id="fAv" type="file" accept="image/*"></label>
+<label class="f">시청자 사진 1<input id="fV1" type="file" accept="image/*"></label>
+<label class="f">시청자 사진 2<input id="fV2" type="file" accept="image/*"></label>
+<label class="f">댓글 1 사진<input id="fA1" type="file" accept="image/*"></label>
+<label class="f">댓글 2 사진<input id="fA2" type="file" accept="image/*"></label>
+<label class="f">댓글 3 사진<input id="fA3" type="file" accept="image/*"></label>
+
 </div></div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div>
 </section>
 </div></div>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="tiktok-live.js"></script>
-<script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
+<script src="tiktok-live.js?v=3"></script>
+<script src="../ps-tabs.js?v=3"></script><script src="../upl.js?v=6" defer></script>
 </body>
 </html>
