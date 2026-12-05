@@ -9,3 +9,12 @@
 .st-row{display:flex;gap:6px;margin-top:8px}.st-row button{flex:1;height:38px;border:0;border-radius:10px;background:#f2f3f5;color:#222;font:inherit;font-weight:700;cursor:pointer}
 .st-row button.on{box-shadow:inset 0 0 0 2px #0095f6;color:#0095f6}.st-row .st-save{background:#0095f6;color:#fff}.st-row button:disabled{opacity:.5}
 .st-info{margin:8px 0 0;text-align:center;font-size:13px;color:#555}
+
+body.studio .ps-side .st-item{width:120px}
+body.studio .ps-side .st-item label{display:block;margin:6px 0 0;font-size:11px;font-weight:600;color:#555}
+body.studio .ps-side .st-item :is(input,select){display:block;width:100%;flex:none;height:30px;margin:2px 0 0;padding:0 8px;font-size:12px;border-radius:8px}
+body.studio .ps-side .st-item .st-btn button{flex:1;height:28px;margin:0;padding:0;font-size:13px}
+body.studio .ps-side .st-btns button{height:44px;margin:0;border:0;border-radius:12px}
+body.studio .ps-side #stPlay{display:block;width:100%;height:44px;margin:0 0 12px;border:0;border-radius:12px;background:var(--pk);color:#fff;font-size:14px;font-weight:700}
+body.studio .ps-side #stPlay:disabled{opacity:.4}
+body.studio .ps-side .ps-anim{margin:0 0 12px}body.studio .ps-side .ps-anim .ghost{display:block;box-sizing:border-box;width:100%;height:44px;margin:0 0 8px;border:0;border-radius:12px;background:var(--pk);color:#fff;font-size:14px;font-weight:700}
