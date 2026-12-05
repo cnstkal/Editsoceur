@@ -66,8 +66,6 @@ COMMENTS.forEach(c => {
   $("comments").append(d);
 });
 
-$("flame").innerHTML = ICON.flame;
-$("dots").innerHTML = ICON.dotsW;
 
 const onScroll = () => tabs.classList.toggle("scrolled", window.scrollY > 59);
 tabs.parentElement.classList.toggle("x", false);
