@@ -40,10 +40,10 @@
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>카카오톡 친구 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
   <h2>카카오톡 친구 편집</h2>
-  <label>내 이름<input id="iName"></label>
+  <div class="row"><label>내 이름<input id="iName"></label><label>친구 수(비우면 자동)<input id="iFrN"></label></div>
   <div class="row"><label>채팅 배지<input id="iB1"></label><label>채널 배지<input id="iB2"></label></div>
-  <div class="row" style="margin-top:12px"><label>친구 수(비우면 자동)<input id="iFrN"></label></div>
-  <label class="file">내 프로필 사진<input id="iMe" type="file" accept="image/*"></label>
+  <label class="file">프로필 사진<input id="iMe" type="file" accept="image/*"></label>
+  <button type="button" class="ghost" id="togNav">하단바 끄기</button>
   </div>
 <div class="ps-pn" data-t="친구" hidden><h2 style="margin-top:14px">즐겨찾는 친구</h2><div id="elFav"></div><button class="ghost" data-add="favs" type="button">+ 즐겨찾기 추가</button>
   <h2 style="margin-top:14px">친구</h2><div id="elFr"></div><button class="ghost" data-add="fr" type="button">+ 친구 추가</button>

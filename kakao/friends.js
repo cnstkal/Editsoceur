@@ -14,7 +14,7 @@
     $('kFav').style.display='';$('kFavT').textContent='즐겨찾는 친구 '+S.favs.length;$('kFavL').innerHTML=S.favs.map(row).join('');
     $('kFrT').textContent='친구 '+(S.frN||S.fr.length);$('kFrL').innerHTML=S.fr.map(row).join('');
     [['kB1',S.b1],['kB2',S.b2]].forEach(function(a){var e=$(a[0]);e.textContent=a[1];e.style.display=a[1]?'flex':'none'});
-    $('kDot').style.display='block';$('kNav').classList.add('on')}
+    $('kDot').style.display='block';$('kNav').style.display=S.navOn===false?'none':'';$('togNav').textContent=S.navOn===false?'하단바 켜기':'하단바 끄기'}
   function list(){['favs','fr'].forEach(function(k){
     $(k==='fr'?'elFr':'elFav').innerHTML=S[k].map(function(p,i){
       return '<div class="pe" data-k="'+k+'" data-i="'+i+'"><div class="row"><label>이름<input data-f="n" value="'+esc(p.n)+'"></label><label>색<select data-f="c">'+['파랑','보라','민트','연보라'].map(function(n,j){return '<option value="'+j+'"'+(+p.c===j?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label></div>'+
@@ -38,6 +38,7 @@
       persist();list();render()})});
   document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){S[b.dataset.add].push({n:'이름',s:'',c:0});persist();list();render()}});
   $('reset').onclick=function(){load(true)};
+  $('togNav').onclick=function(){S.navOn=S.navOn===false;persist();render()};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
       return html2canvas($('kf'),{scale:4,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){

@@ -1,4 +1,4 @@
-#kp{position:relative;aspect-ratio:9/19;overflow:hidden;border-radius:14px;margin-top:12px;background:#79828d center/cover;color:#fff;display:flex;flex-direction:column;padding-top:62px}
+#kp{position:relative;aspect-ratio:9/19;overflow:hidden;border-radius:0;margin-top:12px;background:#79828d center/cover;color:#fff;display:flex;flex-direction:column;padding-top:62px}
 .kpt{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 18px;margin-bottom:0}
 .kx,.kpill{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.95);height:48px;border-radius:24px}
 .kx{width:48px}.kpill{gap:20px;padding:0 20px}

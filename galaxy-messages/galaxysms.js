@@ -12,10 +12,10 @@ $('gN').textContent=S.nm;
 var a=$('gAv');a.style.backgroundImage=S.av?"url('"+S.av+"')":'';a.textContent=S.av?'':S.nm.charAt(0);
 var h='';S.m.forEach(function(x,i){var n=S.m[i+1],e=!n||+n.s!==+x.s||n.l;
 if(x.l)h+='<div class="dd">'+esc(x.l)+'</div>';
-h+='<div class="rw '+(+x.s?'r':'l')+(e?' e':'')+'"><div class="bb">'+esc(x.x)+'</div>'+(x.t?'<span class="tt">'+esc(x.t)+'</span>':'')+'</div>'});
+h+='<div class="rw '+(+x.s?'r':'l')+(e?' e':'')+'"><div class="bb">'+(x.img?'<img src="'+x.img+'" alt="" style="display:block;max-width:100%;border-radius:2.4cqw">':'')+esc(x.x)+'</div>'+(x.t?'<span class="tt">'+esc(x.t)+'</span>':'')+'</div>'});
 $('gL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
-h+='<div class="mc" data-i="'+i+'"><div class="row"><label>보낸 사람<select data-f="s"><option value="0"'+(+x.s?'':' selected')+'>상대</option><option value="1"'+(+x.s?' selected':'')+'>나</option></select></label><label>시간<input data-f="t" value="'+esc(x.t)+'"></label></div><label>날짜 라벨(위에 표시)<input data-f="l" value="'+esc(x.l)+'"></label><textarea data-f="x" rows="3">'+esc(x.x)+'</textarea><div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div></div>'});
+h+='<div class="mc" data-i="'+i+'"><div class="row"><label>보낸 사람<select data-f="s"><option value="0"'+(+x.s?'':' selected')+'>상대</option><option value="1"'+(+x.s?' selected':'')+'>나</option></select></label><label>시간<input data-f="t" value="'+esc(x.t)+'"></label></div><label>날짜 라벨(위에 표시)<input data-f="l" value="'+esc(x.l)+'"></label><textarea data-f="x" rows="3">'+esc(x.x)+'</textarea><label class="file">사진 첨부<input type="file" accept="image/*" data-f="img"></label>'+(x.img?'<button type="button" class="mb" data-a="ci">사진 삭제</button>':'')+'<div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div></div>'});
 $('mlist').innerHTML=h}
 function set(){$('iN').value=S.nm}
 function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
@@ -25,9 +25,9 @@ set();list();render()}
 $('iAv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.av=r.result;save();render()};r.readAsDataURL(f)});
 var L=$('mlist'),ix=function(e){return +e.target.closest('.mc').dataset.i};
 L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f)return;S.m[ix(e)][f]=f==='s'?+e.target.value:e.target.value;save();render()});
-L.addEventListener('change',function(e){if(e.target.dataset.f==='s'){S.m[ix(e)].s=+e.target.value;save();render()}});
+L.addEventListener('change',function(e){if(e.target.dataset.f==='img'){var g=e.target.files[0];if(g){var r2=new FileReader();r2.onload=function(){S.m[ix(e)].img=r2.result;save();list();render()};r2.readAsDataURL(g)}return}if(e.target.dataset.f==='s'){S.m[ix(e)].s=+e.target.value;save();render()}});
 L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.m,t;
-if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){t=m[i];m[i]=m[i+1];m[i+1]=t}
+if(a==='ci')delete m[i].img;else if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){t=m[i];m[i]=m[i+1];m[i+1]=t}
 save();list();render()});
 $('addM').onclick=function(){var l=S.m[S.m.length-1];S.m.push({s:l?+l.s:0,x:'새 메시지',t:'',l:''});save();list();render()};
 $('reset').onclick=function(){load(true)};
