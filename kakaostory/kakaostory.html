@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>카카오스토리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="kakaostory.css"></head>
+<body><div class="ps-wrap"><div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>카카오스토리</h2>
+<div class="ps-frame"><div class="phone"><div id="kf">
+<div class="ks"><b id="kT"></b><span id="kB"></span></div>
+<div class="kh"><b>Kakao<u>Story</u></b><i class="c1"></i><i class="c2">+</i></div>
+<div class="kt"><span class="on">소식</span><span>내스토리</span><span>친구</span><span>더보기</span></div>
+<div class="kb"><div class="pc">
+<div class="ph"><i class="av" id="kAv"></i><div><b id="kN"></b><small id="kTm"></small></div></div>
+<p id="kX"></p>
+<div class="im" id="kIm"></div>
+<div class="rc"><span id="kL"></span><span id="kC"></span><span>공유하기</span></div>
+</div></div>
+</div></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>카카오스토리 내용 수정</h2>
+<div class="ps-seg"><button class="on">기본</button><button>사진·반응</button></div>
+<div class="ps-edwrap"><section class="editor">
+<div class="ps-pn">
+<label>이름<input id="iN"></label><label>게시 시간<input id="iTm"></label><label>상단 시간<input id="iT"></label><label>배터리 %<input id="iB"></label>
+<label>프로필 사진<input type="file" accept="image/*" id="iAv"></label>
+<label>본문<textarea id="iX" rows="4"></textarea></label>
+</div>
+<div class="ps-pn" hidden>
+<label>게시 사진<input type="file" accept="image/*" id="iIm"></label>
+<button class="ghost" id="delIm" type="button">사진 삭제</button>
+<label>좋아요 수<input id="iL"></label><label>댓글 수<input id="iC"></label>
+</div></section></div>
+<div class="ps-acts"><button id="savePng">PNG 저장</button><button id="reset">초기화</button></div></section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="kakaostory.js"></script>
+</body></html>
