@@ -13,7 +13,7 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function bgi(u){return u?"url('"+u+"')":''}
 function lk(t){return esc(t).replace(/(https?:\/\/[^\s<>가-힣]+)/g,'<u>$1</u>')}
 function render(){
-var isWide=S.ratio==='wide';$('wideFrame').hidden=!isWide;document.querySelector('.phone').hidden=isWide;
+var isWide=S.ratio==='wide';$('wideFrame').hidden=!isWide;document.querySelector('.phone').hidden=isWide;document.body.classList.toggle('wideMode',isWide);
 $('mCnt').textContent=S.cnt;$('mNm').textContent=S.nm;
 var av=$('mAv');av.style.backgroundImage=bgi(S.av);av.textContent=S.av?'':String(S.nm).charAt(0);
 $('mf').classList.toggle('ios',S.mode==='ios');$('mf').classList.toggle('wide',S.ratio==='16:9');$('mf').style.aspectRatio={'16:9':'16/9','4:3':'4/3'}[S.ratio]||'1179/2556';

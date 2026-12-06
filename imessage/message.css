@@ -59,3 +59,5 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 #mf.wide .mplus{width:6.5cqw;height:6.5cqw}
 #mf.wide .mplus svg{width:3.2cqw;height:3.2cqw}
 #mf.wide .mfd svg{width:3cqw;height:3cqw}
+
+body.wideMode .ps-side{display:none}body.wideMode .ps-grid{grid-template-columns:1fr}
