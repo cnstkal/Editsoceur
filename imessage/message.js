@@ -23,13 +23,12 @@ S.m.forEach(function(x,i){var nx=S.m[i+1],t=!nx||+nx.s!==+x.s||nx.l;
 if(x.l){var mm=String(x.l).match(/^(.+\))\s+(.+)$/);h+='<div class="tm">'+(mm?'<b>'+esc(mm[1])+'</b> '+esc(mm[2]):esc(x.l))+'</div>'}
 var pair=x.im&&x.im2,one=pair?'':(x.im||x.im2);
 if(pair)h+='<div class="pp '+(+x.s?'r':'l')+'"><img class="p1" src="'+x.im+'" alt=""><img class="p2" src="'+x.im2+'" alt=""></div>';
-if(!pair||x.x)h+='<div class="b '+(+x.s?'r':'l')+(t?' t':'')+'">'+(one?'<img class="ci" src="'+one+'" alt="">':'')+(x.x?lk(x.x):'')+'</div>';
-if(x.st)h+='<div class="rd '+x.st+'">'+(x.st==='fail'?'전송 실패':'보내는 중…')+'</div>'});
-var last=S.m[n-1];if(last&&+last.s&&S.read&&!last.st)h+='<div class="rd">'+esc(S.read)+'</div>';
+if(!pair||x.x)h+='<div class="b '+(+x.s?'r':'l')+(t?' t':'')+'">'+(one?'<img class="ci" src="'+one+'" alt="">':'')+(x.x?lk(x.x):'')+'</div>'});
+var last=S.m[n-1];if(last&&+last.s&&S.read)h+='<div class="rd">'+esc(S.read)+'</div>';
 $('mL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
 h+='<div class="mc" data-i="'+i+'"><div class="row"><label>보낸 사람<select data-f="s"><option value="0"'+(+x.s?'':' selected')+'>상대 (받음)</option><option value="1"'+(+x.s?' selected':'')+'>나 (보냄)</option></select></label><label>시간 라벨(위에 표시)<input data-f="l" value="'+esc(x.l)+'"></label></div>'+
-'<label>전송 상태<select data-f="st"><option value=""'+(x.st?'':' selected')+'>없음</option><option value="ing"'+(x.st==='ing'?' selected':'')+'>보내는 중…</option><option value="fail"'+(x.st==='fail'?' selected':'')+'>전송 실패</option></select></label>'+'<label>내용<textarea data-f="x" rows="3">'+esc(x.x)+'</textarea></label>'+'<label>사진 첨부<input type="file" accept="image/*" data-f="im"></label>'+(x.im?'<img class="ci" src="'+x.im+'" alt="" style="max-width:120px;border-radius:10px">':'')+
+'<label>내용<textarea data-f="x" rows="3">'+esc(x.x)+'</textarea></label>'+'<label>사진 첨부<input type="file" accept="image/*" data-f="im"></label>'+(x.im?'<img class="ci" src="'+x.im+'" alt="" style="max-width:120px;border-radius:10px">':'')+
 '<div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕ 삭제</button></div></div>'});
 $('mlist').innerHTML=h}
 DEF.ratio='phone'; // 16:9는 오른쪽 상단 '16:9 채팅' 버튼으로만 열림

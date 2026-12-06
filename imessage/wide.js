@@ -48,13 +48,13 @@
         if (p) d.append(el("b", null, p[1].replace(/^\((.*)\)$/, "$1")), " " + p[2]); else d.textContent = m.t;
         chat.append(d); prev = null; return;
       }
-      var me = !!m.me, first = me !== prev, nx = S.items[i + 1], last = !nx || nx.k === "d" || !!nx.me !== me || !!m.rd || !!m.st; prev = me;
+      var me = !!m.me, first = me !== prev, nx = S.items[i + 1], last = !nx || nx.k === "d" || !!nx.me !== me || !!m.rd; prev = me;
       var row = el("div", "row" + (me ? " me" : "") + (first ? " first" : "") + (last ? " tail" : ""));
       var bb = el("div", "b" + (m.img ? " img" : ""), m.img ? null : String(m.t == null ? "" : m.t).trim());
       if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); }
       if (last && !m.img) bb.insertAdjacentHTML("beforeend", '<i class="tl"><svg viewBox="0 0 12 10"><path d="M12 0V7H9.2C6.8 7 5.6 8.3 3.3 9C2.2 9.3 1 9.2 0.2 8.6C2 8.1 2.9 6.5 3 4.6C3.1 2 5.5 0.2 12 0Z"/></svg></i>');
       row.append(bb); chat.append(row);
-      var rt = m.st === "ing" ? "보내는 중…" : m.st === "fail" ? "전송 실패" : m.rd; if (rt) { chat.append(el("div", "read" + (me ? " me" : "") + (m.st === "fail" ? " fail" : ""), rt)); prev = null; }
+      if (m.rd) { chat.append(el("div", "read" + (me ? " me" : ""), m.rd)); prev = null; }
     });
     fit();
   }
@@ -67,7 +67,6 @@
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>시간 라벨<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"' + (m.me ? "" : " selected") + '>상대</option><option value="1"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>아래 문구(읽음 등)<input data-f="rd" value="' + esc(m.rd) + '"></label></div>' +
-        '<label>전송 상태<select data-f="st"><option value=""' + (m.st ? "" : " selected") + '>없음</option><option value="ing"' + (m.st === "ing" ? " selected" : "") + '>보내는 중…</option><option value="fail"' + (m.st === "fail" ? " selected" : "") + '>전송 실패</option></select></label>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
         '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>' +
         (m.img ? '<button type="button" class="xb sm" data-a="ri">사진 빼기</button>' : "") + ops + "</div>";
