@@ -48,7 +48,13 @@
         if (p) d.append(el("b", null, p[1].replace(/^\((.*)\)$/, "$1")), " " + p[2]); else d.textContent = m.t;
         chat.append(d); prev = null; return;
       }
-      var me = !!m.me, first = me !== prev, nx = S.items[i + 1], last = !nx || nx.k === "d" || !!nx.me !== me || !!m.rd; prev = me;
+      if (m.k === "t") {
+        var tme = !!m.me, trow = el("div", "row typ" + (tme ? " me" : "") + " tail"); trow.dataset.sec = m.sec || 1.5;
+        var tb = el("div", "b tb"); tb.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><i class="tl"><svg viewBox="0 0 12 10"><path d="M12 0V7H9.2C6.8 7 5.6 8.3 3.3 9C2.2 9.3 1 9.2 0.2 8.6C2 8.1 2.9 6.5 3 4.6C3.1 2 5.5 0.2 12 0Z"/></svg></i>';
+        trow.append(tb); chat.append(trow); return;
+      }
+      var j = i + 1; while (S.items[j] && S.items[j].k === "t") j++;
+      var me = !!m.me, first = me !== prev, nx = S.items[j], last = !nx || nx.k === "d" || !!nx.me !== me || !!m.rd; prev = me;
       var row = el("div", "row" + (me ? " me" : "") + (first ? " first" : "") + (last ? " tail" : ""));
       var bb = el("div", "b" + (m.img ? " img" : ""), m.img ? null : String(m.t == null ? "" : m.t).trim());
       if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); }
@@ -65,6 +71,7 @@
     $("list").innerHTML = S.items.map(function (m, i) {
       var ops = '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>시간 라벨<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
+      if (m.k === "t") return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"' + (m.me ? "" : " selected") + '>상대</option><option value="1"' + (m.me ? " selected" : "") + '>나</option></select></label><label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="' + esc(m.sec || 1.5) + '"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>' + ops + "</div>";
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"' + (m.me ? "" : " selected") + '>상대</option><option value="1"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>아래 문구(읽음 등)<input data-f="rd" value="' + esc(m.rd) + '"></label></div>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
@@ -112,7 +119,7 @@
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.add;
-      S.items.push(k === "d" ? { k: "d", t: "(오늘) 오후 12:00" } : { k: "m", me: 0, t: "새 메시지" });
+      S.items.push(k === "d" ? { k: "d", t: "(오늘) 오후 12:00" } : k === "t" ? { k: "t", me: 0, sec: 1.5 } : { k: "m", me: 0, t: "새 메시지" });
       persist(); list(); render(); window.scrollTo(0, document.body.scrollHeight);
     };
   });
