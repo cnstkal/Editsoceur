@@ -46,16 +46,32 @@ ov.innerHTML='<canvas style="max-width:100%;max-height:74vh;border-radius:10px;b
 [].forEach.call(ov.querySelectorAll('button'),function(x){x.style.cssText='height:46px;padding:0 22px;border:0;border-radius:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:'+(x.dataset.x==='s'?'#e8457a;color:#fff':'#fff;color:#222')});
 document.body.appendChild(ov);
 var cv=ov.querySelector('canvas'),info=ov.querySelector('.aif'),g;cv.width=W;cv.height=H;g=cv.getContext('2d');
-function draw(n){g.drawImage(base,0,0);g.fillStyle=st.col;g.font=st.fw+' '+st.fs+'px Pretendard,-apple-system,sans-serif';g.textAlign='center';g.textBaseline='middle';if('letterSpacing' in g)g.letterSpacing=st.ls+'px';g.fillText(fmt(n),st.cx,st.cy)}
+function drawTo(g,n){g.drawImage(base,0,0);g.fillStyle=st.col;g.font=st.fw+' '+st.fs+'px Pretendard,-apple-system,sans-serif';g.textAlign='center';g.textBaseline='middle';if('letterSpacing' in g)g.letterSpacing=st.ls+'px';g.fillText(fmt(n),st.cx,st.cy)}
+function draw(n){drawTo(g,n)}
 function play(done){cancelAnimationFrame(raf);var t0=performance.now();(function step(){var e=(performance.now()-t0)/1000;draw(Math.min(N,Math.floor(e)+1));if(e<N+1.5)raf=requestAnimationFrame(step);else if(done)done()})()}
-function close(){cancelAnimationFrame(raf);ov.remove()}
-function save(){if(saving)return;saving=true;info.textContent='저장 중... 끝날 때까지 기다려주세요';
+function close(){if(!saving)cancelAnimationFrame(raf);ov.remove()}
+function stamp(ext){var n=new Date(),z2=function(x,l){return String(x).padStart(l||2,'0')};return 'sushin-anim-'+n.getFullYear()+z2(n.getMonth()+1)+z2(n.getDate())+'-'+z2(n.getHours())+z2(n.getMinutes())+z2(n.getSeconds())+z2(n.getMilliseconds(),3)+ext}
+function download(blob,ext){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=stamp(ext);document.body.appendChild(a);a.click();a.remove();saving=false;info.textContent='저장했어요'}
+function loadMuxer(){return window.Mp4Muxer?Promise.resolve():new Promise(function(ok,no){var sc2=document.createElement('script');sc2.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';sc2.onload=ok;sc2.onerror=no;document.head.appendChild(sc2)})}
+/* 빠른 저장: 프리뷰를 어디까지 봤는지와 상관없이 정한 초 전체를 바로 인코딩 */
+function fast(){if(!window.VideoEncoder||!window.VideoFrame)return Promise.reject();
+var FPS=30,total=N+1.5,n=Math.ceil(total*FPS),ec=document.createElement('canvas'),eg;ec.width=W;ec.height=H;eg=ec.getContext('2d');
+var cfg={codec:'avc1.640033',width:W,height:H,bitrate:30000000,framerate:FPS,avc:{format:'avc'},latencyMode:'quality'};
+return VideoEncoder.isConfigSupported(cfg).then(function(r){if(!r.supported)throw 0;return loadMuxer()}).then(function(){
+var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},fastStart:'in-memory'}),err=null,enc=new VideoEncoder({output:function(c,m){mux.addVideoChunk(c,m)},error:function(e){err=e}}),i=0;
+enc.configure(r0(cfg));
+return new Promise(function(ok,no){(function step(){try{if(err)throw err;
+while(i<n&&enc.encodeQueueSize<8){drawTo(eg,Math.min(N,Math.floor(i/FPS)+1));var fr=new VideoFrame(ec,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:i%(FPS*2)===0});fr.close();i++}
+info.textContent='저장 중... '+Math.round(i/n*100)+'%';
+if(i<n)return setTimeout(step,0);
+enc.flush().then(function(){if(err)throw err;enc.close();mux.finalize();ok(new Blob([mux.target.buffer],{type:'video/mp4'}))}).catch(no)}catch(e){no(e)}})()})})}
+function r0(c){return c}
+function realtime(){info.textContent='저장 중... 끝날 때까지 기다려주세요';
 rec=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:30000000});chunks=[];
 rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-rec.onstop=function(){var blob=new Blob(chunks,{type:mt.split(';')[0]}),a=document.createElement('a'),n=new Date(),z2=function(x,l){return String(x).padStart(l||2,'0')};
-a.href=URL.createObjectURL(blob);a.download='sushin-anim-'+n.getFullYear()+z2(n.getMonth()+1)+z2(n.getDate())+'-'+z2(n.getHours())+z2(n.getMinutes())+z2(n.getSeconds())+z2(n.getMilliseconds(),3)+(mt.indexOf('mp4')>=0?'.mp4':'.webm');
-document.body.appendChild(a);a.click();a.remove();saving=false;info.textContent='저장했어요'};
+rec.onstop=function(){download(new Blob(chunks,{type:mt.split(';')[0]}),mt.indexOf('mp4')>=0?'.mp4':'.webm')};
 rec.start();play(function(){rec.stop()})}
+function save(){if(saving)return;saving=true;info.textContent='저장 중...';fast().then(function(bl){download(bl,'.mp4')}).catch(function(){realtime()})}
 ov.addEventListener('click',function(e){var x=e.target.dataset&&e.target.dataset.x;if(x==='c')close();else if(x==='r'&&!saving){info.textContent='';play()}else if(x==='s')save()});
 play()
 }).catch(function(){cS.style.visibility='';b.disabled=false;b.textContent=t;alert('애니메이션 준비에 실패했습니다.')})};
