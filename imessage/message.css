@@ -61,3 +61,5 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 #mf.wide .mfd svg{width:3cqw;height:3cqw}
 
 body.wideMode .ps-side{display:none}body.wideMode .ps-grid{grid-template-columns:1fr}
+
+.rd.fail{color:#ff3b30}
