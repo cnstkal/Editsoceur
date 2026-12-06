@@ -13,7 +13,7 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function bgi(u){return u?"url('"+u+"')":''}
 function lk(t){return esc(t).replace(/(https?:\/\/[^\s<>가-힣]+)/g,'<u>$1</u>')}
 function render(){
-var isWide=S.ratio==='wide';$('wideFrame').hidden=!isWide;document.querySelector('.phone').hidden=isWide;document.body.classList.toggle('wideMode',isWide);
+
 $('mCnt').textContent=S.cnt;$('mNm').textContent=S.nm;
 var av=$('mAv');av.style.backgroundImage=bgi(S.av);av.textContent=S.av?'':String(S.nm).charAt(0);
 $('mf').classList.toggle('ios',S.mode==='ios');$('mf').classList.toggle('wide',S.ratio==='16:9');$('mf').style.aspectRatio={'16:9':'16/9','4:3':'4/3'}[S.ratio]||'1179/2556';
@@ -35,7 +35,7 @@ DEF.ratio='phone'; // 16:9는 오른쪽 상단 '16:9 채팅' 버튼으로만 열
 function set(){$('iRatio').value=S.ratio||'phone';$('iNm').value=S.nm;$('iCnt').value=S.cnt;$('iMode').value=S.mode;$('iRead').value=S.read}
 function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var sv=localStorage.getItem(STORE);S=sv?JSON.parse(sv):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.m))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();list();render()}
 function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
-function glob(){S.ratio=$('iRatio').value;S.nm=$('iNm').value;S.cnt=$('iCnt').value;S.mode=$('iMode').value;S.read=$('iRead').value;persist();render()}
+function glob(){if($('iRatio').value==='wide'){S.ratio='phone';persist();location.href='wide.html';return}S.ratio='phone';S.nm=$('iNm').value;S.cnt=$('iCnt').value;S.mode=$('iMode').value;S.read=$('iRead').value;persist();render()}
 ['iRatio','iNm','iCnt','iMode','iRead'].forEach(function(id){$(id).addEventListener('input',glob);$(id).addEventListener('change',glob)});
 $('iAv').addEventListener('change',function(e){var f=e.target.files[0];if(f)rd(f,function(d){S.av=d;persist();render()})});
 var L=$('mlist'),ix=function(e){return +e.target.closest('.mc').dataset.i};
