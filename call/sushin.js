@@ -29,6 +29,26 @@ return html2canvas($('cf'),{scale:4,useCORS:true,backgroundColor:null,logging:fa
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);var n=new Date(),z=function(x,l){return String(x).padStart(l||2,'0')};a.download='sushin-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+z(n.getHours())+z(n.getMinutes())+z(n.getSeconds())+z(n.getMilliseconds(),3)+'.png';
 document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
+$('anim').onclick=function(){var b=this,t=b.textContent,N=Math.max(1,Math.min(120,Math.round(+$('iSec').value)||10)),f=$('cf'),cS=$('cS');
+var fmt=function(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+var cap=function(s){cS.textContent=fmt(s);return html2canvas(f,{scale:2,useCORS:true,backgroundColor:'#000',logging:false})};
+var wait=function(ms){return new Promise(function(ok){setTimeout(ok,Math.max(0,ms))})};
+var mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m)})[0];
+if(!mt){alert('이 브라우저는 영상 저장을 지원하지 않아요. 크롬에서 열어주세요.');return}
+b.disabled=true;b.textContent='만드는 중... 1/'+N;
+var cv=document.createElement('canvas'),g,cur,keep,rec,chunks=[],start;
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return cap(1)}).then(function(c){
+cv.width=c.width;cv.height=c.height;g=cv.getContext('2d');cur=c;g.drawImage(c,0,0);
+rec=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:8000000});
+rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};rec.start();start=performance.now();
+keep=setInterval(function(){g.drawImage(cur,0,0)},100);
+var p=Promise.resolve();
+for(var s=2;s<=N;s++)(function(s){p=p.then(function(){return cap(s)}).then(function(c){b.textContent='만드는 중... '+s+'/'+N;return wait(start+(s-1)*1000-performance.now()).then(function(){cur=c})})})(s);
+return p}).then(function(){return wait(start+N*1000+1500-performance.now())}).then(function(){
+return new Promise(function(ok){rec.onstop=ok;clearInterval(keep);rec.stop()})}).then(function(){
+var blob=new Blob(chunks,{type:mt.split(';')[0]}),a=document.createElement('a'),n=new Date(),z=function(x,l){return String(x).padStart(l||2,'0')};
+a.href=URL.createObjectURL(blob);a.download='sushin-anim-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+z(n.getHours())+z(n.getMinutes())+z(n.getSeconds())+z(n.getMilliseconds(),3)+(mt.indexOf('mp4')>=0?'.mp4':'.webm');
+document.body.appendChild(a);a.click();a.remove()}).catch(function(){alert('애니메이션 저장에 실패했습니다.')}).then(function(){clearInterval(keep);render();b.disabled=false;b.textContent=t})};
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
 load(false);
