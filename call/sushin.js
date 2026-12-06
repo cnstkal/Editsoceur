@@ -31,15 +31,16 @@ document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
 $('anim').onclick=function(){var b=this,t=b.textContent,N=Math.max(1,Math.min(120,Math.round(+$('iSec').value)||10)),f=$('cf'),cS=$('cS');
 var fmt=function(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-var cap=function(s){cS.textContent=fmt(s);return html2canvas(f,{scale:2,useCORS:true,backgroundColor:'#000',logging:false})};
+var sc=Math.min(4,2560/Math.max(f.offsetWidth,f.offsetHeight));
+var cap=function(s){cS.textContent=fmt(s);return html2canvas(f,{scale:sc,useCORS:true,backgroundColor:'#000',logging:false})};
 var wait=function(ms){return new Promise(function(ok){setTimeout(ok,Math.max(0,ms))})};
 var mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m)})[0];
 if(!mt){alert('이 브라우저는 영상 저장을 지원하지 않아요. 크롬에서 열어주세요.');return}
 b.disabled=true;b.textContent='만드는 중... 1/'+N;
 var cv=document.createElement('canvas'),g,cur,keep,rec,chunks=[],start;
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return cap(1)}).then(function(c){
-cv.width=c.width;cv.height=c.height;g=cv.getContext('2d');cur=c;g.drawImage(c,0,0);
-rec=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:8000000});
+cv.width=c.width&~1;cv.height=c.height&~1;g=cv.getContext('2d');cur=c;g.drawImage(c,0,0);
+rec=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:30000000});
 rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};rec.start();start=performance.now();
 keep=setInterval(function(){g.drawImage(cur,0,0)},100);
 var p=Promise.resolve();
