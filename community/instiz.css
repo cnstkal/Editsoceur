@@ -60,3 +60,6 @@ article h1 em{font-style:normal;color:#56bb6f;font-size:14px;font-weight:500;mar
 .fab .hot svg{width:18px;height:18px}
 .fab .gray{background:#7c7c7c}
 .fab .gray svg{width:22px;height:22px}
+
+/* 뒤로 버튼 통일 */
+.ps-back,.ed-back,a.back{color:#e8457a!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}

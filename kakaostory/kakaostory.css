@@ -66,3 +66,6 @@ body{margin:0;background:#f2f3f5;color:#111}
 .ps-acts button{height:52px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
 #reset{order:1;flex:1;background:#f2f3f5;color:#222}#savePng{order:2;flex:1.6;background:var(--pk);color:#fff}
 @media(max-width:1099px){.ps-wrap{padding:14px}.ps-grid{grid-template-columns:1fr}.ps-card{padding:22px 18px;border-radius:20px}.ps-side{position:static;max-height:none}.phone{width:min(100%,360px)}.phone[data-r="169"]{width:100%}.ps-acts{position:sticky;bottom:0;background:#fff;padding:10px 0}}
+
+/* 뒤로 버튼 통일 */
+.ps-back,.ed-back,a.back{color:#e8457a!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}

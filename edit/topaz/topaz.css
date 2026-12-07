@@ -36,3 +36,6 @@ label[hidden],.pane[hidden]{display:none!important}
 .ps-acts #reset{flex:.8 1 0}
 .ps-acts #savePng{flex:1.2 1 0;background:#e8457c;color:#fff}
 @media(max-width:960px){.editor{grid-template-columns:1fr}.ps-stage,.ps-side{padding:22px}}
+
+/* 뒤로 버튼 통일 */
+.ps-back,.ed-back,a.back{color:#e8457a!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}

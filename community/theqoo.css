@@ -16,3 +16,6 @@ h1{font-size:18px;font-weight:700;line-height:1.3;word-break:break-all}
 .cm{padding:14px 10px 16px;border-bottom:1px solid #ddd}
 .cm .nm{font-size:18px;font-weight:700}.cm .nm span{font-size:14px;font-weight:600;color:#999;margin-left:4px}
 .cm .tx{font-size:18px;margin-top:10px;white-space:pre-line;word-break:break-all}
+
+/* 뒤로 버튼 통일 */
+.ps-back,.ed-back,a.back{color:#e8457a!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}

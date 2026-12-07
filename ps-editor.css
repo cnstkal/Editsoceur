@@ -161,3 +161,30 @@ body.studio .ps-side .actions #reset{order:1;flex:1;background:#f2f3f5;color:#22
 body.studio .ps-side .actions #savePng{order:2;flex:1.6;background:#e8457a;color:#fff}
 body.studio .ps-side .trow>select{flex:0 0 56%!important;width:56%!important;min-width:0}body.studio .ps-side .trow>span{min-width:0}
 body.studio .ps-side input[type=checkbox]:not(.sw input):not(.it input):not(.pcard input){appearance:none!important;-webkit-appearance:none!important;position:relative;width:44px!important;height:26px!important;flex:none!important;margin:0;border:0;border-radius:13px;background:#c7c7c7;cursor:pointer;transition:background .2s}body.studio .ps-side input[type=checkbox]:not(.sw input):not(.it input):not(.pcard input)::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}body.studio .ps-side input[type=checkbox]:not(.sw input):not(.it input):not(.pcard input):checked{background:#e8457a}body.studio .ps-side input[type=checkbox]:not(.sw input):not(.it input):not(.pcard input):checked::after{left:21px}
+
+/* ===== 전체 화면 공통 통일: 뒤로 버튼 · 프리뷰/수정 영역 · 주요 버튼 · 파일 첨부 ===== */
+body .ps-wrap :is(a.ps-back,.ps-back),body a.tback{position:static!important;display:inline-flex!important;align-items:center!important;width:auto!important;height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e8457a!important;font-size:15px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important}
+body.studio .ps-pvbtn{height:48px!important;padding:0 24px!important;border:0!important;border-radius:14px!important;background:#e8457a!important;color:#fff!important;font-size:15px!important;font-weight:700!important}
+body.studio .ps-side input[type=file]:not(.upl input):not(.it input){max-width:100%;font-size:13px;color:#8a8f98}
+body.studio .ps-side input[type=file]:not(.upl input):not(.it input)::file-selector-button{height:32px;margin-right:10px;padding:0 12px;border:1px solid #e9eaee;border-radius:10px;background:#fff;color:#333;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:1100px){
+body.studio .ps-wrap{max-width:1480px!important;margin:0 auto!important;padding:32px 48px 48px!important}
+body.studio .ps-top{margin:0 0 24px!important;padding:0!important;border:0!important;background:none!important}
+body.studio .ps-wrap .ps-card{border-radius:26px!important;padding:32px!important}
+}
+@media(max-width:1099px){
+body.studio .ps-wrap{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+body.studio .ps-top{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:52px;margin:0!important;padding:4px 16px!important;box-sizing:border-box;background:#fff!important;border:0!important;border-bottom:1px solid #e9eaee!important}
+body.studio .ps-top .ps-brand{display:none!important}
+body.studio .ps-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+body.studio .ps-wrap .ps-card{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.studio .ps-wrap .ps-main{padding:0!important}
+body.studio .ps-main>:is(.ps-lbl,h2,.ps-sub),body.studio .ps-side>:is(.ps-lbl,h2,.ps-sub){display:none!important}
+body.studio .ps-wrap .ps-side{padding:16px!important;border-top:8px solid #f2f3f5!important}
+}
+@media(min-width:1100px){
+body.studio .ps-wrap .ps-card{background:#fff!important;margin:0!important;border:0!important}
+body.studio .ps-top{display:flex!important;align-items:center!important;justify-content:space-between!important;height:48px!important;min-height:0!important}
+body.studio .ps-top .ps-brand{display:none!important}
+body.studio .ps-grid{align-items:stretch!important;margin:0!important}
+}
