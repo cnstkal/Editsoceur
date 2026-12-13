@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>위챗 대화 상대</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="contacts.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="wc-screen" id="screen">
+          <div class="wc-head"><span id="cTitle">대화 상대</span><svg class="r" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M17 14v6M14 17h6"/></svg></div>
+          <div class="wc-search"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</div></div>
+          <div class="wc-scroll" style="background:#fff">
+            <div class="ct-row"><span class="ct-ic" style="background:#fa9d3b"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M17 14v6M14 17h6"/></svg></span><b>새 친구</b></div>
+            <div class="ct-row"><span class="ct-ic" style="background:#07c160"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 5a3.5 3.5 0 010 7M18 15c2.5.7 4 2.8 4 6"/></svg></span><b>그룹 채팅</b></div>
+            <div class="ct-row"><span class="ct-ic" style="background:#1485ee"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="8" r="1.5"/></svg></span><b>태그</b></div>
+            <div id="cList"></div>
+          </div>
+          <div class="ct-idx" id="cIdx"></div>
+          <nav class="wc-tabs"><a href="chats.html"><svg viewBox="0 0 24 24"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v8a3 3 0 01-3 3h-5l-5 4v-4a3 3 0 01-3-3z"/></svg>채팅<i>...</i></a><a href="contacts.html" class="on"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7zM15 9h6M15 13h6"/></svg>대화 상대</a><a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>검색</a><a href="profile.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7z"/></svg>나</a></nav>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>대화 상대 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>상단 제목<input id="inTitle" maxlength="20"></label><label>대화 상대 (한 줄에 한 명)<textarea id="inNames" rows="9"></textarea></label>
+      </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section>
+
+  </div>
+</div>
+<script src="../upl.js?v=6" defer></script>
+<script src="contacts.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

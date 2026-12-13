@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>위챗 대화방</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="wc-screen" id="screen">
+          <div class="wc-head"><svg class="l" viewBox="0 0 24 24" style="left:10px"><path d="M15 4l-8 8 8 8"/></svg><span class="ch-bd" id="cBadge">105</span><span id="cName">대화 상대</span><svg class="r" viewBox="0 0 24 24" style="fill:#111;stroke:none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <div class="wc-scroll"><div class="ch-msgs" id="cMsgs"></div></div>
+          <div class="ch-bar">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9.5c1.5 1.5 1.5 3.5 0 5M12 7.5c2.5 2.7 2.5 6.3 0 9"/></svg>
+            <div id="cPh">길게 눌러 텍스트로 변환</div>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14c1 2.5 7 2.5 8 0z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>대화방 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>대화 상대 이름<input id="inName" maxlength="24"></label><label>안 읽은 수 배지<input id="inBadge" maxlength="4"></label><label>메시지 (한 줄에 하나: 나:내용 / 상대:내용 / 시간:내용 / 안내:내용)<textarea id="inMsgs" rows="9"></textarea></label><label>입력창 안내 문구<input id="inPh" maxlength="30"></label><label>내 사진<input type="file" accept="image/*" id="iMe"></label><label>상대 사진<input type="file" accept="image/*" id="iPeer"></label>
+      </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section>
+
+  </div>
+</div>
+<script src="../upl.js?v=6" defer></script>
+<script src="chat.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>
