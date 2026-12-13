@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>프롬 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="list.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="fm-screen" id="screen">
+          <header class="ls-top"><b>목록</b>
+            <div class="ls-pill"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M17 14v6M14 17h6"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.2 2.7-.6.9 2.6 2.6.9-.6 2.7 2.2 1.6-2.2 1.6.6 2.7-2.6.9-.9 2.6-2.7-.6L12 21.2l-1.6-2.2-2.7.6-.9-2.6-2.6-.9.6-2.7L2.600 12l2.200-1.600-.6-2.700 2.600-.9.9-2.600 2.700.6z"/></svg></div>
+          </header>
+          <div class="ls-scroll">
+            <div class="ls-row"><span class="ls-av"><img id="lMeImg" alt=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7z" style="fill:#fff;stroke:none"/></svg></span><b id="lMe">이름</b></div>
+            <h3 class="ls-h">Best프롬친구 <span>1</span></h3>
+            <div class="ls-row ls-best"><span class="ls-av"><img id="lBestImg" alt=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7z" style="fill:#fff;stroke:none"/></svg></span><div><b id="lBest">이름</b><small id="lBestSub"></small></div><em><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span id="lBestCnt">+0</span></em></div>
+            <h3 class="ls-h ls-h2">프롬친구 <span>0</span></h3>
+            <div class="ls-gap"></div>
+            <h3 class="ls-h">관심아티 <span id="lN">0</span><a>편집</a></h3>
+            <div id="lList"></div>
+          </div>
+          <nav class="ls-tabs">
+            <a class="on"><svg viewBox="0 0 24 24" style="fill:#444"><circle cx="12" cy="12" r="10"/><path d="M12 7l1.5 3 3.300.5-2.400 2.300.6 3.300L12 14.500 9 16.100l.6-3.300L7.200 10.500 10.500 10z" style="fill:#fff;stroke:none"/></svg>목록</a>
+            <a><svg viewBox="0 0 24 24"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v8a3 3 0 01-3 3h-5l-5 4v-4a3 3 0 01-3-3z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg>채팅</a>
+            <a><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2.500"/><path d="M6 5h12M8 2.500h8"/></svg>채널</a>
+            <a><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.500 8V6a3.500 3.500 0 017 0v2"/></svg>스토어</a>
+            <a><svg viewBox="0 0 24 24" style="fill:#111;stroke:none"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg>더보기</a>
+          </nav>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>목록 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>내 이름<input id="inMe" maxlength="20"></label><label>Best 이름<input id="inBest" maxlength="20"></label><label>Best 상태 메시지<input id="inBestSub" maxlength="24"></label><label>Best 숫자<input id="inBestCnt" maxlength="10"></label><label>목록 (한 줄에 하나: 이름|상태 메시지)<textarea id="inRows" rows="8"></textarea></label><label>내 사진<input type="file" accept="image/*" id="iMe"></label><label>Best 사진<input type="file" accept="image/*" id="iBest"></label>
+      </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section>
+
+  </div>
+</div>
+<script src="../upl.js?v=6" defer></script>
+<script src="list.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* 프롬 프롬 목록 — 미리보기 화면 (기기 목업 없음, 각진 화면) */
+.fm-screen{position:relative;flex:none;width:390px;height:844px;background:#fff;overflow:hidden;color:#111;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;transform-origin:top center}
+.ls-top{position:relative;display:flex;align-items:center;justify-content:space-between;height:112px;padding:56px 16px 0 20px;border-bottom:1px solid #e9e9e9;background:#fff}
+.ls-top b{font-size:22px;font-weight:600}
+.ls-pill{display:flex;align-items:center;justify-content:center;gap:24px;width:100px;height:44px;border:1px solid #e3e3e3;border-radius:22px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.ls-pill svg{width:24px;height:24px;stroke:#111;fill:none;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
+.ls-scroll{height:calc(100% - 112px);overflow-y:auto;padding-bottom:100px;scrollbar-width:none}
+.ls-scroll::-webkit-scrollbar{display:none}
+.ls-row{display:flex;align-items:center;gap:16px;min-height:64px;padding:8px 24px;margin-top:0}
+.ls-row b{display:block;font-size:17px;font-weight:400}
+.ls-row small{display:block;font-size:14px;color:#aaa;margin-top:4px}
+.ls-av{position:relative;flex:none;width:48px;height:48px;border-radius:50%;background:#f0f0f0;overflow:hidden;display:grid;place-items:center}
+.ls-av svg{width:30px;height:30px;fill:#fff;stroke:none}
+.ls-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ls-av img:not([src]){display:none}
+.ls-h{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:#8a8a8a;padding:22px 24px 6px}
+.ls-h span{font-weight:400;color:#aaa;margin-right:auto;margin-left:4px}
+.ls-h a{color:#555;font-size:14px}
+.ls-best{border-bottom:1px solid #eee;margin:0 24px;padding:8px 0 14px}
+.ls-best div{flex:1}
+.ls-best em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:17px;color:#888}
+.ls-best em svg{width:16px;height:16px;fill:#f0505a}
+.ls-h2{padding-top:24px}
+.ls-gap{height:16px;background:#f7f7f8;margin-top:28px}
+.ls-tabs{position:absolute;left:21px;right:21px;bottom:24px;height:52px;border:1px solid #e3e3e3;border-radius:26px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 6px}
+.ls-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:#111;padding:4px 0;border-radius:24px}
+.ls-tabs a.on{background:#f0f0f0;flex:1.4}
+.ls-tabs svg{width:24px;height:24px;stroke:#111;fill:none;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
