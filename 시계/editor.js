@@ -116,15 +116,13 @@
   $('#savePng').addEventListener('click', function(){
     var el = $('#phone');
     if(!window.html2canvas){ alert('캡처 라이브러리를 불러오지 못했어요.'); return }
-    el.classList.add('capturing'); /* 저장 이미지는 모서리를 각지게 */
     window.html2canvas(el, {backgroundColor:null, scale:2, useCORS:true}).then(function(canvas){
-      el.classList.remove('capturing');
       canvas.toBlob(function(blob){
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = '시계.png';
         document.body.appendChild(a); a.click(); a.remove();
       });
-    }, function(){ el.classList.remove('capturing') });
+    });
   });
   $('#reset').addEventListener('click', function(){
     cfg = JSON.parse(JSON.stringify(DEF));
@@ -146,10 +144,10 @@
     var s = 1;
     if(window.matchMedia('(max-width:1099px)').matches){
       var pv = document.body.classList.contains('pvmode');
-      s = Math.min(1, frame.clientWidth / 390, pv ? window.innerHeight / 844 : 1);
+      s = Math.min(1, frame.clientWidth / 390, pv ? window.innerHeight / 693 : 1);
     }
     ph.style.transform = s < 1 ? 'scale(' + s + ')' : '';
-    frame.style.height = s < 1 ? (844 * s) + 'px' : '';
+    frame.style.height = s < 1 ? (693 * s) + 'px' : '';
   }
   window.addEventListener('resize', fit);
 
