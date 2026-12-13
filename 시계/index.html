@@ -5,95 +5,161 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>시계</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="clock.css">
 </head>
-<body>
-<main class="app">
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
 
-  <!-- 세계 시계 -->
-  <section class="pg on" data-pg="world">
-    <header class="bar">
-      <h1 class="big">세계 시계</h1>
-      <div class="bar-r">
-        <button class="pill-btn" type="button">편집</button>
-        <button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <h2>시계</h2>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="phone" id="phone">
+          <main class="app">
+
+            <!-- 세계 시계 -->
+            <section class="pg on" data-pg="world">
+              <header class="bar">
+                <h1 class="big" id="appTitle">세계 시계</h1>
+                <div class="bar-r">
+                  <button class="pill-btn" type="button">편집</button>
+                  <button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+              </header>
+              <ul class="world" id="worldList"></ul>
+            </section>
+
+            <!-- 알람 -->
+            <section class="pg" data-pg="alarm">
+              <header class="bar">
+                <h2 class="title">알람</h2>
+                <div class="bar-r">
+                  <button class="pill-btn" type="button">편집</button>
+                  <button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+              </header>
+              <h1 class="sect">기타</h1>
+              <ul class="alarms" id="alarmList"></ul>
+            </section>
+
+            <!-- 스톱워치 -->
+            <section class="pg" data-pg="stop">
+              <header class="bar bar-solo"></header>
+              <div class="sw-time" id="swTime">00:00.00</div>
+              <div class="sw-row">
+                <button class="round gray" id="swLeft" type="button">랩</button>
+                <div class="dots"><i class="on"></i><i></i></div>
+                <button class="round green" id="swMain" type="button">시작</button>
+              </div>
+              <ul class="laps" id="lapList"></ul>
+            </section>
+
+            <!-- 타이머 -->
+            <section class="pg" data-pg="timer">
+              <header class="bar">
+                <h1 class="big">타이머</h1>
+                <div class="bar-r"><button class="pill-btn" type="button">편집</button></div>
+              </header>
+              <div class="wheels" id="wheels">
+                <div class="wheel"><div class="wlist" data-max="23"></div><span class="unit">시간</span></div>
+                <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">분</span></div>
+                <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">초</span></div>
+                <div class="sel-bar"></div>
+              </div>
+              <div class="countdown" id="cdText" hidden>00:00:00</div>
+              <div class="sw-row">
+                <button class="round gray" id="tmCancel" type="button" aria-label="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <span></span>
+                <button class="round green" id="tmPlay" type="button" aria-label="시작"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" style="fill:#30d158;stroke:none"/></svg></button>
+              </div>
+              <ul class="tm-set">
+                <li><span>레이블</span><em id="tmLabel">타이머</em></li>
+                <li><span>사운드</span><em><span id="tmSound">반향</span> <b>›</b></em></li>
+              </ul>
+            </section>
+
+            <!-- 하단 탭 -->
+            <nav class="tabs" id="tabs">
+              <span class="slider" id="slider"></span>
+              <button class="tab on" data-go="world" type="button">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+                <span>세계 시계</span>
+              </button>
+              <button class="tab" data-go="alarm" type="button">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4.5 5.5l2.5-2M19.5 5.5l-2.5-2"/></svg>
+                <span>알람</span>
+              </button>
+              <button class="tab" data-go="stop" type="button">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9M10 3h4M17.5 6.5l1.5-1.5"/></svg>
+                <span>스톱워치</span>
+              </button>
+              <button class="tab" data-go="timer" type="button">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M12 8v4.5l3 2"/></svg>
+                <span>타이머</span>
+              </button>
+            </nav>
+
+          </main>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>시계 내용 수정</h2>
+      <div class="ps-seg">
+        <button class="on" data-k="0" type="button">기본</button>
+        <button data-k="1" type="button">세계 시계</button>
+        <button data-k="2" type="button">알람</button>
+        <button data-k="3" type="button">타이머</button>
       </div>
-    </header>
-    <ul class="world" id="worldList"></ul>
-  </section>
+      <div class="ps-edwrap"><section class="editor">
 
-  <!-- 알람 -->
-  <section class="pg" data-pg="alarm">
-    <header class="bar">
-      <h2 class="title">알람</h2>
-      <div class="bar-r">
-        <button class="pill-btn" type="button">편집</button>
-        <button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
-      </div>
-    </header>
-    <h1 class="sect">기타</h1>
-    <ul class="alarms" id="alarmList"></ul>
-  </section>
+        <div class="ps-pn" data-t="기본">
+          <label>화면 제목<input id="inTitle" maxlength="12"></label>
+          <label>처음 보이는 탭
+            <select id="inStart">
+              <option value="world">세계 시계</option>
+              <option value="alarm">알람</option>
+              <option value="stop">스톱워치</option>
+              <option value="timer">타이머</option>
+            </select>
+          </label>
+        </div>
 
-  <!-- 스톱워치 -->
-  <section class="pg" data-pg="stop">
-    <header class="bar bar-solo"></header>
-    <div class="sw-time" id="swTime">00:00.00</div>
-    <div class="sw-row">
-      <button class="round gray" id="swLeft" type="button">랩</button>
-      <div class="dots"><i class="on"></i><i></i></div>
-      <button class="round green" id="swMain" type="button">시작</button>
-    </div>
-    <ul class="laps" id="lapList"></ul>
-  </section>
+        <div class="ps-pn" data-t="세계 시계" hidden>
+          <div id="cityEd"></div>
+        </div>
 
-  <!-- 타이머 -->
-  <section class="pg" data-pg="timer">
-    <header class="bar">
-      <h1 class="big">타이머</h1>
-      <div class="bar-r"><button class="pill-btn" type="button">편집</button></div>
-    </header>
-    <div class="wheels" id="wheels">
-      <div class="wheel"><div class="wlist" data-max="23"></div><span class="unit">시간</span></div>
-      <div class="wheel"><div class="wlist" data-max="59" data-init="50"></div><span class="unit">분</span></div>
-      <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">초</span></div>
-      <div class="sel-bar"></div>
-    </div>
-    <div class="countdown" id="cdText" hidden>00:00:00</div>
-    <div class="sw-row">
-      <button class="round gray" id="tmCancel" type="button" aria-label="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <span></span>
-      <button class="round green" id="tmPlay" type="button" aria-label="시작"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></button>
-    </div>
-    <ul class="tm-set">
-      <li><span>레이블</span><em>타이머</em></li>
-      <li><span>사운드</span><em>반향 <b>›</b></em></li>
-    </ul>
-  </section>
+        <div class="ps-pn" data-t="알람" hidden>
+          <div id="alarmEd"></div>
+          <button class="ghost" id="addAlarm" type="button">+ 알람 추가</button>
+        </div>
 
-  <!-- 하단 탭 (눌리면 화면이 이동) -->
-  <nav class="tabs" id="tabs">
-    <span class="slider" id="slider"></span>
-    <button class="tab on" data-go="world" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
-      <span>세계 시계</span>
-    </button>
-    <button class="tab" data-go="alarm" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4.5 5.5l2.5-2M19.5 5.5l-2.5-2"/></svg>
-      <span>알람</span>
-    </button>
-    <button class="tab" data-go="stop" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9M10 3h4M17.5 6.5l1.5-1.5"/></svg>
-      <span>스톱워치</span>
-    </button>
-    <button class="tab" data-go="timer" type="button">
-      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M12 8v4.5l3 2"/></svg>
-      <span>타이머</span>
-    </button>
-  </nav>
+        <div class="ps-pn" data-t="타이머" hidden>
+          <label>시간<input id="inTH" type="number" min="0" max="23"></label>
+          <label>분<input id="inTM" type="number" min="0" max="59"></label>
+          <label>초<input id="inTS" type="number" min="0" max="59"></label>
+          <label>레이블<input id="inTLabel" maxlength="10"></label>
+          <label>사운드
+            <select id="inTSound">
+              <option>반향</option><option>알림</option><option>벨</option><option>신호</option>
+            </select>
+          </label>
+        </div>
 
-</main>
+      </section></div>
+      <div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="clock.js"></script>
+<script src="editor.js"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>

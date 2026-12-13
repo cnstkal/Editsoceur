@@ -1,11 +1,12 @@
 /* 시계 앱 — 폰트: Pretendard, 자간 -20(= -0.02em) */
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000}
-body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#fff;-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{height:100%}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+.phone{position:relative;width:390px;height:844px;margin:0 auto;border-radius:54px;background:#000;overflow:hidden;box-shadow:0 0 0 10px #1c1c1e,0 0 0 11px #3a3a3c,0 24px 60px rgba(0,0,0,.35)}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 ul{list-style:none}
 
-.app{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;margin:0 auto;background:#000;overflow:hidden}
+.app{position:relative;width:100%;height:100%;margin:0 auto;background:#000;color:#fff;overflow:hidden}
 
 /* 페이지 전환: 탭에 따라 좌우로 밀려 들어옴 */
 .pg{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + 58px) 0 124px;overflow-y:auto;opacity:0;transform:translateX(28px) scale(.985);pointer-events:none;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease;scrollbar-width:none}
@@ -93,3 +94,18 @@ ul{list-style:none}
 .tab.on{color:#ff9f0a}
 .tab.on svg{transform:translateY(-2px) scale(1.08)}
 .tab:active svg{transform:scale(.88)}
+
+/* 편집 패널 항목 */
+.city-row,.alarm-row{display:grid;gap:10px;padding:12px 0;border-bottom:1px solid #e9eaee}
+.city-row{grid-template-columns:1fr 1fr}
+.city-row label{white-space:nowrap}
+.alarm-row{grid-template-columns:118px 1fr 72px 52px;align-items:end}
+.alarm-row label{margin:0;white-space:nowrap;min-width:0}
+.alarm-row input[type=time]{width:100%}
+.alarm-row .chk{font-size:13px;display:flex;align-items:center;gap:4px;padding-bottom:12px}
+.alarm-row .chk input{width:auto;height:auto;margin:0}
+.alarm-row .del{height:36px;padding:0 12px;border:1px solid #e9eaee;border-radius:10px;background:#fff;color:#e0245e;font-size:13px;font-weight:600;cursor:pointer}
+.alarm-row .del:disabled{opacity:.4}
+.ps-pn select{width:100%;height:46px;margin-top:6px;padding:0 12px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:#111}
+.ps-pn .ghost{width:100%;height:44px;margin-top:12px;border:1px solid #e9eaee;border-radius:12px;background:#f5f5f7;font:inherit;font-size:14px;font-weight:600;color:#333;cursor:pointer}
+.ps-pn .ghost:disabled{opacity:.4}
