@@ -34,14 +34,11 @@
     window.Clock.apply(c);
   }
 
-  /* ---------- 세그먼트 탭 (기본 / 세계 시계 / 알람 / 타이머) ---------- */
-  var segs = $$('.ps-seg button');
-  segs.forEach(function(b){
-    b.addEventListener('click', function(){
-      segs.forEach(function(x){ x.classList.toggle('on', x === b) });
-      $$('.ps-pn').forEach(function(p, i){ p.hidden = (+b.dataset.k) !== i });
-    });
-  });
+  /* ---------- 미리보기 탭에 맞춰 수정 패널 전환 ---------- */
+  function showFor(name){
+    $$('.ps-pn').forEach(function(p){ p.hidden = p.dataset.for !== name });
+  }
+  document.addEventListener('clocktab', function(e){ showFor(e.detail) });
 
   /* ---------- 기본 ---------- */
   var inTitle = $('#inTitle'), inStart = $('#inStart');
@@ -119,13 +116,15 @@
   $('#savePng').addEventListener('click', function(){
     var el = $('#phone');
     if(!window.html2canvas){ alert('캡처 라이브러리를 불러오지 못했어요.'); return }
+    el.classList.add('capturing'); /* 저장 이미지는 모서리를 각지게 */
     window.html2canvas(el, {backgroundColor:null, scale:2, useCORS:true}).then(function(canvas){
+      el.classList.remove('capturing');
       canvas.toBlob(function(blob){
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = '시계.png';
         document.body.appendChild(a); a.click(); a.remove();
       });
-    });
+    }, function(){ el.classList.remove('capturing') });
   });
   $('#reset').addEventListener('click', function(){
     cfg = JSON.parse(JSON.stringify(DEF));

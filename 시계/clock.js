@@ -21,6 +21,7 @@
     $$('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.go === name) });
     moveSlider($('.tab[data-go="'+name+'"]'));
     cur = name;
+    document.dispatchEvent(new CustomEvent('clocktab', {detail: name}));
   }
   $$('.tab').forEach(function(t){ t.addEventListener('click', function(){ go(t.dataset.go) }) });
   window.addEventListener('resize', function(){ moveSlider($('.tab.on')) });

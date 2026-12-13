@@ -19,6 +19,7 @@
       <div class="ps-stage"><div class="ps-frame">
         <div class="phone" id="phone">
           <main class="app">
+            <a class="ps-back phone-back" href="../index.html">‹ 뒤로</a>
 
             <!-- 세계 시계 -->
             <section class="pg on" data-pg="world">
@@ -106,15 +107,9 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>시계 내용 수정</h2>
-      <div class="ps-seg">
-        <button class="on" data-k="0" type="button">기본</button>
-        <button data-k="1" type="button">세계 시계</button>
-        <button data-k="2" type="button">알람</button>
-        <button data-k="3" type="button">타이머</button>
-      </div>
       <div class="ps-edwrap"><section class="editor">
 
-        <div class="ps-pn" data-t="기본">
+        <div class="ps-pn" data-for="world" hidden>
           <label>화면 제목<input id="inTitle" maxlength="12"></label>
           <label>처음 보이는 탭
             <select id="inStart">
@@ -124,18 +119,19 @@
               <option value="timer">타이머</option>
             </select>
           </label>
-        </div>
-
-        <div class="ps-pn" data-t="세계 시계" hidden>
           <div id="cityEd"></div>
         </div>
 
-        <div class="ps-pn" data-t="알람" hidden>
+        <div class="ps-pn" data-for="alarm" hidden>
           <div id="alarmEd"></div>
           <button class="ghost" id="addAlarm" type="button">+ 알람 추가</button>
         </div>
 
-        <div class="ps-pn" data-t="타이머" hidden>
+        <div class="ps-pn" data-for="stop" hidden>
+          <p class="ps-note">스톱워치는 설정할 내용이 없어요.</p>
+        </div>
+
+        <div class="ps-pn" data-for="timer" hidden>
           <label>시간<input id="inTH" type="number" min="0" max="23"></label>
           <label>분<input id="inTM" type="number" min="0" max="59"></label>
           <label>초<input id="inTS" type="number" min="0" max="59"></label>

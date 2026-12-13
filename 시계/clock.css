@@ -78,6 +78,9 @@ ul{list-style:none}
 .wheels .wheel:nth-child(1) .unit,.wheels .wheel:nth-child(2) .unit,.wheels .wheel:nth-child(3) .unit{display:block}
 .sel-bar{position:absolute;left:8px;right:8px;top:50%;height:40px;transform:translateY(-50%);background:#1c1c1e;border-radius:12px;z-index:-1;pointer-events:none}
 .wheels{isolation:isolate}
+.phone-back{position:absolute;top:14px;left:20px;z-index:60;margin:0}
+.phone.capturing{border-radius:0;box-shadow:none}
+.ps-note{font-size:14px;color:#8e8e93;padding:18px 0}
 .countdown{font-size:72px;font-weight:200;text-align:center;margin-top:60px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;height:200px;line-height:200px}
 
 /* 하단 탭 바 (알약 모양, 활성 칸은 슬라이드) */
