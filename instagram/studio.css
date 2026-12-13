@@ -2,7 +2,7 @@
 body.studio{display:block;margin:0;background:#f2f3f5;color:#111;min-height:100vh}
 .ps-wrap{max-width:1480px;margin:0 auto;padding:40px 48px 56px;box-sizing:border-box}
 .ps-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
-.ps-back{display:inline-block;color:#0095f6;font-weight:600;font-size:15px;text-decoration:none;margin-bottom:12px}
+.ps-back{display:inline-block;color:#e8457a;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:12px}
 .ps-brand h1{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
 .ps-brand p{font-size:13px;color:#8a8f98;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 0}
 .ps-pvbtn{height:52px;padding:0 36px;border:0;border-radius:14px;background:#15161a;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}

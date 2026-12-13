@@ -2,6 +2,8 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var A=window.GmailAnim;
+/* anim.js(GmailAnim)와 편집기 컨트롤이 모두 있을 때만 동작. 없으면 조용히 종료해서 페이지의 다른 기능은 그대로 둔다 */
+if(!A||!$("pv")||!$("saveMov")||!$("iShadow"))return;
 var DEF={theme:"light",sub:"Subject subject subject subject subject",from:"sender's name",to:"to me",time:"now",av:"",body:"add text here",
   dir:"grow",origin:"tl",bg:"transparent",size:0,speed:1,shadow:true};
 var D=JSON.parse(JSON.stringify(DEF));

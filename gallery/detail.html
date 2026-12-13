@@ -6,6 +6,7 @@
 <title>사진 상세</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="studio.css?v=3">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <style>
 #snap{width:100%;max-width:390px;margin:0 auto;height:auto;background:#fff}
@@ -34,7 +35,7 @@ body.playing #anim{display:block}body.playing #snap .sc{display:none!important}
 </head>
 <body class="studio">
 <div class="ps-wrap">
-<header class="ps-top"><a class="ps-back" href="index.html" style="color:#0095f6;font-weight:600;font-size:15px;text-decoration:none">‹ 뒤로</a><span></span><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
+<header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><span></span><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
 <section class="ps-card ps-main">
 <div class="ps-lbl">Live Preview</div><h2>사진 상세</h2><p class="ps-sub">실제 화면 비율로 확인하고, 오른쪽에서 바로 수정해요</p>
@@ -150,5 +151,5 @@ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer(
 })();
 </script>
 
-</body>
+<script src="../cache-clear.js?v=1"></script></body>
 </html>
