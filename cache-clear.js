@@ -14,7 +14,7 @@
       }catch(e){console.error(e)}
       location.reload();
     };
-    document.body.appendChild(b);
+    document.documentElement.appendChild(b);
   }
   if(document.body)add(); else document.addEventListener("DOMContentLoaded",add);
 })();
