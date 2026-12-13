@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포스타입 상세</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="detail.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="pdt" id="screen">
+          <div class="pdt-chrome"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg><span>읽기 도구 사용 가능</span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></div>
+          <div class="pdt-nav">
+            <div class="pdt-l"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24" style="stroke:#222"><path d="M3 11l9-7 9 7v9H3z" style="fill:#222"/></svg><b id="dCh">채널 이름</b></div>
+            <button class="pdt-sub" type="button">구독</button>
+          </div>
+          <div class="pdt-scroll">
+            <h1 id="dTitle">제목을 입력하세요</h1>
+            <div class="pdt-au"><span class="pm-av"></span><div class="pm-who"><b id="dAu">작성자</b><small id="dMeta">2026. 00. 00. · 조회 0</small></div>
+              <svg class="pdt-i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>
+              <svg class="pm-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </div>
+            <hr>
+            <div class="pdt-txt" id="dBody"></div>
+          </div>
+          <div class="pdt-pill">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            <span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><b id="dLike">1</b></span>
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M4 12a7 7 0 0112-5l2 2M20 12a7 7 0 01-12 5l-2-2M18 4v5h-5M6 20v-5h5"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div class="sf"><div><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="dim" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="11" height="11" rx="2"/><path d="M8 19h11V8"/></svg></div></div>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>포스타입 상세 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>채널 이름<input id="inCh" value="채널 이름"></label>
+<label>제목<input id="inTitle" value="제목을 입력하세요"></label>
+<label>작성자<input id="inAu" value="작성자"></label>
+<label>날짜<input id="inDate" value="2026. 00. 00."></label>
+<label>본문 (줄바꿈으로 문단 구분)<textarea id="inBody" rows="6">본문 내용을 입력하세요.
+두 번째 문단을 입력하세요.
+세 번째 문단을 입력하세요.</textarea></label>
+<label>좋아요 수<input id="inLike" value="1"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="detail.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

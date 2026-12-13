@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포스타입 메인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="main.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="pm" id="screen">
+          <header class="pm-top2">
+            <div class="pm-l"><svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b class="pm-logo">POSTYPE</b></div>
+            <div class="pm-r">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+              <span class="pm-gift"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg><i></i></span>
+              <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4"/></svg>
+            </div>
+          </header>
+          <nav class="pm-tabs2"><span class="on">발견</span><span>구독·참여</span></nav>
+          <div class="pm-feed">
+            <article class="pm-card">
+              <div class="pm-hd"><span class="pm-av"></span><div class="pm-who"><b id="fA1">작성자</b><small>2026. 00. 00. · <span id="fC1">채널 이름</span></small></div><button class="pm-sub" type="button">구독</button><svg class="pm-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+              <h3 id="fT1">제목을 입력하세요</h3>
+              <p class="pm-txt" id="fB1">본문 요약이 들어갑니다.</p>
+              <div class="pm-v">조회 0</div>
+              <div class="pm-ac"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>0</span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>0</span><span><svg viewBox="0 0 24 24"><path d="M4 12a7 7 0 0112-5l2 2M20 12a7 7 0 01-12 5l-2-2M18 4v5h-5M6 20v-5h5"/></svg>0</span><span class="pm-sp"></span><svg class="pm-r" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><svg class="pm-r" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></div>
+            </article>
+            <article class="pm-card">
+              <div class="pm-hd"><span class="pm-av"></span><div class="pm-who"><b id="fA2">작성자</b><small>2026. 00. 00. · <span id="fC2">채널 이름</span></small></div><button class="pm-sub" type="button">구독</button><svg class="pm-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+              <h3 id="fT2">제목을 입력하세요</h3>
+              <div class="pm-tags" id="fTags"><span>태그1</span><span>태그2</span><span>태그3</span></div>
+              <div class="pm-img"></div>
+            </article>
+          </div>
+          <nav class="pm-bar"><a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8.5 15c1.5 1.5 5.5 1.5 7 0"/></svg>캐릭터톡</a><a class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>홈</a><a><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 6l3 3"/></svg>리퀘스트</a><a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</a><a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>보관함</a><a><span class="pm-me"></span>마이메뉴</a></nav>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>포스타입 메인 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>작성자 1<input id="inA1" value="작성자"></label>
+<label>채널 1<input id="inC1" value="채널 이름"></label>
+<label>제목 1<input id="inT1" value="제목을 입력하세요"></label>
+<label>요약 1<textarea id="inB1" rows="3">본문 요약이 들어갑니다.</textarea></label>
+<label>작성자 2<input id="inA2" value="작성자"></label>
+<label>채널 2<input id="inC2" value="채널 이름"></label>
+<label>제목 2<input id="inT2" value="제목을 입력하세요"></label>
+<label>태그 (쉼표)<input id="inTags" value="태그1, 태그2, 태그3"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="main.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

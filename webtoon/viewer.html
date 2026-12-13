@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>네이버 웹툰 상세 (뷰어)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="wv" id="screen">
+          <div class="wv-top">
+            <svg class="wv-ic" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+            <span class="wv-t" id="wTitle">회차 제목</span>
+            <span class="wv-sp"></span>
+            <svg class="" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M6 12h12M8.5 9.5L6 12l2.5 2.5M15.5 9.5L18 12l-2.5 2.5"/></svg><svg class="" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9 9h6M12 9v6"/></svg><svg class="" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="#fff" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="#fff" stroke="none"/></svg>
+          </div>
+          <div class="wv-mid"><div class="wv-tog">
+            <svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg>
+          </div></div>
+          <div class="wv-bot">
+            <span class="wv-g"><svg class="" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><b id="wLike">0</b></span>
+            <span class="wv-g"><svg class="" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><b id="wCmt">0</b></span>
+            <span class="wv-sp"></span>
+            <svg class="wv-pv" viewBox="0 0 24 24"><path d="M14 5v14L6 12z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            <svg class="wv-nx" viewBox="0 0 24 24"><path d="M10 5v14l8-7z"/></svg>
+          </div>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>웹툰 뷰어 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>회차 제목<input id="inTitle" value="회차 제목" maxlength="30"></label>
+<label>좋아요 수<input id="inLike" value="0" maxlength="10"></label>
+<label>댓글 수<input id="inCmt" value="0" maxlength="10"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="viewer.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

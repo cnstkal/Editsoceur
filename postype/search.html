@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포스타입 검색 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="search.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="sr" id="screen">
+          <div class="pdt-chrome"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>postype.com</span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></div>
+          <div class="sr-bar">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            <div class="sr-q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="sQ">검색어</span><i>✕</i></div>
+            <svg viewBox="0 0 24 24" style="width:30px;height:30px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 7l-1 10M15 7l-1 10M6 10h12M5 14h12"/></svg>
+          </div>
+          <div class="sr-tabs"><span class="on">전체</span><span>포스트</span><span>리퀘스트</span><span>캐릭터톡</span><span>시리즈</span><span>채널</span></div>
+          <div class="sr-cnt">검색 결과 0건</div>
+          <div class="sr-list">
+            <article class="sr-card">
+              <div class="pm-hd"><span class="pm-av"></span><div class="pm-who"><b id="sA">작성자</b><small>2026. 00. 00. · <span id="sC">채널 이름</span></small></div><button class="pm-sub" type="button">구독</button><svg class="pm-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+              <h3 id="sT">제목을 입력하세요</h3>
+              <p class="sr-sub" id="sSub">부제목을 입력하세요</p>
+              <p class="pm-txt" id="sB">본문 미리보기가 들어갑니다. 여러 줄로 이어지는 짧은 요약 문장입니다.</p>
+              <div class="pm-tags"><span class="adult">성인</span><span>태그</span></div>
+              <div class="pm-v">조회 0 · 0P · 구매 ✓</div>
+              <div class="pm-ac"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>0</span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>0</span><span><svg viewBox="0 0 24 24"><path d="M4 12a7 7 0 0112-5l2 2M20 12a7 7 0 01-12 5l-2-2M18 4v5h-5M6 20v-5h5"/></svg>0</span><span class="pm-sp"></span><svg class="pm-r" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><svg class="pm-r" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></div>
+              <div class="sr-cm"><span class="sr-cav"></span><span id="sCm">댓글 미리보기</span></div>
+            </article>
+            <article class="sr-card"><div class="pm-hd"><span class="pm-av"></span><div class="pm-who"><b>작성자</b><small>2026. 00. 00. · 채널 이름</small></div><button class="pm-sub" type="button">구독</button><svg class="pm-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div></article>
+          </div>
+          <nav class="pm-bar"><a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8.5 15c1.5 1.5 5.5 1.5 7 0"/></svg>캐릭터톡</a><a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>홈</a><a><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 6l3 3"/></svg>리퀘스트</a><a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</a><a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>보관함</a><a><span class="pm-me"></span>마이메뉴</a></nav>
+          <div class="sf"><div><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="dim" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="11" height="11" rx="2"/><path d="M8 19h11V8"/></svg></div></div>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>검색 목록 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>검색어<input id="inQ" value="검색어"></label>
+<label>작성자<input id="inA" value="작성자"></label>
+<label>채널<input id="inC" value="채널 이름"></label>
+<label>제목<input id="inT" value="제목을 입력하세요"></label>
+<label>부제목<input id="inSub" value="부제목을 입력하세요"></label>
+<label>본문 미리보기<textarea id="inB" rows="3">본문 미리보기가 들어갑니다. 여러 줄로 이어지는 짧은 요약 문장입니다.</textarea></label>
+<label>댓글 미리보기<input id="inCm" value="댓글 미리보기"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="search.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

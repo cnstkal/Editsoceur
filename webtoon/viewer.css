@@ -1,0 +1,15 @@
+/* 네이버 웹툰 상세 (뷰어) — 미리보기 화면 (기기 목업 없음, 각진 화면) */
+.wv{position:relative;flex:none;width:390px;height:844px;display:flex;flex-direction:column;background:#fff;overflow:hidden;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;transform-origin:top center}
+.wv svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wv-top{height:62px;flex:none;background:#3c3f48;display:flex;align-items:center;gap:20px;padding:0 18px;color:#fff}
+.wv-t{font-size:18px;font-weight:500;white-space:nowrap}
+.wv-sp{flex:1}
+.wv-mid{flex:1;position:relative;background:#fff}
+.wv-tog{position:absolute;right:0;top:0;width:34px;height:82px;background:#000;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 0}
+.wv-tog svg{width:18px;height:18px}
+.wv-bot{height:84px;flex:none;background:#3c3f48;display:flex;align-items:center;gap:20px;padding:0 20px 10px;color:#fff}
+.wv-g{display:flex;align-items:center;gap:8px;font-size:17px}
+.wv-g b{font-weight:400}
+.wv-g svg{width:26px;height:26px}
+.wv-pv{fill:#fff;stroke:none;width:22px;height:22px}
+.wv-nx{fill:#6b6e76;stroke:none;width:22px;height:22px}
