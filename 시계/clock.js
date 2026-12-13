@@ -124,7 +124,7 @@
   /* ---------- 타이머 ---------- */
   var wheels = $$('.wlist'), wheelsBox = $('#wheels');
   var tmIdle = $('#tmIdle'), tmRun = $('#tmRun'), runTime = $('#runTime'), runSub = $('#runSub');
-  var runPause = $('#runPause'), runCancel = $('#runCancel'), recentList = $('#recentList');
+  var runPause = $('#runPause'), recentList = $('#recentList');
   var tmPlay = $('#tmPlay'), tmCancel = $('#tmCancel');
   var tm = { left:0, timer:0, running:false, paused:false };
   var recent = [];
@@ -201,7 +201,6 @@
   tmPlay.addEventListener('click', function(){ startTimer(readWheels()) });
   tmCancel.addEventListener('click', function(){ setWheels({h:0, m:0, s:0}) });
   runPause.addEventListener('click', togglePause);
-  runCancel.addEventListener('click', endTimer);
 
   /* ---------- 설정 적용 (편집 패널에서 호출) ---------- */
   function apply(cfg){
