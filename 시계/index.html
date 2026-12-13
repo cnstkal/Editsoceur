@@ -19,7 +19,6 @@
       <div class="ps-stage"><div class="ps-frame">
         <div class="phone" id="phone">
           <main class="app">
-            <a class="ps-back phone-back" href="../index.html">‹ 뒤로</a>
 
             <!-- 세계 시계 -->
             <section class="pg on" data-pg="world">
@@ -36,13 +35,13 @@
             <!-- 알람 -->
             <section class="pg" data-pg="alarm">
               <header class="bar">
-                <h2 class="title">알람</h2>
+                <h2 class="bar-title">알람</h2>
                 <div class="bar-r">
                   <button class="pill-btn" type="button">편집</button>
                   <button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
                 </div>
               </header>
-              <h1 class="sect">기타</h1>
+              <h2 class="sect">기타</h2>
               <ul class="alarms" id="alarmList"></ul>
             </section>
 
@@ -76,6 +75,10 @@
                 <span></span>
                 <button class="round green" id="tmPlay" type="button" aria-label="시작"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" style="fill:#30d158;stroke:none"/></svg></button>
               </div>
+              <ul class="tm-set">
+                <li><span>레이블</span><em id="tmLabel">타이머</em></li>
+                <li><span>사운드</span><em><span id="tmSound">반향</span> <b>›</b></em></li>
+              </ul>
             </section>
 
             <!-- 하단 탭 -->

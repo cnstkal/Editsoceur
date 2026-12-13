@@ -20,11 +20,13 @@ ul{list-style:none}
 .bar-solo{min-height:52px}
 .big{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
 .title{font-size:17px;font-weight:600;margin:0 auto;padding-left:20px}
+.bar{position:relative}
+.bar-title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:17px;font-weight:600;pointer-events:none}
 .bar-r{display:flex;align-items:center;gap:12px;margin-left:auto}
-.pill-btn{height:46px;padding:0 22px;border-radius:999px;background:#1c1c1e;font-size:17px;font-weight:500}
-.circ-btn{width:46px;height:46px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
-.circ-btn svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
-.sect{font-size:34px;font-weight:700;padding:14px 20px 10px;letter-spacing:-.02em}
+.pill-btn{height:36px;padding:0 18px;border-radius:999px;background:#1c1c1e;font-size:17px;font-weight:500}
+.circ-btn{width:36px;height:36px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
+.circ-btn svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
+.sect{font-size:26px;font-weight:600;padding:12px 20px 8px;letter-spacing:-.02em}
 
 /* 세계 시계 */
 .world{padding:0 20px}
@@ -40,22 +42,22 @@ ul{list-style:none}
 .alarms{padding:0 20px}
 .alarms li{display:flex;align-items:center;justify-content:space-between;padding:12px 0 14px;border-bottom:1px solid #2c2c2e}
 .alarms li:last-child{border-bottom:0}
-.a-time{display:flex;align-items:baseline;font-size:60px;font-weight:300;color:#8e8e93;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.a-time{display:flex;align-items:baseline;font-size:42px;font-weight:300;color:#8e8e93;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
 .a-time small{font-size:22px;margin-right:4px;transform:translateY(-8px)}
 .a-lbl{font-size:18px;color:#8e8e93;margin-top:2px}
 .a-info{display:flex;flex-direction:column}
-.switch{width:64px;height:38px;border-radius:999px;background:#39393d;position:relative;flex:none;transition:background .3s}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,.7,.3,1);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch{width:51px;height:31px;border-radius:999px;background:#39393d;position:relative;flex:none;transition:background .3s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,.7,.3,1);box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .switch.on{background:#30d158}
-.switch.on::after{transform:translateX(26px)}
+.switch.on::after{transform:translateX(20px)}
 
 /* 스톱워치 */
-.sw-time{font-size:84px;font-weight:200;text-align:center;margin-top:90px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.sw-row{display:flex;align-items:center;justify-content:space-between;padding:0 28px;margin-top:70px}
+.sw-time{font-size:64px;font-weight:200;text-align:center;margin-top:24px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.sw-row{display:flex;align-items:center;justify-content:space-between;padding:0 28px;margin-top:28px}
 .sw-row>span{width:auto}
-.round{width:112px;height:112px;border-radius:50%;font-size:20px;display:grid;place-items:center;transition:transform .15s,background .3s}
+.round{width:72px;height:72px;border-radius:50%;font-size:17px;display:grid;place-items:center;transition:transform .15s,background .3s}
 .round:active{transform:scale(.94)}
-.round svg{width:30px;height:30px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.round svg{width:24px;height:24px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .round.gray{background:#1c1c1e;color:#8e8e93}
 .round.gray:disabled{opacity:.4}
 .round.green{background:#14301b;color:#30d158}
@@ -69,24 +71,28 @@ ul{list-style:none}
 .laps li.worst span{color:#ff453a}
 
 /* 타이머 */
-.wheels{position:relative;height:200px;margin-top:60px;display:flex;justify-content:center;gap:14px;padding:0 10px}
+.wheels{position:relative;height:165px;margin-top:40px;display:flex;justify-content:center;gap:14px;padding:0 10px}
 .wheel{position:relative;width:88px;height:100%;flex:none}
-.wlist{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:80px 0;font-size:32px;font-weight:400;color:#636366;text-align:center;font-variant-numeric:tabular-nums;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wlist{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:66px 0;font-size:28px;font-weight:400;color:#636366;text-align:center;font-variant-numeric:tabular-nums;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .wlist::-webkit-scrollbar{display:none}
-.wlist div{height:40px;line-height:40px;scroll-snap-align:center;transition:color .2s}
+.wlist div{height:33px;line-height:33px;scroll-snap-align:center;transition:color .2s}
 .wlist div.sel{color:#fff}
-.unit{position:absolute;top:50%;transform:translateY(-50%);left:70px;font-size:16px;font-weight:400;white-space:nowrap;pointer-events:none;display:none}
+.unit{position:absolute;top:50%;transform:translateY(-50%);left:70px;font-size:18px;font-weight:400;white-space:nowrap;pointer-events:none;display:none}
 .wheels .wheel:nth-child(1) .unit,.wheels .wheel:nth-child(2) .unit,.wheels .wheel:nth-child(3) .unit{display:block}
-.sel-bar{position:absolute;left:8px;right:8px;top:50%;height:40px;transform:translateY(-50%);background:#1c1c1e;border-radius:12px;z-index:-1;pointer-events:none}
+.sel-bar{position:absolute;left:8px;right:8px;top:50%;height:33px;transform:translateY(-50%);background:#1c1c1e;border-radius:10px;z-index:-1;pointer-events:none}
 .wheels{isolation:isolate}
 /* 모바일: 휴대폰 화면은 원래 크기(390×844)를 유지하고 editor.js 의 fit() 이 배율로 맞춘다.
    미리보기는 위에 고정되고, 수정 패널은 아래에서 스크롤된다. */
 @media(max-width:1099px){
   .ps-frame .phone{width:390px!important;height:693px!important;max-width:none!important;min-width:0!important;margin:0 auto!important;transform-origin:top center;border-radius:0!important;box-shadow:none!important}
 }
-.phone-back{position:absolute;top:14px;left:20px;z-index:60;margin:0}
 .ps-note{font-size:14px;color:#8e8e93;padding:18px 0}
-.countdown{font-size:72px;font-weight:200;text-align:center;margin-top:60px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;height:200px;line-height:200px}
+.countdown{font-size:60px;font-weight:200;text-align:center;margin-top:40px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;height:165px;line-height:165px}
+.tm-set{margin:28px 20px 0;background:#1c1c1e;border-radius:20px;overflow:hidden}
+.tm-set li{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:50px;font-size:17px}
+.tm-set li+li{border-top:1px solid #2c2c2e}
+.tm-set em{font-style:normal;color:#8e8e93}
+.tm-set b{font-weight:400;margin-left:6px}
 
 /* 하단 탭 바 (알약 모양, 활성 칸은 슬라이드) */
 .tabs{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);height:70px;border-radius:999px;background:rgba(28,28,30,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-around;padding:0 8px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}

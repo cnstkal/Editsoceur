@@ -2,7 +2,7 @@
    window.Clock.apply(cfg) 로 편집 패널에서 바꾼 내용을 바로 반영한다. */
 (function(){
   var $ = function(s, r){ return (r||document).querySelector(s) };
-  var ROW = 40; // 휠 한 칸 높이(px), clock.css 의 .wlist div 와 같아야 함
+  var ROW = 33; // 휠 한 칸 높이(px), clock.css 의 .wlist div 와 같아야 함
   var $$ = function(s, r){ return [].slice.call((r||document).querySelectorAll(s)) };
   var pad = function(n, w){ n = String(n); while(n.length < (w||2)) n = '0' + n; return n };
   var ORDER = ['world','alarm','stop','timer'];
