@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포스타입 댓글</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="comments.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="pdt" id="screen">
+          <div class="pdt-chrome"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg><span>postype.com</span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></div>
+          <div class="cm-hd"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg><b>댓글 <span id="cCnt">1</span></b></div>
+          <div class="cm-body">
+            <div class="cm-box">
+              <div class="cm-me"><span class="dt-ca"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="#fff" stroke="none"/><path d="M4 22c0-4.5 3.6-7.5 8-7.5s8 3 8 7.5z" fill="#fff" stroke="none"/></svg></span><b id="cMe">내 이름</b></div>
+              <p>작가에게 힘이 되는 한마디 남기기…</p>
+              <div class="cm-tool">
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4z"/><path d="M20 14h-6v6M8 11c1 2 5 2 6 0M8 9h.01M14 9h.01"/></svg>
+                <label><i></i>비밀 댓글</label><label><i></i>스포일러</label>
+                <button type="button">등록</button>
+              </div>
+            </div>
+            <div class="cm-sort">인기순 <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="cm-item">
+              <span class="dt-ca cm-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="#fff" stroke="none"/><path d="M4 22c0-4.5 3.6-7.5 8-7.5s8 3 8 7.5z" fill="#fff" stroke="none"/></svg></span>
+              <div class="cm-c">
+                <div class="cm-top"><b><span id="cAu">익명</span> <u>구매</u></b><small id="cTime">1년 전</small></div>
+                <p id="cTxt">댓글 내용을 입력하세요.</p>
+                <div class="cm-ac"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>1</span><span class="cm-ha"><i></i></span><b>답글 쓰기</b><em></em><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg><svg viewBox="0 0 24 24" style="fill:#333;stroke:none"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="sf"><div><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg class="dim" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="11" height="11" rx="2"/><path d="M8 19h11V8"/></svg></div></div>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>댓글 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>내 이름<input id="inMe" value="내 이름"></label>
+<label>댓글 수<input id="inCnt" value="1"></label>
+<label>작성자<input id="inAu" value="익명"></label>
+<label>시간<input id="inTime" value="1년 전"></label>
+<label>댓글 내용<textarea id="inTxt" rows="3">댓글 내용을 입력하세요.</textarea></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="comments.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>

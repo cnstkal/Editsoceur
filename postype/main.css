@@ -35,7 +35,6 @@
 .pm-r{display:flex;align-items:center;gap:18px}
 .pm-r>svg{width:28px;height:28px;fill:none;stroke:#222;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pm-gift{position:relative;display:flex}
-.pm-gift svg{width:28px;height:28px;fill:none;stroke:#222;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pm-gift i{position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:#f0424d}
 .pm-tabs2{flex:none;display:flex;gap:26px;padding:6px 18px 0;border-bottom:1px solid #ececec;font-size:18px;color:#8a8f98}
 .pm-tabs2 span{padding-bottom:12px;border-bottom:3px solid transparent}

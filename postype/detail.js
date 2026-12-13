@@ -7,6 +7,7 @@
   function para(i,e){ var a=$("#"+i), b=$("#"+e);
     function f(){ b.innerHTML=""; a.value.split("\n").forEach(function(l){ if(l.trim()){ var p=document.createElement("p"); p.textContent=l; b.appendChild(p) } }) }
     a.addEventListener("input",f); f(); }
+  bind("inNext","dNext"); bind("inPrev","dPrev");
   para("inBody","dBody"); bind("inCh","dCh"); bind("inTitle","dTitle"); bind("inAu","dAu");
   var md=$("#inDate"), mm=$("#dMeta");
   function meta(){ mm.textContent = md.value + " · 조회 0" } md.addEventListener("input",meta);
