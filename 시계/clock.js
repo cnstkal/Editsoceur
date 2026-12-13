@@ -2,6 +2,7 @@
    window.Clock.apply(cfg) 로 편집 패널에서 바꾼 내용을 바로 반영한다. */
 (function(){
   var $ = function(s, r){ return (r||document).querySelector(s) };
+  var ROW = 40; // 휠 한 칸 높이(px), clock.css 의 .wlist div 와 같아야 함
   var $$ = function(s, r){ return [].slice.call((r||document).querySelectorAll(s)) };
   var pad = function(n, w){ n = String(n); while(n.length < (w||2)) n = '0' + n; return n };
   var ORDER = ['world','alarm','stop','timer'];
@@ -129,19 +130,19 @@
     w.innerHTML = '';
     for(var i=0;i<=max;i++){ var d = document.createElement('div'); d.textContent = i; w.appendChild(d) }
     w.addEventListener('scroll', function(){
-      var idx = Math.round(w.scrollTop / 50);
+      var idx = Math.round(w.scrollTop / ROW);
       $$('div', w).forEach(function(d, j){ d.classList.toggle('sel', j === idx) });
     });
   });
   function setWheels(t){
     var vals = [t.h, t.m, t.s];
     wheels.forEach(function(w, i){
-      w.scrollTop = vals[i] * 50;
+      w.scrollTop = vals[i] * ROW;
       $$('div', w).forEach(function(d, j){ d.classList.toggle('sel', j === vals[i]) });
     });
   }
   function readWheels(){
-    var v = wheels.map(function(w){ return Math.round(w.scrollTop / 50) });
+    var v = wheels.map(function(w){ return Math.round(w.scrollTop / ROW) });
     return v[0]*3600 + v[1]*60 + v[2];
   }
   function showCd(sec){ cd.textContent = pad(Math.floor(sec/3600)) + ':' + pad(Math.floor(sec%3600/60)) + ':' + pad(sec%60) }
