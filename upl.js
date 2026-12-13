@@ -16,7 +16,7 @@
   function build(inp){
     if(inp.closest('.upl')||inp.hasAttribute('webkitdirectory'))return;
     var acc=inp.getAttribute('accept')||'';if(acc&&acc.indexOf('image')<0)return;
-    var label=inp.parentNode;if(!label||label.tagName!=='LABEL'||label.id||label.getAttribute('style'))return;
+    var label=inp.parentNode;if(!label||label.tagName!=="LABEL"||label.getAttribute("style"))return;
     if(label.children.length!==1)return;
     var title='';[].forEach.call(label.childNodes,function(n){if(n.nodeType===3)title+=n.nodeValue});title=title.replace(/\s+/g,' ').replace(/^\+\s*/,'').trim();
     var card=document.createElement('div');card.className='upl';
@@ -24,7 +24,7 @@
     card.querySelector('.upl-label').textContent=title||'이미지';
     var acts=card.querySelector('.upl-acts');acts.firstChild.appendChild(inp);
     var del=inp.id&&document.getElementById(inp.id+'_del');if(del)acts.appendChild(del);else{del=document.createElement('button');del.type='button';del.className='upl-del';del.textContent='삭제';acts.appendChild(del)}
-    label.parentNode.replaceChild(card,label);
+    if(label.id)card.id=label.id;label.parentNode.replaceChild(card,label);
     bind(card);
   }
   function scan(root){
