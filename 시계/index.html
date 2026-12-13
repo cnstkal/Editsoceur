@@ -59,26 +59,45 @@
 
             <!-- 타이머 -->
             <section class="pg" data-pg="timer">
-              <header class="bar">
-                <h1 class="big">타이머</h1>
-                <div class="bar-r"><button class="pill-btn" type="button">편집</button></div>
-              </header>
-              <div class="wheels" id="wheels">
-                <div class="wheel"><div class="wlist" data-max="23"></div><span class="unit">시간</span></div>
-                <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">분</span></div>
-                <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">초</span></div>
-                <div class="sel-bar"></div>
+              <div id="tmIdle">
+                <header class="bar">
+                  <h1 class="big">타이머</h1>
+                  <div class="bar-r"><button class="pill-btn" type="button">편집</button></div>
+                </header>
+                <div class="wheels" id="wheels">
+                  <div class="wheel"><div class="wlist" data-max="23"></div><span class="unit">시간</span></div>
+                  <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">분</span></div>
+                  <div class="wheel"><div class="wlist" data-max="59"></div><span class="unit">초</span></div>
+                  <div class="sel-bar"></div>
+                </div>
+                <div class="sw-row">
+                  <button class="round gray" id="tmCancel" type="button" aria-label="초기화"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                  <span></span>
+                  <button class="round green" id="tmPlay" type="button" aria-label="시작"></button>
+                </div>
+                <ul class="tm-set">
+                  <li><span>레이블</span><em id="tmLabel">타이머</em></li>
+                  <li><span>사운드</span><em><span id="tmSound">반향</span> <b>›</b></em></li>
+                </ul>
               </div>
-              <div class="countdown" id="cdText" hidden>00:00:00</div>
-              <div class="sw-row">
-                <button class="round gray" id="tmCancel" type="button" aria-label="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-                <span></span>
-                <button class="round green" id="tmPlay" type="button" aria-label="시작"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" style="fill:#30d158;stroke:none"/></svg></button>
+              <div id="tmRun" hidden>
+                <header class="bar">
+                  <div class="bar-r"><button class="pill-btn" type="button">편집</button><button class="circ-btn" type="button" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+                </header>
+                <h1 class="big run-title">타이머</h1>
+                <div class="run-row">
+                  <div>
+                    <div class="run-time" id="runTime">00:00</div>
+                    <div class="run-sub" id="runSub"></div>
+                  </div>
+                  <div class="run-r">
+                    <button class="run-x" id="runCancel" type="button">취소</button>
+                    <button class="run-btn" id="runPause" type="button" aria-label="일시정지"></button>
+                  </div>
+                </div>
+                <h2 class="sect">최근 항목</h2>
+                <ul class="recent" id="recentList"></ul>
               </div>
-              <ul class="tm-set">
-                <li><span>레이블</span><em id="tmLabel">타이머</em></li>
-                <li><span>사운드</span><em><span id="tmSound">반향</span> <b>›</b></em></li>
-              </ul>
             </section>
 
             <!-- 하단 탭 -->
@@ -131,7 +150,13 @@
         </div>
 
         <div class="ps-pn" data-for="stop" hidden>
-          <p class="ps-note">스톱워치는 설정할 내용이 없어요.</p>
+          <label>랩 이름<input id="inLapName" maxlength="6"></label>
+          <label>기록 최대 개수
+            <select id="inMaxLaps">
+              <option>3</option><option>5</option><option selected>10</option><option>20</option>
+            </select>
+          </label>
+          <label class="chk-row"><input id="inShowLaps" type="checkbox" checked> 랩 목록 보이기</label>
         </div>
 
         <div class="ps-pn" data-for="timer" hidden>

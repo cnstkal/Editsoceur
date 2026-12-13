@@ -21,7 +21,8 @@
       {h:10,m:0,on:false,label:'알람'}, {h:10,m:0,on:false,label:'알람'}, {h:10,m:0,on:false,label:'알람'},
       {h:10,m:0,on:false,label:'알람'}, {h:10,m:0,on:false,label:'알람'}, {h:10,m:0,on:false,label:'알람'}
     ],
-    timer: {h:0, m:50, s:0, label:'타이머', sound:'반향'}
+    timer: {h:0, m:50, s:0, label:'타이머', sound:'반향'},
+    stop: {lapName:'랩', maxLaps:10, showLaps:true}
   };
   var cfg = JSON.parse(JSON.stringify(DEF));
 
@@ -95,6 +96,12 @@
     drawAlarms(); push({start:'alarm'});
   });
 
+  /* ---------- 스톱워치: 랩 설정 ---------- */
+  var inLapName = $('#inLapName'), inMaxLaps = $('#inMaxLaps'), inShowLaps = $('#inShowLaps');
+  inLapName.addEventListener('input', function(){ cfg.stop.lapName = inLapName.value || '랩'; push() });
+  inMaxLaps.addEventListener('change', function(){ cfg.stop.maxLaps = +inMaxLaps.value; push() });
+  inShowLaps.addEventListener('change', function(){ cfg.stop.showLaps = inShowLaps.checked; push() });
+
   /* ---------- 타이머 ---------- */
   var inTH = $('#inTH'), inTM = $('#inTM'), inTS = $('#inTS'), inTLabel = $('#inTLabel'), inTSound = $('#inTSound');
   function clampN(el, max){ var n = Math.max(0, Math.min(max, parseInt(el.value,10) || 0)); el.value = n; return n }
@@ -109,6 +116,7 @@
     inStart.value = cfg.start;
     inTH.value = cfg.timer.h; inTM.value = cfg.timer.m; inTS.value = cfg.timer.s;
     inTLabel.value = cfg.timer.label; inTSound.value = cfg.timer.sound;
+    inLapName.value = cfg.stop.lapName; inMaxLaps.value = String(cfg.stop.maxLaps); inShowLaps.checked = cfg.stop.showLaps;
     drawCities(); drawAlarms();
   }
 

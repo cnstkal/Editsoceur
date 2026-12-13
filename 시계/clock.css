@@ -65,8 +65,27 @@ ul{list-style:none}
 .dots{display:flex;gap:10px}
 .dots i{width:9px;height:9px;border-radius:50%;background:#545458}
 .dots i.on{background:#fff}
-.laps{margin:24px 20px 0;border-top:1px solid #2c2c2e}
-.laps li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #2c2c2e;font-size:23px;font-variant-numeric:tabular-nums;font-weight:300}
+.laps{margin:16px 20px 0;border-top:1px solid #2c2c2e}
+.laps[hidden]{display:none}
+.laps li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2c2c2e;font-size:17px;font-variant-numeric:tabular-nums;font-weight:300}
+
+/* 타이머 실행 화면 */
+.run-title{margin:4px 20px 0}
+.run-row{display:flex;align-items:center;justify-content:space-between;margin:18px 20px 0;padding:16px 0;border-top:1px solid #2c2c2e;border-bottom:1px solid #2c2c2e}
+.run-time{font-size:52px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.run-sub{font-size:17px;margin-top:2px}
+.run-r{display:flex;align-items:center;gap:14px}
+.run-x{font-size:17px;color:#ff9f0a;padding:6px}
+.run-btn{width:64px;height:64px;border-radius:50%;background:rgba(255,159,10,.12);border:2px solid rgba(255,159,10,.55);display:grid;place-items:center}
+.run-btn svg{width:24px;height:24px}
+.recent{margin:0 20px}
+.recent li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2c2c2e}
+.rc-t{display:block;font-size:40px;font-weight:300;color:#8e8e93;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.rc-l{display:block;font-size:17px;color:#8e8e93;margin-top:2px}
+.rc-play{width:64px;height:64px;border-radius:50%;background:#14301b;display:grid;place-items:center}
+.rc-play svg{width:24px;height:24px}
+.chk-row{display:flex;align-items:center;gap:8px}
+.chk-row input{width:20px;height:20px;margin:0}
 .laps li.best span{color:#30d158}
 .laps li.worst span{color:#ff453a}
 
