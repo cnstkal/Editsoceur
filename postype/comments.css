@@ -29,7 +29,7 @@
 .sf div{flex:1;height:52px;border:1px solid #dcdcdc;border-radius:26px;display:flex;align-items:center;justify-content:space-around;padding:0 10px}
 .sf svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sf svg.dim{stroke:#c3c3c3}
-.cm-hd{flex:none;height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid #e6e6e6;margin-top:10px}
+.cm-hd{flex:none;height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid #e6e6e6;margin-top:0}
 .cm-hd svg{width:24px;height:24px;fill:none;stroke:#222;stroke-width:2;stroke-linecap:round}
 .cm-hd b{font-size:18px;font-weight:700}
 .cm-body{flex:1;min-height:0;padding:18px 16px 0;overflow:hidden}
