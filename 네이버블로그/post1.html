@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>블로그 게시글 (사진)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="post1.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="nv-screen" id="screen">
+          <div class="nv-scroll">
+            <header class="p1-top">
+              <svg class="p1-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+              <div class="p1-blog">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+                <b id="p1Blog">파워블로거 연습생</b>
+              </div>
+              <div class="p1-icons">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              </div>
+            </header>
+
+            <section class="p1-head">
+              <p class="p1-cat" id="p1Cat">[블챌] 주간일기 챌린지</p>
+              <h1 class="p1-title" id="p1Title">아무것도한게없음</h1>
+              <div class="p1-author">
+                <img class="p1-av" id="p1Av" alt="">
+                <div>
+                  <b id="p1Name">삼</b>
+                  <small id="p1Date">2026. 12. 4. 18:31 · 비공개</small>
+                </div>
+                <button class="p1-stat" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>통계
+                </button>
+                <svg class="p1-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>
+              </div>
+              <div class="p1-line"></div>
+            </section>
+
+            <section class="p1-photos">
+              <div class="p1-pair">
+                <div class="p1-ph"><img id="ph1" alt=""></div>
+                <div class="p1-ph"><img id="ph2" alt=""></div>
+              </div>
+              <div class="p1-ph p1-one"><img id="ph3" alt=""></div>
+            </section>
+
+            <p class="p1-body" id="p1Body"></p>
+          </div>
+          <nav class="p1-bottom">
+            <button class="p1-act" type="button" aria-label="댓글"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></button>
+            <button class="p1-act" type="button" aria-label="공유"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></button>
+          </nav>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>게시글(사진) 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+        <label>블로그 이름<input id="inBlog" maxlength="20"></label>
+        <label>카테고리<input id="inCat" maxlength="30"></label>
+        <label>제목<textarea id="inTitle" rows="2"></textarea></label>
+        <label>작성자<input id="inName" maxlength="12"></label>
+        <label>날짜·공개 여부<input id="inDate" maxlength="30"></label>
+        <label>본문<textarea id="inBody" rows="3"></textarea></label>
+        <label>작성자 사진<input type="file" accept="image/*" id="iAv"></label>
+        <label>사진 1<input type="file" accept="image/*" id="iPh1"></label>
+        <label>사진 2<input type="file" accept="image/*" id="iPh2"></label>
+        <label>사진 3<input type="file" accept="image/*" id="iPh3"></label>
+      </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section>
+
+  </div>
+</div>
+<script src="../upl.js?v=6" defer></script>
+<script src="post1.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>
