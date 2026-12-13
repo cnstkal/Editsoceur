@@ -131,7 +131,30 @@
     fillInputs(); window.Clock.apply(JSON.parse(JSON.stringify(cfg)));
   });
 
+  /* 미리보기 모드: 편집 패널을 숨기고 화면을 가득 채움 */
+  var pvBtn = $('#pvBtn');
+  if(pvBtn) pvBtn.addEventListener('click', function(){
+    var on = document.body.classList.toggle('pvmode');
+    pvBtn.textContent = on ? '편집 모드' : '미리보기 모드';
+    fit();
+  });
+
+  /* 휴대폰 화면을 창 크기에 맞춰 축소 (모바일). 모바일에서는 미리보기를 위에 고정하고 절반 이상 보이게 한다. */
+  function fit(){
+    var frame = $('.ps-frame'), ph = $('#phone');
+    if(!frame || !ph) return;
+    var s = 1;
+    if(window.matchMedia('(max-width:1099px)').matches){
+      var pv = document.body.classList.contains('pvmode');
+      s = Math.min(1, frame.clientWidth / 390, pv ? window.innerHeight / 844 : 1);
+    }
+    ph.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+    frame.style.height = s < 1 ? (844 * s) + 'px' : '';
+  }
+  window.addEventListener('resize', fit);
+
   /* 시작 */
   fillInputs();
   window.Clock.apply(JSON.parse(JSON.stringify(cfg)));
+  fit();
 })();

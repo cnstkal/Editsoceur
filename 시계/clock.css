@@ -78,6 +78,11 @@ ul{list-style:none}
 .wheels .wheel:nth-child(1) .unit,.wheels .wheel:nth-child(2) .unit,.wheels .wheel:nth-child(3) .unit{display:block}
 .sel-bar{position:absolute;left:8px;right:8px;top:50%;height:40px;transform:translateY(-50%);background:#1c1c1e;border-radius:12px;z-index:-1;pointer-events:none}
 .wheels{isolation:isolate}
+/* 모바일: 휴대폰 화면은 원래 크기(390×844)를 유지하고 editor.js 의 fit() 이 배율로 맞춘다.
+   미리보기는 위에 고정되고, 수정 패널은 아래에서 스크롤된다. */
+@media(max-width:1099px){
+  .ps-frame .phone{width:390px!important;height:844px!important;max-width:none!important;min-width:0!important;margin:0 auto!important;transform-origin:top center}
+}
 .phone-back{position:absolute;top:14px;left:20px;z-index:60;margin:0}
 .phone.capturing{border-radius:0;box-shadow:none}
 .ps-note{font-size:14px;color:#8e8e93;padding:18px 0}
