@@ -9,4 +9,3 @@
   });
   fit();
 })();
-(function(){var $=function(s){return document.querySelector(s)};})();

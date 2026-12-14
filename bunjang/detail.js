@@ -8,5 +8,7 @@
     inp.addEventListener("input",function(){t.textContent=inp.value});
   });
   fit();
+  var ph=document.getElementById("iPhoto");
+  if(ph) ph.addEventListener("change",function(){var f=ph.files&&ph.files[0]; if(!f) return;
+    var r=new FileReader(); r.onload=function(){var d=document.getElementById("dtPhoto"); d.style.backgroundImage="url("+r.result+")"; d.style.backgroundSize="cover"; d.style.backgroundPosition="center"}; r.readAsDataURL(f)});
 })();
-(function(){})();
