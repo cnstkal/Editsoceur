@@ -22,7 +22,8 @@ var LAY={
  cinema:{font:'helv',up:true,fill:'#ffffff',stroke:'#000000',sw:6,pre:'orig'},
  core:{font:'pixel',up:false,fill:'#ffffff',stroke:'#000000',sw:4,pre:'core'},
  grid3:{font:'helv',up:false,fill:'#000000',stroke:'#000000',sw:0,pre:'orig'},
- dropdown:{font:'serif',up:false,fill:'#1b1b1b',stroke:'#000000',sw:0,pre:'orig'}
+ dropdown:{font:'serif',up:false,fill:'#1b1b1b',stroke:'#000000',sw:0,pre:'orig'},
+ webmap:{font:'helv',up:false,fill:'#222222',stroke:'#000000',sw:0,pre:'orig'}
 };
 var SAMPLE={
  impact:["ME: I'LL SLEEP EARLY TONIGHT","ALSO ME AT 4 AM:"],
@@ -38,7 +39,8 @@ var SAMPLE={
  cinema:["A FILM BY NOBODY","I DIDN'T COME THIS FAR TO ONLY COME THIS FAR."],
  core:["","i miss when it was just us"],
  grid3:["when you see them, i hope you think of me",""],
- dropdown:["Gender:","Female\nMale\nAngel"]
+ dropdown:["Gender:","Female\nMale\nAngel"],
+ webmap:["pretty","attractive\nbeautiful\nbeautiful\nattractive\nlovely\ngood-looking"]
 };
 var HINT={
  impact:'위/아래 문구를 입력해요.',
@@ -54,6 +56,7 @@ var HINT={
  cinema:'아래 문구=영화 자막, 위 문구=상단 크레딧.',
  core:'VHS 오버레이(꾸미기 탭)를 켜면 PLAY ▶와 날짜가 붙어요.',
  grid3:'위 문구=가운데 칸 글자. 3×3 격자 선은 자동으로 그려져요.',
+ webmap:'위 문구=가운데 단어(pretty 3곳). 아래 문구=동의어를 줄바꿈으로 6줄(오른쪽 위부터 시계 방향 아래로 연결). 사진은 빨간 원에 들어가요.',
  dropdown:'위 문구=라벨(Gender:), 아래 문구=항목을 줄바꿈으로(최대 3줄). 첫 줄이 선택값, 마지막 줄이 파란 하이라이트. 사진 1장은 회색 원에 들어가요.'
 };
 var RND=[["ME: I'LL SLEEP EARLY TONIGHT","ALSO ME AT 4 AM:"],["NOBODY:","ABSOLUTELY NOBODY:\nME:"],["WHEN THE WIFI DIES","AND YOU REMEMBER YOU HAVE A LIFE"],["ONE DOES NOT SIMPLY","WALK INTO MONDAY"],["BRAIN: SLEEP NOW?","ME: HERE ARE ALL YOUR CRINGE MEMORIES"],["ME: I HAVE NO MONEY","ALSO ME: ONE MORE ORDER"],["POV:","YOU SAID 'JUST FIVE MINUTES'"],["TFW NO PLANS","AND IT'S THE BEST DAY EVER"],["WHAT I ORDERED","WHAT I GOT"],["나: 오늘은 일찍 잔다","새벽 4시의 나:"],["남들: 퇴근","나:"],["내 월급","통장을 스쳐 지나가는 중"]];
@@ -250,6 +253,39 @@ function render(){
   ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx-Math.cos(ang)*30*k9,by-Math.sin(ang)*30*k9);ctx.stroke();
   ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-Math.cos(ang-.5)*72*k9,by-Math.sin(ang-.5)*72*k9);ctx.lineTo(bx-Math.cos(ang+.5)*72*k9,by-Math.sin(ang+.5)*72*k9);ctx.closePath();ctx.fill();
   ctx.lineCap='butt';
+ }else if(lay==='webmap'){
+  var ks=1080/736,SA2='Arial,Helvetica,"Liberation Sans",sans-serif',RD='#c8161d',DK='#8b1a2b';
+  setSize(1080,1080);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  var C={x:585*ks,y:235*ks,r:205*ks};
+  var TOP=top||'pretty';
+  var syn=lns(bot);var sd=['attractive','beautiful','beautiful','attractive','lovely','good-looking'];
+  var el=[
+   {x:70,y:92,rx:72,ry:33,txt:TOP,sz:30},
+   {x:95,y:300,rx:92,ry:48,txt:TOP,sz:58},
+   {x:82,y:588,rx:58,ry:24,txt:TOP,sz:28},
+   {x:665,y:490,rx:72,ry:28,txt:syn[0]||sd[0],sz:25},
+   {x:565,y:536,rx:86,ry:25,txt:syn[1]||sd[1],sz:25},
+   {x:68,y:652,rx:70,ry:26,txt:syn[2]||sd[2],sz:25},
+   {x:268,y:654,rx:78,ry:25,txt:syn[3]||sd[3],sz:25},
+   {x:434,y:655,rx:56,ry:24,txt:syn[4]||sd[4],sz:25},
+   {x:623,y:657,rx:105,ry:36,txt:syn[5]||sd[5],sz:25,dark:1}];
+  [{x:-30,w:105,l:'Pictures'},{x:90,w:156,l:'Videos'},{x:265,w:160,l:'Photos'}].forEach(function(p){
+   ctx.fillStyle='#f4f4f5';rr(ctx,p.x*ks,170*ks,p.w*ks,75*ks,37*ks);ctx.fill();
+   ctx.fillStyle='#333';ctx.font='400 '+Math.round(26*ks)+'px '+SA2;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.l,(p.x+p.w/2)*ks,207*ks)});
+  ctx.fillStyle='#8a8a8f';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font='italic 400 '+Math.round(22*ks)+'px '+SA2;ctx.fillText('/prɪti/',20*ks,378*ks);
+  ctx.font='400 '+Math.round(24*ks)+'px '+SA2;
+  ctx.fillText('(of a person) pleasant to look at, in a charming way',0,500*ks);
+  ctx.fillText('a gentle way without being showy at all',0,548*ks);
+  ctx.fillText("'a pretty little dog with a happy tail'",0,596*ks);
+  ctx.strokeStyle=RD;ctx.lineWidth=5*ks;
+  el.forEach(function(e){var dx=C.x-e.x*ks,dy=C.y-e.y*ks,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+   var rx=e.rx*ks,ry=e.ry*ks,rb=1/Math.sqrt(ux*ux/(rx*rx)+uy*uy/(ry*ry));
+   ctx.beginPath();ctx.moveTo(e.x*ks+ux*rb,e.y*ks+uy*rb);ctx.lineTo(C.x,C.y);ctx.stroke()});
+  el.forEach(function(e){ctx.beginPath();ctx.ellipse(e.x*ks,e.y*ks,e.rx*ks,e.ry*ks,0,0,Math.PI*2);ctx.strokeStyle=e.dark?DK:RD;ctx.lineWidth=(e.dark?6:5)*ks;ctx.stroke();
+   ctx.fillStyle='#222';ctx.font='400 '+Math.round(e.sz*ks)+'px '+SA2;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.txt,e.x*ks,e.y*ks+(e.sz>=50?-4*ks:0))});
+  ctx.save();ctx.beginPath();ctx.arc(C.x,C.y,C.r,0,Math.PI*2);ctx.clip();region(IMG(0),C.x-C.r,C.y-C.r,C.r*2,C.r*2,f);ctx.restore();
+  ctx.strokeStyle=RD;ctx.lineWidth=18*ks;ctx.beginPath();ctx.arc(C.x,C.y,C.r,0,Math.PI*2);ctx.stroke();
  }else{ // cinema
   setSize(W,Math.round(W*9/16));var cb=Math.round(H*.125);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);region(IMG(0),0,cb,W,H-2*cb,f);
   L1=layText(top,key,W*.03,W*.9,cb-6);L2=layText(bot,key,W*.045*scale,W*.86,H*.3);
