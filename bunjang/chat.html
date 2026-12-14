@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>번개톡 채팅</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+
+<link rel="stylesheet" href="chat.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+<div class="bj" id="screen">
+  <header class="cs-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><div class="cs-nm"><b id="csName">샘플유저</b><small>1일 전 접속</small></div><span class="dots">•••</span></header>
+  <div class="cs-item"><i></i><div><small>샘플 상품 1-6권</small><b id="csPrice">3,200원</b><span class="ship">배송비 4,000원</span></div></div>
+  <div class="cs-scroll">
+    <div class="cs-b left" id="cb1">구매하고 싶습니다<br>일괄로 사면 19,200원인가요?</div>
+    <div class="cs-time">오전 1:46</div>
+    <div class="cs-card">
+      <i></i>
+      <b>샘플유저 님과 샘플 상품 1-6권에 대한 이야기를 시작해보세요.</b>
+      <p>· 상품금액: 3,200원</p>
+      <p>· 거래방법:</p>
+      <p class="sub">· 일반택배 4,000원</p>
+      <p class="sub">· 편의점 반값 택배 2,700원</p>
+      <span class="cbtn">상품상세 보기</span>
+      <div class="cs-time l">오전 1:46</div>
+    </div>
+    <div class="cs-b right" id="cb2">아뇨 일괄로 3200원입니다</div>
+    <div class="cs-time r">오전 10:11</div>
+    <div class="cs-b left" id="cb3">오 저 살래요</div>
+  </div>
+  <div class="cs-chips"><span>🔒 결제 금액, 어떻게 보호되나요?</span><span>W 택배요금 및 혜택 확인</span></div>
+  <div class="cs-input"><span class="plus">+</span><div id="csPh">메시지를 입력하세요.</div><span class="smile">☺</span><span class="send">↑</span></div>
+</div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>번개톡 채팅 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>상대 이름<input data-to="csName" value="샘플유저"></label>
+<label>상품 가격<input data-to="csPrice" value="3,200원"></label>
+<label>말풍선 1<input data-to="cb1" value="구매하고 싶습니다"></label>
+<label>말풍선 2<input data-to="cb2" value="아뇨 일괄로 3200원입니다"></label>
+<label>말풍선 3<input data-to="cb3" value="오 저 살래요"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="chat.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>상품 상세 (상단)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="detail.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+<div class="bj" id="screen">
+<header class="bj-dtop"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="sp"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h2l2.4 11h10.6l2-7H6.3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></span></header>
+<div class="bj-scroll" style="top:82px">
+  <div class="dt-photo bj-ph" id="dtPhoto"><span class="dt-rel">비슷한 상품 <b>›</b></span></div>
+  <div class="dt-body">
+    <div class="dt-tt"><h2 id="dtTitle">샘플 상품 제목을 입력하세요 (예: 캐릭터 피규어 박스)</h2><span class="dt-hrt"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span></div>
+    <div class="dt-pr" id="dtPrice">10,000원</div>
+    <div class="dt-meta"><span>11시간 전</span><span>👁 38 ♡ 4 💬 0</span></div>
+  </div>
+  <div class="dt-pay"><i></i><span>결제혜택</span></div>
+  <div class="dt-lock">🔒 결제 금액은 구매확정 전까지 안전하게 보호돼요.</div>
+</div>
+<div class="bj-bottom dt-bar">
+  <span class="bj-btn-chat"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M5 5h14v11H10l-5 4z"/></svg></span>
+  <span class="cart">장바구니</span>
+  <span class="buy" id="dtBuy">구매하기</span>
+</div>
+</div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>상품 상세 (상단) 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+<label>사진<input type="file" accept="image/*" id="iPhoto"></label>
+<label>상품명<input data-to="dtTitle" value="샘플 상품 제목을 입력하세요"></label>
+<label>가격<input data-to="dtPrice" value="10,000원"></label>
+<label>구매 버튼<input data-to="dtBuy" value="구매하기"></label>
+      </section></div>
+    </section>
+  </div>
+</div>
+<script src="detail.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+<script src="../upl.js?v=6" defer></script>
+</body>
+</html>
