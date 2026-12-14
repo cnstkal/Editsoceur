@@ -1,55 +1,48 @@
 /* 스핀스핀 스핀스핀 메인 — 미리보기 화면 (기기 목업 없음, 각진 화면) */
 .sp{position:relative;flex:none;width:390px;height:844px;display:flex;flex-direction:column;background:#fff;overflow:hidden;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#111;transform-origin:top center}
-.sb{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 52px;background:#fff}
-.sb b{font-size:17px;font-weight:600}
-.sb-r{display:flex;align-items:center;gap:6px}
-.sb-r i{width:4px;background:#111;border-radius:1px;display:block}
-.sb-r i:nth-child(1){height:6px}.sb-r i:nth-child(2){height:9px}.sb-r i:nth-child(3){height:12px}.sb-r i:nth-child(4){height:15px}
-.sb-r svg{width:18px;height:18px}
-.sb-r em{font-style:normal;font-size:13px;font-weight:700;background:#111;color:#fff;border-radius:4px;padding:1px 4px;margin-left:2px}
-.sp-nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #efefef;display:flex;justify-content:space-between;align-items:flex-start;padding:13px 23px 0;box-sizing:border-box;color:#b8b8b8}
-.sp-nav span{display:grid;place-items:center;width:28px;height:28px}
+.sp-nav{position:absolute;left:0;right:0;bottom:0;height:83px;background:#fff;border-top:1px solid #ececec;display:grid;grid-template-columns:repeat(5,1fr);padding-top:14px;box-sizing:border-box;color:#bdbdbd}
+.sp-nav span{display:grid;place-items:center;height:26px}
 .sp-nav span.on{color:#111}
-.sp-nav svg{width:28px;height:28px}
+.sp-nav svg{width:22px;height:22px}
 .bunny{width:100%;height:100%;display:block}
 .sp-logo{width:100%;height:100%;display:block}
 .m-hero{height:136px;flex:none;background:linear-gradient(#8e8e8e,#e2e2e2)}
-.m-card{position:relative;margin:-29px 10px 0;padding:0 12px 16px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.09);flex:none}
-.m-prof{display:flex;align-items:flex-start;gap:10px}
-.m-av{width:84px;height:84px;border-radius:50%;background:#e6e6e6;overflow:hidden;flex:none;margin-top:-14px;padding:14px}
+.m-card{position:relative;margin:-29px 10px 0;padding:0 13px 17px 16px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);flex:none}
+.m-prof{display:flex;align-items:flex-start;gap:11px;height:70px}
+.m-av{width:82px;height:82px;border-radius:50%;background:#e8e8e8;overflow:hidden;flex:none;margin:-15px 0 0 -3px;padding:14px}
 .m-av .bunny{padding:0}
-.m-id{flex:1;padding-top:22px;min-width:0}
-.m-id b{display:block;font-size:26px;font-weight:700;line-height:1.2}
-.m-id small{display:flex;align-items:center;gap:6px;font-size:14px;color:#8a8a8a;margin-top:2px}
-.m-cp{width:16px;height:16px;color:#9aa0a8}
-.m-ic{display:flex;gap:8px;margin-top:15px}
-.m-ic svg{width:32px;height:32px;padding:0;border:1px solid #e4e4e4;border-radius:9px;color:#111;box-sizing:border-box;padding:7px;background:#fff}
-.m-bio{font-size:16px;color:#7a7a7a;margin:14px 4px 0}
-.m-btns{display:flex;gap:9px;margin-top:14px}
-.m-red{flex:0 0 140px;height:44px;border:0;border-radius:10px;background:#e8384f;color:#fff;font:inherit;font-size:17px;font-weight:700}
-.m-gray{flex:1;height:44px;border:1px solid #e6e6e6;border-radius:10px;background:#f6f6f6;color:#111;font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.m-sl{width:22px;height:22px;color:#111}
-.m-sh{flex:0 0 43px;height:44px;border:1px solid #e6e6e6;border-radius:10px;background:#fff;display:grid;place-items:center;padding:0}
-.m-shi{width:22px;height:22px;color:#111}
-.m-tabs{flex:none;display:flex;margin-top:16px;border-bottom:1px solid #efefef;height:46px}
-.m-tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:18px;color:#8a8a8a}
-.m-tabs span.on{color:#111;font-weight:600;box-shadow:inset 0 -3px 0 #111}
-.m-ban{flex:none;margin:6px 8px 0;padding:7px 11px 7px;border:1px solid #e4e4e4;border-radius:16px;background:#fff}
-.m-pill{display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 10px;border-radius:12px;background:#fcefc6;color:#9a6400;font-size:15px}
+.m-id{flex:1;padding-top:23px;min-width:0}
+.m-id b{display:block;font-size:16px;font-weight:700;line-height:20px}
+.m-id small{display:flex;align-items:center;gap:4px;font-size:11px;line-height:14px;color:#8a8a8a;margin-top:2px}
+.m-cp{width:10px;height:10px;color:#9aa0a8}
+.m-ic{display:flex;gap:5px;margin:16px -2px 0 0}
+.m-ic svg{width:30px;height:30px;border:1px solid #e4e4e4;border-radius:8px;color:#111;box-sizing:border-box;padding:6.5px;background:#fff}
+.m-bio{font-size:11.5px;line-height:14px;color:#777;margin:17px 0 0}
+.m-btns{display:flex;gap:9px;margin-top:17px}
+.m-red{flex:0 0 140px;height:43px;border:0;border-radius:6px;background:#e8384f;color:#fff;font:inherit;font-size:12.5px;font-weight:700}
+.m-gray{flex:1;height:43px;border:1px solid #e6e6e6;border-radius:6px;background:#f6f6f6;color:#111;font:inherit;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.m-sl{width:15px;height:15px;color:#111}
+.m-sh{flex:0 0 44px;height:43px;border:1px solid #e6e6e6;border-radius:6px;background:#fff;display:grid;place-items:center;padding:0}
+.m-shi{width:16px;height:16px;color:#111}
+.m-tabs{flex:none;display:flex;margin-top:19px;border-bottom:1px solid #ececec;height:42px}
+.m-tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8a8a8a}
+.m-tabs span.on{color:#111;font-weight:600;box-shadow:inset 0 -2px 0 #111}
+.m-ban{box-sizing:border-box;flex:none;margin:9px 10px 0;padding:9px 9px 0;height:52px;border:1px solid #e4e4e4;border-radius:10px;background:#fff}
+.m-pill{display:inline-flex;align-items:center;gap:2px;height:17px;padding:0 6px;border-radius:9px;background:#fcefc6;color:#9a6400;font-size:9.5px}
 .m-pill b{font-weight:700}
-.m-ban p{font-size:16px;color:#222;margin-top:4px}
-.m-sec{flex:1;min-height:0;overflow:hidden;background:#f6f6f6;padding:15px 0 0}
-.m-sh2{display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 16px;font-size:18px;color:#111;margin-bottom:17px}
+.m-ban p{font-size:11.5px;line-height:14px;color:#222;margin-top:5px}
+.m-sec{flex:1;min-height:0;overflow:hidden;background:#f6f6f6;padding:16px 0 0;margin-top:10px}
+.m-sh2{display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 16px;font-size:13.5px;line-height:18px;color:#111;margin-bottom:19px}
 .m-sh2 b{font-weight:600}
-.m-chev{width:22px;height:22px;color:#111}
-.m-rc{margin:0 16px 8px;padding:16px;background:#fff;border-radius:16px}
-.m-q{display:flex;gap:12px;align-items:flex-start}
-.m-lg{width:26px;height:26px;flex:none;margin-top:0}
-.m-q p{font-size:16px;color:#555;line-height:1.35}
-.m-a{display:flex;gap:12px;align-items:center;margin-top:14px}
-.m-sm{width:30px;height:30px;border-radius:50%;background:#efefef;overflow:hidden;flex:none;display:block}
-.m-sm .bunny{width:30px;height:30px}
-.m-a b{display:block;font-size:17px;font-weight:600}
-.m-a small{display:block;font-size:13px;color:#9a9a9a;margin-top:4px}
-.m-fab{position:absolute;right:16px;top:687px;width:50px;height:50px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.16);display:grid;place-items:center;padding:0}
-.m-fab svg{width:26px;height:26px;color:#111}
+.m-chev{width:14px;height:14px;color:#111}
+.m-rc{margin:0 16px 10px;padding:10px 12px 14px;background:#fff;border-radius:8px}
+.m-q{display:flex;gap:8px;align-items:flex-start;min-height:28px}
+.m-lg{width:22px;height:22px;flex:none}
+.m-q p{font-size:11.5px;color:#555;line-height:14px;margin-top:4px}
+.m-a{display:flex;gap:10px;align-items:center;margin-top:19px}
+.m-sm{width:28px;height:28px;border-radius:50%;background:#efefef;overflow:hidden;flex:none;display:block}
+.m-sm .bunny{width:28px;height:28px}
+.m-a b{display:block;font-size:13px;font-weight:600;line-height:16px}
+.m-a small{display:block;font-size:10px;line-height:12px;color:#9a9a9a;margin-top:2px}
+.m-fab{position:absolute;right:21px;top:629px;width:50px;height:50px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.16);display:grid;place-items:center;padding:0}
+.m-fab svg{width:22px;height:22px;color:#111}

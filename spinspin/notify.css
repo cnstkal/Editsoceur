@@ -1,32 +1,25 @@
 /* 스핀스핀 스핀스핀 알림 — 미리보기 화면 (기기 목업 없음, 각진 화면) */
 .sp{position:relative;flex:none;width:390px;height:844px;display:flex;flex-direction:column;background:#fff;overflow:hidden;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#111;transform-origin:top center}
-.sb{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 52px;background:#fff}
-.sb b{font-size:17px;font-weight:600}
-.sb-r{display:flex;align-items:center;gap:6px}
-.sb-r i{width:4px;background:#111;border-radius:1px;display:block}
-.sb-r i:nth-child(1){height:6px}.sb-r i:nth-child(2){height:9px}.sb-r i:nth-child(3){height:12px}.sb-r i:nth-child(4){height:15px}
-.sb-r svg{width:18px;height:18px}
-.sb-r em{font-style:normal;font-size:13px;font-weight:700;background:#111;color:#fff;border-radius:4px;padding:1px 4px;margin-left:2px}
-.sp-nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #efefef;display:flex;justify-content:space-between;align-items:flex-start;padding:13px 23px 0;box-sizing:border-box;color:#b8b8b8}
-.sp-nav span{display:grid;place-items:center;width:28px;height:28px}
+.sp-nav{position:absolute;left:0;right:0;bottom:0;height:83px;background:#fff;border-top:1px solid #ececec;display:grid;grid-template-columns:repeat(5,1fr);padding-top:14px;box-sizing:border-box;color:#bdbdbd}
+.sp-nav span{display:grid;place-items:center;height:26px}
 .sp-nav span.on{color:#111}
-.sp-nav svg{width:28px;height:28px}
+.sp-nav svg{width:22px;height:22px}
 .bunny{width:100%;height:100%;display:block}
 .sp-logo{width:100%;height:100%;display:block}
-.n-band{height:61px;flex:none;background:#f2f2f2}
-.n-head{height:70px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.n-head b{font-size:26px;font-weight:700}
-.n-head span{display:flex;gap:18px}
-.n-ic{width:26px;height:26px;color:#111}
-.n-tabs{flex:none;height:38px;display:flex;border-bottom:1px solid #ececec}
-.n-tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px;color:#8a8a8a}
-.n-tabs span.on{color:#111;font-weight:600;box-shadow:inset 0 -3px 0 #111}
+.n-band{height:60px;flex:none;background:#f2f2f2}
+.n-head{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 16px}
+.n-head b{font-size:22px;font-weight:700}
+.n-head span{display:flex;gap:26px}
+.n-ic{width:22px;height:22px;color:#111}
+.n-tabs{flex:none;height:42px;display:flex;border-bottom:1px solid #ececec}
+.n-tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8a8a8a}
+.n-tabs span.on{color:#111;font-weight:600;box-shadow:inset 0 -2px 0 #111}
 .n-list{flex:1;min-height:0;overflow:hidden}
-.n-item{display:flex;gap:17px;align-items:flex-start;padding:12px 16px;border-bottom:0}
+.n-item{display:flex;gap:17px;align-items:flex-start;padding:14px 16px 12px;border-bottom:0}
 .n-item.hl{background:#fdf1f2}
-.n-av{width:37px;height:37px;border-radius:50%;background:#e8384f;flex:none;margin-top:5px;overflow:hidden}
-.n-av svg{width:37px;height:37px;display:block}
+.n-av{width:38px;height:38px;border-radius:50%;background:#e8384f;flex:none;margin-top:2px;overflow:hidden}
+.n-av svg{width:38px;height:38px;display:block}
 .n-tx{flex:1;min-width:0}
-.n-tx b{display:block;font-size:18px;font-weight:400;line-height:1.25;color:#111}
-.n-tx p{font-size:16px;color:#8b8b8b;line-height:1.4;margin-top:6px}
-.n-tx small{display:block;font-size:14px;color:#a2a2a2;margin-top:4px}
+.n-tx b{display:block;font-size:13.5px;font-weight:400;line-height:16px;color:#111}
+.n-tx p{font-size:11.5px;color:#8b8b8b;line-height:16px;margin-top:5px}
+.n-tx small{display:block;font-size:10.5px;line-height:13px;color:#a2a2a2;margin-top:5px}
