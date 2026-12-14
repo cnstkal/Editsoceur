@@ -1,20 +1,17 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, STORE = "kakao_wide_v1", S;
   // ===== 기본 데이터 =====
-  var DEF = { room: "윤둥이", un: "", av: "", items: [
-    { k: "m", me: 1, t: "이번일로 뭐라하는 놈 있으면 나한테 데려와" },
-    { k: "m", me: 1, t: "내가 처리할게" },
-    { k: "m", t: "배고팡" },
-    { k: "m", me: 1, t: "무뼈국물닭발에 치즈 주먹밥 계란찜 추가 맞지?" },
-    { k: "m", t: "빨리와" }
+  var DEF = { room: "소희", un: "58", av: "", avShape: "sq", bar: 1, typing: "우리 관계를 좀 정리했으면 좋겠어", items: [
+    { k: "m", t: "야 어디임?", tm: "오후 5시 58분" }
   ]};
   var G = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; };
   var IC = {
-    back: G('<path d="M15 5l-7 7 7 7"/>', 2.4), search: G('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+    back: G('<path d="M15 4.5l-7.5 7.500 7.500 7.500"/>', 1.3), search: G('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 1.3),
+    box: G('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9.500 10.500h5"/>', 1.3),
     call: G('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'),
-    menu: G('<path d="M4 7h16M4 12h16M4 17h16"/>'), plus: G('<path d="M12 5v14M5 12h14"/>', 2.4),
-    hash: G('<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>', 2.2), chev: G('<path d="M9 5l7 7-7 7"/>', 3),
-    smile: '<svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="1.6" fill="#2b2f36"/><circle cx="15" cy="10" r="1.6" fill="#2b2f36"/><path d="M7.5 14c1.2 3 7.8 3 9 0" stroke="#2b2f36" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+    menu: G('<path d="M3.500 7h17M3.500 12h17M3.500 17h17"/>', 1.3), plus: '<svg viewBox="0 0 24 24" fill="none" stroke="#8a8a8e" stroke-width="1.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>',
+    hash: '<svg viewBox="0 0 24 24" fill="none" stroke="#7a7a7e" stroke-width="1.9" stroke-linecap="round"><path d="M9.500 4 7.500 20M16.500 4l-2 16M4.500 9h16M3.500 15h16"/></svg>', chev: G('<path d="M9 5l7 7-7 7"/>', 3),
+    smile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.600" fill="none" stroke="#6e6e72" stroke-width="1.6"/><circle cx="9" cy="10" r="1.2" fill="#6e6e72"/><circle cx="15" cy="10" r="1.2" fill="#6e6e72"/><path d="M7.800 14.200c1.300 2.800 7.100 2.800 8.400 0" stroke="#6e6e72" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
   };
   var AVATAR = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#cfd6dc"/><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M14 100c2-26 20-38 36-38s34 12 36 38z" fill="#fff"/></svg>';
   var TL = '<svg viewBox="0 0 8 6" preserveAspectRatio="none"><path d="M8 0H0C1.2 1.6 3.4 4.4 8 5.4z" fill="#fff"/></svg>';
@@ -43,7 +40,7 @@
   function render() {
     $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = (S.mem.length && S.gname) || S.room;
     if (S.mem.length) $("title").append(el("span", "cnt", String(S.mem.length + 2)));   // 단톡 인원 = 상대 + 추가 프로필 + 나
-    $("tools").innerHTML = IC.search + IC.menu;
+    $("tools").innerHTML = IC.search + IC.box + IC.menu;
     $("cap").classList.toggle("sq", S.avShape === "sq");
     var typed = String(S.typing || "").replace(/\s*\n\s*/g, " "), bar = $("ibar");
     bar.hidden = !S.bar; bar.dataset.text = typed; bar.classList.toggle("has", !!typed);
