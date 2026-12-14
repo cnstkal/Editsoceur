@@ -7,93 +7,102 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <style>
-/* 번역 앱 (한 파일). 화면 390×844 기준, 하단 탭으로 번역 / 카메라 / 대화 전환 */
-.tr{position:relative;flex:none;width:390px;height:844px;background:#f2f2f7;color:#111;overflow:hidden;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;transform-origin:top center}
+/* 번역 앱 (한 파일). 390×844 기준 · 참고 사진(923px 폭)을 ×0.4225 로 환산한 값.
+   하단 탭으로 번역 / 카메라 / 대화 전환. */
+.tr{--tl:#54bccb;position:relative;flex:none;width:390px;height:844px;background:#f2f2f7;color:#111;overflow:hidden;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;transform-origin:top center}
 .tr *{box-sizing:border-box}
-.tr svg{flex:none}
+.tr svg{flex:none;display:block}
 .pg{position:absolute;inset:0;display:none}
 .pg.on{display:block}
-.circ{position:absolute;width:52px;height:52px;border-radius:26px;background:#fff;border:1px solid #d9d9de;box-shadow:0 4px 12px rgba(0,0,0,.08);display:grid;place-items:center;cursor:pointer;z-index:2}
-.circ svg{width:24px;height:24px}
-.pill{position:absolute;height:52px;padding:0 24px;border-radius:26px;background:#fff;border:1px solid #d9d9de;box-shadow:0 4px 12px rgba(0,0,0,.08);display:grid;place-items:center;font-size:20px;font-weight:500;z-index:2;cursor:pointer}
-.ttl{position:absolute;top:118px;left:26px;margin:0;font-size:40px;font-weight:800;letter-spacing:-.03em}
-.hair{position:absolute;top:82px;left:0;right:0;height:1px;background:#dedee3}
-.bar-tabs{position:absolute;left:24px;right:24px;bottom:20px;height:74px;border-radius:40px;background:#fff;border:1px solid #dcdce2;box-shadow:0 8px 22px rgba(0,0,0,.1);display:flex;justify-content:space-around;align-items:center;padding:0 8px;z-index:5}
-.bar-tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100px;height:60px;border-radius:30px;font-size:14px;color:#111;font-family:inherit}
-.bar-tabs button svg{width:30px;height:30px}
-.bar-tabs button.on{background:#e9e9ee;color:#4fbfcc}
-.bar-tabs button.cam.on{background:#1b1b1d}
-.bar-tabs button.cam.on span{color:#37d6e2}
-.dark .bar-tabs{background:#1f1f22;border-color:#333}
-.dark .bar-tabs svg *:not([fill="none"]){fill:#ddd}
-.dark .bar-tabs button.on svg *:not([fill="none"]){fill:#37d6e2}
+.circ{position:absolute;top:58px;width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #d8d8dd;box-shadow:0 3px 10px rgba(0,0,0,.07);display:grid;place-items:center;cursor:pointer;z-index:3}
+.circ.l{left:16px}.circ.r{right:16px}
+.hair{position:absolute;top:111px;left:0;right:0;height:1px;background:#dcdce1}
+.ttl{position:absolute;top:112px;left:17px;margin:0;font-size:31px;line-height:44px;font-weight:800;letter-spacing:-.03em}
+.lang{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;line-height:18px;white-space:nowrap}
+.lang svg{width:9px;height:13px}
+
+/* 하단 탭 (공통) */
+.tb-line{position:absolute;left:0;right:0;top:753px;height:1px;background:#dcdce1;z-index:4}
+.bar-tabs{position:absolute;left:59px;top:763px;width:272px;height:61px;border-radius:31px;background:#fff;border:1px solid #d6d6db;box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:5}
+.bar-tabs button{all:unset;cursor:pointer;position:absolute;top:4px;width:93px;height:52px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;color:#111;font-family:inherit}
+.bar-tabs button:nth-child(1){left:4px}
+.bar-tabs button:nth-child(2){left:89px}
+.bar-tabs button:nth-child(3){left:175px}
+.bar-tabs button.on{background:#eeeef1;color:var(--tl)}
+.bar-tabs .ic1{width:38px;height:28px}
+.bar-tabs .ic2{width:28px;height:21px}
+.bar-tabs .ic3{width:30px;height:20px}
+.bar-tabs .b{fill:#111}.bar-tabs .r{stroke:#fff;fill:none}.bar-tabs .t{fill:var(--tl)}
+.bar-tabs button.on .b{fill:var(--tl)}
+.dark .tb-line{display:none}
+.dark .bar-tabs{background:#232325;border-color:#38383b;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .dark .bar-tabs button{color:#fff}
+.dark .bar-tabs .b{fill:#fff}.dark .bar-tabs .r{stroke:#232325}
+.dark .bar-tabs button.on{background:#000;color:#1ccbe0}
+.dark .bar-tabs button.on .b{fill:#1ccbe0}.dark .bar-tabs button.on .r{stroke:#000}
 
 /* 1. 번역 */
-.card{position:absolute;left:16px;right:16px;top:186px;height:460px;background:#fff;border-radius:38px;padding:26px 28px}
-.lang{display:inline-flex;align-items:center;gap:6px;font-size:20px;font-weight:500}
-.lang svg{width:14px;height:20px}
-.src{position:absolute;left:28px;right:28px;top:76px;font-size:42px;font-weight:700;color:#c9c9cd;line-height:1.2}
-.mic{position:absolute;right:28px;width:40px;height:52px}
-.mic svg{width:40px;height:52px}
-.sep{position:absolute;left:0;right:0;top:282px;height:1px;background:#e8e8ec}
-.swap{position:absolute;left:50%;top:266px;transform:translateX(-50%);width:84px;height:84px;border-radius:42px;background:#f2f2f6;display:grid;place-items:center}
-.swap svg{width:30px;height:30px}
-.tgt-lang{position:absolute;left:28px;top:330px;color:#4fbfcc;font-size:22px;font-weight:600;display:flex;gap:6px;align-items:center}
-.tgt{position:absolute;left:28px;top:372px;font-size:42px;font-weight:800;color:#b8e4ea}
-.tgt-mic{position:absolute;right:28px;top:384px;width:40px;height:52px;color:#4fbfcc}
+.card{position:absolute;left:16px;right:16px;top:163px;height:318px;background:#fff;border-radius:30px}
+.card .lang{position:absolute;left:24px;top:20px}
+.src{position:absolute;left:24px;top:43px;font-size:27px;line-height:32px;font-weight:700;color:#dcdcdf;white-space:nowrap}
+.mic1{position:absolute;left:311px;top:47px;width:18px;height:25px}
+.sep{position:absolute;left:24px;right:24px;top:154px;height:1px;background:#ececf0}
+.swap{position:absolute;left:161px;top:137px;width:36px;height:36px;border-radius:18px;background:#f0f0f4;display:grid;place-items:center}
+.swap svg{width:15px;height:15px}
+.card .lang.tg{top:184px;color:var(--tl);font-weight:600}
+.tgt{position:absolute;left:24px;top:210px;font-size:29px;line-height:32px;font-weight:800;color:#bfe9ef;white-space:nowrap}
+.mic2{position:absolute;left:312px;top:212px;width:17px;height:25px;color:var(--tl)}
 
 /* 2. 카메라 */
-.cam-pg{background:#161618}
-.notch{position:absolute;top:0;left:0;right:0;height:120px;background:#161618}
-.viewfinder{position:absolute;top:120px;left:0;right:0;height:1000px;background:radial-gradient(120% 70% at 50% 0,#b9a58a 0,#8a6a3a 40%,#6c4f22 75%,#4d3813 100%)}
-.cam-lang{position:absolute;left:50%;transform:translateX(-50%);bottom:318px;height:56px;padding:0 24px;border-radius:28px;background:rgba(25,20,10,.85);display:flex;align-items:center;gap:14px;color:#fff;font-size:22px;white-space:nowrap}
-.cam-ctrl{position:absolute;left:0;right:0;bottom:164px;height:120px}
-.shut{position:absolute;left:50%;transform:translateX(-50%);top:0;width:150px;height:150px;border-radius:75px;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(40,40,44,.6)}
-.shut i{width:116px;height:116px;border-radius:58px;border:6px solid #fff;display:block}
-.sm-btn{position:absolute;top:32px;width:88px;height:88px;border-radius:44px;background:rgba(60,60,64,.8);display:grid;place-items:center}
-.sm-btn svg{width:34px;height:34px}
-.cam-tabs{background:#1b1b1d}
+.cam-pg{background:#1a1a1a}
+.viewfinder{position:absolute;top:144px;left:0;right:0;height:500px;background:radial-gradient(90% 55% at 70% 0,#b2a28a 0,rgba(178,162,138,0) 70%),linear-gradient(180deg,#9a8059 0,#85652f 45%,#795a24 100%)}
+.cam-lang{position:absolute;left:107px;top:600px;width:175px;height:30px;border-radius:15px;background:rgba(32,24,12,.85);display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;font-size:13.5px;white-space:nowrap}
+.cam-lang svg{width:9px;height:13px}
+.cam-lang .ar{width:14px;height:10px}
+.shut{position:absolute;left:163px;top:662px;width:65px;height:65px;border-radius:33px;background:#252527;border:1px solid #3a3a3d;display:grid;place-items:center}
+.shut i{width:27px;height:27px;border-radius:14px;border:2.5px solid #fff;display:block}
+.sm-btn{position:absolute;top:670px;width:46px;height:46px;border-radius:23px;background:#252527;border:1px solid #3a3a3d;display:grid;place-items:center}
 
 /* 3. 대화 */
-.chat-top{position:absolute;top:0;left:0;right:0;height:120px;display:flex;align-items:center;justify-content:space-between;padding:58px 24px 0;background:#f2f2f7;z-index:2}
-.chat-top b{position:absolute;left:0;right:0;top:66px;text-align:center;font-size:22px;font-weight:600}
-.bub{position:absolute;background:#fff;border-radius:28px;padding:20px 26px}
-.bub.r{right:18px;width:206px;top:150px}
-.bub.r .k{font-size:30px;font-weight:700}
-.bub.r .c{font-size:30px;font-weight:700;color:#4fbfcc;margin-top:14px;border-top:1px solid #e8e8ec;padding-top:14px}
-.bub.r::after{content:"";position:absolute;right:-6px;bottom:6px;width:16px;height:20px;background:#fff;clip-path:polygon(0 0,0 100%,100% 100%)}
-.bub.l{left:18px;width:300px}
-.bub.l .lang{font-size:20px}
-.bub.l .ph{font-size:30px;font-weight:700;color:#c9c9cd;margin-top:14px}
-.bub.l.a{top:330px}
-.bub.l.b{top:462px;left:24px}
-.bub.l::before{content:"";position:absolute;left:-6px;bottom:6px;width:16px;height:20px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.bub.ply{position:absolute;right:118px;top:244px;width:60px;height:60px;border-radius:30px;background:#4fbfcc;display:grid;place-items:center}
-.bub.ply svg{width:22px;height:22px}
-.talk{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;width:150px;height:150px;border-radius:75px;background:#4fbfcc;box-shadow:0 0 0 6px rgba(79,191,204,.18);display:grid;place-items:center;cursor:pointer}
-.talk svg{width:60px;height:60px}
+.pill{position:absolute;left:16px;top:58px;height:44px;width:65px;border-radius:22px;background:#fff;border:1px solid #d8d8dd;box-shadow:0 3px 10px rgba(0,0,0,.07);display:grid;place-items:center;font-size:16px;font-weight:500;z-index:3}
+.ct{position:absolute;left:0;right:0;top:68px;text-align:center;font-size:17px;font-weight:600}
+.bub{position:absolute;background:#fff}
+.bub.r{right:13px;top:318px;width:87px;height:111px;border-radius:22px;padding:0 16px}
+.bub.r .k{position:absolute;left:16px;top:20px;font-size:22px;line-height:24px;font-weight:700}
+.bub.r .c{position:absolute;left:16px;right:16px;top:55px;border-top:1px solid #e6e6ea;padding-top:12px;font-size:23px;line-height:24px;font-weight:700;color:var(--tl)}
+.bub.r::after{content:"";position:absolute;right:-5px;bottom:0;width:10px;height:10px;background:#fff;clip-path:polygon(0 0,0 100%,100% 100%)}
+.ply{position:absolute;left:255px;top:361px;width:25px;height:25px;border-radius:13px;background:var(--tl);display:grid;place-items:center}
+.ply svg{width:9px;height:10px}
+.bub.l{border-radius:22px}
+.bub.l::before{content:"";position:absolute;left:-5px;bottom:0;width:10px;height:10px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bub.l .lang{position:absolute;left:16px;top:15px}
+.bub.l .ph{position:absolute;left:16px;top:44px;font-size:22px;line-height:26px;font-weight:700;color:#c0c0c4;white-space:nowrap}
+.bub.l.a{left:229px;top:445px;width:149px;height:90px}
+.bub.l.b{left:13px;top:551px;width:172px;height:90px}
+.bub.l.b .ph{font-size:24px}
+.talk{position:absolute;left:163px;top:661px;width:65px;height:65px;border-radius:33px;background:#5bc0cf;border:1.5px solid #3fb1c3;display:grid;place-items:center}
+.talk svg{width:21px;height:30px}
 
 /* 즐겨찾기 시트 */
-.dim{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;z-index:6}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25);display:none;z-index:6}
 .dim.on{display:block}
-.sheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:#f2f2f7;border-radius:40px 40px 0 0;z-index:7;transform:translateY(100%);transition:transform .32s ease}
+.sheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:#f2f2f7;border-radius:30px 30px 0 0;z-index:7;transform:translateY(100%);transition:transform .32s ease;overflow:hidden}
 .sheet.on{transform:translateY(0)}
-.sheet .x{position:absolute;right:20px;top:20px;width:52px;height:52px;border-radius:26px;background:#fff;border:1px solid #d9d9de;display:grid;place-items:center;cursor:pointer}
-.sheet .x svg{width:24px;height:24px}
-.sheet h2{position:absolute;left:26px;top:96px;margin:0;font-size:40px;font-weight:800;letter-spacing:-.03em}
-.sheet .pair{position:absolute;left:44px;top:206px;font-size:24px;font-weight:700}
-.fav{position:absolute;left:16px;right:16px;top:250px;height:420px;background:#fff;border-radius:38px;padding:26px 26px}
-.fav .lb{font-size:20px;font-weight:500}
-.fav .en{margin-top:10px;font-size:38px;font-weight:800;line-height:1.2;width:230px}
-.fav .pl{position:absolute;right:26px;width:52px;height:52px;border-radius:26px;background:#111;display:grid;place-items:center}
-.fav .pl svg{width:22px;height:22px}
-.fav .line{position:absolute;left:26px;right:26px;top:196px;height:1px;background:#e4e4e8}
-.fav .ko{position:absolute;left:26px;top:226px;font-size:17px;color:#4fbfcc;font-weight:500}
-.fav .kt{position:absolute;left:26px;top:252px;font-size:32px;font-weight:800;color:#4fbfcc;width:230px}
-.fav .pl2{position:absolute;right:26px;top:262px;width:52px;height:52px;border-radius:26px;background:#4fbfcc;display:grid;place-items:center}
-.fav .acts{position:absolute;left:26px;bottom:22px;display:flex;gap:38px;color:#4fbfcc}
-.fav .acts svg{width:32px;height:32px}
+.sheet .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #d8d8dd;display:grid;place-items:center;cursor:pointer}
+.sheet .x svg{width:20px;height:20px}
+.sheet .sh-hair{position:absolute;left:0;right:0;top:70px;height:1px;background:#dcdce1}
+.sheet h2{position:absolute;left:17px;top:70px;margin:0;font-size:31px;line-height:44px;font-weight:800;letter-spacing:-.03em}
+.sheet .pair{position:absolute;left:36px;top:132px;font-size:20px;line-height:28px;font-weight:700}
+.fav{position:absolute;left:16px;right:16px;top:170px;height:286px;background:#fff;border-radius:30px}
+.fav .lb{position:absolute;left:24px;top:22px;font-size:13px;line-height:18px;font-weight:500}
+.fav .en{position:absolute;left:24px;top:44px;width:230px;font-size:29px;line-height:38px;font-weight:800;letter-spacing:-.025em}
+.fav .pl{position:absolute;left:306px;top:69px;width:25px;height:25px;border-radius:13px;background:#111;display:grid;place-items:center}
+.fav .pl svg{width:9px;height:10px}
+.fav .pl2{top:173px;background:var(--tl)}
+.fav .line{position:absolute;left:24px;right:24px;top:131px;height:1px;background:#e4e4e8}
+.fav .ko{position:absolute;left:24px;top:145px;font-size:13px;line-height:18px;color:var(--tl);font-weight:500}
+.fav .kt{position:absolute;left:24px;top:168px;width:260px;font-size:27px;line-height:36px;font-weight:800;color:var(--tl);letter-spacing:-.025em;white-space:nowrap}
+.fav .acts svg{position:absolute;color:var(--tl)}
 </style>
 </head>
 <body class="studio">
@@ -108,90 +117,88 @@
 
           <!-- 1. 번역 -->
           <section class="pg on" data-pg="tr">
-            <div class="circ" style="left:24px;top:52px" id="favBtn" aria-label="즐겨찾기">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l.6 1.3 1.4.2-1 1 .3 1.4L4 8.5l-1.3.9.3-1.4-1-1 1.4-.2z" fill="#111" stroke="none"/><path d="M4 11.5l.6 1.3 1.4.2-1 1 .3 1.4-1.3-.7-1.3.7.3-1.4-1-1 1.4-.2z" fill="#111" stroke="none"/><path d="M4 17.5l.6 1.3 1.4.2-1 1 .3 1.4-1.3-.7-1.3.7.3-1.4-1-1 1.4-.2z" fill="#111" stroke="none"/></svg>
+            <div class="circ l" id="favBtn" aria-label="즐겨찾기">
+              <svg width="24" height="19" viewBox="0 0 24 19"><g fill="#111"><path id="st" d="M3 .4l.8 1.7 1.8.2-1.3 1.3.3 1.8L3 4.5l-1.6.9.3-1.8L.4 2.3l1.8-.2z"/><use href="#st" y="6.3"/><use href="#st" y="12.6"/></g><path d="M9 2.8h15M9 9.4h15M9 15.8h15" stroke="#111" stroke-width="1.9" stroke-linecap="round"/></svg>
             </div>
-            <div class="circ" style="right:24px;top:52px" aria-label="더보기">
-              <svg viewBox="0 0 24 24" fill="#111"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <div class="circ r" aria-label="더보기">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="#111"><circle cx="3.5" cy="11" r="2.3"/><circle cx="11" cy="11" r="2.3"/><circle cx="18.5" cy="11" r="2.3"/></svg>
             </div>
             <div class="hair"></div>
             <h1 class="ttl" id="trTitle">번역</h1>
             <div class="card">
-              <div class="lang">한국어 <svg viewBox="0 0 14 20" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"><path d="M3 7l4-4 4 4M3 13l4 4 4-4"/></svg></div>
+              <div class="lang">한국어 <svg viewBox="0 0 9 13" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg></div>
               <div class="src">텍스트 입력</div>
-              <svg class="mic" style="top:64px" viewBox="0 0 40 52" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><rect x="12" y="2" width="16" height="30" rx="8"/><path d="M4 24a16 16 0 0032 0M20 40v10M12 50h16"/></svg>
+              <svg class="mic1" viewBox="0 0 18 25" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><rect x="4.5" y="1" width="9" height="14" rx="4.5"/><path d="M1 11.5a8 8 0 0016 0M9 19.5v3.5M5.5 24h7"/></svg>
               <div class="sep"></div>
-              <div class="swap"><svg viewBox="0 0 30 30" fill="none" stroke="#4fbfcc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 26V8a3 3 0 016 0v18M21 4v18a3 3 0 006 0"/><path d="M6 22l3 4 3-4M18 8l3-4 3 4"/></svg></div>
-              <div class="tgt-lang"><span id="tgLang">중국어 (북경어, 간체)</span> <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="#4fbfcc" stroke-width="2" stroke-linecap="round"><path d="M3 7l4-4 4 4M3 13l4 4 4-4"/></svg></div>
+              <div class="swap"><svg viewBox="0 0 15 15" fill="none" stroke="#54bccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V4.5a1.7 1.7 0 013.4 0V14M2 11.5l2 2.5 2-2.5M10 1v9.5a1.7 1.7 0 003.4 0V1M8.5 3.5L10 1l2 2.5"/></svg></div>
+              <div class="lang tg"><span id="tgLang">중국어 (북경어, 간체)</span><svg viewBox="0 0 9 13" fill="none" stroke="#9fd8e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg></div>
               <div class="tgt" id="tgText">输入文本</div>
-              <svg class="tgt-mic" viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="12" y="2" width="16" height="30" rx="8"/><path d="M4 24a16 16 0 0032 0M20 40v10M12 50h16"/></svg>
+              <svg class="mic2" viewBox="0 0 17 25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="1" width="9" height="14" rx="4.5"/><path d="M1 11.5a7.5 7.5 0 0015 0M8.5 19.5v3.5M5 24h7"/></svg>
             </div>
           </section>
 
           <!-- 2. 카메라 -->
-          <section class="pg cam-pg dark" data-pg="cam">
-            <div class="notch"></div>
+          <section class="pg cam-pg" data-pg="cam">
             <div class="viewfinder"></div>
-            <div class="cam-lang" id="camLang"><span>중국어</span><span style="color:#aaa">→</span><span>한국어</span></div>
-            <div class="cam-ctrl">
-              <div class="sm-btn" style="left:50px">
-                <svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="8" width="22" height="20" rx="3"/><path d="M9 3h22v20"/><path d="M3 24l7-7 6 6 4-4 9 9"/></svg>
-              </div>
-              <div class="shut"><i></i></div>
-              <div class="sm-btn" style="right:50px;top:32px">
-                <svg viewBox="0 0 34 34" fill="#fff"><rect x="12" y="2" width="10" height="5" rx="1"/><rect x="10" y="7" width="14" height="22" rx="3"/><circle cx="17" cy="16" r="2.5" fill="#000"/></svg>
-              </div>
+            <div class="cam-lang" id="camLang"><span>중국어</span><svg viewBox="0 0 9 13" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg><svg class="ar" viewBox="0 0 14 10" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h12M9 1l4 4-4 4"/></svg><span>한국어</span><svg viewBox="0 0 9 13" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg></div>
+            <div class="sm-btn" style="left:34px">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="1" y="6" width="15" height="14" rx="2.5"/><path d="M5 3h13a3 3 0 013 3v10"/><path d="M1 17l4.5-4.5 3.5 3.5 3-3 4 4"/></svg>
+            </div>
+            <div class="shut"><i></i></div>
+            <div class="sm-btn" style="left:310px">
+              <svg width="8" height="20" viewBox="0 0 8 20" fill="#fff"><rect x="1" y="0" width="6" height="3" rx="1"/><path d="M.5 3.5h7L7 17a1 1 0 01-1 1H2a1 1 0 01-1-1z"/><circle cx="4" cy="10" r="1.3" fill="#252527"/></svg>
             </div>
           </section>
 
           <!-- 3. 대화 -->
           <section class="pg" data-pg="talk">
-            <div class="chat-top">
-              <div class="pill" style="position:static;height:52px;width:116px;padding:0">보기</div>
-              <b>대화</b>
-              <div class="circ" style="position:static" aria-label="더보기"><svg viewBox="0 0 24 24" fill="#111"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
-            </div>
+            <div class="pill">보기</div>
+            <div class="ct">대화</div>
+            <div class="circ r" aria-label="더보기"><svg width="22" height="22" viewBox="0 0 22 22" fill="#111"><circle cx="3.5" cy="11" r="2.3"/><circle cx="11" cy="11" r="2.3"/><circle cx="18.5" cy="11" r="2.3"/></svg></div>
+            <div class="hair"></div>
             <div class="bub r"><div class="k" id="tkA">안녕</div><div class="c" id="tkB">你好</div></div>
-            <div class="bub ply" style="top:244px;right:-36px;display:none"></div>
-            <div class="bub l a"><div class="lang">한국어 <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"><path d="M3 7l4-4 4 4M3 13l4 4 4-4"/></svg></div><div class="ph">텍스트 입력</div></div>
-            <div class="bub l b"><div class="lang">중국어 (북경어, 간체) <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"><path d="M3 7l4-4 4 4M3 13l4 4 4-4"/></svg></div><div class="ph">输入文本</div></div>
-            <div class="talk"><svg viewBox="0 0 40 52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="12" y="2" width="16" height="30" rx="8"/><path d="M4 24a16 16 0 0032 0M20 40v10M12 50h16"/></svg></div>
+            <div class="ply"><svg viewBox="0 0 9 10"><path d="M1 .5l7.5 4.5L1 9.5z" fill="#fff"/></svg></div>
+            <div class="bub l a"><div class="lang">한국어 <svg viewBox="0 0 9 13" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg></div><div class="ph">텍스트 입력</div></div>
+            <div class="bub l b"><div class="lang">중국어 (북경어, 간체) <svg viewBox="0 0 9 13" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l3-3 3 3M1.5 8l3 3 3-3"/></svg></div><div class="ph">输入文本</div></div>
+            <div class="talk"><svg viewBox="0 0 21 30" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="5.5" y="1" width="10" height="16" rx="5"/><path d="M1.5 13a9 9 0 0018 0M10.5 22.5v4.5M6.5 28.5h8"/></svg></div>
           </section>
 
           <!-- 즐겨찾기 시트 -->
           <div class="dim" id="dim"></div>
           <div class="sheet" id="sheet">
-            <div class="x" id="sheetX"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></div>
+            <div class="x" id="sheetX"><svg viewBox="0 0 20 20" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></div>
+            <div class="sh-hair"></div>
             <h2>즐겨찾기</h2>
             <div class="pair">한국어 - 영어</div>
             <div class="fav">
               <div class="lb">영어 (미국)</div>
               <div class="en" id="favEn">Look me in the eyes.</div>
-              <span class="pl" style="top:116px"><svg viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></span>
+              <span class="pl"><svg viewBox="0 0 9 10"><path d="M1 .5l7.5 4.5L1 9.5z" fill="#fff"/></svg></span>
               <div class="line"></div>
               <div class="ko">한국어</div>
               <div class="kt" id="favKo">제 눈을 바라보세요.</div>
-              <span class="pl2"><svg viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></span>
+              <span class="pl pl2"><svg viewBox="0 0 9 10"><path d="M1 .5l7.5 4.5L1 9.5z" fill="#fff"/></svg></span>
               <div class="acts">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12V5h7M27 20v7h-7M5 5l9 9M27 27l-9-9"/></svg>
-                <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3l4 8.6 9.4 1.1-7 6.4 2 9.3L16 23.2 7.6 28.4l2-9.3-7-6.4 9.4-1.1z"/></svg>
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="10" y="4" width="16" height="20" rx="3"/><path d="M6 10v18h16"/></svg>
+                <svg style="left:26px;top:234px" width="23" height="23" viewBox="0 0 23 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8V2h6M21 15v6h-6M2 2l7 7M21 21l-7-7"/></svg>
+                <svg style="left:79px;top:233px" width="27" height="26" viewBox="0 0 27 26" fill="currentColor"><path d="M13.5 1l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3L1.5 9.6l8.4-1z"/></svg>
+                <svg style="left:134px;top:231px" width="25" height="30" viewBox="0 0 25 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 2h9l6 6v13a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2z"/><path d="M17 2v6h6M2 9v17a2 2 0 002 2h13"/></svg>
               </div>
             </div>
           </div>
 
           <!-- 하단 탭 -->
+          <div class="tb-line"></div>
           <nav class="bar-tabs" id="tabs">
             <button class="on" data-go="tr" type="button">
-              <svg viewBox="0 0 34 34"><rect x="2" y="2" width="20" height="18" rx="5" fill="#222"/><path d="M6 16l4-10 4 10M7.5 12.5h5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="14" y="12" width="18" height="16" rx="5" fill="#4fbfcc"/><path d="M19 17h8M23 17c-1 3-3 4-5 5M24 19c1 2 2 3 3 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <svg class="ic1" viewBox="0 0 38 28"><path class="b" d="M5 0h14a5 5 0 015 5v8a5 5 0 01-5 5h-6l-5 4v-4H5a5 5 0 01-5-5V5a5 5 0 015-5z"/><path class="r" d="M5.5 14l4-9.5 4 9.5M7 10.5h5" stroke-width="1.8" stroke-linecap="round"/><path class="t" d="M24 9h9a5 5 0 015 5v5a5 5 0 01-5 5v4l-5-4h-4a5 5 0 01-5-5v-5a5 5 0 015-5z"/><path class="r" d="M26 15h8M30 13v2M28 21c3-1 5-3 5-6M29 17c1 2 3 4 5 4" stroke-width="1.5" stroke-linecap="round"/></svg>
               <span>번역</span>
             </button>
-            <button class="cam" data-go="cam" type="button">
-              <svg viewBox="0 0 34 34"><path d="M4 10h6l3-4h8l3 4h6v18H4z" fill="#222"/><circle cx="17" cy="19" r="6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+            <button data-go="cam" type="button">
+              <svg class="ic2" viewBox="0 0 28 21"><path class="b" d="M3 5h5l2-3.5h8L20 5h5a3 3 0 013 3v10a3 3 0 01-3 3H3a3 3 0 01-3-3V8a3 3 0 013-3z"/><circle class="r" cx="14" cy="12" r="5" stroke-width="2.2"/><circle class="r" cx="23" cy="8" r=".8" fill="#fff" stroke-width="1"/></svg>
               <span>카메라</span>
             </button>
             <button data-go="talk" type="button">
-              <svg viewBox="0 0 34 34"><circle cx="11" cy="11" r="5" fill="#222"/><circle cx="24" cy="12" r="4.2" fill="#222"/><path d="M1 28c0-6 4-9 10-9s10 3 10 9zM19 28c0-5 3-8 7-8s8 3 8 8z" fill="#222"/></svg>
+              <svg class="ic3" viewBox="0 0 30 20"><circle class="b" cx="9" cy="5.5" r="4.5"/><circle class="b" cx="21" cy="6" r="4"/><path class="b" d="M0 19c0-5 3-8 9-8s9 3 9 8zM14 19c0-4 3-7 7-7s9 3 9 7z"/></svg>
               <span>대화</span>
             </button>
           </nav>
@@ -226,12 +233,11 @@
     frame.style.height = k<1 ? (844*k)+'px' : ''; }
   window.addEventListener('resize', fit); fit();
 
-  /* 탭 전환 (시계와 같은 방식: 하단 탭 클릭 → 화면 교체) */
+  /* 탭 전환 (시계처럼 하단 탭 클릭 → 화면 교체) */
   function go(name){
-    $$('.pg').forEach(function(p){ p.classList.toggle('on', p.dataset.pg === (name==='tr'?'tr':name)) });
+    $$('.pg').forEach(function(p){ p.classList.toggle('on', p.dataset.pg === name) });
     $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === name) });
-    $('#tabs').classList.toggle('dark', name === 'cam');
-    $('#tabs').style.background = name === 'cam' ? '#1f1f22' : '';
+    screen.classList.toggle('dark', name === 'cam');
   }
   $$('#tabs button').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.go) }) });
 
