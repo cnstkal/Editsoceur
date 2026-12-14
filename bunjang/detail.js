@@ -12,9 +12,3 @@
   if(ph) ph.addEventListener("change",function(){var f=ph.files&&ph.files[0]; if(!f) return;
     var r=new FileReader(); r.onload=function(){var d=document.getElementById("dtPhoto"); d.style.backgroundImage="url("+r.result+")"; d.style.backgroundSize="cover"; d.style.backgroundPosition="center"}; r.readAsDataURL(f)});
 })();
-
-(function(){
-  var sc=document.getElementById("scr"), stk=document.getElementById("stk"), up=document.getElementById("up");
-  function upd(){ var t=sc.scrollTop; stk.classList.toggle("on", t>=806); up.classList.toggle("on", t>700); }
-  sc.addEventListener("scroll",upd); up.addEventListener("click",function(){ sc.scrollTo({top:0,behavior:"smooth"}) }); upd();
-})();
