@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="studio">
+<div class="ps-wrap">
+  <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+  <div class="ps-grid">
+    <section class="ps-card ps-main">
+      <div class="ps-lbl">Live Preview</div>
+      <div class="ps-stage"><div class="ps-frame">
+        <div class="calc" id="screen">
+          <div class="calc-top"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8" stroke-linecap="round"/><circle cx="8.5" cy="12" r=".9" fill="#fff"/><circle cx="12" cy="12" r=".9" fill="#fff"/><circle cx="15.5" cy="12" r=".9" fill="#fff"/><circle cx="8.5" cy="15.5" r=".9" fill="#fff"/><circle cx="12" cy="15.5" r=".9" fill="#fff"/><circle cx="15.5" cy="15.5" r=".9" fill="#fff"/><circle cx="8.5" cy="19" r=".9" fill="#fff"/><circle cx="12" cy="19" r=".9" fill="#fff"/><circle cx="15.5" cy="19" r=".9" fill="#fff"/></svg></span></div>
+          <div class="calc-expr" id="cExpr"></div>
+          <div class="calc-res" id="cRes">0</div>
+          <div class="calc-grid"><button class="f" type="button" data-k="del"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M13 9.5l4 4M17 9.5l-4 4"/></svg></button><button class="f" type="button" data-k="AC">AC</button><button class="f" type="button" data-k="pct">%</button><button class="o" type="button" data-k="÷">÷</button><button class="k" type="button" data-k="7">7</button><button class="k" type="button" data-k="8">8</button><button class="k" type="button" data-k="9">9</button><button class="o" type="button" data-k="×">×</button><button class="k" type="button" data-k="4">4</button><button class="k" type="button" data-k="5">5</button><button class="k" type="button" data-k="6">6</button><button class="o" type="button" data-k="−">−</button><button class="k" type="button" data-k="1">1</button><button class="k" type="button" data-k="2">2</button><button class="k" type="button" data-k="3">3</button><button class="o" type="button" data-k="+">+</button><button class="k" type="button" data-k="neg">+/−</button><button class="k" type="button" data-k="0">0</button><button class="k" type="button" data-k="dot">.</button><button class="o" type="button" data-k="=">=</button></div>
+        </div>
+      </div></div>
+    </section>
+    <section class="ps-card ps-side">
+      <div class="ps-lbl">Edit Panel</div>
+      <h2>계산기 수정</h2>
+      <div class="ps-edwrap"><section class="editor">
+        <label>기본 수식 (예: 163-46, 숫자와 + − × ÷ 만)<input id="inExpr" value="163-46"></label>
+      </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section>
+  </div>
+</div>
+<script src="index.js"></script>
+<script src="../cache-clear.js?v=1"></script>
+</body>
+</html>
