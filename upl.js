@@ -8,6 +8,8 @@
     var acts=card.querySelector('.upl-acts');
     if(!acts){acts=document.createElement('div');acts.className='upl-acts';body.appendChild(acts);
       [].slice.call(body.children).forEach(function(x){if(x.classList.contains('upl-btn')||x.classList.contains('upl-del'))acts.appendChild(x)})}
+    /* 변경 옆에는 항상 삭제 버튼이 있어야 함 */
+    if(!card.querySelector('.upl-del')){var nd=document.createElement('button');nd.type='button';nd.className='upl-del';nd.textContent='삭제';acts.appendChild(nd)}
     function clear(){img.removeAttribute('src');tag.hidden=false;nm.textContent=NONE}
     inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f){clear();return}img.src=URL.createObjectURL(f);tag.hidden=true;nm.textContent=inp.files.length>1?inp.files.length+'개 선택됨':f.name},true);
     var del=card.querySelector('.upl-del');if(del)del.addEventListener('click',function(){inp.value='';inp.dispatchEvent(new Event('change'));clear()});

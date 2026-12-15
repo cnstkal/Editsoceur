@@ -8,7 +8,7 @@
 .ps-side :is(.pe,.xc) :is(.r2,.row){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
 .ps-side :is(.pe,.xc) :is(.r2,.row)>label{margin:0;min-width:0}
 /* 안읽음 등 체크박스는 토글 스위치로 */
-.ps-side :is(.pe,.xc) label.chk{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;font-weight:500;color:#222}
+.ps-side :is(.pe,.xc) label.chk{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 14px;font-size:14px;font-weight:500;color:#222}
 .ps-side :is(.pe,.xc) label.chk input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:50px;height:30px;margin:0;border-radius:15px;background:#c7c7c7;transition:background .2s;cursor:pointer}
 .ps-side :is(.pe,.xc) label.chk input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
 .ps-side :is(.pe,.xc) label.chk input[type=checkbox]:checked{background:#e8457a}

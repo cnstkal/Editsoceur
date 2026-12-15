@@ -218,7 +218,7 @@
       if (t < tl.at[i]) return;
       var p = ease((t - tl.at[i]) / RISE), h = m.to - m.from;
       g.globalAlpha = p;
-      g.drawImage(s.layer, 0, m.from * q, s.layer.width, h * q, a.x * k, (m.from + shift + (1 - p) * Math.min(14, s.pad)) * k, s.layer.width * k / q, h * k);
+      g.drawImage(s.layer, 0, m.from * q, s.layer.width, h * q, a.x * k, (m.from + shift) * k, s.layer.width * k / q, h * k);
     });
     g.restore();
   }
@@ -260,7 +260,7 @@
       var p = ease((t - tl.at[i]) / RISE), y = m.top - 2, next = s.items[i + 1];
       var h = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity) - y;
       g.globalAlpha = p;
-      g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + L.offset + (1 - p) * 14) * K, W, h * K);
+      g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + L.offset) * K, W, h * K);
     });
     g.globalAlpha = 1; drawTyp(g, s, tl, t, 0, L.offset);
     if (s.bar) drawBar(g, s, tl, t, L.h);
@@ -305,7 +305,7 @@
       // 아직 안 나온 아래 말풍선의 윗부분이 같이 잘려 찍히지 않도록 다음 말풍선 시작 전까지만 그림
       var h = Math.min(m.bottom + m.extra, next ? next.top - 0.5 : Infinity) - y;
       g.globalAlpha = p;
-      g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift + (1 - p) * 14) * K, W, h * K);
+      g.drawImage(s.layer, 0, y * q, s.layer.width, h * q, 0, (y + shift) * K, W, h * K);
     });
     g.globalAlpha = 1; drawTyp(g, s, tl, t, shift || 0, 0);
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐

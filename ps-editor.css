@@ -141,7 +141,7 @@ body.studio .ps-side .edit-tabs .edit-tab.active{background:var(--pk-bg);color:v
 .ps-side .upl-body{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .ps-side .upl-label{font-size:12px;line-height:1.3;color:var(--label)}
 .ps-side .upl-name{max-width:100%;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ps-side .upl-acts{display:flex;align-items:center;gap:6px}
+.ps-side .upl-acts{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
 .ps-side .upl .upl-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:auto;height:32px;margin:0;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--txt2);font-size:13px;font-weight:600;line-height:1;cursor:pointer}
 .ps-side .upl .upl-btn:hover{border-color:var(--pk);color:var(--pk)}
 .ps-side .upl .upl-btn input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;margin:0;padding:0;border:0}

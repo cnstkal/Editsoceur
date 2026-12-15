@@ -106,7 +106,7 @@
       if (m.k === "t") return '<div class="pe" data-i="' + i + '"><div class="r2">' + who() + '<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="' + esc(m.sec || 1.5) + '"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">💬 입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>' + ops + "</div>";
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>날짜 구분선<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
-        '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음 1</label>' +
+        '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음</label>' +
         '<label>내용<textarea rows="2" data-f="t">' + esc(m.t) + "</textarea></label>" +
         '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>' +
         (m.img ? '<div class="imgc">' +
