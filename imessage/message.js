@@ -23,7 +23,8 @@ S.m.forEach(function(x,i){var nx=S.m[i+1],t=!nx||+nx.s!==+x.s||nx.l;
 if(x.l){var mm=String(x.l).match(/^(.+\))\s+(.+)$/);h+='<div class="tm">'+(mm?'<b>'+esc(mm[1])+'</b> '+esc(mm[2]):esc(x.l))+'</div>'}
 var pair=x.im&&x.im2,one=pair?'':(x.im||x.im2);
 if(pair)h+='<div class="pp '+(+x.s?'r':'l')+'"><img class="p1" src="'+x.im+'" alt=""><img class="p2" src="'+x.im2+'" alt=""></div>';
-if(!pair||x.x)h+='<div class="b '+(+x.s?'r':'l')+(t?' t':'')+'">'+(one?'<img class="ci" src="'+one+'" alt="">':'')+(x.x?lk(x.x):'')+'</div>'});
+if(one)h+='<div class="pi '+(+x.s?'r':'l')+'"><img class="ci" src="'+one+'" alt=""></div>';   /* 사진은 말풍선 없이 그대로 */
+if(x.x)h+='<div class="b '+(+x.s?'r':'l')+(t?' t':'')+'">'+lk(x.x)+'</div>'});
 var last=S.m[n-1];if(last&&+last.s&&S.read)h+='<div class="rd">'+esc(S.read)+'</div>';
 $('mL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
