@@ -147,3 +147,13 @@ body.studio .ps-main .ps-frame{width:100%}
 .me.tail .b::before{left:auto;right:calc(var(--r)*-11)}
 .tl{left:calc(var(--r)*-11);width:calc(var(--r)*12);height:calc(var(--r)*20)}
 .me .tl{left:auto;right:calc(var(--r)*-11)}
+
+/* ===== 말풍선 = 본체+꼬리 하나의 SVG 윤곽선 (bubble.js) ===== */
+.b{border-radius:calc(var(--r)*30)}
+.me.tail .b{border-top-left-radius:calc(var(--r)*30)}
+.b.kb{background:transparent!important;isolation:isolate}
+.b.kb::before{display:none!important}
+.tl{display:none!important}
+.bsvg{position:absolute;top:0;left:0;z-index:-1;overflow:visible;pointer-events:none}
+.bsvg path{fill:#fff}
+.me .bsvg path{fill:#ffe600}

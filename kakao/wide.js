@@ -64,10 +64,10 @@
       var line = el("div", "line"), bb = el("div", "b" + (m.k === "t" ? " tb" : m.img ? " img" : ""), m.img || m.k === "t" ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
       if (m.k === "t") bb.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); sizeImg(im, m); }
-      if (first && !m.img) bb.insertAdjacentHTML("beforeend", '<i class="tl">' + (me ? TR : TL) + "</i>");
       line.append(bb);
       if (m.tm || m.rd) { var tm = el("div", "tm"); if (m.rd) tm.append(el("span", "rd", "1")); tm.append(m.tm || ""); line.append(tm); }
       col.append(line); row.append(col); chat.append(row);
+      if (first && !m.img && window.KBubble) KBubble.attach(bb);
     });
     layoutBubbles();
     fit(); // 말풍선이 모두 그려진 뒤에 높이를 맞춰야 긴 대화에서도 배경이 끝까지 이어짐

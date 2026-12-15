@@ -51,6 +51,7 @@
       line.append(bb);
       if (m.tm || (me && m.rd)) { var tm = el("div", "tm"); if (me && m.rd) tm.append(el("span", "rd", "1")); tm.append(m.tm || ""); line.append(tm); }
       col.append(line); row.append(col); chat.append(row);
+      if (first && !m.img && window.KBubble) KBubble.attach(bb);
     });
   }
 
