@@ -23,3 +23,15 @@
 .n-tx b{display:block;font-size:13.5px;font-weight:400;line-height:16px;color:#111}
 .n-tx p{font-size:11.5px;color:#8b8b8b;line-height:16px;margin-top:5px}
 .n-tx small{display:block;font-size:10.5px;line-height:13px;color:#a2a2a2;margin-top:5px}
+
+/* 알림 편집 카드: 커뮤니티 편집창과 같은 입력칸 크기·둥근 모서리 */
+#items{display:flex;flex-direction:column;gap:0}
+#items .pe{background:#fff;border:1px solid #e9eaee;border-radius:16px;padding:16px;margin:0 0 14px}
+#items .pe>b{display:block;font-size:14px;font-weight:700;color:#222;margin:0 0 12px}
+#items .pe label:not(.chk){display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0 0 12px;font-size:13px;font-weight:500;color:#6b717b}
+#items .pe input:not([type=checkbox]),#items .pe textarea{width:100%!important;flex:none!important;height:46px!important;margin:0!important;padding:0 14px!important;font-size:15px!important;color:#111!important;border:1px solid #e9eaee!important;border-radius:12px!important;background:#fff!important;box-sizing:border-box!important;outline:0}
+#items .pe input:focus{border-color:#e8457a!important;box-shadow:0 0 0 3px #fde8ef!important}
+#items .pe label.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;margin:2px 0 14px;font-size:14px;font-weight:500;color:#222}
+#items .pe .row{display:flex;justify-content:flex-end;margin:0}
+#items .pe .xb{height:40px;padding:0 18px;border:1px solid #f3c6d3;border-radius:12px;background:#fff5f8;color:#e8457a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#addItem{display:block;width:100%;height:48px;margin:0 0 4px;border:1px dashed #e8457a;border-radius:12px;background:#fff5f8;color:#e8457a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
