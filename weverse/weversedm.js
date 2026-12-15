@@ -36,10 +36,16 @@ function renderEditor(){
 
 /* 미리보기: 같은 보낸 사람 + 같은 시간이면 한 묶음, 시간이 1분이라도 바뀌면 이름·프로필을 다시 표시 */
 function renderPreview(){
- var html='',open=false,pName='',pTime='',showColor=$('iColor').value;
- messages.forEach(function(m){
+ var html='',open=false,showColor=$('iColor').value;
+ /* 1차: 말풍선마다 새 그룹인지 먼저 정함 (같은 그룹이면 같이 올라옴) */
+ var fr=[],pn='',pt='';
+ messages.forEach(function(m,i){var nm=m.name||pn;fr.push(i===0||!!m.start||!!(m.name&&m.name!==pn)||!!(m.time&&pt&&m.time!==pt));pn=nm||pn;if(m.time)pt=m.time;});
+ /* 같은 그룹 안에서 시간은 마지막 말풍선에만 표시 (같은 시간에 보낸 메시지는 한 덩어리) */
+ function tmShown(i){if(!messages[i].time)return false;for(var j=i+1;j<messages.length&&!fr[j];j++)if(messages[j].time)return false;return true}
+ var pName='';
+ messages.forEach(function(m,i){
   var nm=m.name||pName;
-  var fresh=!open||m.start||(m.name&&m.name!==pName)||(m.time&&pTime&&m.time!==pTime);
+  var fresh=fr[i];
   if(fresh){
    if(open) html+='</div></div>';
    html+='<div class="g"><div class="av"'+bgAv()+'></div><div class="gb">'+(nm?'<div class="nm">'+esc(nm)+'</div>':'');
@@ -49,8 +55,8 @@ function renderPreview(){
   var inner=m.img
     ? '<div class="b im"><img src="'+m.img+'" alt=""></div>'
     : '<div class="b'+(tr?' t':'')+'" style="--c:'+showColor+';--bd:'+showColor+'">'+esc(m.text)+(tr?'<div class="tr">'+esc(m.translation)+'</div>':'')+'</div>';
-  html+='<div class="r">'+inner+(m.time?'<span class="tm">'+esc(m.time)+'</span>':'')+'</div>';
-  pName=nm||pName; if(m.time) pTime=m.time;
+  html+='<div class="r">'+inner+(tmShown(i)?'<span class="tm">'+esc(m.time)+'</span>':'')+'</div>';
+  pName=nm||pName;
  });
  if(open) html+='</div></div>';
  $('top').innerHTML=topHtml();
