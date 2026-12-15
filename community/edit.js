@@ -19,13 +19,15 @@
       star:readNum(acts.children[3]),body:b.textContent,cnt:acts.querySelector('b').textContent,
       comments:orig.map(function(c){return {name:c.querySelector('b').textContent.replace(/^\d+\.\s*/,''),time:c.querySelector('span').textContent,text:c.querySelector('.tx').textContent}})};
   }
-  D.imgs=[];
+  D.imgs=[];D.ratio='9:16';
   var S=JSON.parse(JSON.stringify(D));
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.comments)S=sv}catch(e){}
   if(!S.imgs)S.imgs=[];
+  if(!S.ratio)S.ratio='9:16';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
   function apply(){
+    if(window.EWide)EWide.set('#cap',S.ratio==='16:9'?'16:9':'9:16');
     if(IZ){
       h2.firstChild.nodeValue=S.board+' ';
       var em=document.createElement('em');em.textContent=S.cnt;t.textContent=S.title;t.append(em);
@@ -55,14 +57,14 @@
     S.comments.forEach(function(c,i){h+='<div class="card"><h3>댓글 '+(i+1)+'</h3><label>닉네임<input data-c="'+i+'" data-f="name"></label><label>'+(IZ?'시간':'날짜')+'<input data-c="'+i+'" data-f="time"></label><label>내용<textarea data-c="'+i+'" data-f="text" rows="3"></textarea></label><button type="button" class="ghost" data-del="'+i+'">이 댓글 삭제</button></div>'});
     return h+'<button type="button" class="addc" id="addCm">+ 댓글 추가</button>';
   }
-  var P=[['기본','<h2>기본</h2>'+fld('board',IZ?'게시판 이름':'카테고리 이름')],
+  var P=[['기본','<h2>기본</h2>'+fld('board',IZ?'게시판 이름':'카테고리 이름')+'<label>비율<select data-k="ratio"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>'],
     ['게시글','<h2>게시글</h2>'+fld('title','제목')+(IZ?fld('time','작성 시간')+fld('views','조회수')+fld('like','좋아요 수'):fld('url','주소')+fld('author','작성자')+fld('date','작성일')+fld('views','조회수')+fld('star','즐겨찾기 수'))+fld('body','본문 (줄바꿈 가능)',1)],
     ['댓글','']];
   document.body.classList.add('studio');
   var root=document.createElement('div');root.className='ps-wrap';
-  root.innerHTML='<header class="ps-top"><span></span></header><div class="ps-grid"><section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>'+(IZ?'인스티즈':'더쿠')+' 게시글</h2><p class="ps-sub">화면을 확인하고, 오른쪽에서 바로 수정해요</p><div class="ps-stage"><div class="cm-frame"></div></div></section><section class="ps-card ps-side"><div class="ps-lbl">Editor</div><h2>내용 수정</h2><div class="ps-edwrap"><div class="ed"></div></div><div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div></section></div>';
-  document.body.insertBefore(root,wrap);root.querySelector('.cm-frame').appendChild(wrap);
-  [['../ps-editor.css?v=10'],['studio.css?v=1']].forEach(function(x){var l=document.createElement('link');l.rel='stylesheet';l.href=x[0];document.head.appendChild(l)});
+  root.innerHTML='<header class="ps-top"><span></span></header><div class="ps-grid"><section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>'+(IZ?'인스티즈':'더쿠')+' 게시글</h2><p class="ps-sub">화면을 확인하고, 오른쪽에서 바로 수정해요</p><div class="ps-stage"><div class="cm-frame"></div></div></section><section class="ps-card ps-side"><div class="ps-lbl">Editor</div><h2>내용 수정</h2><div class="ps-edwrap"><div class="ed"></div></div><div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="animBtn" type="button">애니메이션으로 저장</button></div></section></div>';
+  document.body.insertBefore(root,wrap);root.querySelector('.cm-frame').appendChild(wrap);wrap.id='cap';
+  [['../ps-editor.css?v=10'],['studio.css?v=2'],['../everytime/anim.css?v=2']].forEach(function(x){var l=document.createElement('link');l.rel='stylesheet';l.href=x[0];document.head.appendChild(l)});
   var ed=root.querySelector('.ed'),bar=document.createElement('div');bar.className='ps-seg';
   var pn=P.map(function(p,i){var d=document.createElement('div');d.className='ps-pn';d.hidden=!!i;ed.append(d);
     var bt=document.createElement('button');bt.type='button';bt.textContent=p[0];if(!i)bt.className='on';
@@ -87,6 +89,7 @@
     else if(x.id==='addCm'){S.comments.push({name:IZ?'익인'+(S.comments.length+1):'무명의 더쿠',time:IZ?'방금':D.comments[0]?D.comments[0].time:'',text:'내용'});build();apply()}});
   $('reset').onclick=function(){try{localStorage.removeItem(KEY)}catch(x){}S=JSON.parse(JSON.stringify(D));build();apply()};
   $('savePng').onclick=function(){var bt=this,tx=bt.textContent;bt.disabled=true;bt.textContent='저장 중...';
-    html2canvas(wrap,{scale:4,useCORS:true,backgroundColor:null,logging:false}).then(function(c){var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='community.png';a.click()}).catch(function(){alert('PNG 저장에 실패했습니다.')}).then(function(){bt.disabled=false;bt.textContent=tx})};
+    var rz=window.EWide?EWide.unzoom(wrap):function(){};
+    html2canvas(wrap,{scale:4,useCORS:true,backgroundColor:null,logging:false}).then(function(c){var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='community.png';a.click()}).catch(function(){alert('PNG 저장에 실패했습니다.')}).then(function(){rz();bt.disabled=false;bt.textContent=tx})};
   build();apply();
 })();

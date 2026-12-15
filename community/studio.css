@@ -60,3 +60,7 @@ body.studio{animation:none}
 .ps-side .ps-acts{margin-top:auto;padding-top:20px}
 @media(max-width:1099px){.ps-main{background:#f2f3f5}.ps-stage{padding:16px}.cm-frame{box-shadow:none}.ps-main>.ps-lbl,.ps-main>h2,.ps-main>.ps-sub{display:block;padding:16px 16px 0}.ps-main>h2{padding-top:4px}}
 .cm-frame .wrap{min-height:0;max-width:none}.cm-frame .wrap+*{display:none}
+
+/* 16:9(가로): 960 폭 가로 화면을 미리보기 칸에 맞춰 축소. 내용이 길면 아래로 늘어남 */
+.cm-frame:has(#cap.tall){display:block;width:100%}
+#cap.tall{max-width:none!important;width:960px;min-height:540px!important;margin:0;border-radius:0}
