@@ -1,16 +1,34 @@
-/* ===== 16:9 = 9:16 화면을 아래로 늘린 버전: 폭 393 그대로, 높이 제한 없이 내용만큼 늘어남 ===== */
+/* ===== 16:9 (가로) 버전: 960 폭 가로 화면. 최소 높이는 16:9, 내용이 길면 아래로 계속 늘어남 ===== */
 .editor select{height:40px;padding:0 10px;border:1px solid #dbdbdb;border-radius:10px;background:#fff;font-size:15px;color:#222}
 .phone:has(.tall){min-height:0}
+.ps-frame:has(.tall){display:block;width:100%}
 
-#ef.tall{aspect-ratio:1179/2556;height:auto;padding-top:100px}
-#ef.tall>.elst{position:relative;top:auto}
+#ef.tall{width:960px;aspect-ratio:auto;height:auto;min-height:540px;margin-top:0;border-radius:0;padding-top:100px}
+#ef.tall .elst{position:relative;top:auto}
+#ef.tall .esr{left:auto;right:110px}
+#ef.tall .ekb{left:auto;right:40px}
 
-#pf.tall{aspect-ratio:1179/2556;height:auto;padding-top:112px;padding-bottom:101px}
-#pf.tall>.epo{position:relative;top:auto;left:auto;right:auto}
-#pf.tall>.pw{top:auto;bottom:0;height:101px}
-#pf.tall>.pin{top:auto;bottom:42px}
+#pf.tall{width:960px;aspect-ratio:auto;height:auto;min-height:540px;margin-top:0;border-radius:0;padding-top:112px;padding-bottom:101px}
+#pf.tall .epo{position:relative;top:auto;left:auto;right:auto}
+#pf.tall .esr{left:auto;right:110px}
+#pf.tall .ekb{left:auto;right:40px}
+#pf.tall .pw{top:auto;bottom:0;height:101px}
+#pf.tall .pin{top:auto;bottom:42px;left:20px;width:920px}
+#pf.tall .ph{padding-left:40px;padding-right:40px}
+#pf.tall .pa{margin-left:40px;width:auto;max-width:520px}
+#pf.tall .cm{margin:0 40px}
+#pf.tall .rp{margin:0 56px 0 84px}
 
-#df.tall{aspect-ratio:1179/2556;height:auto;padding-top:313px;padding-bottom:101px}
-#df.tall>.ms{position:relative;top:auto;left:auto;right:auto}
-#df.tall>.pw{top:auto;bottom:0;height:101px}
-#df.tall>.din{top:auto;bottom:42px}
+#df.tall{width:960px;aspect-ratio:auto;height:auto;min-height:540px;margin-top:0;border-radius:0;padding-top:313px;padding-bottom:101px}
+#df.tall .ms{position:relative;top:auto;left:auto;right:auto;padding:0 40px}
+#df.tall .esr,#df.tall .dpk{left:auto;right:100px}
+#df.tall .dmn{left:auto;right:50px}
+#df.tall .dap{left:40px;width:calc(100% - 180px)}
+#df.tall .dtb{left:auto;right:40px}
+#df.tall .pw{top:auto;bottom:0;height:101px}
+#df.tall .din{top:auto;bottom:42px;left:20px;width:920px}
+#df.tall .bb{max-width:520px;font-size:18px;line-height:26px}
+
+/* 16:9일 때는 미리보기 칸 전체 폭을 쓰도록 430px 제한 해제 */
+body.studio .ps-main .ps-frame>.phone:has(.tall),.ps-frame>.phone:has(.tall){width:100%!important;max-width:none!important;margin:0!important}
+.ps-stage:has(.tall){max-width:none!important;width:100%!important}
