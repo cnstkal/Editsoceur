@@ -97,3 +97,7 @@ button{font:inherit;cursor:pointer}
 .ps-side{padding-left:18px;padding-right:18px}
 .gm-opt button{font-size:13px}
 }
+
+/* 미리보기: 카드를 가운데에 크게 (글자·간격 비율은 그대로, zoom으로 확대) */
+#stage{display:flex;justify-content:center;align-items:flex-start;padding:24px 0}
+#cap{zoom:1.45}
