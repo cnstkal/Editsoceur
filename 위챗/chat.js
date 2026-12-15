@@ -2,7 +2,7 @@
 (function(){
   var $ = function(s){ return document.querySelector(s) };
   var STORE = 'wechat-chat-v2';
-  var DEF = {name:'대화 상대', badge:'105', ph:'길게 눌러 텍스트로 변환', me:'', peer:'', items:[
+  var DEF = {name:'대화 상대', badge:'105', ph:'길게 눌러 텍스트로 변환', me:'', peer:'', wide:false, items:[
     {w:'시간', t:'11/12 오후 4:39'}, {w:'나', t:'안녕하세요.'}, {w:'안내', t:'위에 표시된 인사말'},
     {w:'상대', t:'반가워요! 함께 채팅해요.'}, {w:'상대', t:'어느 그룹이에요?'}, {w:'나', t:'메시지를 입력하세요.'}
   ]};
@@ -12,6 +12,7 @@
   function save(){ try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch(e){} }
 
   function render(){
+    $('#screen').classList.toggle('wide', !!cfg.wide);
     $('#cName').textContent = cfg.name;
     var bd = $('#cBadge'); bd.textContent = cfg.badge; bd.style.display = (cfg.badge || '').trim() ? '' : 'none';
     $('#cPh').textContent = cfg.ph;
@@ -40,7 +41,7 @@
     }).join('');
   }
   function fill(){
-    $('#inName').value = cfg.name; $('#inBadge').value = cfg.badge; $('#inPh').value = cfg.ph; list();
+    $('#inName').value = cfg.name; $('#inBadge').value = cfg.badge; $('#inPh').value = cfg.ph; $('#iRa').value = cfg.wide ? 'w' : 'p'; list();
   }
 
   [['inName','name'],['inBadge','badge'],['inPh','ph']].forEach(function(p){
@@ -67,6 +68,7 @@
     var last = cfg.items[cfg.items.length - 1];
     cfg.items.push({w: last && last.w === '나' ? '상대' : '나', t:'새 메시지'}); save(); list(); render();
   });
+  $('#iRa').addEventListener('change', function(){ cfg.wide = this.value === 'w'; save(); render(); fit(); });
   ['iMe','iPeer'].forEach(function(id){
     $('#' + id).addEventListener('change', function(){
       var f = this.files && this.files[0]; if (!f) return;
@@ -89,9 +91,10 @@
   fill(); render();
   function fit(){
     var frame = $('.ps-frame'), s = $('#screen');
-    var k = Math.min(1, frame.clientWidth / 390);
+    var lw = cfg && cfg.wide ? 640 : 390, lh = cfg && cfg.wide ? 360 : 844;
+    var k = Math.min(1, frame.clientWidth / lw);
     s.style.transform = k < 1 ? 'scale(' + k + ')' : '';
-    frame.style.height = k < 1 ? (844 * k) + 'px' : '';
+    frame.style.height = k < 1 ? (lh * k) + 'px' : '';
   }
   window.addEventListener('resize', fit);
   fit();

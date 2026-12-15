@@ -42,3 +42,6 @@
 .ps-acts button{height:52px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;flex:1}
 #reset{order:1;background:#f2f3f5;color:#222}
 #savePng{order:2;flex:1.6;background:#e8457a;color:#fff}
+.wc-screen.wide{width:640px;height:360px}
+/* 16:9 가로 미리보기: 공통 430px 칸 제한을 풀어 가득 키움 */
+.ps-main .ps-stage:has(.wc-screen.wide),.ps-main .ps-frame:has(.wc-screen.wide){max-width:none!important;width:100%!important}
