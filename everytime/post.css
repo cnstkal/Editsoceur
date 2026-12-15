@@ -34,7 +34,8 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .pr span{position:absolute;left:44px;top:17px;font-size:14px;line-height:18px;color:#b0b0b0}
 .ph h3{margin-top:26px;font-size:20px;line-height:28px;font-weight:700;color:#222}
 .ph p{margin-top:8.500px;font-size:16px;line-height:23px;color:#333;word-break:keep-all;white-space:pre-wrap}
-.pa{display:flex;height:52px;align-items:center;margin:0;padding:0 17px;width:auto}
+.pa{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;margin:0;padding:0 17px;width:auto}
+.pa span:nth-child(1){justify-content:flex-end;padding-right:20px}.pa span:nth-child(2){padding:0 20px}.pa span:nth-child(3){justify-content:flex-start;padding-left:20px}
 .pa span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;color:#bbb}
 .pa em{font-style:normal;margin-left:-3px}.pa svg{fill:#c9c9c9;flex:none}
 .pad{height:86px;background:#f3f3f3}
