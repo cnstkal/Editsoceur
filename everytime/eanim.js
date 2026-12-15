@@ -77,10 +77,7 @@
       var order = up ? d.items.slice().reverse() : d.items.slice();
       var gap = 0.5, len = 0.55, start = 0.6;
       T.items = order.map(function (it, i) { return { it: it, s: start + i * gap, len: len, sign: up ? -1 : 1 }; });
-      /* 스르륵 등장: 스크롤 없이 댓글만 전체 화면에 나타남 (본문·헤더는 그리지 않음) */
-      var firstY = d.items.reduce(function (m, it) { return Math.min(m, it.y); }, Infinity);
-      T.solo = true;
-      T.keys = [{ t: 0, c: Math.max(0, firstY - 16) }];
+      T.keys = [{ t: 0, c: 0 }];   /* 스르륵 등장: 본문은 그대로 두고 카메라는 움직이지 않음, 댓글만 올라옴 */
       T.dur = (T.items.length ? T.items[T.items.length - 1].s + len : start) + 1.8;
     }
     return T;
@@ -99,9 +96,8 @@
     if (!L || !tl) return;
     var cam = camAt(tl, t), b = L.base, p = L.ppl, RH = L.RH;
     cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
-    var solo = !!tl.solo, top = solo ? 0 : HDR;
-    cx.save(); cx.beginPath(); cx.rect(0, top * S, W, (L.VIEW - top - (solo ? 0 : BAR)) * S); cx.clip();
-    if (!solo) cx.drawImage(b, 0, HDR * p, b.width, (RH - HDR) * p, 0, (HDR - cam) * S, W, (RH - HDR) * S);
+    cx.save(); cx.beginPath(); cx.rect(0, HDR * S, W, (L.VIEW - HDR - BAR) * S); cx.clip();
+    cx.drawImage(b, 0, HDR * p, b.width, (RH - HDR) * p, 0, (HDR - cam) * S, W, (RH - HDR) * S);
     tl.items.forEach(function (o) {
       var q = o.len ? (t - o.s) / o.len : 1, e = ease(q);
       if (q <= 0) return;
@@ -117,7 +113,6 @@
       cx.globalAlpha = 1;
     });
     cx.restore();
-    if (solo) return;
     cx.drawImage(b, 0, 0, b.width, HDR * p, 0, 0, W, HDR * S);
     if (BAR && L.bar) cx.drawImage(L.bar, 0, (RH - BAR) * p, L.bar.width, BAR * p, 0, (L.VIEW - BAR) * S, W, BAR * S);   // 하단 입력창은 보이는 화면 맨 아래에 고정
   }
