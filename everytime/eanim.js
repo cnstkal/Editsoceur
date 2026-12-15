@@ -6,7 +6,7 @@
   var root = document.querySelector(CFG.root), items0 = CFG.items;
   var LW = 393, W = 1080, S = W / LW, FPS = 30, HDR = CFG.hdr, BAR = CFG.bar || 0;   // LW/HDR/BAR는 열 때 세로·가로에 맞게 다시 정함
   var cv = $("anCv"), cx = cv.getContext("2d");
-  var L = null, tl = null, t0 = 0, loopId = 0, rec = null, mode = "scroll", dir = "down", H = 2342;
+  var L = null, tl = null, t0 = 0, loopId = 0, rec = null, mode = "scroll", dir = "down", H = 2342, SP = 1;   // SP: 재생 속도 배율 (0.5 느리게 · 1 보통 · 2 빠르게)
 
   // ----- 캡처: 본문(항목 숨김) 한 장 + 항목 한 개씩 -----
   function snapshot() {
@@ -26,20 +26,33 @@
     return Promise.all([baseP, barP]).then(function (caps) {
       var base = caps[0], barImg = caps[1];
       els.forEach(function (c) { c.style.visibility = ""; });
+      var PAD = 56;   // ↳ 같은 박스 밖 장식까지 담으려고 왼쪽 여백을 함께 캡처
       var list = els.map(function (c, i) {
-        var r = c.getBoundingClientRect();
-        return { idx: i, x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height };
+        var r = c.getBoundingClientRect(), x = r.left - rr.left, cx = Math.max(0, x - PAD);
+        var ra = c.querySelector(".ra"), arrow = null;   // ↳ 화살표(SVG)는 캡처가 안 되므로 위치만 받아 캔버스에 직접 그림
+        if (ra) { var q = ra.getBoundingClientRect(); arrow = { x: q.left - rr.left, y: q.top - rr.top, w: q.width }; }
+        return { idx: i, x: x, y: r.top - rr.top, w: r.width, h: r.height, cx: cx, cw: Math.min(rr.width - cx, r.width + (x - cx)), arrow: arrow };
       });
       return Promise.all(list.map(function (it) {
-        return html2canvas(els[it.idx], {
-          scale: 3, useCORS: true, backgroundColor: null, logging: false,
+        return html2canvas(root, {
+          scale: 4, useCORS: true, backgroundColor: null, logging: false,
           onclone: function (doc) {
-            [].forEach.call(doc.querySelectorAll(CFG.root + " *"), function (n) { n.style.visibility = "hidden"; });
-            var target = doc.querySelectorAll(items0)[it.idx];
+            var target = doc.querySelectorAll(items0)[it.idx], keep = [];
+            for (var a = target; a && a !== doc.body; a = a.parentElement) keep.push(a);   // 조상은 보이게(자식 표시 유지), 배경만 투명
+            [].forEach.call(doc.querySelectorAll(CFG.root + " *"), function (n) {
+              if (keep.indexOf(n) < 0 && !target.contains(n)) n.style.visibility = "hidden";
+            });
+            keep.forEach(function (a) { if (a !== target) { a.style.background = "transparent"; a.style.boxShadow = "none"; } });
             [].forEach.call(target.querySelectorAll("*"), function (n) { n.style.visibility = "visible"; });
+            [].forEach.call(target.querySelectorAll(".ra"), function (n) { n.style.visibility = "hidden"; });
             target.style.visibility = "visible";
           }
-        }).then(function (im) { it.img = im; return it; });
+        }).then(function (full) {   // 루트 전체를 찍은 뒤 항목 + 왼쪽 여백(↳ 화살표)만 잘라 씀
+          var k = full.width / rr.width, c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(it.cw * k)); c.height = Math.max(1, Math.round(it.h * k));
+          c.getContext("2d").drawImage(full, it.cx * k, it.y * k, it.cw * k, it.h * k, 0, 0, c.width, c.height);
+          it.img = c; return it;
+        });
       })).then(function (out) {
         restore();
         var bottom = 0; out.forEach(function (it) { bottom = Math.max(bottom, it.y + it.h); });
@@ -94,7 +107,13 @@
       if (q <= 0) return;
       var dy = (1 - e) * 18 * o.sign, it = o.it;
       cx.globalAlpha = e;
-      cx.drawImage(it.img, 0, 0, it.img.width, it.img.height, it.x * S, (it.y - cam + dy) * S, it.w * S, it.h * S);
+      cx.drawImage(it.img, 0, 0, it.img.width, it.img.height, it.cx * S, (it.y - cam + dy) * S, it.cw * S, it.h * S);
+      if (it.arrow) {   // ↳: 원본 SVG path(14px 박스)를 같은 위치·비율로 그림
+        var A = it.arrow, k = A.w * S / 14;
+        cx.save(); cx.globalAlpha = e; cx.translate(A.x * S, (A.y - cam + dy) * S); cx.scale(k, k);
+        cx.strokeStyle = "#c4c4c4"; cx.lineWidth = 1.3; cx.lineCap = "round"; cx.lineJoin = "round";
+        cx.beginPath(); cx.moveTo(2, 1); cx.lineTo(2, 10); cx.lineTo(12, 10); cx.moveTo(8, 6); cx.lineTo(12, 10); cx.lineTo(8, 14); cx.stroke(); cx.restore();
+      }
       cx.globalAlpha = 1;
     });
     cx.restore();
@@ -106,7 +125,7 @@
     cancelAnimationFrame(loopId);
     t0 = performance.now();
     (function frame(now) {
-      var t = (now - t0) / 1000;
+      var t = (now - t0) / 1000 * SP;
       if (onEnd && t >= tl.dur) { draw(tl.dur); onEnd(); return; }
       if (!onEnd && t >= tl.dur) { t0 = now; t = 0; }
       draw(t);
@@ -116,6 +135,7 @@
   function refreshButtons() {
     [].forEach.call(document.querySelectorAll("#anOv [data-m]"), function (b) { b.classList.toggle("on", b.dataset.m === mode); });
     [].forEach.call(document.querySelectorAll("#anOv [data-d]"), function (b) { b.classList.toggle("on", b.dataset.d === dir); });
+    [].forEach.call(document.querySelectorAll("#anOv [data-s]"), function (b) { b.classList.toggle("on", +b.dataset.s === SP); });
   }
   function play() { if (L) { tl = build(mode, dir === "up", L); loop(null); $("anInfo").textContent = "미리보기 재생 중 (반복)"; } }
 
@@ -158,5 +178,6 @@
   $("anSave").onclick = save;
   [].forEach.call(document.querySelectorAll("#anOv [data-m]"), function (b) { b.onclick = function () { if (rec && rec.state === "recording") return; mode = b.dataset.m; if (L) play(); refreshButtons(); }; });
   [].forEach.call(document.querySelectorAll("#anOv [data-d]"), function (b) { b.onclick = function () { if (rec && rec.state === "recording") return; dir = b.dataset.d; if (L) play(); refreshButtons(); }; });
+  [].forEach.call(document.querySelectorAll("#anOv [data-s]"), function (b) { b.onclick = function () { if (rec && rec.state === "recording") return; SP = +b.dataset.s; if (L) play(); refreshButtons(); }; });
   $("anOv").addEventListener("click", function (e) { if (e.target === this) close(); });
 })();
