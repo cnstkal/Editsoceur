@@ -5,11 +5,12 @@
 .sp-nav span.on{color:#111}
 .sp-nav svg{width:22px;height:22px}
 .bunny{width:100%;height:100%;display:block}
+:root{--sp-grad:linear-gradient(to top right,#e7394e,#f6477a)}
 .sp-logo{width:100%;height:100%;display:block;border-radius:50%}
 .m-hero{height:136px;flex:none;background:linear-gradient(#8e8e8e,#e2e2e2)}
 .m-card{position:relative;margin:-29px 10px 0;padding:0 13px 17px 16px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);flex:none}
-.m-prof{display:flex;align-items:flex-start;gap:11px;height:70px}
-.m-av{width:82px;height:82px;border-radius:50%;background:#e8e8e8;overflow:hidden;flex:none;margin:-15px 0 0 -3px;padding:14px}
+.m-prof{display:flex;align-items:flex-start;gap:11px}
+.m-av{width:82px;height:82px;box-sizing:border-box;border-radius:50%;background:#e8e8e8;overflow:hidden;flex:none;margin:-15px 0 0 -3px;padding:14px}
 .m-av .bunny{padding:0}
 .m-id{flex:1;padding-top:23px;min-width:0}
 .m-id b{display:block;font-size:16px;font-weight:700;line-height:20px}
@@ -17,20 +18,20 @@
 .m-cp{width:10px;height:10px;color:#9aa0a8}
 .m-ic{display:flex;gap:5px;margin:16px -2px 0 0}
 .m-ic svg{width:30px;height:30px;border:1px solid #e4e4e4;border-radius:8px;color:#111;box-sizing:border-box;padding:6.5px;background:#fff}
-.m-bio{font-size:11.5px;line-height:14px;color:#777;margin:17px 0 0}
+.m-bio{font-size:11.5px;line-height:14px;color:#777;margin:14px 0 0}
 .m-btns{display:flex;gap:9px;margin-top:17px}
-.m-red{flex:0 0 140px;height:43px;border:0;border-radius:6px;background:#e8384f;color:#fff;font:inherit;font-size:12.5px;font-weight:700}
-.m-gray{flex:1;height:43px;border:1px solid #e6e6e6;border-radius:6px;background:#f6f6f6;color:#111;font:inherit;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
-.m-sl{width:15px;height:15px;color:#111}
-.m-sh{flex:0 0 44px;height:43px;border:1px solid #e6e6e6;border-radius:6px;background:#fff;display:grid;place-items:center;padding:0}
-.m-shi{width:16px;height:16px;color:#111}
+.m-red{flex:0 0 140px;height:43px;border:0;border-radius:6px;background:var(--sp-grad);color:#fff;font:inherit;font-size:12.5px;font-weight:700}
+.m-gray{flex:1;height:43px;border:0;border-radius:6px;background:var(--sp-grad);color:#fff;font:inherit;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.m-sl{width:15px;height:15px;color:#fff}
+.m-sh{flex:0 0 44px;height:43px;border:0;border-radius:6px;background:var(--sp-grad);display:grid;place-items:center;padding:0}
+.m-shi{width:16px;height:16px;color:#fff}
 .m-tabs{flex:none;display:flex;margin-top:19px;border-bottom:1px solid #ececec;height:42px}
 .m-tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8a8a8a}
 .m-tabs span.on{color:#111;font-weight:600;box-shadow:inset 0 -2px 0 #111}
-.m-ban{box-sizing:border-box;flex:none;margin:9px 10px 0;padding:9px 9px 0;height:52px;border:1px solid #e4e4e4;border-radius:10px;background:#fff}
-.m-pill{display:inline-flex;align-items:center;gap:2px;height:17px;padding:0 6px;border-radius:9px;background:#fcefc6;color:#9a6400;font-size:9.5px}
+.m-ban{box-sizing:border-box;flex:none;margin:9px 10px 0;padding:12px 12px;min-height:52px;display:flex;flex-direction:column;justify-content:center;border:1px solid #e4e4e4;border-radius:10px;background:#fff}
+.m-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;height:17px;padding:0 6px;border-radius:9px;background:#fcefc6;color:#9a6400;font-size:9.5px}
 .m-pill b{font-weight:700}
-.m-ban p{font-size:11.5px;line-height:14px;color:#222;margin-top:5px}
+.m-ban p{font-size:11.5px;line-height:14px;color:#222;margin:6px 0 0}
 .m-sec{flex:1;min-height:0;overflow:hidden;background:#f6f6f6;padding:16px 0 0;margin-top:10px}
 .m-sh2{display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 16px;font-size:13.5px;line-height:18px;color:#111;margin-bottom:19px}
 .m-sh2 b{font-weight:600}
@@ -44,5 +45,3 @@
 .m-sm .bunny{width:28px;height:28px}
 .m-a b{display:block;font-size:13px;font-weight:600;line-height:16px}
 .m-a small{display:block;font-size:10px;line-height:12px;color:#9a9a9a;margin-top:2px}
-.m-fab{position:absolute;right:21px;top:629px;width:50px;height:50px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.16);display:grid;place-items:center;padding:0}
-.m-fab svg{width:22px;height:22px;color:#111}
