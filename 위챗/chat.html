@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="chat.css?v=2">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -33,8 +33,19 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>대화방 수정</h2>
+      <div class="ps-seg"><button class="on" type="button" data-k="0">기본</button><button type="button" data-k="1">채팅</button></div>
       <div class="ps-edwrap"><section class="editor">
-<label>대화 상대 이름<input id="inName" maxlength="24"></label><label>안 읽은 수 배지<input id="inBadge" maxlength="4"></label><label>메시지 (한 줄에 하나: 나:내용 / 상대:내용 / 시간:내용 / 안내:내용)<textarea id="inMsgs" rows="9"></textarea></label><label>입력창 안내 문구<input id="inPh" maxlength="30"></label><label>내 사진<input type="file" accept="image/*" id="iMe"></label><label>상대 사진<input type="file" accept="image/*" id="iPeer"></label>
+        <div class="ps-pn" data-t="기본">
+          <label>대화 상대 이름<input id="inName" maxlength="24"></label>
+          <label>안 읽은 수 배지<input id="inBadge" maxlength="4"></label>
+          <label>입력창 안내 문구<input id="inPh" maxlength="30"></label>
+          <label>내 사진<input type="file" accept="image/*" id="iMe"></label>
+          <label>상대 사진<input type="file" accept="image/*" id="iPeer"></label>
+        </div>
+        <div class="ps-pn" data-t="채팅" hidden>
+          <div id="rows"></div>
+          <button class="ghost" id="addMsg" type="button">+ 메시지 추가</button>
+        </div>
       </section></div>
       <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
     </section>
@@ -42,7 +53,7 @@
   </div>
 </div>
 <script src="../upl.js?v=6" defer></script>
-<script src="chat.js"></script>
+<script src="chat.js?v=2"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>
