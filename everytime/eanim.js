@@ -36,7 +36,7 @@
       })).then(function (out) {
         restore();
         var bottom = 0; out.forEach(function (it) { bottom = Math.max(bottom, it.y + it.h); });
-        return { base: base, ppl: base.width / LW, RH: rr.height, LW: LW, items: out, bottom: bottom };
+        return { base: base, ppl: base.width / LW, RH: rr.height, VIEW: Math.min(rr.height, rr.width * 2556 / 1179)   /* 9:16 높이(1179:2556)까지만 보이는 창 */, LW: LW, items: out, bottom: bottom };
       });
     }).catch(function (e) { restore(); throw e; });
   }
@@ -44,7 +44,7 @@
   // ----- 타임라인 -----
   function ease(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
   function build(m, up, d) {
-    var MIDH = d.RH - HDR - BAR, anchor = HDR + MIDH * 0.78;
+    var MIDH = d.VIEW - HDR - BAR, anchor = HDR + MIDH * 0.78;
     var cmax = Math.max(0, d.bottom + 26 - (HDR + MIDH));
     var T = { keys: [], items: [], dur: 0 };
     if (m === "scroll" || !d.items.length) {
@@ -80,7 +80,7 @@
     if (!L || !tl) return;
     var cam = camAt(tl, t), b = L.base, p = L.ppl, RH = L.RH;
     cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
-    cx.save(); cx.beginPath(); cx.rect(0, HDR * S, W, (RH - HDR - BAR) * S); cx.clip();
+    cx.save(); cx.beginPath(); cx.rect(0, HDR * S, W, (L.VIEW - HDR - BAR) * S); cx.clip();
     cx.drawImage(b, 0, HDR * p, b.width, (RH - HDR) * p, 0, (HDR - cam) * S, W, (RH - HDR) * S);
     tl.items.forEach(function (o) {
       var q = o.len ? (t - o.s) / o.len : 1, e = ease(q);
@@ -92,7 +92,7 @@
     });
     cx.restore();
     cx.drawImage(b, 0, 0, b.width, HDR * p, 0, 0, W, HDR * S);
-    if (BAR) cx.drawImage(b, 0, (RH - BAR) * p, b.width, BAR * p, 0, (RH - BAR) * S, W, BAR * S);
+    if (BAR) cx.drawImage(b, 0, (RH - BAR) * p, b.width, BAR * p, 0, (L.VIEW - BAR) * S, W, BAR * S);   // 하단 입력창은 보이는 화면 맨 아래에 고정
   }
 
   function loop(onEnd) {
@@ -119,7 +119,7 @@
     snapshot().then(function (d) {
       L = d;
       S = W / d.LW;
-      H = Math.round(d.RH * S / 2) * 2; cv.width = W; cv.height = H;
+      H = Math.round(d.VIEW * S / 2) * 2; cv.width = W; cv.height = H;
       $("anStage").style.aspectRatio = W + " / " + H;
       play();
       $("anInfo").textContent = "미리보기 재생 중 (반복). 확인 후 영상 저장을 누르세요.";
