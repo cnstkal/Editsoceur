@@ -207,3 +207,6 @@ body.studio .ps-side .pcard{padding:16px!important}
 body.studio .ps-side .ps-acts{gap:8px!important;margin-top:24px!important}
 body.studio .ps-side .ps-acts>button,body.studio .ps-side .ps-savers>button{height:52px!important}
 body.studio .ps-side .ops{gap:8px!important}
+
+/* 미리보기(완성본) 뒤 그림자: 편집창과 구분되도록 모든 화면 공통 */
+body.studio :is(.ps-frame,.cm-frame)>*{box-shadow:0 6px 20px rgba(0,0,0,.14)}
