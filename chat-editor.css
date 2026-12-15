@@ -18,9 +18,3 @@
 .ps-side :is(.pe,.xc) .xb{height:44px;margin:0;padding:0 8px;border:1px solid #e3e5e8;border-radius:12px;background:#f5f5f7;color:#222;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
 .ps-side :is(.pe,.xc) .xb.sm{height:38px;font-size:13px}
 
-/* 편집 패널 하단 버튼 한 줄: 초기화 | PNG 저장 | 애니메이션으로 저장 (애니메이션 버튼은 자동으로 추가되므로 여기서 같은 줄로 맞춤) */
-.ps-side .ps-acts:not(:has(.ps-modes)){display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:8px;margin-top:16px}
-.ps-side .ps-acts:not(:has(.ps-modes))>button{flex:1 1 0;min-width:0;height:52px;padding:0 6px;border-radius:14px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;border:0}
-.ps-side .ps-acts:not(:has(.ps-modes)) #reset{order:1;flex:.8 1 0;background:#f2f3f5;color:#222}
-.ps-side .ps-acts:not(:has(.ps-modes)) #savePng,.ps-side .ps-acts:not(:has(.ps-modes)) #save{order:2;flex:1 1 0;background:#e8457a;color:#fff}
-.ps-side .ps-acts:not(:has(.ps-modes)) #anim,.ps-side .ps-acts:not(:has(.ps-modes)) .an-open,.ps-side .ps-acts:not(:has(.ps-modes)) #animBtn{order:3;flex:1.5 1 0;background:#15161a;color:#fff}
