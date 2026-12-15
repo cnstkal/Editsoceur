@@ -4,14 +4,14 @@ var D={name:'GEE',date:'11. 15. 12:58',text:'오늘 SHOCK 막방 사녹도 와�
 var BG_COLOR='#96332f';
 var av='',bg='';
 var auto=true,t0=performance.now();
-function bar(v){var p=Math.max(0,Math.min(100,v))+'%';$('vFill').style.width=p;$('vKnob').style.left=p}
-function frame(now){if(auto)bar(((now-t0)%10000)/100);requestAnimationFrame(frame)}
+function setBar(v){var p=Math.max(0,Math.min(100,v))+'%';$('vFill').style.width=p;$('vKnob').style.left=p}
+function frame(now){if(auto)setBar(((now-t0)%10000)/100);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function hx(h,k){var n=parseInt(h.slice(1),16);return'rgb('+Math.round((n>>16)*k)+','+Math.round((n>>8&255)*k)+','+Math.round((n&255)*k)+')'}
 function render(){
 $('vName').textContent=$('iName').value;$('vDate').textContent=$('iDate').value;$('vText').textContent=$('iText').value;$('vCmt').textContent=$('iCmt').value;$('vLike').textContent=$('iLike').value;
  var c=BG_COLOR,cd=$('cd');cd.style.setProperty('--b',c);cd.style.setProperty('--a',hx(c,.72));cd.style.setProperty('--c',hx(c,.42));
- if(!auto)bar(parseFloat($('iPg').value)||0);$('iPg').disabled=auto;
+ if(!auto)setBar(parseFloat($('iPg').value)||0);$('iPg').disabled=auto;
  var a=$('vAv');a.style.backgroundImage=av?'url('+av+')':'';var im=$('im');im.style.backgroundImage=bg?'url('+bg+')':'';im.classList.toggle('has',!!bg);
 }
 function fill(){$('iName').value=D.name;$('iDate').value=D.date;$('iText').value=D.text;$('iCmt').value=D.cmt;$('iLike').value=D.like;$('iPg').value=D.pg;$('iAuto').checked=true;auto=true;t0=performance.now();render()}

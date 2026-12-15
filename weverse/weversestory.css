@@ -92,3 +92,6 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .editor #iText{width:100%;margin:0 0 14px}
 .editor .range-label{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
 .editor .range-label>input{flex:none!important;width:100%!important;height:44px;padding:0 14px!important;border:1px solid var(--ln);border-radius:12px;font-size:16px}
+
+/* 애니메이션으로 저장 버튼 */
+.ps-acts #animBtn{flex:1.6;background:#15161a;color:#fff}
