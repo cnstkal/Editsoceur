@@ -80,3 +80,6 @@ body.studio .picker button{flex:1 1 calc(25% - 8px);min-width:0;height:42px}
 
 /* 기본 가로폭이 100%보다 좁으므로 가운데 정렬 */
 .banner,body.studio .banner{margin-left:auto;margin-right:auto}
+
+/* 공통 미리보기 그림자가 알림 카드 바깥 사각형으로 번지던 문제: 감싸는 영역에는 그림자 없음 (카드 자체 그림자는 유지) */
+body.studio .ps-frame>.wrap,body.studio .ps-frame>.wrap>*{box-shadow:none!important;background:transparent!important}
