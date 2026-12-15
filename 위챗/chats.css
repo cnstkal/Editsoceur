@@ -23,3 +23,11 @@
 .cl-sub{font-size:14px;color:#a0a0a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl-bd{position:absolute;left:44px;top:6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fa5151;color:#fff;font-size:12px;line-height:20px;text-align:center}
 .cl-bd.dot{min-width:11px;width:11px;height:11px;padding:0;left:52px;top:8px}
+
+/* 배지 숫자는 기울임 없이 바로 세움 (<i> 기본 기울임 해제) */
+.cl-bd{font-style:normal}
+/* 편집 패널: 대화 한 개씩 카드 */
+.cm-card{border:1px solid #e9eaee;border-radius:16px;padding:14px 14px 4px;margin-bottom:12px}
+.cm-card label{margin-bottom:12px}
+.cm-ops{display:flex;gap:8px;margin-bottom:12px}
+.cm-ops button{flex:1;height:40px;border:1px solid #e3e5e8;border-radius:10px;background:#f5f5f7;font:inherit;font-weight:700;cursor:pointer}
