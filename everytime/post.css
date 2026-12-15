@@ -1,5 +1,5 @@
 body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em;touch-action:manipulation}
-#pf{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:14px;margin-top:12px;color:#222}
+#pf{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:0;margin-top:12px;color:#222}
 #pf *{box-sizing:border-box}
 #pf>*{position:absolute}
 #pf p,#pf h3{margin:0}
@@ -24,14 +24,14 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .av{display:block;flex:none;width:36px;height:36px;border-radius:8px;background:#c8d1d3;position:relative;overflow:hidden}
 .av:before{content:'';position:absolute;left:30%;top:18%;width:40%;height:40%;border-radius:50%;background:#f3f6f6}
 .av:after{content:'';position:absolute;left:12%;right:12%;top:62%;bottom:-20%;border-radius:50% 50% 0 0;background:#f3f6f6}
-.av.s{width:24px;height:24px;border-radius:6px}
+.av.s{width:24px;height:24px;border-radius:8px}   /* 게시글 프로필과 같은 둥근 사각형 */
 .av.has:before,.av.has:after{display:none}
 #pPh{display:block;width:100%;margin-top:12px;border-radius:6px;object-fit:cover}
 #pPh[hidden]{display:none}
 .ph{padding:0 24px 17.500px;border-bottom:1px solid #ddd}
 .pr{position:relative;height:36px}
-.pr b{position:absolute;left:44px;top:-5px;font-size:16px;line-height:22px;font-weight:700;color:#222}
-.pr span{position:absolute;left:44px;top:21px;font-size:14px;line-height:20px;color:#b0b0b0}
+.pr b{position:absolute;left:44px;top:-4px;font-size:16px;line-height:20px;font-weight:700;color:#222}
+.pr span{position:absolute;left:44px;top:17px;font-size:14px;line-height:18px;color:#b0b0b0}
 .ph h3{margin-top:26px;font-size:20px;line-height:28px;font-weight:700;color:#222}
 .ph p{margin-top:8.500px;font-size:16px;line-height:23px;color:#333;word-break:keep-all;white-space:pre-wrap}
 .pa{display:flex;height:52px;align-items:center;margin-left:17px;width:360px}
@@ -59,3 +59,6 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .xc{background:#fff;border:1px solid #dbdbdb;border-radius:12px;padding:12px 12px 0;margin-bottom:12px}
 .xc .row{margin-bottom:0}.xk{display:flex!important;align-items:center;gap:8px;white-space:nowrap}.xk input{width:20px;height:20px}
 .xb{flex:1;height:38px;border:1px solid #dbdbdb;border-radius:8px;background:#f6f6f6;font-weight:700;margin-bottom:12px}
+
+/* 미리보기 바깥(모서리 빈 부분)도 흰색으로 덮기 */
+.ps-frame>.phone:has(#pf){background:#fff!important}
