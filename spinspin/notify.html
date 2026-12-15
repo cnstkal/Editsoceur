@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../chat-editor.css?v=1">
 <link rel="stylesheet" href="notify.css">
 </head>
 <body class="studio">
@@ -22,7 +23,6 @@
           <div class="n-head"><b id="nTitle">받은 알림</b><span><svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span></div>
           <div class="n-tabs"><span class="on">모두</span><span>커미션</span><span>프라이빗</span><span>멤버십</span><span>스타</span></div>
           <div class="n-list" id="nList"></div>
-          <button class="m-fab" type="button" style="display:none"></button>
           <nav class="sp-nav"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></span></nav>
         </div>
       </div></div>
@@ -32,11 +32,8 @@
       <h2>스핀스핀 알림 수정</h2>
       <div class="ps-edwrap"><section class="editor">
 <label>제목<input id="inTitle" value="받은 알림"></label>
-<label>알림 목록 (한 줄에 하나: 제목|내용|시간|강조(1이면 강조))<textarea id="inItems" rows="9">요청이 도착했어요.|이번 주에 그린 그림 올려봤어요, 봐주세요!|2일 전|0
-요청이 도착했어요.|이번 주에 그린 그림 올려봤어요, 봐주세요!|6일 전|0
-요청이 도착했어요.|이번 주에 그린 그림 올려봤어요, 봐주세요!|12일 전|0
-요청이 도착했어요.|이번 주에 그린 그림 올려봤어요, 봐주세요!|한 달 전|1
-요청이 도착했어요.|이번 주에 그린 그림 올려봤어요, 봐주세요!|한 달 전|0</textarea></label>
+<div id="items"></div>
+<button type="button" class="ps-ghost" id="addItem">+ 알림 추가</button>
       </section></div>
     </section>
   </div>
