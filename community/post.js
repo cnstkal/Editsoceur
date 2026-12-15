@@ -46,7 +46,7 @@
     h+='<div class="st"><span>조회수 '+esc(S.view)+'</span><i></i><span>추천 '+esc(S.rec)+'</span><i></i><span class="cm">댓글 <b>'+esc(S.cmt)+'</b></span></div>';
     if(S.imgs.length)h+='<div class="im">'+S.imgs.map(function(s){return '<img src="'+s+'">'}).join('')+'</div>';
     h+='<div class="bd2">'+esc(S.body)+'</div>';
-    $('cap').className='phone'+(S.wide?' wide':'');$('cap').innerHTML=h+lower();
+    $('cap').className='phone'+(S.wide?' wide':'');$('cap').innerHTML=h+lower();EWide.set('#cap',S.wide?'16:9':'9:16');
   }
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   var F={t0:0,t1:1,t2:2,t3:3};
@@ -68,7 +68,7 @@
   $('imgList').addEventListener('click',function(e){var d=e.target.dataset.img;if(d==null)return;S.imgs.splice(+d,1);persist();renderImgs();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('cap'),{scale:8,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
+    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var rz=EWide.unzoom($('cap'));return html2canvas($('cap'),{scale:8,useCORS:true,backgroundColor:'#fff',logging:false}).finally(rz)}).then(function(c){
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='dcinside-post.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
     }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
   load(false);

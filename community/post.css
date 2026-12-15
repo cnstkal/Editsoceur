@@ -68,3 +68,7 @@ body{background:#f5f5f5;color:#111}
 
 /* 게시글 탭: 추천·비추천·고정닉추천 한 줄에 3칸 */
 body.studio .ps-side :is(.editor,.ed) .row.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* 16:9(가로): 960 폭 가로 화면을 미리보기 칸에 맞춰 축소. 내용이 길면 아래로 늘어남 */
+#cap.tall{width:960px;max-width:none;aspect-ratio:auto;height:auto;min-height:540px;margin:0;border-radius:0;padding-bottom:28px}
+.ps-frame:has(#cap.tall){display:block;width:100%}
