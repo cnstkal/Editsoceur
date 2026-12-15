@@ -54,5 +54,24 @@
     items.push({t:"새 알림",x:"알림 내용을 입력하세요.",tm:"방금 전",u:true}); buildEditor(); renderList();
   });
 
+  /* 초기화: 처음 알림 목록과 제목으로 되돌림 */
+  var DEF=JSON.parse(JSON.stringify(items)), DEFT="받은 알림";
+  $("#reset").addEventListener("click",function(){
+    items=JSON.parse(JSON.stringify(DEF)); t.value=DEFT; $("#nTitle").textContent=DEFT;
+    buildEditor(); renderList();
+  });
+
+  /* PNG 저장: 축소 없이 원래 크기로 찍는다 */
+  $("#savePng").addEventListener("click",function(){
+    var bt=this, tx=bt.textContent, s=$("#screen");
+    var tr=s.style.transform, to=s.style.transformOrigin;
+    bt.disabled=true; bt.textContent="저장 중...";
+    s.style.transform=""; s.style.transformOrigin="";
+    html2canvas(s,{scale:3,useCORS:true,backgroundColor:"#fff",logging:false}).then(function(c){
+      c.toBlob(function(bl){ var a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download="spinspin-notify.png"; document.body.appendChild(a); a.click(); a.remove(); });
+    }).catch(function(){ alert("PNG 저장에 실패했습니다.") })
+      .then(function(){ s.style.transform=tr; s.style.transformOrigin=to; bt.disabled=false; bt.textContent=tx });
+  });
+
   buildEditor(); renderList(); fit();
 })();

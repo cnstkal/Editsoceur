@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <link rel="stylesheet" href="../chat-editor.css?v=1">
 <link rel="stylesheet" href="notify.css">
+<link rel="stylesheet" href="../everytime/anim.css?v=2">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -35,11 +36,27 @@
 <div id="items"></div>
 <button type="button" class="ps-ghost" id="addItem">+ 알림 추가</button>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="animBtn" type="button">애니메이션으로 저장</button></div>
     </section>
   </div>
 </div>
+<div class="an-ov" id="anOv" hidden>
+ <div class="an-box">
+  <div class="an-top"><b>애니메이션 미리보기</b><button type="button" id="anX" class="an-x">✕</button></div>
+  <div class="an-stage" id="anStage"><canvas id="anCv" width="1080" height="2342"></canvas></div>
+  <div class="an-seg"><button type="button" data-m="scroll" class="on">스크롤</button><button type="button" data-m="appear">페이드 인</button></div>
+  <div class="an-seg"><button type="button" data-d="down" class="on">위에서 아래로</button><button type="button" data-d="up">아래에서 위로</button></div>
+  <div class="an-seg"><button type="button" data-s="0.5">느리게</button><button type="button" data-s="1" class="on">보통</button><button type="button" data-s="2">빠르게</button></div>
+  <p class="an-info" id="anInfo"></p>
+  <div class="an-acts"><button type="button" id="anReplay">다시 보기</button><button type="button" id="anSave" class="primary">영상 저장</button></div>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="logo.js?v=1"></script>
-<script src="notify.js"></script>
+<script src="notify.js?v=2"></script>
+<script src="../everytime/wide.js?v=3"></script>
+<script>window.EA_CFG={root:"#screen",items:"#screen .n-item",hdr:170,bar:83,hide:".sp-nav",file:"spinspin-notify"};</script>
+<script src="../everytime/eanim.js?v=9"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>
