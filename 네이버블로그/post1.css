@@ -39,3 +39,10 @@
 .p1-bottom{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;gap:22px;padding:0 20px 6px}
 .p1-act{background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
 .p1-act svg{width:30px;height:30px;stroke:#111;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 내용 영역: 문단과 사진이 섞여 나오는 본문 */
+.p1-content{padding-top:24px}
+.p1-content .p1-body{padding:0 20px;margin:0 0 14px;min-height:0}
+.p1-content .p1-one{margin:0 20px 14px;height:200px}
+.p1-content .p1-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 20px 14px}
+.p1-content .p1-pair .p1-ph{height:200px}
