@@ -164,3 +164,9 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .b.im{padding:0!important;background:none!important;border:0!important;max-width:210px}
 .b.im img{display:block;width:210px;border-radius:18px}
 .wd.wide .b.im img{width:300px}
+
+/* 하단 버튼: 위 줄 애니메이션으로 저장(전체 폭), 아래 줄 초기화 / PNG 저장 */
+.ps-acts{flex-wrap:wrap;gap:10px}
+.ps-acts #anim{order:0!important;flex:0 0 100%!important}
+.ps-acts #reset{order:1!important;flex:1!important}
+.ps-acts #savePng{order:2!important;flex:1!important}
