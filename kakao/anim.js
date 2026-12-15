@@ -465,8 +465,13 @@
   var btn = $("anim"), save = $("savePng") || $("save");
   if (OPT.root) {
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("anim.css?v=2", SELF).href; document.head.appendChild(css);
-    if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.id = "anim"; btn.className = "an-open"; btn.textContent = "애니메이션 모드"; save.parentNode.parentNode.insertBefore(btn, save.parentNode); }
+    if (!btn) {   // PNG 저장 버튼과 같은 줄에 "애니메이션으로 저장" 버튼을 둠 (PNG 버튼이 없으면 편집 패널 하단 버튼 줄)
+      btn = document.createElement("button"); btn.type = "button"; btn.id = "anim"; btn.className = "an-open"; btn.textContent = "애니메이션으로 저장";
+      var row = save ? save.parentNode : (document.querySelector(".ps-acts") || document.querySelector(".ps-side") || document.body);
+      if (save) { btn.style.order = String((parseFloat(getComputedStyle(save).order) || 0) + 0.5); save.after(btn); } else row.appendChild(btn);
+    }
   }
+  if (!btn) return;
   btn.onclick = function () {
     var b = this, label = b.textContent;
     b.disabled = true; b.textContent = "준비 중...";
