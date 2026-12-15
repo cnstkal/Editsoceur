@@ -65,7 +65,7 @@
   function ease(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
   function build(m, up, d) {
     var MIDH = d.VIEW - HDR - BAR, anchor = HDR + MIDH * 0.78;
-    var cmax = Math.max(0, d.bottom + 26 - (HDR + MIDH));
+    var cmax = Math.max(0, d.RH - (d.VIEW - BAR));   /* 스크롤 끝 = 페이지 맨 아래가 화면 맨 아래에 맞음 (빈 여백 없음) */
     var T = { keys: [], items: [], dur: 0 };
     if (m === "scroll" || !d.items.length) {
       var sweep = cmax > 0 ? Math.min(9, Math.max(3, cmax / 70)) : 0;
