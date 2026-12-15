@@ -43,3 +43,9 @@
 }
 /* 화면 모서리는 항상 각지게 (저장본과 미리보기 동일) */
 #cf,#cf.wide{border-radius:0!important}
+
+/* 16:9 가로 미리보기: 공통 430px 제한을 풀어 미리보기 칸 가득 키움 */
+.ps-main .ps-frame>.phone.is-wide{width:100%!important;max-width:100%!important;min-width:0!important}
+/* 가로 미리보기일 때 감싸는 칸(ps-stage/ps-frame)의 430px 제한도 함께 풂 */
+body.studio .ps-main .ps-stage:has(.phone.is-wide),.ps-main .ps-stage:has(.phone.is-wide){max-width:none!important;width:100%!important}
+.ps-main .ps-frame:has(.phone.is-wide){max-width:none!important;width:100%!important}
