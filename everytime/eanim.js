@@ -4,20 +4,24 @@
   var CFG = window.EA_CFG; if (!CFG) return;
   var $ = function (i) { return document.getElementById(i); };
   var root = document.querySelector(CFG.root), items0 = CFG.items;
-  var LW = 393, W = 1080, S = W / LW, FPS = 30, HDR = CFG.hdr, BAR = CFG.bar || 0;
+  var LW = 393, W = 1080, S = W / LW, FPS = 30, HDR = CFG.hdr, BAR = CFG.bar || 0;   // LW/HDR/BAR는 열 때 세로·가로에 맞게 다시 정함
   var cv = $("anCv"), cx = cv.getContext("2d");
   var L = null, tl = null, t0 = 0, loopId = 0, rec = null, mode = "scroll", dir = "down", H = 2342;
 
   // ----- 캡처: 본문(항목 숨김) 한 장 + 항목 한 개씩 -----
   function snapshot() {
-    var rr = root.getBoundingClientRect(), k = rr.width / LW;
+    var restore = EWide.unzoom(root);                     // 미리보기 zoom을 풀고 실제 크기로 캡처
+    var rr = root.getBoundingClientRect(), wide = root.classList.contains("wide");
+    LW = rr.width;
+    HDR = wide && CFG.hdrW != null ? CFG.hdrW : CFG.hdr;
+    BAR = wide && CFG.barW != null ? CFG.barW : (CFG.bar || 0);
     var els = [].slice.call(root.querySelectorAll(items0));
     els.forEach(function (c) { c.style.visibility = "hidden"; });
     return html2canvas(root, { scale: 3, useCORS: true, backgroundColor: "#fff", logging: false }).then(function (base) {
       els.forEach(function (c) { c.style.visibility = ""; });
       var list = els.map(function (c, i) {
         var r = c.getBoundingClientRect();
-        return { idx: i, x: (r.left - rr.left) / k, y: (r.top - rr.top) / k, w: r.width / k, h: r.height / k };
+        return { idx: i, x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height };
       });
       return Promise.all(list.map(function (it) {
         return html2canvas(els[it.idx], {
@@ -30,10 +34,11 @@
           }
         }).then(function (im) { it.img = im; return it; });
       })).then(function (out) {
+        restore();
         var bottom = 0; out.forEach(function (it) { bottom = Math.max(bottom, it.y + it.h); });
-        return { base: base, ppl: base.width / LW, RH: rr.height / k, items: out, bottom: bottom };
+        return { base: base, ppl: base.width / LW, RH: rr.height, LW: LW, items: out, bottom: bottom };
       });
-    });
+    }).catch(function (e) { restore(); throw e; });
   }
 
   // ----- 타임라인 -----
@@ -113,6 +118,7 @@
     refreshButtons();
     snapshot().then(function (d) {
       L = d;
+      S = W / d.LW;
       H = Math.round(d.RH * S / 2) * 2; cv.width = W; cv.height = H;
       $("anStage").style.aspectRatio = W + " / " + H;
       play();
