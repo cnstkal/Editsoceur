@@ -36,7 +36,7 @@
       })).then(function (out) {
         restore();
         var bottom = 0; out.forEach(function (it) { bottom = Math.max(bottom, it.y + it.h); });
-        return { base: base, ppl: base.width / LW, RH: rr.height, VIEW: Math.min(rr.height, rr.width * 2556 / 1179)   /* 9:16 높이(1179:2556)까지만 보이는 창 */, LW: LW, items: out, bottom: bottom };
+        return { base: base, ppl: base.width / LW, RH: rr.height, VIEW: root.classList.contains("tall") ? Math.min(rr.height, Math.max(HDR + BAR + 100, bottom + BAR + 16)) : Math.min(rr.height, rr.width * 2556 / 1179)   /* 16:9: 내용 끝까지(빈 여백 없이), 9:16: 9:16 높이까지 */, LW: LW, items: out, bottom: bottom };
       });
     }).catch(function (e) { restore(); throw e; });
   }

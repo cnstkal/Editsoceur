@@ -2,15 +2,15 @@
 .editor select{height:40px;padding:0 10px;border:1px solid #dbdbdb;border-radius:10px;background:#fff;font-size:15px;color:#222}
 .phone:has(.tall){min-height:0}
 
-#ef.tall{aspect-ratio:auto;height:auto;min-height:852px;padding-top:100px}
+#ef.tall{aspect-ratio:1179/2556;height:auto;padding-top:100px}
 #ef.tall>.elst{position:relative;top:auto}
 
-#pf.tall{aspect-ratio:auto;height:auto;min-height:852px;padding-top:112px;padding-bottom:101px}
+#pf.tall{aspect-ratio:1179/2556;height:auto;padding-top:112px;padding-bottom:101px}
 #pf.tall>.epo{position:relative;top:auto;left:auto;right:auto}
 #pf.tall>.pw{top:auto;bottom:0;height:101px}
 #pf.tall>.pin{top:auto;bottom:42px}
 
-#df.tall{aspect-ratio:auto;height:auto;min-height:852px;padding-top:313px;padding-bottom:101px}
+#df.tall{aspect-ratio:1179/2556;height:auto;padding-top:313px;padding-bottom:101px}
 #df.tall>.ms{position:relative;top:auto;left:auto;right:auto}
 #df.tall>.pw{top:auto;bottom:0;height:101px}
 #df.tall>.din{top:auto;bottom:42px}

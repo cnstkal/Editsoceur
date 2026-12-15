@@ -19,8 +19,8 @@ $('eTm').textContent=S.tm;$('eBn').textContent=S.bt;$('eBu').style.width=(+S.bt|
 $('pNm').textContent=S.nm;$('pTm').textContent=S.pt;$('pLk').textContent=S.lk;$('pCn').textContent=S.cn;$('pTi').textContent=S.ti;$('pBd').textContent=S.by;
 var h='',o=0;S.c.forEach(function(x){
 if(x.r&&o)h+='<div class="rp">'+AR+body(x,1)+'</div>';
-else{if(o)h+='</div>';h+='<div class="cm">'+body(x,0);o=1}});
-$('pL').innerHTML=h+(o?'</div>':'')}
+else{h+='<div class="cm">'+body(x,0)+'</div>';o=1}});
+$('pL').innerHTML=h}
 function list(){var h='';S.c.forEach(function(x,i){
 h+='<div class="xc" data-i="'+i+'"><div class="row"><label>작성자<input data-f="n" value="'+esc(x.n)+'"></label><label>시간<input data-f="tm" value="'+esc(x.tm)+'"></label></div><label>내용<input data-f="x" value="'+esc(x.x)+'"></label><div class="row"><label class="xk"><input type="checkbox" data-f="r"'+(x.r?' checked':'')+'> 대댓글</label><label class="xk"><input type="checkbox" data-f="w"'+(x.w?' checked':'')+'> 글쓴이 색</label></div>'+
 '<div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
