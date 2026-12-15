@@ -80,3 +80,15 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .range-label{align-items:center!important}
 .editor input[type="range"]{flex:0 0 56%;width:56%;height:28px;accent-color:#e8457a;cursor:pointer;padding:0!important;border:0!important;background:transparent!important}
 .tk{touch-action:pan-y}
+
+/* 기본 편집 배치: 두 개씩 한 줄 */
+.editor [hidden]{display:none!important}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.editor .pr>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;gap:6px;margin:0}
+.editor .pr>label>input{flex:none!important;width:100%!important;height:44px}
+.editor .pr>.ps-addp{height:44px;margin:0}
+.tx-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;font-size:14px;font-weight:500;color:#222}
+.tx-del{height:30px;padding:0 14px;border-radius:10px;background:#fff1f3;color:#e0245e;font-size:13px;font-weight:700}
+.editor #iText{width:100%;margin:0 0 14px}
+.editor .range-label{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+.editor .range-label>input{flex:none!important;width:100%!important;height:44px;padding:0 14px!important;border:1px solid var(--ln);border-radius:12px;font-size:16px}
