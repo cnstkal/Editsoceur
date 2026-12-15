@@ -30,3 +30,26 @@
 .pf-act div{display:flex;align-items:center;justify-content:center;gap:8px;height:55px;font-size:17px;font-weight:600;color:#576b95}
 .pf-act div+div{border-top:1px solid #ececec}
 .pf-act svg{width:22px;height:22px;stroke:#576b95;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* 프로필 상단: 이름·아이디는 프로필 사진 높이 안에 맞게 작게, 사진 아래로 살짝 내림 */
+.pf-top{align-items:flex-start;padding:14px 16px 10px}
+.pf-info{padding-top:8px}
+.pf-top .pf-info b{font-size:17px;line-height:22px;font-weight:600}
+.pf-top .pf-info p{font-size:13px;line-height:18px;margin-top:2px}
+.pf-area{background:#fff;padding:0 16px 14px}
+.pf-area p{font-size:13px;line-height:18px;color:#7f7f7f;margin:0}
+/* 지역 아래 여백 줄임: 프로필 설명 줄과 붙도록 */
+.pf-box:first-of-type{margin-top:0}
+/* 모멘트: 끄면 줄 전체 숨김 */
+.pf-mo[hidden]{display:none}
+.pf-th img,.pf-th i{width:48px;height:48px;flex:none}
+.pf-th{overflow:hidden}
+/* 편집 패널: 모멘트 켜기 스위치 + 사진 개수 */
+.pf-tg{align-items:center}
+.pf-cnt{font-size:12px;color:#8a8f98;font-weight:500;margin-left:6px}
+
+/* 저장 버튼: PNG 저장(분홍) + 초기화(회색) 한 줄 */
+.ps-acts{display:flex;gap:10px;margin-top:16px}
+.ps-acts button{height:52px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;flex:1}
+#reset{order:1;background:#f2f3f5;color:#222}
+#savePng{order:2;flex:1.6;background:#e8457a;color:#fff}

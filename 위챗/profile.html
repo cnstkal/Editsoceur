@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="profile.css?v=2">
 </head>
-<body class="studio">
+<body class="studio" data-file="wechat-profile">
 <div class="ps-wrap">
   <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
   <div class="ps-grid">
@@ -20,9 +20,10 @@
         <div class="wc-screen" id="screen" style="background:#ededed">
           <div class="wc-head" style="background:#fff"><svg class="l" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><svg class="r" viewBox="0 0 24 24" style="fill:#111;stroke:none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
           <div class="wc-scroll">
-            <div class="pf-top"><img class="pf-av" id="pAv" alt=""><div><b id="pName">이름</b><p id="pId">WeChat ID: id</p><p id="pArea">지역: 한국</p></div></div>
+            <div class="pf-top"><img class="pf-av" id="pAv" alt=""><div class="pf-info"><b id="pName">이름</b><p id="pId">WeChat ID: id</p></div></div>
+            <div class="pf-area"><p id="pArea">지역: 한국</p></div>
             <div class="pf-box" style="margin-top:0"><div class="pf-r"><b>프로필</b><svg class="pf-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><p class="pf-d" id="pDesc"></p></div>
-            <div class="pf-box pf-mo"><b>모멘트</b><div class="pf-th"><img id="pMo" alt=""><i></i><i></i><i></i><i></i></div><svg class="pf-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+            <div class="pf-box pf-mo" id="moRow"><b>모멘트</b><div class="pf-th" id="moTh"></div><svg class="pf-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
             <div class="pf-box pf-act"><div><svg viewBox="0 0 24 24"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v8a3 3 0 01-3 3h-5l-5 4v-4a3 3 0 01-3-3z"/></svg>메시지</div><div><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10 21 3 14 3 5a2 2 0 012-2zM15 4h5v4"/></svg>음성 및 영상 통화</div></div>
           </div>
         </div>
@@ -33,15 +34,17 @@
       <div class="ps-lbl">Edit Panel</div>
       <h2>프로필 수정</h2>
       <div class="ps-edwrap"><section class="editor">
-<label>이름<input id="inName" maxlength="20"></label><label>아이디<input id="inId" maxlength="30"></label><label>지역<input id="inArea" maxlength="20"></label><label>프로필 설명<textarea id="inDesc" rows="3"></textarea></label><label>프로필 사진<input type="file" accept="image/*" id="iAv"></label><label>모멘트 사진<input type="file" accept="image/*" id="iMo"></label>
+<label>이름<input id="inName" maxlength="20"></label><label>아이디<input id="inId" maxlength="30"></label><label>지역<input id="inArea" maxlength="20"></label><label>프로필 설명<textarea id="inDesc" rows="3"></textarea></label><label>프로필 사진<input type="file" accept="image/*" id="iAv"></label>
+        <label class="pf-tg">모멘트 보이기<input type="checkbox" id="moOn" checked></label>
+        <label>모멘트 사진 (한 번에 최대 5장) <small id="moCount" class="pf-cnt">0 / 5장</small><input type="file" accept="image/*" multiple id="iMo"></label>
       </section></div>
-      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+      <div class="ps-acts"><button id="savePng" type="button" class="primary">PNG 저장</button><button id="reset" type="button">초기화</button></div>
     </section>
 
   </div>
 </div>
 <script src="../upl.js?v=6" defer></script>
-<script src="profile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="save.js?v=1"></script><script src="profile.js?v=2"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>

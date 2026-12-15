@@ -31,3 +31,9 @@
 .cm-card label{margin-bottom:12px}
 .cm-ops{display:flex;gap:8px;margin-bottom:12px}
 .cm-ops button{flex:1;height:40px;border:1px solid #e3e5e8;border-radius:10px;background:#f5f5f7;font:inherit;font-weight:700;cursor:pointer}
+
+/* 저장 버튼: PNG 저장(분홍) + 초기화(회색) 한 줄 */
+.ps-acts{display:flex;gap:10px;margin-top:16px}
+.ps-acts button{height:52px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;flex:1}
+#reset{order:1;background:#f2f3f5;color:#222}
+#savePng{order:2;flex:1.6;background:#e8457a;color:#fff}
