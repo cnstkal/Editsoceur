@@ -65,3 +65,6 @@ body{background:#f5f5f5;color:#111}
 .dc-cl time{display:block;margin-top:3px;font-size:12.5px;line-height:17px;color:#999}
 .dc-x{position:absolute;right:16px;top:12px;width:17px;height:17px}
 .dc-x svg{display:block}
+
+/* 게시글 탭: 추천·비추천·고정닉추천 한 줄에 3칸 */
+body.studio .ps-side :is(.editor,.ed) .row.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
