@@ -48,7 +48,9 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .pl{position:absolute;right:0;top:0;width:110px;height:24px;border-radius:6px;background:#f7f7f7;display:flex;align-items:center;padding-left:11px}
 .pl svg{fill:#dcdcdc;flex:none}.pl u{width:1px;height:8px;background:#e2e2e2;flex:none}
 .pl .d{display:flex;flex-direction:column;gap:2px}.pl .d s{width:2.500px;height:2.500px;border-radius:50%;background:#dcdcdc}
-.rp+.rp{margin-top:8px}
+.rp+.rp{margin-top:24px}
+/* 댓글 묶음 사이 간격: 대댓글 박스와 다음 댓글 사이도 24px */
+.rp+.cm,.rp+.rp{margin-top:24px}
 .rp{position:relative;margin:0 16px 0 44px;padding:8px;background:#f9f9f9;border-radius:12px}
 .rp .pl{width:73px;background:#f2f2f2;padding-left:12px}
 .rp .cb{margin-top:3.500px}.rp .ct{margin-top:4.500px}
