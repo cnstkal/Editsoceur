@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>위버스 DM</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="weversedm.css?v=10">
+<link rel="stylesheet" href="weversedm.css?v=11">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -17,8 +17,9 @@
 <p class="ps-sub">실제 앱 화면 비율로 확인하고, 오른쪽에서 바로 수정해요</p>
 <div class="ps-stage"><div class="ps-frame">
 <div class="wd" id="wd">
+  <div class="tp" id="top"></div>
   <div class="ch" id="ch"></div>
-  <div class="ib" id="ib"><div class="ip">메시지를 입력해 주세요.</div><div class="is"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.500v-15M5.500 11L12 4.500 18.500 11"/></svg></div></div>
+  <div class="ib" id="ib"><div class="ip" id="ipText">메시지를 입력해 주세요.</div><div class="is"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.500v-15M5.500 11L12 4.500 18.500 11"/></svg></div></div>
 </div>
 </div></div>
 </section>
@@ -27,18 +28,18 @@
 <h2>위버스 DM 내용 수정</h2>
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="기본">
-<div class="ps-tg"><span>입력창 표시</span><label class="sw"><input id="iInput" type="checkbox" checked><i></i></label></div>
-<label>상단 이름<input id="iName" value="WooSeok"></label>
-<label>날짜<input id="iDate" value="2024.05.09. 목요일"></label>
 <label>비율<select id="iR"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>
-<label>기본 말풍선 색<input id="iColor" type="color" value="#c6eff5"></label>
+<label>비율/테마색 (말풍선 색)<input id="iColor" type="color" value="#c6eff5"></label>
+<label>이름<input id="iName" value="WooSeok"></label>
+<label>날짜<input id="iDate" value="2024.05.09. 목요일"></label>
 <label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
-<div class="ps-tg"><span>번역 줄 표시</span><label class="sw"><input id="iTr" type="checkbox"><i></i></label></div>
+<div class="ps-tg"><span>입력창 표시</span><label class="sw"><input id="iInput" type="checkbox" checked><i></i></label></div>
+<label>입력창 문구<input id="iInputTxt" value="메시지를 입력해 주세요."></label>
 </div>
 <div class="ps-pn" data-t="채팅" hidden>
 <div id="messageList" class="dm-message-list"></div>
 <div class="dm-add-actions"><button id="addMessage" type="button">+ 말풍선</button><button id="addGroup" type="button">+ 새 대화 그룹</button></div>
-<p class="hint">메시지마다 따로 입력하고, 보낸 사람 이름을 새로 입력하면 새 대화 그룹으로 시작해요. 이름을 비워두면 이전 그룹에 이어집니다.</p>
+<p class="hint">새 대화 그룹은 보낸 사람이 바뀌거나 시간이 달라질 때 자동으로 나뉘어요. 같은 사람이 같은 시간에 보내면 한 묶음으로 이어집니다.</p>
 </div>
 </div>
 <div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
@@ -46,7 +47,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="../chat-capture.js"></script>
-<script src="weversedm.js?v=9"></script>
-<script src="../upl.js?v=6" defer></script><script>window.CHAT_ANIM={root:"#wd",list:"#ch",file:"weverse-chat"};</script>
+<script src="weversedm.js?v=10"></script>
+<script src="../upl.js?v=6" defer></script><script>window.CHAT_ANIM={root:"#wd",list:"#ch",over:"#top",under:"#ib",file:"weverse-chat"};</script>
 <script src="../kakao/anim.js?v=3"></script><script src="../cache-clear.js?v=1"></script></body>
 </html>

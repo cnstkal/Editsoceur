@@ -96,7 +96,7 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 
 /* DM: 편집 탭과 미리보기 상단 검은 공백 제거 */
 .wd{background:#fff!important}
-.wd .ch{top:0!important;height:100%!important;bottom:auto!important;background:#fff!important}
+.wd .ch{position:relative;top:auto!important;height:auto!important;bottom:auto!important;background:#fff!important;flex:1 1 auto;min-height:0;overflow:hidden;padding:8px 16px 0}
 .dm-tabs{display:flex!important;gap:4px;margin:0 0 14px;padding:5px;background:#f5f5f7;border:1px solid #e9eaee;border-radius:16px}
 .dm-tabs button{flex:1;height:40px;border-radius:12px;color:#333;font-size:14px;font-weight:500}
 .dm-tabs button.on{background:#fde8ef;color:#e8457a;font-weight:700}
@@ -146,3 +146,21 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .dm-edit-item .xb{height:44px;border-radius:12px;border:1px solid #e5e7eb;background:#f5f5f7;color:#222;font-size:15px;font-weight:600}
 .dm-edit-item .xb:disabled{opacity:.35}
 .dm-edit-item .xb.del{background:#fff;color:#d9344d;border-color:#ffd3da}
+
+/* ===== 고정 상단바 / 하단 입력창, 채팅만 애니메이션 (v11) ===== */
+.wd{display:flex;flex-direction:column}
+.wd .tp{flex:none;margin:0;padding:8px 16px 0}
+.wd .ib{position:relative;flex:none;bottom:auto}
+.editor [hidden]{display:none!important}
+.dm-edit-item input[type=checkbox]{width:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+.dm-edit-item label.chk{flex-direction:row!important;align-items:center!important;gap:8px!important;font-size:14px!important;color:#222!important}
+.dm-edit-item .ph-add{position:relative;display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#f2f3f5;color:#222;font-size:14px;font-weight:600;cursor:pointer}
+.dm-edit-item .ph-add input{position:absolute;opacity:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;pointer-events:none}
+.dm-edit-item .photo-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dm-edit-item .photo-row .ph-add{flex:1}
+.dm-edit-item .photo-row .ph-ok{flex:1;font-size:14px;color:#8a8f98}
+.dm-edit-item .photo-row .xb{height:44px;padding:0 14px;border-radius:12px;border:1px solid #e5e7eb;background:#f5f5f7;font-size:14px;font-weight:600}
+.dm-edit-item .ops{grid-template-columns:1fr 1fr 1.4fr}
+.b.im{padding:0!important;background:none!important;border:0!important;max-width:210px}
+.b.im img{display:block;width:210px;border-radius:18px}
+.wd.wide .b.im img{width:300px}
