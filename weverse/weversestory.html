@@ -50,7 +50,8 @@
 <div class="pr"><label>댓글 수<input id="iCmt"></label><label>좋아요 수<input id="iLike"></label></div>
 <div class="tx-head"><span>스토리 문구</span><button type="button" class="tx-del" id="clearTx">삭제</button></div>
 <textarea id="iText" rows="6"></textarea>
-<label class="range-label">재생 진행 (%)<input id="iPg" type="number" min="0" max="100" step="1"></label>
+<div class="ps-tg"><span>재생 자동 진행 (0→100%, 10초 반복)</span><label class="sw"><input id="iAuto" type="checkbox" checked><i></i></label></div>
+<label class="range-label">재생 진행 (%, 자동 진행 끌 때)<input id="iPg" type="number" min="0" max="100" step="1"></label>
 </div>
 </div></div>
 <div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
@@ -58,7 +59,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="weversestory.js?v=3"></script>
+<script src="weversestory.js?v=4"></script>
 
 <script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=1"></script></body>
 </html>

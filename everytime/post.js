@@ -1,8 +1,8 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={tm:'12:46',bt:'72',bd:'자유게시판',sc:'한빛대학교',nm:'익명',pt:'11/15 21:44',cn:'3',ti:'과제 제출 기한 연장되나요',by:'교수님께 메일 보내봤는데 아직 답장이 없네요. 혹시 공지 떴나요?',
+var DEF={tm:'12:46',bt:'72',bd:'자유게시판',sc:'한빛대학교',nm:'익명',pt:'11/15 21:44',lk:'24',cn:'3',ph:'',av:'',ti:'과제 제출 기한 연장되나요',by:'교수님께 메일 보내봤는데 아직 답장이 없네요. 혹시 공지 떴나요?',
 c:[{n:'익명1',x:'저도 같은 과목 듣는데 아직 아무 공지도 없어요',tm:'11/15 22:13'},{n:'익명(글쓴이)',x:'헐 그럼 조금 더 기다려봐야겠네요',tm:'11/15 22:43',r:1,w:1},{n:'익명2',x:'수업 시간에 말씀 안 하셨으면 다음 주에 다시 물어보는 게 나을 듯해요',tm:'11/15 22:45',r:1}]};
-var G=[['iTm','tm'],['iBt','bt'],['iBd','bd'],['iSc','sc'],['iNm','nm'],['iPt','pt'],['iCn','cn'],['iTi','ti'],['iBy','by']];
+var G=[['iTm','tm'],['iBt','bt'],['iBd','bd'],['iSc','sc'],['iNm','nm'],['iPt','pt'],['iLk','lk'],['iCn','cn'],['iTi','ti'],['iBy','by']];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 var S,STORE='editsoceur-everytime-post-v2';
 var BU='<svg class="b" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2.500a9.500 9 0 1 1-4.300 17L3 21l1.600-4.300A9 9 0 0 1 12 2.500z"/></svg><u style="margin:0 12px 0 11px"></u>',
@@ -12,9 +12,10 @@ function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){co
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function body(x,r){return '<div class="cr"><i class="av s"></i><b'+(x.w?' class="w"':'')+'>'+esc(x.n)+'</b><div class="pl">'+(r?'':BU)+TH+'</div></div><div class="cb">'+esc(x.x)+'</div><div class="ct">'+esc(x.tm)+'</div>'}
 function render(){
-$('pAv').style.background=S.av?'url('+S.av+') center/cover':'';
+$('pAv').style.background=S.av?'url('+S.av+') center/cover':'';$('pAv').classList.toggle('has',!!S.av);
+var pp=$('pPh');if(S.ph){pp.src=S.ph;pp.hidden=false}else{pp.hidden=true;pp.removeAttribute('src')}
 $('eTm').textContent=S.tm;$('eBn').textContent=S.bt;$('eBu').style.width=(+S.bt||0)+'%';$('eBd').textContent=S.bd;$('eSc').textContent=S.sc;
-$('pNm').textContent=S.nm;$('pTm').textContent=S.pt;$('pCn').textContent=S.cn;$('pTi').textContent=S.ti;$('pBd').textContent=S.by;
+$('pNm').textContent=S.nm;$('pTm').textContent=S.pt;$('pLk').textContent=S.lk;$('pCn').textContent=S.cn;$('pTi').textContent=S.ti;$('pBd').textContent=S.by;
 var h='',o=0;S.c.forEach(function(x){
 if(x.r&&o)h+='<div class="rp">'+AR+body(x,1)+'</div>';
 else{if(o)h+='</div>';h+='<div class="cm">'+body(x,0);o=1}});
@@ -42,6 +43,7 @@ c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectU
 document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
-$('iAv').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.av=r.result;persist();render()};r.readAsDataURL(f)});
+function photo(id,key){$(id).addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S[key]=r.result;persist();render()};r.readAsDataURL(f)})}
+photo('iAv','av');photo('iPh','ph');
 load(false);
 })();

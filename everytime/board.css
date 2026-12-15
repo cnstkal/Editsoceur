@@ -1,5 +1,5 @@
 body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em;touch-action:manipulation}
-#ef{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:14px;margin-top:12px;color:#222}
+#ef{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:0;margin-top:12px;color:#222}
 #ef *{box-sizing:border-box}
 #ef>*{position:absolute}
 .etm{left:35px;top:17px;font-size:17px;font-weight:600;line-height:24px;color:#000}
