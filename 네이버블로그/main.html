@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../chat-editor.css?v=1">
 <link rel="stylesheet" href="main.css">
 </head>
 <body class="studio">
@@ -27,29 +28,14 @@
               </div>
             </header>
             <div class="mn-chips">
-              <span class="on">전체</span>
-              <span>이웃새글</span>
-              <span>더보기 ⌄</span>
+              <span class="on" id="chA">전체</span>
+              <span id="chN">이웃새글</span>
+              <span id="chM">더보기 ⌄</span>
               <span class="mn-sw"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span>
             </div>
-            <article class="mn-feed">
-              <div class="mn-who">
-                <img class="mn-av" id="avImg" alt="">
-                <div>
-                  <small id="fLabel">당신을 위한 추천 글</small>
-                  <b id="fAuthor">죠이모먼트</b>
-                </div>
-                <button class="mn-follow" type="button">이웃추가</button>
-              </div>
-              <h2 class="mn-title" id="fTitle"></h2>
-              <p class="mn-desc" id="fDesc"></p>
-              <div class="mn-thumb">
-                <img id="thumbImg" alt="">
-                <span class="mn-count" id="fCount">20</span>
-              </div>
-            </article>
+            <div id="feed"></div>
           </div>
-          <nav class="mn-tabs">
+          <nav class="mn-tabs" id="tabsBar">
             <svg viewBox="0 0 24 24" style="fill:#111"><path d="M3 11l9-7 9 7v9H3z"/></svg>
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
@@ -63,22 +49,31 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>메인 수정</h2>
+      <div class="ps-seg"><button class="on" type="button">기본</button><button type="button">게시글</button></div>
       <div class="ps-edwrap"><section class="editor">
-        <label>추천 라벨<input id="inLabel" maxlength="20"></label>
-        <label>작성자<input id="inAuthor" maxlength="12"></label>
-        <label>글 제목<textarea id="inTitle" rows="2"></textarea></label>
-        <label>요약<textarea id="inDesc" rows="3"></textarea></label>
-        <label>사진 수<input id="inCount" maxlength="4"></label>
-        <label>작성자 사진<input type="file" accept="image/*" id="iAv"></label>
-        <label>본문 사진<input type="file" accept="image/*" id="iThumb"></label>
+        <div class="ps-pn" id="pn0">
+          <div class="row">
+            <label>전체 탭<input id="inAll" maxlength="10"></label>
+            <label>이웃새글 탭<input id="inNei" maxlength="10"></label>
+          </div>
+          <label>더보기 탭<input id="inMore" maxlength="10"></label>
+          <div class="pe"><label class="chk">하단바<input type="checkbox" id="barOn" checked></label></div>
+          <div id="meProf"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label></div>
+        </div>
+        <div class="ps-pn" id="pn1" hidden>
+          <div id="posts"></div>
+          <button type="button" class="ps-ghost" id="addPost">+ 게시글 추가</button>
+        </div>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section></div>
       <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
     </section>
 
   </div>
 </div>
 <script src="../upl.js?v=6" defer></script>
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>

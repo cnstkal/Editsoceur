@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../chat-editor.css?v=1">
 <link rel="stylesheet" href="myblog.css">
 </head>
 <body class="studio">
@@ -58,7 +59,7 @@
               <div class="mb-thumb"><img id="thumbImg" alt=""></div>
             </article>
           </div>
-          <nav class="mb-tabs">
+          <nav class="mb-tabs" id="tabsBar">
             <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
@@ -72,25 +73,38 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>내 블로그 수정</h2>
+      <div class="ps-seg"><button class="on" type="button">기본</button><button type="button">게시글</button></div>
       <div class="ps-edwrap"><section class="editor">
-        <label>블로그 이름<input id="inTitle" maxlength="20"></label>
-        <label>별명<input id="inNick" maxlength="12"></label>
-        <label>이웃 수 문구<input id="inNei" maxlength="20"></label>
-        <label>오늘 방문 수<input id="inToday" maxlength="6"></label>
-        <label>전체 방문 수<input id="inTotal" maxlength="8"></label>
-        <label>글 날짜<input id="inDate" maxlength="30"></label>
-        <label>읽음 수<input id="inRead" maxlength="10"></label>
-        <label>커버 사진<input type="file" accept="image/*" id="iCover"></label>
-        <label>프로필 사진<input type="file" accept="image/*" id="iPav"></label>
-        <label>글 사진<input type="file" accept="image/*" id="iThumb"></label>
+        <div class="ps-pn" id="pn0">
+          <label>블로그 이름<input id="inTitle" maxlength="20"></label>
+          <div class="row">
+            <label>별명<input id="inNick" maxlength="12"></label>
+            <label>이웃 수 문구<input id="inNei" maxlength="20"></label>
+          </div>
+          <div class="row">
+            <label>오늘 방문 수<input id="inToday" maxlength="6"></label>
+            <label>전체 방문 수<input id="inTotal" maxlength="8"></label>
+          </div>
+          <label>프로필 사진<input type="file" accept="image/*" id="iPav"></label>
+          <label>커버 사진<input type="file" accept="image/*" id="iCover"></label>
+          <div class="pe"><label class="chk">하단바<input type="checkbox" id="barOn" checked></label></div>
+          <div id="meProf"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label></div>
+        </div>
+        <div class="ps-pn" id="pn1" hidden>
+          <label>글 날짜<input id="inDate" maxlength="30"></label>
+          <label>읽음 수<input id="inRead" maxlength="10"></label>
+          <label>글 사진<input type="file" accept="image/*" id="iThumb"></label>
+        </div>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
+    </section></div>
       <div class="ps-acts"><button id="reset" type="button">초기화</button></div>
     </section>
 
   </div>
 </div>
 <script src="../upl.js?v=6" defer></script>
-<script src="myblog.js"></script>
+<script src="myblog.js?v=2"></script>
 <script src="../cache-clear.js?v=1"></script>
 </body>
 </html>
