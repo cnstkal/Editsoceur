@@ -55,4 +55,4 @@
 #savePng{order:2;flex:1.6;background:#e8457a;color:#fff}
 /* 모멘트 썸네일 5장이 한 줄에 다 들어가도록 크기 줄임 */
 .pf-th{gap:4px}
-.pf-th img,.pf-th i{width:44px;height:44px}
+.pf-th img,.pf-th i{width:42px;height:42px}
