@@ -19,7 +19,7 @@ function render(){
  h+='<div class="ct">좋아요<b>'+esc($('iLike').value)+'</b><i>·</i>댓글<b>'+esc($('iCmt').value)+'</b></div><div class="gap"></div>';
  var art=[],all=[];
  CMS.forEach(function(c){var o={n:c.n,d:c.d,t:String(c.t||'').replace(/\\n/g,'\n'),l:c.l,r:c.r,a:c.a,av:c.av};(o.a?art:all).push(o)});
- function card(o){return '<div class="cm'+(o.hl?' hl':'')+'"><div class="av'+(o.av?'':(o.a?'':' g'))+'"'+bg(o.av)+'></div><div class="cd'+(o.a?' a':'')+'"><div class="nm">'+esc(o.n)+(o.a?VF:'')+' <span class="dtt">'+esc(o.d)+'</span></div>'+KB+'<div class="tx">'+esc(o.t)+'</div><div class="mt"><span>'+HT+esc(o.l)+'</span><span>'+CM+esc(o.r)+'</span></div></div></div>'}
+ function card(o){return '<div class="cm'+(o.hl?' hl':'')+'"><div class="av'+(o.av?'':(o.a?'':' g'))+'"'+bg(o.av)+'></div><div class="cd'+(o.a?' a':'')+'"><div class="nm">'+esc(o.n)+(o.a?VF:'')+' <span class="dtt">'+esc(o.d)+'</span></div>'+KB+'<div class="tx">'+esc(o.t).replace(/\.\.\.$/,'<span class="dots">...</span>')+'</div><div class="mt"><span>'+HT+esc(o.l)+'</span><span>'+CM+esc(o.r)+'</span></div></div></div>'}
  if(art.length){h+='<div class="sec"><div>아티스트 댓글<s>'+art.length+'</s></div><div class="r"><div class="av"'+bg((art[0]||{}).av)+'></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></div></div>';art.forEach(function(o){h+=card(o)});h+='<div class="gap"></div>'}
  h+='<div class="sec"><div>전체 댓글<s>'+esc($('iCmt').value)+'</s></div></div>';
  h+='<div class="mr"><i>＋</i>최신 댓글 더 보기</div>';
