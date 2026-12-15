@@ -15,7 +15,7 @@
 #pf.tall .pw{top:auto;bottom:0;height:101px}
 #pf.tall .pin{top:auto;bottom:42px;left:20px;width:920px}
 #pf.tall .ph{padding-left:40px;padding-right:40px}
-#pf.tall .pa{margin-left:40px;width:auto;max-width:520px}
+#pf.tall .pa{margin:0;width:auto;max-width:none}
 #pf.tall .cm{margin:0 40px}
 #pf.tall .rp{margin:0 56px 0 84px}
 
