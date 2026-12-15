@@ -131,3 +131,25 @@ body.studio .ps-side .ps-edwrap .editor .it label.chk{flex:1 1 auto;display:flex
 .wp .ib{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #efeff1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:3}
 .wp .ib #vHint{font-size:15px;color:#9a9aa0}
 @media(max-width:1099px){.wp .sc{padding-bottom:70px}}
+
+/* 편집창 순서: 두 개씩 한 줄 묶음, 댓글 본문은 길이에 맞춰 칸이 늘어남 */
+.editor [hidden]{display:none!important}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pr>label{flex-direction:column;align-items:stretch;gap:6px;margin:0}
+.pr>label>input{flex:none;width:100%;height:44px}
+.pr>.ps-addp{margin:0;height:44px}
+.pr>.ps-ghost{margin:0;height:44px}
+body.studio .ps-side .ps-edwrap .editor .it{display:flex;flex-direction:column;gap:12px}
+body.studio .ps-side .ps-edwrap .editor .it .pr>label>input{height:44px}
+.it textarea{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.5;border:1px solid #e9eaee;border-radius:10px;resize:none;overflow:hidden}
+.it .col{margin:0}
+.it .ps-tg{margin:0}
+.it button{align-self:flex-start}
+.pr>label,.it .col,.it .ps-tg span{text-align:left}
+.pr>label{font-weight:500}
+.editor .pr>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important}
+.editor .pr>label>input,.editor .it .pr>label>input{width:100%!important;flex:0 0 auto!important;max-width:none!important}
+.editor .it>label.col{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important}
+.editor .it>label.col>textarea{width:100%!important;flex:none!important}
+.editor .it>label.col,.editor .it>.ps-tg{width:100%!important;align-self:stretch!important;display:flex!important;justify-content:space-between!important}
+.editor .it>label.col{flex-direction:column!important;align-items:stretch!important}

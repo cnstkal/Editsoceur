@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>위버스 게시글</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="weversepost.css?v=7">
+<link rel="stylesheet" href="weversepost.css?v=11">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -32,18 +32,16 @@
 <h2>위버스 게시글 내용 수정</h2>
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="게시글" hidden>
-<label>입력창 문구<input id="iHint"></label>
 <label class="ps-addp">+ 작성자 프로필<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
-<label>작성자 이름<input id="iName"></label>
-<label>작성 날짜<input id="iDate"></label>
+<div class="pr"><label>작성자 이름<input id="iName"></label><label>작성 날짜<input id="iDate"></label></div>
+<div class="pr"><label>좋아요 수<input id="iLike"></label><label>댓글 수<input id="iCmt"></label></div>
 <label class="col">본문 (#해시태그는 청록색)<textarea id="iBody" rows="5"></textarea></label>
-<div class="row"><label>좋아요 수<input id="iLike"></label><label>댓글 수<input id="iCmt"></label></div>
-<label class="ps-addp">+ 게시글 사진 추가<input class="ps-sr" id="iPhotos" type="file" accept="image/*" multiple></label>
-<button class="ps-ghost" id="clearPh" type="button">게시글 사진 모두 비우기</button>
+<div class="pr"><label class="ps-addp">+ 게시글 사진 추가<input class="ps-sr" id="iPhotos" type="file" accept="image/*" multiple></label><button class="ps-ghost" id="clearPh" type="button">게시글 사진 모두 비우기</button></div>
+<div class="ps-tg"><span>번역 보기</span><label class="sw"><input id="iTrn" type="checkbox"><i></i></label></div>
 <div class="ps-tg"><span>작성자 인증 배지</span><label class="sw"><input id="iVer" type="checkbox"><i></i></label></div>
 <div class="ps-tg"><span>팔로우 버튼</span><label class="sw"><input id="iFol" type="checkbox" checked><i></i></label></div>
 <div class="ps-tg"><span>하단 입력창 표시</span><label class="sw"><input id="iBar" type="checkbox" checked><i></i></label></div>
-<div class="ps-tg"><span>번역 보기</span><label class="sw"><input id="iTrn" type="checkbox"><i></i></label></div>
+<label id="lHint">입력창 문구<input id="iHint"></label>
 </div>
 <div class="ps-pn" data-t="댓글" hidden>
 <div id="cmList"></div>
@@ -57,7 +55,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="weversepost.js?v=6"></script>
+<script src="weversepost.js?v=8"></script>
 
 <script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=1"></script></body>
 </html>

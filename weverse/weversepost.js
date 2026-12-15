@@ -24,17 +24,18 @@ function render(){
  h+='<div class="sec"><div>전체 댓글<s>'+esc($('iCmt').value)+'</s></div></div>';
  h+='<div class="mr"><i>＋</i>최신 댓글 더 보기</div>';
  all.forEach(function(o){h+=card(o)});
- $('vHint').textContent=$('iHint').value;var ib=document.getElementById('ib');if(ib)ib.hidden=!$('iBar').checked;$('in').innerHTML=h;
+ $('vHint').textContent=$('iHint').value;var ib=document.getElementById('ib');if(ib)ib.hidden=!$('iBar').checked;$('lHint').hidden=!$('iBar').checked;$('in').innerHTML=h;
 
 }
-function fill(){$('iHint').value=D.hint;$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;parseCms();buildRows();render()}
+function fill(){$('iHint').value=D.hint;$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;$('iBar').checked=true;parseCms();buildRows();render()}
 ['iHint','iName','iDate','iBody','iLike','iCmt'].forEach(function(i){$(i).addEventListener('input',render)});
 ['iVer','iFol','iTrn'].forEach(function(i){$(i).addEventListener('change',render)});
 var CMS=[];
 function parseCms(){CMS=$('iCms').value.split('\n').filter(function(l){return l.trim()}).map(function(l){var a=false;if(l[0]==='^')l=l.slice(1);if(l[0]==='*'){a=true;l=l.slice(1)}var p=l.split('|').map(function(s){return s.trim()});return{a:a,n:p[0]||'',d:p[1]||'',t:p[2]||'',l:p[3]||'',r:p[4]||''}})}
 function syncCms(){$('iCms').value=CMS.map(function(o){return (o.a?'*':'')+[o.n,o.d,o.t,o.l,o.r].join(' | ')}).join('\n')}
-function buildRows(){$('cmList').innerHTML=CMS.map(function(o,i){return '<div class="it" data-i="'+i+'"><input class="a" data-k="n" value="'+esc(o.n)+'" placeholder="이름"><input class="b" data-k="d" value="'+esc(o.d)+'" placeholder="날짜"><input class="b" data-k="t" value="'+esc(o.t)+'" placeholder="댓글 내용"><input class="c" data-k="l" value="'+esc(o.l)+'" placeholder="좋아요"><input class="c" data-k="r" value="'+esc(o.r)+'" placeholder="답글"><label class="fl"><input type="checkbox" data-k="a"'+(o.a?' checked':'')+'>아티스트</label><label class="fl">프로필<input type="file" accept="image/*" data-f="av"></label><button type="button" data-d="'+i+'">✕</button></div>'}).join('')}
-$('cmList').addEventListener('input',function(e){var t=e.target,r=t.closest('.it');if(!r||!t.dataset.k||t.type==='checkbox')return;CMS[r.dataset.i][t.dataset.k]=t.value;syncCms();render()});
+function buildRows(){$('cmList').innerHTML=CMS.map(function(o,i){var tx=esc(String(o.t||'').replace(/\\n/g,'\n'));return '<div class="it" data-i="'+i+'"><div class="pr"><label>이름<input data-k="n" value="'+esc(o.n)+'"></label><label>날짜<input data-k="d" value="'+esc(o.d)+'"></label></div><label class="col">댓글 본문<textarea data-k="t" rows="1">'+tx+'</textarea></label><div class="pr"><label>좋아요<input data-k="l" value="'+esc(o.l)+'"></label><label>답댓글<input data-k="r" value="'+esc(o.r)+'"></label></div><label class="col">프로필 사진<input type="file" accept="image/*" data-f="av"></label><div class="ps-tg"><span>아티스트 체크표시</span><label class="sw"><input type="checkbox" data-k="a"'+(o.a?' checked':'')+'><i></i></label></div><button type="button" data-d="'+i+'">✕ 이 댓글 삭제</button></div>'}).join('');document.querySelectorAll('#cmList textarea').forEach(autosize)}
+function autosize(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+$('cmList').addEventListener('input',function(e){var t=e.target,r=t.closest('.it');if(!r||!t.dataset.k||t.type==='checkbox')return;if(t.tagName==='TEXTAREA'){autosize(t);CMS[r.dataset.i][t.dataset.k]=t.value.replace(/\n/g,'\\n')}else CMS[r.dataset.i][t.dataset.k]=t.value;syncCms();render()});
 $('cmList').addEventListener('change',function(e){var t=e.target,r=t.closest('.it');if(!r)return;var i=+r.dataset.i;
  if(t.dataset.f==='av'){if(t.files[0])rd(t.files[0],function(v){CMS[i].av=v});return}
  if(t.type!=='checkbox')return;CMS[i][t.dataset.k]=t.checked;syncCms();render()});
@@ -52,5 +53,6 @@ $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');th
 var ed=document.querySelector('.editor'),groups=[].slice.call(ed.querySelectorAll(':scope > .ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
 groups.forEach(function(g,i){g.hidden=!!i;var b=document.createElement('button');b.type='button';b.textContent=g.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){groups.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
 ed.parentNode.insertBefore(bar,ed);
+bar.addEventListener('click',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('#cmList textarea'),autosize)},0)});
 fill();
 })();
