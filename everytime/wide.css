@@ -19,7 +19,9 @@
 #pf.tall .cm{margin:0 40px}
 #pf.tall .rp{margin:0 56px 0 84px}
 
-#df.tall{width:960px;aspect-ratio:auto;height:auto;min-height:540px;margin-top:0;border-radius:0;padding-top:313px;padding-bottom:101px}
+#df.tall{width:960px;aspect-ratio:auto;height:auto;min-height:540px;margin-top:0;border-radius:0;padding-top:96px;padding-bottom:101px}
+#df.tall .ms{bottom:auto;overflow:visible}
+#df.tall #dL{height:auto}
 #df.tall .ms{position:relative;top:auto;left:auto;right:auto;padding:0 40px}
 #df.tall .esr,#df.tall .dpk{left:auto;right:100px}
 #df.tall .dmn{left:auto;right:50px}

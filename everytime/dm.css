@@ -1,5 +1,5 @@
 body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em;touch-action:manipulation}
-#df{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:14px;margin-top:12px;color:#222}
+#df{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:0;margin-top:0;color:#222}
 #df *{box-sizing:border-box}
 #df>*{position:absolute}
 .etm{left:35px;top:17px;font-size:17px;font-weight:600;line-height:24px;color:#000}
@@ -12,17 +12,20 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .ebt u{position:absolute;left:0;top:0;bottom:0;background:#66c86a}
 .ebt em{position:absolute;left:2px;top:0;font-style:normal;font-size:10.500px;font-weight:800;line-height:12px;color:#fff}
 .ebt svg{position:absolute;right:2px;top:1px}
-.ebk{left:22px;top:64px}
-.dti{left:0;right:0;top:66px;text-align:center;font-size:17px;line-height:20px;font-weight:700;color:#222}
-.dpk{left:302px;top:63px}
-.dmn{left:350px;top:69px}
+.ebk{left:22px;top:46px}
+.dti{left:0;right:0;top:48px;text-align:center;font-size:17px;line-height:20px;font-weight:700;color:#222}
+.dpk{left:302px;top:45px}
+.dmn{left:350px;top:51px}
 .dbt{border:1.300px solid #ddd;display:flex;align-items:center;justify-content:center;color:#333}
 .dap{left:17px;top:111px;width:306px;height:44px;border-radius:15px;gap:10px;font-size:16px;font-weight:700}
 .dtb{left:334px;top:113px;width:42px;height:41px;border-radius:14px}
-.dln{left:0;right:0;top:173px;border-top:1px solid #e8e8e8}
-.ms{left:0;right:0;top:313px}
+.dln{left:0;right:0;top:84px;border-top:1px solid #e8e8e8}
+.ms{left:0;right:0;top:96px;bottom:64px;overflow:hidden}
+#dL{height:100%}
 .dc{width:105px;height:29px;margin:0 auto;border-radius:15px;background:#262626;color:#fff;font-size:15px;font-weight:500;line-height:29px;text-align:center}
 .g{margin-top:16.500px;display:flex;flex-direction:column;position:relative}
+.g.gc{margin-top:5px}
+.g.gc .rw{margin-top:0}
 .g.me{align-items:flex-end;padding-right:16px}
 .g.rv{padding-left:56px;align-items:flex-start}
 .rw{display:flex;align-items:flex-end;margin-top:5px}
@@ -34,10 +37,17 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .av{position:absolute;left:16px;top:0;width:32px;height:32px}
 .nm{font-size:14px;line-height:20px;font-weight:700;margin-bottom:6px;color:#222}
 .pw{left:0;right:0;top:751px;bottom:0;background:#fff;border-top:1px solid #e8e8e8}
-.din{left:10px;top:760px;width:369px;height:50px;border-radius:25px;background:#f7f7f7;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 14px}
+.din{left:16px;right:16px;bottom:6px;width:auto;height:50px;border-radius:25px;background:#f7f7f7;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 14px}
 .din i{width:36px;height:36px;border-radius:50%;background:#d9d9d9;display:flex;align-items:center;justify-content:center}
 .xc{background:#fff;border:1px solid #dbdbdb;border-radius:12px;padding:12px 12px 0;margin-bottom:12px}
 .xc .row{margin-bottom:0}.xk{display:flex!important;align-items:center;gap:8px;white-space:nowrap}.xk input{width:20px;height:20px}
 .xb{flex:1;height:38px;border:1px solid #dbdbdb;border-radius:8px;background:#f6f6f6;font-weight:700;margin-bottom:12px}
 
 .dv{width:105px;height:29px;margin:14px auto;border-radius:15px;background:#262626;color:#fff;font-size:15px;font-weight:500;line-height:29px;text-align:center}
+
+/* 편집 패널 하단 버튼: 초기화 | PNG 저장 | 애니메이션으로 저장 한 줄 */
+.ps-acts{display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:16px}
+.ps-acts button{flex:1 1 0;min-width:0;height:52px;padding:0 6px;white-space:nowrap;font-size:14px;border-radius:14px}
+.ps-acts #reset{order:1;flex:.8 1 0}
+.ps-acts #savePng{order:2;flex:1 1 0}
+.ps-acts #anim{order:3;flex:1.5 1 0;background:#15161a;color:#fff;border:0}

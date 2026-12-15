@@ -13,12 +13,14 @@ EWide.set('#df',S.r);
 $('eTm').textContent=S.tm;$('eBn').textContent=S.bt;$('eBu').style.width=(+S.bt||0)+'%';$('dNm').textContent=S.nm;$('dDt').style.display='none';
 var h='',i=0,m=S.m;
 while(i<m.length){if(m[i].d){h+='<div class="dv">'+esc(m[i].d)+'</div>';i++;continue}var j=i;while(j+1<m.length&&!m[j+1].d&&!m[j+1].me===!m[i].me)j++;
-var me=!!m[i].me;h+='<div class="g '+(me?'me':'rv')+'">'+(me?'':(S.av?'<i class="av" style="background:url('+S.av+') center/cover"></i>':AV)+'<div class="nm">'+esc(S.nm)+'</div>');
-var fb=true,rc=0;for(var k=i;k<=j;k++){var x=m[k];
-var tm=k===j&&x.tm?'<span class="tm">'+esc(x.tm)+'</span>':'';
-var b='<div class="bb'+(me&&fb?' f':'')+'">'+esc(x.t)+'</div>';fb=false;
-h+='<div class="rw"'+(rc++?'':' style="margin-top:0"')+'>'+(me?tm+b:b+tm)+'</div>'}
-h+='</div>';i=j+1}
+var me=!!m[i].me;
+/* 말풍선 하나마다 .g 하나: 애니메이션에서 한 말풍선씩 올라오도록 */
+for(var k=i;k<=j;k++){var x=m[k],first=k===i,last=k===j;
+var tm=last&&x.tm?'<span class="tm">'+esc(x.tm)+'</span>':'';
+var b='<div class="bb'+(me&&first?' f':'')+'">'+esc(x.t)+'</div>';
+var head=(!me&&first)?(S.av?'<i class="av" style="background:url('+S.av+') center/cover"></i>':AV)+'<div class="nm">'+esc(S.nm)+'</div>':'';
+h+='<div class="g '+(me?'me':'rv')+(first?'':' gc')+'">'+head+'<div class="rw"'+(first?' style="margin-top:0"':'')+'>'+(me?tm+b:b+tm)+'</div></div>'}
+i=j+1}
 $('dL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
 if(x.d!==undefined){h+='<div class="xc" data-i="'+i+'"><label>날짜선<input data-f="d" value="'+esc(x.d)+'"></label><div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>';return}

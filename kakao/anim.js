@@ -218,7 +218,7 @@
       if (t < tl.at[i]) return;
       var p = ease((t - tl.at[i]) / RISE), h = m.to - m.from;
       g.globalAlpha = p;
-      g.drawImage(s.layer, 0, m.from * q, s.layer.width, h * q, a.x * k, (m.from + shift + (1 - p) * 14) * k, s.layer.width * k / q, h * k);
+      g.drawImage(s.layer, 0, m.from * q, s.layer.width, h * q, a.x * k, (m.from + shift + (1 - p) * Math.min(14, s.pad)) * k, s.layer.width * k / q, h * k);
     });
     g.restore();
   }
