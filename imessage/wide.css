@@ -40,6 +40,9 @@ svg{display:block}
 .b.img{padding:0;background:none;min-height:0}
 .b.img img{display:block;max-width:calc(var(--u)*30);max-height:calc(var(--u)*30);border-radius:calc(var(--u)*2.9)}
 
+/* 미리보기 폭 제한 해제 (카카오 16:9와 동일): 가로 미리보기를 칸 가득 키움 */
+body.studio .ps-main .ps-stage,.ps-main .ps-stage,.ps-stage:has(#cap){max-width:none!important;width:100%!important;margin-inline:0!important}
+
 /* 투명 저장: 배경·상단바는 숨기고(자리는 유지) 채팅만 남김 */
 .stage.tp{background:transparent}
 .stage.tp .head{visibility:hidden}
