@@ -52,6 +52,10 @@ body.studio{max-width:none;padding:0;margin:0}
   body.studio .ps-main{padding:28px 32px}
 }
 
+/* 16:9 미리보기는 칸 전체 폭을 쓰도록 430px 제한 해제 (프리뷰가 작게 보이던 문제) */
+body.studio .ps-main .ps-stage,.ps-main .ps-stage,.ps-stage:has(#cap){max-width:none!important;width:100%!important;margin-inline:0!important}
+body.studio .ps-main .ps-frame{width:100%}
+
 /* ===== 저장 버튼 영역 ===== */
 .ps-acts{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .ps-acts .ps-modes,.ps-acts .ps-savers{display:flex;gap:14px}
