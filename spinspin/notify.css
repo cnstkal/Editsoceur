@@ -5,7 +5,7 @@
 .sp-nav span.on{color:#111}
 .sp-nav svg{width:22px;height:22px}
 .bunny{width:100%;height:100%;display:block}
-.sp-logo{width:100%;height:100%;display:block}
+.sp-logo{width:100%;height:100%;display:block;border-radius:50%}
 .n-band{height:60px;flex:none;background:#f2f2f2}
 .n-head{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 16px}
 .n-head b{font-size:22px;font-weight:700}
