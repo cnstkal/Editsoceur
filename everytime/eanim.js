@@ -17,7 +17,14 @@
     BAR = wide && CFG.barW != null ? CFG.barW : (CFG.bar || 0);
     var els = [].slice.call(root.querySelectorAll(items0));
     els.forEach(function (c) { c.style.visibility = "hidden"; });
-    return html2canvas(root, { scale: 3, useCORS: true, backgroundColor: "#fff", logging: false }).then(function (base) {
+    var opt = { scale: 3, useCORS: true, backgroundColor: "#fff", logging: false };
+    var hideSel = CFG.root + " " + (CFG.hide || ".pin");   // 본문 캡처에서는 입력창을 빼서 스크롤/등장 때 같이 올라오지 않게 함
+    var baseP = html2canvas(root, Object.assign({ onclone: function (doc) {
+      [].forEach.call(doc.querySelectorAll(hideSel), function (n) { n.style.display = "none"; });
+    } }, opt));
+    var barP = BAR ? html2canvas(root, opt) : Promise.resolve(null);   // 하단 입력창 띠는 따로 캡처해 화면 맨 아래에 고정
+    return Promise.all([baseP, barP]).then(function (caps) {
+      var base = caps[0], barImg = caps[1];
       els.forEach(function (c) { c.style.visibility = ""; });
       var list = els.map(function (c, i) {
         var r = c.getBoundingClientRect();
@@ -36,7 +43,7 @@
       })).then(function (out) {
         restore();
         var bottom = 0; out.forEach(function (it) { bottom = Math.max(bottom, it.y + it.h); });
-        return { base: base, ppl: base.width / LW, RH: rr.height, VIEW: root.classList.contains("tall") ? Math.min(rr.height, Math.max(rr.width * 9 / 16, bottom + BAR + 16)) : Math.min(rr.height, rr.width * 2556 / 1179)   /* 16:9: 16:9 높이 이상, 내용이 길면 끝까지 / 9:16: 9:16 높이까지 */, LW: LW, items: out, bottom: bottom };
+        return { base: base, bar: barImg, ppl: base.width / LW, RH: rr.height, VIEW: root.classList.contains("tall") ? Math.min(rr.height, Math.max(rr.width * 9 / 16, bottom + BAR + 16)) : Math.min(rr.height, rr.width * 2556 / 1179)   /* 16:9: 16:9 높이 이상, 내용이 길면 끝까지 / 9:16: 9:16 높이까지 */, LW: LW, items: out, bottom: bottom };
       });
     }).catch(function (e) { restore(); throw e; });
   }
@@ -92,7 +99,7 @@
     });
     cx.restore();
     cx.drawImage(b, 0, 0, b.width, HDR * p, 0, 0, W, HDR * S);
-    if (BAR) cx.drawImage(b, 0, (RH - BAR) * p, b.width, BAR * p, 0, (L.VIEW - BAR) * S, W, BAR * S);   // 하단 입력창은 보이는 화면 맨 아래에 고정
+    if (BAR && L.bar) cx.drawImage(L.bar, 0, (RH - BAR) * p, L.bar.width, BAR * p, 0, (L.VIEW - BAR) * S, W, BAR * S);   // 하단 입력창은 보이는 화면 맨 아래에 고정
   }
 
   function loop(onEnd) {

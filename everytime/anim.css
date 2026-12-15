@@ -7,7 +7,7 @@
 .an-seg button{flex:1;height:42px;border-radius:12px;background:#f2f3f5;color:#222;font-size:14px;font-weight:600}
 .an-seg button.on{background:#fde8ef;color:#e8457a;box-shadow:inset 0 0 0 2px #e8457a}
 .an-stage{display:flex;justify-content:center;max-width:100%;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #e9eaee}
-.an-stage canvas{display:block;width:auto;height:min(calc(100vh - 240px),920px);max-width:100%}   /* 미리보기 크게: 화면 높이에 맞추고 원본 비율 유지 */
+.an-stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(calc(100vh - 240px),920px)}   /* 미리보기 크게: 화면 높이에 맞추고 원본 비율 유지 */
 .an-info{min-height:20px;margin:10px 2px;font-size:13px;color:#555;text-align:center}
 .an-acts{display:flex;gap:8px}
 .an-acts button{flex:1;height:48px;border-radius:12px;background:#f2f3f5;color:#222;font-size:15px;font-weight:700}
