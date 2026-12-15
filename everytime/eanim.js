@@ -1,4 +1,4 @@
-/* 에브리타임 애니메이션 저장 (게시판·게시글 공용): 스크롤 / 스르륵 등장 × 위→아래 / 아래→위 미리보기 후 9:19.5 영상으로 저장
+/* 에브리타임 애니메이션 저장 (게시판·게시글 공용): 스크롤 / 페이드 인 × 위→아래 / 아래→위 미리보기 후 9:19.5 영상으로 저장
    설정은 window.EA_CFG = { root, items, hdr, bar, file } 로 받음 */
 (function () {
   var CFG = window.EA_CFG; if (!CFG) return;
@@ -77,7 +77,7 @@
       var order = up ? d.items.slice().reverse() : d.items.slice();
       var gap = 0.5, len = 0.55, start = 0.6;
       T.items = order.map(function (it, i) { return { it: it, s: start + i * gap, len: len, sign: up ? -1 : 1 }; });
-      T.keys = [{ t: 0, c: 0 }];   /* 스르륵 등장: 본문은 그대로 두고 카메라는 움직이지 않음, 댓글만 올라옴 */
+      T.keys = [{ t: 0, c: 0 }];   /* 페이드 인: 본문은 그대로 두고 카메라는 움직이지 않음, 댓글만 올라옴 */
       T.dur = (T.items.length ? T.items[T.items.length - 1].s + len : start) + 1.8;
     }
     return T;

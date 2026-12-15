@@ -1,6 +1,8 @@
 #kf,#kf *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em}
 #kf{position:relative;width:100%;aspect-ratio:9/16;background:#e9e9e9;overflow:visible;border-radius:14px;color:#222;container-type:inline-size;user-select:none}
-.phone[data-r="169"] #kf{aspect-ratio:16/9}
+.phone[data-r="169"] #kf{aspect-ratio:auto;min-height:56.25cqw}
+/* 16:9(가로): 960 폭 기준으로 그린 뒤 미리보기 칸에 맞춰 축소, 내용이 길면 아래로 늘어남 */
+#kf.tall{width:960px;max-width:none}
 .kh{position:absolute;top:0;left:0;right:0;height:13cqw;background:#f4603c;display:flex;align-items:center;padding:0 1.5cqw;color:#fff}
 .kh b{font-size:5.4cqw;font-weight:300}.kh u{text-decoration:none;font-weight:800}
 .kh i{width:7cqw;height:7cqw;border-radius:50%;font-style:normal;display:flex;align-items:center;justify-content:center;box-sizing:border-box}

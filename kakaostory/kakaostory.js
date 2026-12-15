@@ -9,6 +9,7 @@ var DEF={r:'916',posts:[{nm:'김영우',tm:'19분 전',x:'10주년 지현이의 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function applyRatio(){
 document.querySelector('.phone').setAttribute('data-r',S.r);
+var w=S.r==='169';$('kf').classList.toggle('wide',w);if(window.EWide)EWide.set('#kf',w?'16:9':'9:16');
 $('ratio').value=S.r}
 function feed(){
 var h='';
@@ -52,7 +53,8 @@ $('addPost').onclick=function(){S.posts.push(newPost());save();render();editor()
 $('ratio').onchange=function(){S.r=this.value;save();applyRatio()};
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-html2canvas($('kf'),{scale:6,useCORS:true,backgroundColor:'#fff',logging:false}).then(function(c){
+var rz=window.EWide?EWide.unzoom($('kf')):function(){};
+html2canvas($('kf'),{scale:6,useCORS:true,backgroundColor:'#fff',logging:false}).finally(rz).then(function(c){
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='kakaostory.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
 }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장 실패')})};
 var tb=document.querySelectorAll('.ps-seg button'),pn=document.querySelectorAll('.ps-pn');

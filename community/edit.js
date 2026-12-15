@@ -58,7 +58,7 @@
     return h+'<button type="button" class="addc" id="addCm">+ 댓글 추가</button>';
   }
   var P=[['기본','<h2>기본</h2>'+fld('board',IZ?'게시판 이름':'카테고리 이름')+'<label>비율<select data-k="ratio"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>'],
-    ['게시글','<h2>게시글</h2>'+fld('title','제목')+(IZ?fld('time','작성 시간')+fld('views','조회수')+fld('like','좋아요 수'):fld('url','주소')+fld('author','작성자')+fld('date','작성일')+fld('views','조회수')+fld('star','즐겨찾기 수'))+fld('body','본문 (줄바꿈 가능)',1)],
+    ['게시글','<h2>게시글</h2>'+fld('title','제목')+(IZ?fld('time','작성 시간')+fld('views','조회수')+fld('like','좋아요 수'):'<div class="row">'+fld('url','주소')+'</div><div class="row">'+fld('author','작성자')+fld('date','작성일')+'</div><div class="row">'+fld('views','조회수')+fld('star','즐겨찾기 수')+'</div>')+fld('body','본문 (줄바꿈 가능)',1)],
     ['댓글','']];
   document.body.classList.add('studio');
   var root=document.createElement('div');root.className='ps-wrap';
