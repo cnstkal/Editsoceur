@@ -143,7 +143,7 @@ body.studio .ps-main .ps-frame{width:100%}
 .tm .rd{color:#ffe600;font-weight:700;margin-bottom:0}
 .b{border-radius:calc(var(--r)*35);padding:calc(var(--r)*16) calc(var(--r)*22);font-size:calc(var(--r)*27);line-height:calc(var(--r)*38);min-height:calc(var(--r)*70);max-width:calc(var(--r)*510);color:#000;font-weight:400}
 .me.tail .b{border-top-left-radius:calc(var(--r)*35)}
-.tail .b::before{left:calc(var(--r)*-12);width:calc(var(--r)*13);height:calc(var(--r)*15);background-size:100% 100%}
-.me.tail .b::before{left:auto;right:calc(var(--r)*-12)}
-.tl{left:calc(var(--r)*-12);width:calc(var(--r)*13);height:calc(var(--r)*15)}
-.me .tl{left:auto;right:calc(var(--r)*-12)}
+.tail .b::before{left:calc(var(--r)*-11);width:calc(var(--r)*12);height:calc(var(--r)*20);background-size:100% 100%}
+.me.tail .b::before{left:auto;right:calc(var(--r)*-11)}
+.tl{left:calc(var(--r)*-11);width:calc(var(--r)*12);height:calc(var(--r)*20)}
+.me .tl{left:auto;right:calc(var(--r)*-11)}

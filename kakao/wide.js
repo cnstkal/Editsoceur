@@ -14,8 +14,8 @@
     smile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.600" fill="none" stroke="#6e6e72" stroke-width="1.6"/><circle cx="9" cy="10" r="1.2" fill="#6e6e72"/><circle cx="15" cy="10" r="1.2" fill="#6e6e72"/><path d="M7.800 14.200c1.300 2.800 7.100 2.800 8.400 0" stroke="#6e6e72" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
   };
   var AVATAR = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#cfd6dc"/><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M14 100c2-26 20-38 36-38s34 12 36 38z" fill="#fff"/></svg>';
-  var TL = '<svg viewBox="0 0 11 9" preserveAspectRatio="none"><path d="M11 0H0C1.6 2.6 4.6 7.4 11 9z" fill="#fff"/></svg>';
-  var TR = '<svg viewBox="0 0 11 9" preserveAspectRatio="none"><path d="M0 0H11C9.4 2.6 6.4 7.4 0 9z" fill="#ffe600"/></svg>';
+  var TL = '<svg viewBox="0 0 14 20" preserveAspectRatio="none"><path d="M14 0H0C.6 9 5 17 14 20z" fill="#fff"/></svg>';
+  var TR = '<svg viewBox="0 0 14 20" preserveAspectRatio="none"><path d="M0 0H14C13.4 9 9 17 0 20z" fill="#ffe600"/></svg>';
   // 프로필 사진: 가운데 정사각형으로 잘라 저장(저장 PNG에서 찌그러짐/깨짐 방지)
   function cropSq(src, cb) {
     var im = new Image(); im.onload = function () {

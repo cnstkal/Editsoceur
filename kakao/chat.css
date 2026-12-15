@@ -31,9 +31,9 @@ svg{display:block}
 .tail .b{border-top-left-radius:0}
 .me.tail .b{border-top-left-radius:19px;border-top-right-radius:0}
 .tail .b::before{content:"";position:absolute;top:0;left:-10px;width:11px;height:9px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 9' preserveAspectRatio='none'><path d='M11 0H0C1.6 2.6 4.6 7.4 11 9z' fill='%23fff'/></svg>") no-repeat}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20' preserveAspectRatio='none'><path d='M14 0H0C.6 9 5 17 14 20z' fill='%23fff'/></svg>") no-repeat}
 .me.tail .b::before{left:auto;right:-10px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 9' preserveAspectRatio='none'><path d='M0 0H11C9.4 2.6 6.4 7.4 0 9z' fill='%23ffe600'/></svg>") no-repeat}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20' preserveAspectRatio='none'><path d='M0 0H14C13.4 9 9 17 0 20z' fill='%23ffe600'/></svg>") no-repeat}
 .b.img{padding:0;background:none;min-height:0;border-radius:14px!important;overflow:visible}
 .b.img::before{display:none}
 .b.img img{display:block;max-width:230px;max-height:300px;border-radius:14px}
@@ -82,7 +82,7 @@ svg{display:block}
 .tm .rd{color:#ffe600;font-weight:700;margin-bottom:0}
 .b{border-radius:calc(var(--r)*35);padding:calc(var(--r)*16) calc(var(--r)*22);font-size:calc(var(--r)*27);line-height:calc(var(--r)*38);min-height:calc(var(--r)*70);max-width:calc(var(--r)*510);color:#000;font-weight:400}
 .me.tail .b{border-top-left-radius:calc(var(--r)*35)}
-.tail .b::before{left:calc(var(--r)*-12);width:calc(var(--r)*13);height:calc(var(--r)*15);background-size:100% 100%}
-.me.tail .b::before{left:auto;right:calc(var(--r)*-12)}
-.tl{left:calc(var(--r)*-12);width:calc(var(--r)*13);height:calc(var(--r)*15)}
-.me .tl{left:auto;right:calc(var(--r)*-12)}
+.tail .b::before{left:calc(var(--r)*-11);width:calc(var(--r)*12);height:calc(var(--r)*20);background-size:100% 100%}
+.me.tail .b::before{left:auto;right:calc(var(--r)*-11)}
+.tl{left:calc(var(--r)*-11);width:calc(var(--r)*12);height:calc(var(--r)*20)}
+.me .tl{left:auto;right:calc(var(--r)*-11)}
