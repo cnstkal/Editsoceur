@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>위버스 게시글</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="weversepost.css?v=6">
+<link rel="stylesheet" href="weversepost.css?v=7">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
@@ -23,7 +23,7 @@
   <svg class="sh" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.500l7 6-7 6v-3.500c-5 0-8.500 1.500-11 5.500 .8-6.500 4.500-9.500 11-9.500z"/></svg>
  </div>
  <div class="sc"><div class="in" id="in"></div></div>
-<div class="ib"><span id="vHint"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.700" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/><circle cx="8.7" cy="9.5" r=".6" fill="#333"/><circle cx="15.3" cy="9.5" r=".6" fill="#333"/></svg></div>
+<div class="ib" id="ib"><span id="vHint"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.700" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/><circle cx="8.7" cy="9.5" r=".6" fill="#333"/><circle cx="15.3" cy="9.5" r=".6" fill="#333"/></svg></div>
  </div>
 </div></div>
 </section>
@@ -42,6 +42,7 @@
 <button class="ps-ghost" id="clearPh" type="button">게시글 사진 모두 비우기</button>
 <div class="ps-tg"><span>작성자 인증 배지</span><label class="sw"><input id="iVer" type="checkbox"><i></i></label></div>
 <div class="ps-tg"><span>팔로우 버튼</span><label class="sw"><input id="iFol" type="checkbox" checked><i></i></label></div>
+<div class="ps-tg"><span>하단 입력창 표시</span><label class="sw"><input id="iBar" type="checkbox" checked><i></i></label></div>
 <div class="ps-tg"><span>번역 보기</span><label class="sw"><input id="iTrn" type="checkbox"><i></i></label></div>
 </div>
 <div class="ps-pn" data-t="댓글" hidden>
@@ -56,7 +57,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="weversepost.js?v=5"></script>
+<script src="weversepost.js?v=6"></script>
 
 <script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=1"></script></body>
 </html>

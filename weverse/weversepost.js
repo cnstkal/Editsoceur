@@ -24,7 +24,7 @@ function render(){
  h+='<div class="sec"><div>전체 댓글<s>'+esc($('iCmt').value)+'</s></div></div>';
  h+='<div class="mr"><i>＋</i>최신 댓글 더 보기</div>';
  all.forEach(function(o){h+=card(o)});
- $('vHint').textContent=$('iHint').value;$('in').innerHTML=h;
+ $('vHint').textContent=$('iHint').value;var ib=document.getElementById('ib');if(ib)ib.hidden=!$('iBar').checked;$('in').innerHTML=h;
 
 }
 function fill(){$('iHint').value=D.hint;$('iName').value=D.name;$('iDate').value=D.date;$('iBody').value=D.body;$('iLike').value=D.like;$('iCmt').value=D.cmt;$('iCms').value=D.cms;$('iVer').checked=false;$('iFol').checked=true;$('iTrn').checked=false;parseCms();buildRows();render()}
@@ -47,9 +47,10 @@ $('clearPh').onclick=function(){ph=[];$('iPhotos').value='';render()};
 $('clearPh').onclick=function(){ph=[];$('iPhotos').value='';render()};
 $('reset').onclick=function(){av='';ph=[];fill()};
 $('savePng').onclick=function(){if(!window.html2canvas)return;html2canvas($('wp'),{scale:4,useCORS:true,backgroundColor:'#fff'}).then(function(c){var a=document.createElement('a');a.download='weversepost.png';a.href=c.toDataURL('image/png');a.click()})};
+$('iBar').addEventListener('change',render);
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
 var ed=document.querySelector('.editor'),groups=[].slice.call(ed.querySelectorAll(':scope > .ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
-groups.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){groups.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
+groups.forEach(function(g,i){g.hidden=!!i;var b=document.createElement('button');b.type='button';b.textContent=g.getAttribute('data-t');if(!i)b.className='on';b.onclick=function(){groups.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
 ed.parentNode.insertBefore(bar,ed);
 fill();
 })();
