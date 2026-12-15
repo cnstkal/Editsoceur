@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)},STORE='galaxysms-v1',S;
-var DEF={nm:'김서은',tm:'12:45',bat:'80',av:'',m:[
+var DEF={nm:'김서은',tm:'12:45',bat:'80',av:'',ratio:'9:16',m:[
 {s:0,x:'어제 진짜 재밌었어',t:'',l:'11월 26일 금요일'},
 {s:0,x:'오랜만에 얼굴 보니까 너무 좋다',t:'12:34'},
 {s:1,x:'그러게 얼마만에 보는거야~\n근처에 사니까 이제라도 자주 보자',t:'12:39',l:''},
@@ -17,11 +17,13 @@ $('gL').innerHTML=h}
 function list(){var h='';S.m.forEach(function(x,i){
 h+='<div class="mc" data-i="'+i+'"><div class="row"><label>보낸 사람<select data-f="s"><option value="0"'+(+x.s?'':' selected')+'>상대</option><option value="1"'+(+x.s?' selected':'')+'>나</option></select></label><label>시간<input data-f="t" value="'+esc(x.t)+'"></label></div><label>날짜 라벨(위에 표시)<input data-f="l" value="'+esc(x.l)+'"></label><textarea data-f="x" rows="3">'+esc(x.x)+'</textarea><label class="file">사진 첨부<input type="file" accept="image/*" data-f="img"></label>'+(x.img?'<button type="button" class="mb" data-a="ci">사진 삭제</button>':'')+'<div class="row"><button type="button" class="mb" data-a="u">↑</button><button type="button" class="mb" data-a="d">↓</button><button type="button" class="mb" data-a="x">✕</button></div></div>'});
 $('mlist').innerHTML=h}
-function set(){$('iN').value=S.nm}
+function set(){$('iN').value=S.nm;$('iR').value=S.ratio||'9:16';applyRatio()}
+function applyRatio(){var w=(S.ratio==='16:9');document.querySelector('.phone').classList.toggle('wide',w)}
 function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
 try{var v=!r&&localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.m))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}
 set();list();render()}
 [['iN','nm']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;save();render()})});
+$('iR').addEventListener('change',function(){S.ratio=this.value;save();applyRatio()});
 $('iAv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.av=r.result;save();render()};r.readAsDataURL(f)});
 var L=$('mlist'),ix=function(e){return +e.target.closest('.mc').dataset.i};
 L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f)return;S.m[ix(e)][f]=f==='s'?+e.target.value:e.target.value;save();render()});

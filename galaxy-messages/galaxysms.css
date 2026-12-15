@@ -1,5 +1,5 @@
 #gf,#gf *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em}
-#gf{position:relative;aspect-ratio:9/19.5;background:#fff;overflow:hidden;border-radius:14px;color:#111;container-type:inline-size;user-select:none;margin-top:12px}
+#gf{position:relative;aspect-ratio:9/19.5;background:#fff;overflow:hidden;border-radius:0;color:#111;container-type:inline-size;user-select:none;margin-top:12px}
 .gs{position:absolute;top:0;left:0;right:0;height:9cqw;display:flex;justify-content:space-between;align-items:center;padding:0 6cqw;font-size:3.5cqw;font-weight:600}
 .gs span{font-size:3cqw}
 .gh{position:absolute;top:0;left:0;right:0;height:13cqw;display:flex;align-items:center;padding:0 4cqw;gap:2.5cqw}
@@ -31,7 +31,9 @@ body{margin:0;background:#f2f3f5;color:#111}
 .ps-lbl{font-size:12px;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase}
 .ps-card h2{font-size:24px;font-weight:700;margin:8px 0 18px}
 .ps-frame{display:flex;justify-content:center}
-.phone{width:min(100%,calc((100vh - 190px)*9/19.5))}
+.phone{width:min(100%,calc((100vh - 130px)*9/19.5))}
+.phone.wide{width:min(100%,calc((100vh - 130px)*16/9))}
+.phone.wide #gf{aspect-ratio:16/9}
 #gf{margin-top:0}
 .ps-side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;--pk:#e8457a}
 .ps-seg{display:flex;gap:4px;padding:5px;margin:0 0 18px;border:1px solid #e9eaee;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
