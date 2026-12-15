@@ -1,16 +1,7 @@
-/* 위챗 허브 — 화면 선택 버튼 */
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#f4f5f7;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#30384a;padding:28px 20px 60px}
-.hub{max-width:520px;margin:0 auto}
-.hub-back{display:inline-block;color:#e8457a;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:18px}
-.hub h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
-.hub p{font-size:15px;color:#777;margin-top:6px;margin-bottom:24px}
-.hub-list{display:grid;gap:14px}
-.hub-btn{display:block;padding:22px 22px 20px;border-radius:18px;text-decoration:none;color:#30384a;box-shadow:0 8px 20px rgba(20,24,40,.16),inset 0 1px 0 rgba(255,255,255,.6)}
-.hub-btn b{display:block;font-size:20px;font-weight:700}
-.hub-btn small{display:block;font-size:14px;margin-top:6px;opacity:.8}
-.hb-main{background:linear-gradient(125deg,#b8ebc6,#8ed9a4)}
-.hb-con{background:linear-gradient(125deg,#c5ccf1,#9eaae5)}
-.hb-chat{background:linear-gradient(125deg,#f8e08e,#f0c85a)}
-.hb-room{background:linear-gradient(125deg,#f1c5ce,#e59ead)}
-.hub-btn:active{transform:scale(.98)}
+/* 위챗 허브: 커뮤니티 허브와 같은 2열 타일 (home.css 사용) */
+.top{text-align:left;margin-bottom:8px}
+.top a{color:#e8457a;text-decoration:none;font-weight:700;font-size:15px}
+.btn.hb-main{background:linear-gradient(125deg,#b8ebc6,#8ed9a4);color:#30384a;text-shadow:none}
+.btn.hb-con{background:linear-gradient(125deg,#c5ccf1,#9eaae5);color:#30384a;text-shadow:none}
+.btn.hb-chat{background:linear-gradient(125deg,#f8e08e,#f0c85a);color:#30384a;text-shadow:none}
+.btn.hb-room{background:linear-gradient(125deg,#f1c5ce,#e59ead);color:#30384a;text-shadow:none}
