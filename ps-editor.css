@@ -195,6 +195,15 @@ body.studio .ps-side .upl .upl-btn{display:inline-flex!important;flex-direction:
 /* ===== 저장 버튼 통일 (모든 편집 화면) : 초기화 | PNG 저장 | 애니메이션으로 저장 ===== */
 body.studio .ps-side .ps-acts:not(:has(.ps-modes)){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;margin-top:16px!important}
 body.studio .ps-side .ps-acts:not(:has(.ps-modes))>button,body.studio .ps-side .ps-savers>button{height:52px!important;min-width:0!important;width:auto!important;padding:0 10px!important;border:0!important;border-radius:14px!important;font:inherit!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important;flex:1 1 0!important;cursor:pointer}
-body.studio .ps-side #reset{order:1!important;flex:.9 1 0!important;background:#f2f3f5!important;color:#222!important}
+body.studio .ps-side #reset{order:1!important;flex:.8 1 0!important;background:#f2f3f5!important;color:#222!important}
 body.studio .ps-side #savePng,body.studio .ps-side #save,body.studio .ps-side #png{order:2!important;flex:1.1 1 0!important;background:#e8457a!important;color:#fff!important}
-body.studio .ps-side :is(#anim,#animBtn,#saveVid,.an-open):not(.mode){order:3!important;flex:1.3 1 0!important;background:#fde8ef!important;color:#e8457a!important}
+body.studio .ps-side :is(#anim,#animBtn,#saveVid,.an-open):not(.mode){order:3!important;flex:1.7 1 0!important;background:#fde8ef!important;color:#e8457a!important;font-size:14px!important;padding:0 6px!important}
+
+/* ===== 여백 규칙 (릴스 참고): 같은 묶음 안 8px · 묶음 사이 24px · 카드 안쪽 16px · 버튼 높이 48 이상 · 버튼 사이 8px · 왼쪽 정렬선 통일 ===== */
+body.studio .ps-side .ps-pn>label,body.studio .ps-side .row{margin-bottom:8px}
+body.studio .ps-side .editor h2{margin:24px 0 8px!important}
+body.studio .ps-side .editor h2:first-child{margin-top:0!important}
+body.studio .ps-side .pcard{padding:16px!important}
+body.studio .ps-side .ps-acts{gap:8px!important;margin-top:24px!important}
+body.studio .ps-side .ps-acts>button,body.studio .ps-side .ps-savers>button{height:52px!important}
+body.studio .ps-side .ops{gap:8px!important}
