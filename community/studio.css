@@ -62,7 +62,7 @@ body.studio{animation:none}
 .cm-frame .wrap{min-height:0;max-width:none}.cm-frame .wrap+*{display:none}
 
 /* 16:9(가로): 960 폭 가로 화면을 미리보기 칸에 맞춰 축소. 내용이 길면 아래로 늘어남 */
-.cm-frame:has(#cap.tall){display:block;width:100%;max-width:none}
+.cm-frame:has(#cap.tall){display:block;width:100%;max-width:720px}
 /* 미리보기 안의 탭 줄은 본문과 함께 스크롤되도록 고정 해제 */
 .cm-frame .tabs{position:static!important}
 #cap.tall{max-width:none!important;width:960px;min-height:540px!important;margin:0;border-radius:0}
