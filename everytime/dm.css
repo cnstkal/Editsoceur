@@ -1,7 +1,9 @@
 body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em;touch-action:manipulation}
-#df{position:relative;aspect-ratio:1179/2556;overflow:hidden;background:#fff;border-radius:0;margin-top:0;color:#222}
+#df{position:relative;display:flex;flex-direction:column;aspect-ratio:1179/2556;overflow:visible;background:#fff;border-radius:0;margin-top:0;color:#222}
 #df *{box-sizing:border-box}
 #df>*{position:absolute}
+/* 채팅 영역: 입력창 바로 위부터 아래에서 위로 쌓이고, 대화가 길어지면 화면 높이가 같이 늘어남 */
+#df>.ms{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 0 64px;box-sizing:border-box}
 .etm{left:35px;top:17px;font-size:17px;font-weight:600;line-height:24px;color:#000}
 .eis{left:100px;top:12px;width:159px;height:36px;border-radius:18px;background:#000}
 .eis i{position:absolute;left:9px;top:7px;width:22px;height:22px;border-radius:6px;background:linear-gradient(#f5b8bd,#c9707a)}
@@ -20,8 +22,7 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 .dap{left:17px;top:111px;width:306px;height:44px;border-radius:15px;gap:10px;font-size:16px;font-weight:700}
 .dtb{left:334px;top:113px;width:42px;height:41px;border-radius:14px}
 .dln{left:0;right:0;top:84px;border-top:1px solid #e8e8e8}
-.ms{left:0;right:0;top:96px;bottom:64px;overflow:hidden}
-#dL{height:100%}
+#dL{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
 .dc{width:105px;height:29px;margin:0 auto;border-radius:15px;background:#262626;color:#fff;font-size:15px;font-weight:500;line-height:29px;text-align:center}
 .g{margin-top:16.500px;display:flex;flex-direction:column;position:relative}
 .g.gc{margin-top:5px}
