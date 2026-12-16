@@ -46,7 +46,7 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 }
 /* ===== 구글 검색 (1288 x 724.5) ===== */
 #gp{position:absolute;left:0;top:0;width:1288px;height:724.5px;background:#fff;overflow:hidden;transform-origin:0 0;color:#202124}
-.logo{position:absolute;left:0;width:100%;top:112px;text-align:center;font:500 82px/90px "Product Sans","Google Sans",Arial,Pretendard,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.logo{position:absolute;left:0;width:100%;top:112px;text-align:center;font:500 84px/90px "Product Sans","Google Sans",Outfit,"Varela Round",Arial,Pretendard,sans-serif;letter-spacing:-.04em;white-space:nowrap}
 .logo b{font-weight:500}
 .logo b:nth-child(1),.logo b:nth-child(4){color:#4285f4}
 .logo b:nth-child(2),.logo b:nth-child(6){color:#ea4335}
@@ -115,3 +115,15 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 #ed .st em{flex:0 0 auto}
 /* ===== 검색창 입력 텍스트 선택 ===== */
 #ed .ps-pn label>select{flex:0 0 58%;width:58%;min-width:0;height:44px;padding:0 12px;font-size:15px;border:1px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+
+/* ===== 기본(닫힘) / 검색어 목록(열림) ===== */
+.bx{height:56px;border-radius:28px;transition:none}
+.bx.open{height:343px}
+.pl,.mc,.ln2,.ph{position:absolute;display:block}
+.pl{left:16px;top:15px}
+.ph{left:56px;top:0;height:56px;display:flex;align-items:center;font-size:18px;color:#5f6368;white-space:nowrap}
+.mc{right:62px;top:15px}.ln2{right:18px;top:15px}
+.bx:not(.open) .ai{left:auto;right:106px;top:15px;width:auto;height:26px;padding:0 12px}
+.bx:not(.open) .qt{left:56px;top:0;height:56px;font-size:18px}
+.bx:not(.open) .si,.bx:not(.open) .rows{display:none}
+.bx.open .pl,.bx.open .mc,.bx.open .ln2,.bx.open .ph{display:none}
