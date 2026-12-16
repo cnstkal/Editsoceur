@@ -29,3 +29,6 @@
 .j .sel{margin-left:auto;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;border:1.5px solid #c3d4f7;border-radius:28px;color:#2a6df4;font-size:22px;font-weight:600}
 .j .sel svg{width:26px;height:26px;margin:0}
 .editor textarea{width:100%;height:150px;padding:12px 14px;font:inherit;font-size:15px;border:1px solid var(--ln);border-radius:12px;margin:6px 0 16px;resize:vertical}
+
+/* 모서리 전부 직각 */
+.ks.j,.ks.j *{border-radius:0!important}

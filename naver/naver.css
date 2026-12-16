@@ -65,3 +65,13 @@
 .pbr{flex:none;display:flex;justify-content:space-between;align-items:center;height:88px;padding:0 22px 14px;border-top:1px solid #e5e5e5;background:#fafafa}
 
 .sbt.noicons svg{display:none}
+
+/* ===== 네이버 화면: 모서리 전부 직각 ===== */
+.phone,.phone *{border-radius:0!important}
+/* 검색기록: 검색창 위 여백 축소 */
+#sf{padding-top:14px!important}
+/* 인물 프로필: 테마색 버튼 + 은은한 파스텔 배경 (JS가 --tc/--tcp 설정) */
+.ph2{background:var(--tcp,#fcf9f8)!important}
+.pft{padding-bottom:22px}
+#el.fixed .pe{background:none;border:0;padding:0;border-radius:0;margin-bottom:18px}
+#el.fixed .pe label{margin-bottom:8px}

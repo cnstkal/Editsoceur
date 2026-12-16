@@ -4,15 +4,16 @@
     r:[{l:'출생',v:'2000.01.01.',k:0},{l:'신체',v:'180cm',k:0},{l:'소속사',v:'○○엔터테인먼트',k:1},{l:'학력',v:'○○대학교',k:1},{l:'수상',v:'2025년 ○○ 시상식 신인상\n2025년 ○○ 시상식 베스트 액터',k:0},{l:'사이트',v:'공식홈페이지, 인스타그램, 팬카페',k:1},{l:'활동',v:'방송, 영화, 공연',k:1}]};
   var S;
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+  function tint(h){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#fcf9f8';var n=parseInt(m[1],16),c=[n>>16,(n>>8)&255,n&255].map(function(v){return Math.round(255-(255-v)*0.08)});return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function val(x){return x.k?String(x.v).split(/,\s*/).map(function(p){return '<a>'+esc(p)+'</a>'}).join(', '):esc(x.v)}
   function render(){
-    $('pQ').textContent=S.q;$('pT').textContent=S.q;$('pCat').textContent=S.cat;$('pf').style.setProperty('--tc',S.tc);
+    $('pQ').textContent=S.q;$('pT').textContent=S.q;$('pCat').textContent=S.cat;$('pf').style.setProperty('--tc',S.tc);$('pf').style.setProperty('--tcp',tint(S.tc));
     $('pTabs').innerHTML=S.tabs.split(',').map(function(t,i){return '<span'+(i+1===+S.act?' class="on"':'')+'>'+esc(t.trim())+'</span>'}).join('');
     $('pRows').innerHTML=S.r.map(function(x){return '<div class="pro"><span class="l">'+esc(x.l)+'</span><span class="v">'+val(x)+'</span></div>'}).join('');
     $('pPh').style.backgroundImage=S.ph?'url('+S.ph+')':'';
     var lines=S.ft.split('\n');$('pFt').innerHTML=esc(S.ft)+'<u>인물정보 본인참여 · 직업별 등재기준</u>'}
-  function list(){$('el').innerHTML=S.r.map(function(x,i){return '<div class="pe" data-i="'+i+'"><div class="row"><label>항목명<input data-f="l" value="'+esc(x.l)+'"></label><label style="display:flex;align-items:center;gap:6px;margin-top:22px"><input type="checkbox" data-f="k"'+(x.k?' checked':'')+' style="width:auto;margin:0">파란 링크(쉼표 구분)</label></div><label>내용<textarea data-f="v" rows="2">'+esc(x.v)+'</textarea></label><div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'}).join('')}
+  function list(){$('el').innerHTML=S.r.map(function(x,i){return '<div class="pe" data-i="'+i+'"><div class="row"><label>항목명<input data-f="l" value="'+esc(x.l)+'"></label><label style="display:flex;align-items:center;gap:6px;margin-top:22px"><input type="checkbox" data-f="k"'+(x.k?' checked':'')+' style="width:auto;margin:0">파란 링크(쉼표 구분)</label></div><label>내용<textarea data-f="v" rows="2">'+esc(x.v)+'</textarea></label></div>'}).join('')}
   function load(reset){
     if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}
     else{try{var v=localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.r))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}
@@ -22,10 +23,6 @@
   var L=$('el'),ix=function(e){return +e.target.closest('.pe').dataset.i};
   L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f||f==='k')return;S.r[ix(e)][f]=e.target.value;persist();render()});
   L.addEventListener('change',function(e){if(e.target.dataset.f!=='k')return;S.r[ix(e)].k=e.target.checked?1:0;persist();render()});
-  L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.r;
-    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
-    persist();list();render()});
-  $('addR').onclick=function(){S.r.push({l:'항목',v:'',k:0});persist();list();render()};
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
