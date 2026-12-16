@@ -2,7 +2,7 @@
 var $=function(i){return document.getElementById(i)};
 var D={q:'박성화',aiOn:true,panelOn:true,
 name:'박성화',job:'대한민국 배우',desc:'박성화는 대한민국 배우이다. 2014년 KBS 드라마 《0시의 목격자》로 연예계에 데뷔했다.',src:'위키백과',
-k1:'출생',v1:'1999년 4월 04일 (27세)',k2:'키',v2:'178cm',p:{p0:'',p1:'',p2:''},
+kc:'#fce4ee',k1:'출생',v1:'1999년 4월 04일 (27세)',k2:'키',v2:'178cm',p:{p0:'',p1:'',p2:''},
 R:[
  {t:'wiki',site:'나무위키',url:'https://namu.wiki > 박성화',title:'박성화',snip:'박성화 · 2014년 데뷔 · 한국 남배우 · 대한민국의 영화배우 · 한국의 드라마 배우 · 1998년 출생 · 경남 진주시 출신 인물 ...',thumb:'',date:''},
  {t:'news',site:'레몬경제',title:'박성화, 결혼 소식 직접 전해…‘인생의 새로운 장’',snip:'15년째 활동 중인 박성화는 공개 연애 중이던 연인과 결혼을 준비 중인 것으로 알려졌다.',date:'2025. 06. 22',thumb:''},
@@ -18,7 +18,7 @@ function render(){
  $('tAi').style.display=S.aiOn?'':'none';
  var kp=$('kp');[kp,$('vl'),$('chev')].forEach(function(e){e.classList.toggle('off',!S.panelOn)});
  var set=function(k,v){var e=gp.querySelector('[data-b="'+k+'"]');if(e)e.textContent=v||''};
- set('name',S.name);set('job',S.job);set('desc',S.desc);set('src',S.src);set('k1',S.k1);set('v1',S.v1);set('k2',S.k2);set('v2',S.v2);
+ set('name',S.name);set('job',S.job);set('desc',S.desc);set('src',S.src);set('k1',S.k1);set('v1',S.v1);set('k2',S.k2);set('v2',S.v2);var kt=gp.querySelector('.kt');if(kt)kt.style.background=S.kc;
  ['p0','p1','p2'].forEach(function(k,i){var e=kp.querySelectorAll('[data-i]')[i];if(e)e.style.backgroundImage=S.p[k]?'url('+S.p[k]+')':''});
  $('res').innerHTML=S.R.map(function(r){
   var th=r.thumb?'<i class="th ph"'+bgi(r.thumb)+'></i>':'';var nt=r.thumb?'':' nt';
@@ -63,6 +63,8 @@ function build(){
  fld(PN[2],'값 1',function(){return S.v1},function(v){S.v1=v});
  fld(PN[2],'항목 2',function(){return S.k2},function(v){S.k2=v});
  fld(PN[2],'값 2',function(){return S.v2},function(v){S.v2=v});
+ var cl=document.createElement('label'),cs=document.createElement('span');cs.textContent='정보 박스 색';cl.appendChild(cs);
+ var ci=document.createElement('input');ci.type='color';ci.value=S.kc;ci.oninput=function(){S.kc=ci.value;render()};cl.appendChild(ci);PN[2].appendChild(cl);
  fileFld(PN[2],'큰 사진',function(v){S.p.p0=v});
  fileFld(PN[2],'작은 사진 1',function(v){S.p.p1=v});
  fileFld(PN[2],'작은 사진 2',function(v){S.p.p2=v});
