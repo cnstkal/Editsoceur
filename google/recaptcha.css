@@ -59,3 +59,12 @@ body{min-width:0}
 
 /* 테마색 입력 */
 input[type=color]{width:64px;height:36px;padding:2px;margin-top:6px;cursor:pointer}
+
+/* 애니메이션 저장: 커서 */
+#cap{position:relative}
+#cur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;width:28px;height:28px;margin:-3px 0 0 -3px}
+#cur[hidden]{display:none}
+#cur svg{display:block;width:28px;height:28px}
+.ok.pr{opacity:.7;transform:scale(.96)}
+#anim{background:#15161a;margin-bottom:8px}
+#anim:disabled{opacity:.5;cursor:default}
