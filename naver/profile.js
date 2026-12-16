@@ -13,7 +13,7 @@
     $('pRows').innerHTML=S.r.map(function(x){return '<div class="pro"><span class="l">'+esc(x.l)+'</span><span class="v">'+val(x)+'</span></div>'}).join('');
     $('pPh').style.backgroundImage=S.ph?'url('+S.ph+')':'';
     var lines=S.ft.split('\n');$('pFt').innerHTML=esc(S.ft)+'<u>인물정보 본인참여 · 직업별 등재기준</u>'}
-  function list(){$('el').innerHTML=S.r.map(function(x,i){return '<div class="pe" data-i="'+i+'"><div class="row"><label>항목명<input data-f="l" value="'+esc(x.l)+'"></label><label style="display:flex;align-items:center;gap:6px;margin-top:22px"><input type="checkbox" data-f="k"'+(x.k?' checked':'')+' style="width:auto;margin:0">파란 링크(쉼표 구분)</label></div><label>내용<textarea data-f="v" rows="2">'+esc(x.v)+'</textarea></label></div>'}).join('')}
+  function list(){$('el').innerHTML=S.r.map(function(x,i){return '<div class="pe" data-i="'+i+'"><div class="row"><label>항목명<input data-f="l" value="'+esc(x.l)+'"></label></div><label>내용<textarea data-f="v" rows="2">'+esc(x.v)+'</textarea></label></div>'}).join('')}
   function load(reset){
     if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}
     else{try{var v=localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.r))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}
@@ -22,7 +22,6 @@
   $('iPh').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.ph=r.result;persist();render()};r.readAsDataURL(f)});
   var L=$('el'),ix=function(e){return +e.target.closest('.pe').dataset.i};
   L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f||f==='k')return;S.r[ix(e)][f]=e.target.value;persist();render()});
-  L.addEventListener('change',function(e){if(e.target.dataset.f!=='k')return;S.r[ix(e)].k=e.target.checked?1:0;persist();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
