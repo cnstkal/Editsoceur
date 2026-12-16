@@ -51,48 +51,49 @@ function setFrame(P,time){
  cur.style.transform='translate('+x+'px,'+y+'px) scale('+(pressed?.85:1)+')';
  P.ok.classList.toggle('pr',btnDown);
 }
+var MUX='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';
+function loadMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var s=document.createElement('script');s.src=MUX;s.onload=ok;s.onerror=function(){s.remove();no(new Error('mp4-muxer 로딩 실패'))};document.head.appendChild(s)})}
 $('anim').onclick=function(){
- if(busy)return;busy=true;
- var btn=this,cap=$('cap');btn.disabled=true;
- if(!window.html2canvas||!window.MediaRecorder){alert('녹화를 지원하지 않는 환경이거나 html2canvas 로딩 실패');busy=false;btn.disabled=false;return}
- var t0=0,P=plan(),n=Math.ceil(P.end*FPS),canvas=null,ctx=null,stream=null,track=null,rec=null,chunks=[];
- var mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0]||'video/webm';
- // 저장 중에는 선택 상태를 기록 전 상태로 되돌린다
- var before=sel.slice();
- sel=[];
- cur.hidden=false;
+ if(busy)return;
+ var btn=this,cap=$('cap');
+ if(!window.html2canvas||!window.VideoEncoder||!window.VideoFrame){alert('이 브라우저에서는 MP4 저장을 지원하지 않아요 (Chrome/Edge 권장)');return}
+ busy=true;btn.disabled=true;
+ var P=plan(),n=Math.ceil(P.end*FPS),before=sel.slice();
+ sel=[];cur.hidden=false;
  P.tiles.forEach(function(t){t.classList.remove('s')});
- var f=0;
- function fin(){
-  if(rec&&rec.state!=='inactive'){rec.stop()}
- }
- function step(){
-  if(f>=n){fin();return}
-  var time=f/FPS;setFrame(P,time);if(!t0)t0=Date.now();
-  return html2canvas(cap,{scale:2,backgroundColor:'#fff',useCORS:true}).then(function(cv){
-   if(!canvas){canvas=document.createElement('canvas');canvas.width=cv.width;canvas.height=cv.height;ctx=canvas.getContext('2d');
-    stream=canvas.captureStream(0);track=stream.getVideoTracks()[0];rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});
-    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-    rec.onstop=function(){var a=document.createElement('a');a.download='recaptcha-anim.webm';a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.click();done()};
-    rec.start();}
-   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(cv,0,0,canvas.width,canvas.height);
-   if(track.requestFrame)track.requestFrame();
-   f++;btn.textContent='저장 중… '+Math.round(f/n*100)+'%';
-   var wait=Math.max(0,1000/FPS-(Date.now()-t0));t0=Date.now()+wait;
-   return new Promise(function(res){setTimeout(res,wait)}).then(step);
+ var enc=null,mux=null,canvas=null,ctx=null,W=0,H=0,err=null;
+ function setupEnc(cv){
+  W=cv.width&~1;H=cv.height&~1;
+  canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;ctx=canvas.getContext('2d');
+  return loadMuxer().then(function(){
+   var cands=['avc1.640028','avc1.4d0028','avc1.42001f'];
+   return Promise.all(cands.map(function(c){return VideoEncoder.isConfigSupported({codec:c,width:W,height:H,bitrate:8000000,framerate:FPS,avc:{format:'avc'}}).then(function(r){return r.supported?r.config:null},function(){return null})})).then(function(arr){
+    var cfg=arr.filter(Boolean)[0];if(!cfg)throw new Error('H.264 인코더를 쓸 수 없어요');
+    mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},fastStart:'in-memory'});
+    enc=new VideoEncoder({output:function(c,m){mux.addVideoChunk(c,m)},error:function(e){err=e}});
+    enc.configure(cfg);
+   });
   });
  }
- function done(){
+ function draw(cv,f){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(cv,0,0,W,H);
+  var vf=new VideoFrame(canvas,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});
+  enc.encode(vf,{keyFrame:f%(FPS*2)===0});vf.close();
+ }
+ function step(f){
+  if(f>=n)return enc.flush().then(function(){
+   if(err)throw err;enc.close();mux.finalize();
+   var a=document.createElement('a');a.download='recaptcha-anim.mp4';a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.click();
+  });
+  setFrame(P,f/FPS);
+  return html2canvas(cap,{scale:2,backgroundColor:'#fff',useCORS:true}).then(function(cv){
+   var pre=enc?Promise.resolve():setupEnc(cv);
+   return pre.then(function(){draw(cv,f);if(err)throw err;btn.textContent='저장 중… '+Math.round((f+1)/n*100)+'%';return step(f+1)});
+  });
+ }
+ function finish(){
   cur.hidden=true;P.ok.classList.remove('pr');sel=before;r();busy=false;btn.disabled=false;btn.textContent='애니메이션으로 저장';
  }
- step().catch(function(){alert('애니메이션 저장에 실패했어요');done()});
+ step(0).then(finish,function(e){alert('MP4 저장에 실패했어요: '+(e&&e.message||e));finish()});
 };
-$('save').onclick=function(){
-var cap=$('cap'),ch=cap.parentNode,bg=ch.style.background,pd=ch.style.padding;ch.style.background='none';ch.style.padding='0';
-(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
-return html2canvas(cap,{backgroundColor:null,scale:4,useCORS:true})}).then(function(cv){
-ch.style.background=bg;ch.style.padding=pd;
-var a=document.createElement('a');a.download='recaptcha.png';a.href=cv.toDataURL('image/png');a.click()
-}).catch(function(){ch.style.background=bg;ch.style.padding=pd})};
-load();
 })();
