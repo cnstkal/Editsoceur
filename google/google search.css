@@ -127,3 +127,13 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .bx:not(.open) .qt{left:56px;top:0;height:56px;font-size:18px}
 .bx:not(.open) .si,.bx:not(.open) .rows{display:none}
 .bx.open .pl,.bx.open .mc,.bx.open .ln2,.bx.open .ph{display:none}
+
+/* ===== 여백 통일 (닫힘/열림 동일) ===== */
+.mc,.ln2{display:none!important}
+.si{left:16px;top:16px}
+.ai{left:auto!important;right:14px!important;top:15px!important;width:auto;height:26px;padding:0 12px}
+.qt{left:56px!important;top:0!important;height:56px!important;font-size:18px!important}
+.bx.open{height:359px}
+.rows{top:60px}
+.row{padding-left:56px;font-size:18px}
+.row .h{left:22px}
