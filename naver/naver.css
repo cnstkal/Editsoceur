@@ -66,8 +66,9 @@
 
 .sbt.noicons svg{display:none}
 
-/* ===== 네이버 화면: 모서리 전부 직각 ===== */
-.phone,.phone *{border-radius:0!important}
+/* ===== 네이버 화면: 바깥 꼭짓점만 직각 ===== */
+.phone,#sf,#pf,.sb,.pb{border-radius:0!important}
+.sr .ic{border-radius:7px!important}
 /* 검색기록: 검색창 위 여백 축소 */
 #sf{padding-top:14px!important}
 /* 인물 프로필: 테마색 버튼 + 은은한 파스텔 배경 (JS가 --tc/--tcp 설정) */
