@@ -21,9 +21,9 @@ function render(){
  set('name',S.name);set('job',S.job);set('desc',S.desc);set('src',S.src);set('k1',S.k1);set('v1',S.v1);set('k2',S.k2);set('v2',S.v2);
  ['p0','p1','p2'].forEach(function(k,i){var e=kp.querySelectorAll('[data-i]')[i];if(e)e.style.backgroundImage=S.p[k]?'url('+S.p[k]+')':''});
  $('res').innerHTML=S.R.map(function(r){
-  var th='<i class="th ph"'+bgi(r.thumb)+'></i>';
-  if(r.t==='wiki')return '<div class="it">'+th+'<div class="hd"><span class="fv nm"></span><div><div class="sn">'+esc(r.site)+'</div><div class="ur">'+esc(r.url)+'</div></div><em>⋮</em></div><a class="tt big">'+esc(r.title)+'</a><p class="sp">'+esc(r.snip)+'</p></div>';
-  return '<div class="it">'+th+'<div class="hd s"><span class="fv lm">'+esc((r.site||'?').charAt(0))+'</span><span class="sn">'+esc(r.site)+'</span></div><a class="tt">'+esc(r.title)+'</a><p class="sp">'+esc(r.snip)+'</p>'+(r.date?'<div class="dt">'+esc(r.date)+'</div>':'')+'</div>';
+  var th=r.thumb?'<i class="th ph"'+bgi(r.thumb)+'></i>':'';var nt=r.thumb?'':' nt';
+  if(r.t==='wiki')return '<div class="it'+nt+'">'+th+'<div class="hd"><span class="fv nm"></span><div><div class="sn">'+esc(r.site)+'</div><div class="ur">'+esc(r.url)+'</div></div><em>⋮</em></div><a class="tt big">'+esc(r.title)+'</a><p class="sp">'+esc(r.snip)+'</p></div>';
+  return '<div class="it'+nt+'">'+th+'<div class="hd s"><span class="fv lm">'+esc((r.site||'?').charAt(0))+'</span><span class="sn">'+esc(r.site)+'</span></div><a class="tt">'+esc(r.title)+'</a><p class="sp">'+esc(r.snip)+'</p>'+(r.date?'<div class="dt">'+esc(r.date)+'</div>':'')+'</div>';
  }).join('');
 }
 function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.target.result);render()};r.readAsDataURL(f)}

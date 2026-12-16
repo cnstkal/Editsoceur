@@ -149,3 +149,6 @@ body.pvmode .ps-fit{border-radius:0;box-shadow:none}
 .ps-acts button:hover,.addc:hover{filter:brightness(.96)}
 .ps-acts button:active,.addc:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#gp *,.ps-pn,.ps-seg button,.ps-acts button,.addc{animation:none!important;transition:none!important}}
+
+/* 사진이 없는 검색 결과: 텍스트가 사진 자리까지 넓게 채움 */
+.it.nt .tt,.it.nt .sp{width:700px}
