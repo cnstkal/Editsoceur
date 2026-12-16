@@ -53,3 +53,6 @@ body{min-width:0}
   .ic{gap:clamp(12px,5vw,28px)}
   .ok{width:30%;height:40px;line-height:40px;font-size:13px}
 }
+
+/* 헤더 아래 빈 여백 줄임 */
+.hd{min-height:0!important;padding-bottom:18px!important}
