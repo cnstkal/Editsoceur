@@ -7,7 +7,7 @@ var DEF={
  body:'이번에 처음으로 가이드랑 정식 매칭됐는데...\n훈련장에서는 괜찮았는데 막상 일상에서 계속 같이 있자니까 너무 어색해.\n가이드 쪽은 되게 편하게 대해주려고 하는 것 같은데 괜히 내가 거리 두는 느낌이라 미안하기도 하고...\n다들 처음엔 이런 거 좀 겪었어?\n어떻게 하면 조금이라도 자연스러워질 수 있을까...',
  tags:'가이드 매칭 적응 고민',up:'추천 56',down:'비추천 2',cmtBtn:'댓글 37',share:'공유',
  cmtT:'댓글 37',sort:'최신순',ph:'익명으로 댓글을 입력하세요...',reg:'등록',
- cm:'익명 8812 | 14:31 | 32\n처음엔 다 그래. 특히 가이드가 먼저 편하게 다가오면 더 어색할 수 있음...\n시간 좀 지나면 자연스러워지니까 너무 부담 갖지 마.\n\n익명 6637 | 14:34 | 18\n난 오히려 의식 안 하고 지내려고 했더니 더 빨리 편해졌어.\n훈련 외에 가벼운 얘기라도 자주 해봐. 식사나 휴식 시간에.\n\n익명 9021 | 14:39 | 7\n가이드마다 워낙 성향이 다르긴 한데,\n혹시 너 긴장하면 반응이 좀 예민하게 나오는 편이야?\n그럼 가이드가 그것까지 신경 쓰고 더 조심스러워할 수도 있어.',
+ cms:[{a:'익명 8812',tm:'14:31',l:'32',x:'처음엔 다 그래. 특히 가이드가 먼저 편하게 다가오면 더 어색할 수 있음...\n시간 좀 지나면 자연스러워지니까 너무 부담 갖지 마.'},{a:'익명 6637',tm:'14:34',l:'18',x:'난 오히려 의식 안 하고 지내려고 했더니 더 빨리 편해졌어.\n훈련 외에 가벼운 얘기라도 자주 해봐. 식사나 휴식 시간에.'},{a:'익명 9021',tm:'14:39',l:'7',x:'가이드마다 워낙 성향이 다르긴 한데,\n혹시 너 긴장하면 반응이 좀 예민하게 나오는 편이야?\n그럼 가이드가 그것까지 신경 쓰고 더 조심스러워할 수도 있어.'}],
  hotT:'이 게시판의 인기글',hot:'이번 순환 배치 좀 심하지 않나요\n센티넬 각성 후 체감 변화 질문\n가이드 향수 추천 좀\n방금 훈련장에서 본 거 진짜였나...?\n매칭 후 동거 관련 조언',
 };
 var TXT=['app','appSub','search','st1','st2','board','cat','title','author','date','views','body','up','down','cmtBtn','share','cmtT','sort','ph','reg','hotT'];
@@ -25,9 +25,10 @@ function render(){
  QA('.bd [data-k="cat2"]').forEach(function(e){e.textContent=S.cat});
  $('icBell').classList.toggle('dot',!!S.dot);
  $('vTags').innerHTML=S.tags.split(/\s+/).filter(Boolean).map(function(t){return '<span>#'+esc(t.replace(/^#/,''))+'</span>'}).join('');
- $('vCm').innerHTML=S.cm.split(/\n\s*\n/).filter(function(b){return b.trim()}).map(function(b){var ls=b.trim().split('\n'),h=ls.shift().split('|').map(function(x){return x.trim()});
-  return '<div class="pd-c"><div class="pd-av"'+avStyle()+'>'+anon()+'</div><div class="pd-cb"><div class="pd-cn">'+esc(h[0]||'')+'<span>'+esc(h[1]||'')+'</span></div><div class="pd-ct">'+esc(ls.join('\n'))+'</div></div>'+
-   '<span class="pd-cmore">'+I.hmore+'</span><div class="pd-cr"><span>'+I.reply+'답글</span><span>'+I.up+esc(h[2]||'0')+'</span></div></div>'}).join('');
+ $('vCm').innerHTML=S.cms.map(function(c){
+  return '<div class="pd-c"><div class="pd-av"'+avStyle()+'>'+anon()+'</div><div class="pd-cb"><div class="pd-cn">'+esc(c.a)+'<span>'+esc(c.tm)+'</span></div><div class="pd-ct">'+esc(c.x)+'</div></div>'+
+   '<span class="pd-cmore">'+I.hmore+'</span><div class="pd-cr"><span>'+I.reply+'답글</span><span>'+I.up+esc(c.l||'0')+'</span></div></div>'}).join('');
+ cmEditor();
  $('vHot').innerHTML=lines(S.hot).map(function(l,i){return '<div class="bd-hot"><em class="'+(i<3?'top':'')+'">'+(i+1)+'</em><span>'+esc(l.trim())+'</span></div>'}).join('');
  var me=Q('[data-av="me"]'),an=Q('[data-av="anon"]');
  me.style.backgroundImage=AV.me?'url("'+AV.me+'")':'';me.innerHTML=AV.me?'':I.avatar;
@@ -35,7 +36,17 @@ function render(){
  fit();save();
 }
 function fit(){var box=$('fit'),bd=$('bd'),s=box.clientWidth/1672;bd.style.transform='scale('+s+')';box.style.height=941*s+'px'}
-var ALL=TXT.concat(['tags','cm','hot']);
+var ALL=TXT.concat(['tags','hot']);
+/* 댓글 편집 카드: 댓글 하나 = 카드 하나 */
+function cmEditor(){
+ $('cmList').innerHTML=S.cms.map(function(c,i){var f=function(k,l){return '<label>'+l+'<input data-f="'+k+'" value="'+esc(c[k]||'')+'"></label>'};
+  return '<div class="pe" data-i="'+i+'">'+f('a','작성자')+'<div class="r2">'+f('tm','시간')+f('l','좋아요')+'</div><label>내용<textarea rows="3" data-f="x">'+esc(c.x||'')+'</textarea></label>'+
+   '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'}).join('');
+}
+$('cmList').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;S.cms[+pe.dataset.i][f]=e.target.value;render()});
+$('cmList').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;var i=+pe.dataset.i,a=b.dataset.a;
+ if(a==='x')S.cms.splice(i,1);else{var k=a==='u'?i-1:i+1;if(k<0||k>=S.cms.length)return;var t=S.cms[i];S.cms[i]=S.cms[k];S.cms[k]=t}cmEditor();render()});
+$('addCm').onclick=function(){S.cms.push({a:'익명 '+(1000+Math.floor(Math.random()*9000)),tm:'방금 전',l:'0',x:'새 댓글'});cmEditor();render();var c=$('cmList').lastElementChild;c.scrollIntoView({block:'center'});c.querySelector('input').select()};
 ALL.forEach(function(k){var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render()})});
 $('f_dot').addEventListener('change',function(){S.dot=this.checked;render()});
 QA('.bd [data-k]').forEach(function(e){
@@ -61,6 +72,7 @@ document.addEventListener('paste',function(e){if(e.target.closest&&e.target.clos
 function load(st){
  S=JSON.parse(JSON.stringify(DEF));AV={};
  if(st){for(var k in st.S)if(k in DEF)S[k]=st.S[k];AV=st.AV||{}}
+ if(st&&st.S&&!st.S.cms&&typeof st.S.cm==='string')S.cms=st.S.cm.split(/\n\s*\n/).filter(function(b){return b.trim()}).map(function(b){var ls=b.trim().split('\n'),h=ls[0].split('|').map(function(x){return x.trim()});return{a:h[0]||'',tm:h[1]||'',l:h[2]||'0',x:ls.slice(1).join('\n')}}); // 예전 글 형식 옮기기
  ALL.forEach(function(k){$('f_'+k).value=S[k]});$('f_dot').checked=!!S.dot;render();
 }
 $('reset').onclick=function(){if(confirm('처음 내용으로 되돌릴까요? (넣은 사진도 지워져요)'))load(null)};
