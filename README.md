@@ -99,7 +99,7 @@
 | `google/` | Google | `google search`(검색), `google person search`, `google-image`, `google-video`, `recaptcha` |
 | `naver/` | 네이버 | `search`(검색기록), `jisikin2`(지식iN), `profile`(인물) |
 | `namuwiki/` | 나무위키 | `wiki`(문서), `studio` |
-| `news/` | 뉴스 (가짜) | `news`(기사), `news-table`, `paper`(신문 지면) |
+| `news/` | 뉴스 (가짜) | `news`(기사), `news-table` |
 | `news-table/` | 뉴스 표 | `news-table` |
 | `map/` | 지도 | `map` |
 | `translate/` | 번역 | `index` |

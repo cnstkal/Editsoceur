@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>SNET 메신저</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
+<link rel="stylesheet" href="snet.css?v=1">
+</head>
+<body class="studio">
+<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
+<section class="ps-card ps-main">
+<div class="ps-lbl">Live Preview</div>
+<h2>SNET 메신저</h2>
+<p class="ps-sub">글자를 눌러 바로 고칠 수 있어요 · 대화·목록·참여자는 오른쪽에서 수정</p>
+<div class="ps-stage"><div class="sn-fit" id="fit"><div class="sn" id="sn">
+ <div class="sn-win">
+  <aside class="sn-nav">
+   <div class="sn-logo"><span class="sn-shield" id="icShield"></span><b data-k="app"></b></div>
+   <div class="sn-logo-sub" data-k="appSub"></div>
+   <nav class="sn-menu" id="vMenu"></nav>
+   <div class="sn-status"><div><i class="sn-dot"></i><span data-k="st1"></span></div><div><span class="sn-lock" id="icLock"></span><span data-k="st2"></span></div></div>
+  </aside>
+  <div class="sn-body">
+   <div class="sn-top">
+    <div class="sn-search"><span id="icSearch"></span><span data-k="search"></span></div>
+    <div class="sn-winbtn" id="vWinBtn"></div>
+   </div>
+   <div class="sn-cols">
+    <section class="sn-list">
+     <div class="sn-tabs"><span class="on">전체</span><span>팀</span><span>개인</span><span>고정</span><i id="icListPlus"></i></div>
+     <div id="vList"></div>
+    </section>
+    <section class="sn-chat">
+     <div class="sn-chead">
+      <div class="sn-av sn-room" data-av="__room"></div>
+      <div class="sn-ct"><b data-k="room"></b><span data-k="count"></span></div>
+      <div class="sn-cicons" id="vCIcons"></div>
+     </div>
+     <div class="sn-notice" id="vNotice"><span id="icPin"></span><span data-k="notice"></span><i id="icX"></i></div>
+     <div class="sn-msgs" id="vMsgs"></div>
+     <div class="sn-input"><i id="icPlus"></i><span class="sn-caret"></span><span class="sn-ph" data-k="ph"></span><span class="sn-in-r" id="vInR"></span></div>
+    </section>
+    <aside class="sn-info">
+     <div class="sn-emb" data-av="__room"></div>
+     <div class="sn-iname"><b data-k="room"></b><span id="icPen"></span></div>
+     <div class="sn-icount" data-k="count"></div>
+     <div class="sn-ibtns" id="vIBtns"></div>
+     <div class="sn-itabs"><span class="on">정보</span><span>파일</span><span>링크</span></div>
+     <div class="sn-card"><div><b data-k="infoT"></b><span data-k="infoD"></span></div><i id="icPen2"></i></div>
+     <div class="sn-phead"><span>참여자 (<span id="vPCount"></span>)</span><i id="icPPlus"></i></div>
+     <div id="vParts"></div>
+    </aside>
+   </div>
+  </div>
+ </div>
+</div></div></div>
+</section>
+<section class="ps-card ps-side">
+<div class="ps-lbl">Edit Panel</div>
+<h2>SNET 수정</h2>
+<div class="ps-edwrap"><div class="editor">
+<div class="ps-pn" data-t="기본">
+<label>앱 이름<input id="f_app"></label>
+<label>앱 부제<input id="f_appSub"></label>
+<label>검색창 문구<input id="f_search"></label>
+<label>상태 1<input id="f_st1"></label>
+<label>상태 2<input id="f_st2"></label>
+<label>입력창 문구<input id="f_ph"></label>
+<label>내 이름 (대화에서 오른쪽 말풍선)<input id="f_me"></label>
+</div>
+<div class="ps-pn" data-t="채팅방">
+<label>방 이름<input id="f_room"></label>
+<label>참여자 문구<input id="f_count"></label>
+<label>공지<input id="f_notice"></label>
+<div class="ps-tg"><span>공지 표시</span><label class="sw"><input id="f_noticeOn" type="checkbox"><i></i></label></div>
+<label>정보 제목<input id="f_infoT"></label>
+<label>정보 설명<input id="f_infoD"></label>
+</div>
+<div class="ps-pn" data-t="대화">
+<p class="sn-hint">한 줄에 하나 · <b>이름: 내용 | 시간</b><br>내 말은 <b>나: …</b> · 파일은 <b>이름: [파일] 파일명, 용량 | 시간</b><br>이름 없이 쓴 줄은 바로 위 말풍선의 다음 줄이 돼요 · 시간은 빼도 돼요</p>
+<label class="sn-full">대화<textarea id="f_msgs" rows="14"></textarea></label>
+</div>
+<div class="ps-pn" data-t="목록">
+<p class="sn-hint">한 줄에 하나 · <b>이름 | 미리보기 | 시간 | 표시</b><br>표시: <b>무음</b>, <b>고정</b>, 숫자(안 읽음) · 이름 앞 <b>#</b> 단체, <b>+</b> 십자, <b>*</b> 엠블럼<br>방 이름과 같은 줄이 선택된 방으로 보여요</p>
+<label class="sn-full">대화 목록<textarea id="f_chats" rows="14"></textarea></label>
+</div>
+<div class="ps-pn" data-t="참여자">
+<p class="sn-hint">한 줄에 하나 · <b>이름 | 역할</b> · 끝에 <b>| off</b>를 붙이면 초록 점이 빠져요</p>
+<label class="sn-full">참여자<textarea id="f_parts" rows="10"></textarea></label>
+</div>
+<div class="ps-pn" data-t="사진">
+<p class="sn-hint">사람을 고르고 사진을 넣으면 목록·대화·참여자 사진이 한 번에 바뀌어요. 미리보기의 프로필 사진을 눌러도 돼요.</p>
+<label>누구 사진<select id="f_who"></select></label>
+<label>프로필 사진<input type="file" accept="image/*" id="f_photo"></label>
+</div>
+</div></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="snet.js?v=1"></script>
+<script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>
