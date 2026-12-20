@@ -6,7 +6,7 @@ var DEF={
  board:'익명게시판',title:'가이드랑 매칭됐는데 너무 어색함...',author:'익명 7740',date:'2026.12.20 14:27',views:'조회 402',
  body:'이번에 처음으로 가이드랑 정식 매칭됐는데...\n훈련장에서는 괜찮았는데 막상 일상에서 계속 같이 있자니까 너무 어색해.\n가이드 쪽은 되게 편하게 대해주려고 하는 것 같은데 괜히 내가 거리 두는 느낌이라 미안하기도 하고...\n다들 처음엔 이런 거 좀 겪었어?\n어떻게 하면 조금이라도 자연스러워질 수 있을까...',
  tags:'가이드 매칭 적응 고민',up:'추천 56',down:'비추천 2',cmtBtn:'댓글 37',share:'공유',
- cmtT:'댓글 37',sort:'최신순',ph:'익명으로 댓글을 입력하세요...',reg:'등록',
+ cmtT:'댓글 37',sort:'최신순',ph:'',reg:'등록',
  cms:[{a:'익명 8812',tm:'14:31',l:'32',x:'처음엔 다 그래. 특히 가이드가 먼저 편하게 다가오면 더 어색할 수 있음...\n시간 좀 지나면 자연스러워지니까 너무 부담 갖지 마.'},{a:'익명 6637',tm:'14:34',l:'18',x:'난 오히려 의식 안 하고 지내려고 했더니 더 빨리 편해졌어.\n훈련 외에 가벼운 얘기라도 자주 해봐. 식사나 휴식 시간에.'},{a:'익명 9021',tm:'14:39',l:'7',x:'가이드마다 워낙 성향이 다르긴 한데,\n혹시 너 긴장하면 반응이 좀 예민하게 나오는 편이야?\n그럼 가이드가 그것까지 신경 쓰고 더 조심스러워할 수도 있어.'}],
  hotT:'이 게시판의 인기글',hot:'이번 순환 배치 좀 심하지 않나요\n센티넬 각성 후 체감 변화 질문\n가이드 향수 추천 좀\n방금 훈련장에서 본 거 진짜였나...?\n매칭 후 동거 관련 조언',
 };
@@ -52,7 +52,7 @@ QA('.bd [data-k]').forEach(function(e){
  var k=e.getAttribute('data-k'),ml=e.hasAttribute('data-ml');
  e.style.setProperty('font-size',getComputedStyle(e).fontSize,'important'); // 공통 스크립트의 16px 고정 막기
  e.contentEditable=ml?'plaintext-only':'true';if(ml&&e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=false;
- e.addEventListener('input',function(){S[k]=ml?e.innerText.replace(/\n$/,''):e.innerText.replace(/\n/g,' ');$('f_'+k).value=S[k];save()});
+ e.addEventListener('input',function(){S[k]=ml?e.innerText.replace(/\n$/,''):e.innerText.replace(/\n/g,' ');if(!S[k].trim()){S[k]='';e.textContent=''}$('f_'+k).value=S[k];save()});
  e.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ml){ev.preventDefault();e.blur()}});
  e.addEventListener('paste',function(ev){ev.preventDefault();var t=(ev.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,ml?t:t.replace(/\s*\n\s*/g,' '))});
  e.addEventListener('blur',function(){e.textContent=S[k]});

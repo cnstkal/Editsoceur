@@ -87,3 +87,7 @@ body.studio .ps-side .bd-full{flex-direction:column;align-items:stretch}
 body.studio .ps-side .bd-full textarea{width:100%;flex:none;font-size:14px;line-height:1.6}
 .ps-side .pe .r2{grid-template-columns:1fr 1fr!important}.ps-side .pe label>:is(input,select,textarea){width:100%!important;flex:none!important}
 .ps-side .pe .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.ps-side .pe .r3>label{margin:0;min-width:0}
+/* 댓글 입력창: 글이 없을 때만 안내 문구 보이기 (글자 입력 중 포커스가 빠지지 않게 칸 전체를 입력 영역으로) */
+.pd .pd-box{flex:1;min-width:0;cursor:text}
+.pd .pd-box [data-k="ph"]{flex:1;min-width:0;display:block;color:#dfe5ed;white-space:pre-wrap;word-break:keep-all}
+.pd .pd-box [data-k="ph"]:empty::before{content:attr(data-ph);color:#8592a4}
