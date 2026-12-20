@@ -24,7 +24,7 @@ function render(){
  $('vNotice').classList.toggle('off',!S.noticeOn);
  $('vTabs').innerHTML=S.tabs.split(',').map(function(t,i){t=t.trim();return t?'<span class="'+(i?'':'on')+'">'+esc(t)+'</span>':''}).join('');
  $('vPosts').innerHTML=S.items.map(function(it){var p=[it.t,it.c,it.a,it.tm,it.n,it.v];
-  return '<div class="bd-post"><div class="bd-pt"><div><b>'+esc(p[0]||'')+'</b>'+(p[1]?'<span class="bd-chip">'+esc(p[1])+'</span>':'')+'</div><div class="bd-pm"><span>'+esc(p[2]||'')+'</span>'+(p[3]?'<i></i><span>'+esc(p[3])+'</span>':'')+'</div></div>'+
+  return '<div class="bd-post"><div class="bd-pt"><div><b>'+esc(p[0]||'')+'</b></div><div class="bd-pm"><span>'+esc(p[2]||'')+'</span>'+(p[3]?'<i></i><span>'+esc(p[3])+'</span>':'')+'</div></div>'+
    '<div class="bd-pr"><span>'+I.cmt+esc(p[4]||'0')+'</span><span>'+I.eye+esc(p[5]||'0')+'</span></div></div>'}).join('');
  $('vHot').innerHTML=S.hot.split('\n').filter(function(l){return l.trim()}).map(function(l,i){return '<div class="bd-hot"><em class="'+(i<3?'top':'')+'">'+(i+1)+'</em><span>'+esc(l.trim())+'</span></div>'}).join('');
  var me=Q('[data-av="me"]'),bi=Q('[data-av="board"]');
@@ -39,13 +39,13 @@ var ALL=TXT.concat(['tabs','hot']);
 /* 글 목록 편집 카드 */
 function postList(){
  $('postList').innerHTML=S.items.map(function(it,i){var f=function(k,l){return '<label>'+l+'<input data-f="'+k+'" value="'+esc(it[k]||'')+'"></label>'};
-  return '<div class="pe" data-i="'+i+'">'+f('t','제목')+'<div class="r2">'+f('c','말머리')+f('a','작성자')+'</div><div class="r2">'+f('tm','시간')+f('n','댓글 수')+'</div><div class="r2">'+f('v','조회수')+'<span></span></div>'+
+  return '<div class="pe" data-i="'+i+'">'+f('t','제목')+f('a','작성자')+'<div class="r3">'+f('tm','시간')+f('n','댓글 수')+f('v','조회수')+'</div>'+
    '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'}).join('');
 }
 $('postList').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;S.items[+pe.dataset.i][f]=e.target.value;render()});
 $('postList').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;var i=+pe.dataset.i,a=b.dataset.a;
  if(a==='x')S.items.splice(i,1);else{var k=a==='u'?i-1:i+1;if(k<0||k>=S.items.length)return;var t=S.items[i];S.items[i]=S.items[k];S.items[k]=t}postList();render()});
-$('addPost').onclick=function(){S.items.push({t:'새 게시글',c:'잡담',a:'익명 '+(1000+Math.floor(Math.random()*9000)),tm:'방금 전',n:'0',v:'0'});postList();render();var c=$('postList').lastElementChild;c.scrollIntoView({block:'center'});c.querySelector('input').select()};
+$('addPost').onclick=function(){S.items.push({t:'새 게시글',a:'익명 '+(1000+Math.floor(Math.random()*9000)),tm:'방금 전',n:'0',v:'0'});postList();render();var c=$('postList').lastElementChild;c.scrollIntoView({block:'center'});c.querySelector('input').select()};
 ALL.forEach(function(k){var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render()})});
 ['dot','noticeOn'].forEach(function(k){$('f_'+k).addEventListener('change',function(){S[k]=this.checked;render()})});
 QA('.bd [data-k]').forEach(function(e){

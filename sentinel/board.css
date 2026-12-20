@@ -86,3 +86,4 @@
 body.studio .ps-side .bd-full{flex-direction:column;align-items:stretch}
 body.studio .ps-side .bd-full textarea{width:100%;flex:none;font-size:14px;line-height:1.6}
 .ps-side .pe .r2{grid-template-columns:1fr 1fr!important}.ps-side .pe label>:is(input,select,textarea){width:100%!important;flex:none!important}
+.ps-side .pe .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.ps-side .pe .r3>label{margin:0;min-width:0}
