@@ -27,7 +27,6 @@ function render(){
  $('vCm').innerHTML=S.cms.map(function(c){
   return '<div class="pd-c"><div class="pd-av"'+avStyle()+'>'+anon()+'</div><div class="pd-cb"><div class="pd-cn">'+esc(c.a)+'<span>'+esc(c.tm)+'</span></div><div class="pd-ct">'+esc(c.x)+'</div></div>'+
    '<span class="pd-cmore">'+I.hmore+'</span><div class="pd-cr"><span>'+I.reply+'답글</span><span>'+I.up+esc(c.l||'0')+'</span></div></div>'}).join('');
- cmEditor();
  $('vHot').innerHTML=lines(S.hot).map(function(l,i){return '<div class="bd-hot"><em class="'+(i<3?'top':'')+'">'+(i+1)+'</em><span>'+esc(l.trim())+'</span></div>'}).join('');
  var me=Q('[data-av="me"]'),an=Q('[data-av="anon"]');
  me.style.backgroundImage=AV.me?'url("'+AV.me+'")':'';me.innerHTML=AV.me?'':I.avatar;
@@ -72,7 +71,7 @@ function load(st){
  S=JSON.parse(JSON.stringify(DEF));AV={};
  if(st){for(var k in st.S)if(k in DEF)S[k]=st.S[k];AV=st.AV||{}}
  if(st&&st.S&&!st.S.cms&&typeof st.S.cm==='string')S.cms=st.S.cm.split(/\n\s*\n/).filter(function(b){return b.trim()}).map(function(b){var ls=b.trim().split('\n'),h=ls[0].split('|').map(function(x){return x.trim()});return{a:h[0]||'',tm:h[1]||'',l:h[2]||'0',x:ls.slice(1).join('\n')}}); // 예전 글 형식 옮기기
- ALL.forEach(function(k){$('f_'+k).value=S[k]});$('f_dot').checked=!!S.dot;render();
+ ALL.forEach(function(k){$('f_'+k).value=S[k]});$('f_dot').checked=!!S.dot;cmEditor();render();
 }
 $('reset').onclick=function(){if(confirm('처음 내용으로 되돌릴까요? (넣은 사진도 지워져요)'))load(null)};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드';setTimeout(fit,0)};
