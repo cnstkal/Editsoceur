@@ -1,5 +1,5 @@
 /* ===== 센티넬 알림 (1782×412, 알림 카드만) ===== */
-.nt-fit{width:100%;position:relative;overflow:hidden;border-radius:14px;background:#5b6678}
+.nt-fit{width:100%;position:relative;overflow:hidden}
 .nt-cv,.nt-cv *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important;box-sizing:border-box}
 .nt-cv{position:absolute;left:0;top:0;width:1782px;height:412px;transform-origin:0 0}
 .nt{position:absolute;inset:0;border-radius:72px;border:2.5px solid rgba(196,212,238,.55);
