@@ -2,39 +2,7 @@
 var $=function(i){return document.getElementById(i)},QA=function(s){return [].slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-/* ---------- 아이콘 (선 아이콘 SVG) ---------- */
-function sv(p,o){o=o||{};return '<svg viewBox="0 0 24 24" fill="'+(o.fill||'none')+'" stroke="'+(o.fill?'none':'currentColor')+'" stroke-width="'+(o.w||1.7)+'" stroke-linecap="round" stroke-linejoin="round"'+'>'+(o.rot?'<g transform="rotate('+o.rot+' 12 12)">'+p+'</g>':p)+'</svg>'}
-var I={
- msg:sv('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3.5 20l1.2-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.6h.01M12.5 11.6h.01M16.5 11.6h.01" stroke-width="2.4"/>'),
- users:sv('<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20v-1.2A4.8 4.8 0 0 1 7.3 14h3.4a4.8 4.8 0 0 1 4.8 4.8V20"/><path d="M15.5 4.6a3.6 3.6 0 0 1 0 6.8M18.2 14.2a4.8 4.8 0 0 1 3.3 4.6V20"/>'),
- mega:sv('<path d="M4 9.5v5h3l7 4.5v-14L7 9.5z"/><path d="M7 14.5 8.5 20h2.5l-1-5"/><path d="M17.5 9a4 4 0 0 1 0 6"/>'),
- file:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
- doc:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',{w:1.4}),
- user:sv('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'),
- gear:sv('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'),
- search:sv('<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>'),
- phone:sv('<path d="M21 16.4v2.8a1.9 1.9 0 0 1-2 1.9 18.7 18.7 0 0 1-8.2-2.9 18.4 18.4 0 0 1-5.7-5.7A18.7 18.7 0 0 1 2.2 4.3 1.9 1.9 0 0 1 4.1 2.2h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.9 9.7a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.5 1.9z"/>'),
- video:sv('<rect x="2.5" y="6" width="13.5" height="12" rx="1.5"/><path d="m16 10.2 5.5-3.2v10L16 13.8"/>'),
- more:sv('<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',{fill:'currentColor'}),
- pin:sv('<path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2v.8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9a2 2 0 0 1-1.1-1.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',{rot:40}),
- belloff:sv('<path d="M8.7 3.2A6 6 0 0 1 18 8c0 2.2.3 3.9.7 5.2M17 17H3s3-2 3-9c0-.6.1-1.2.3-1.7"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0M2.5 2.5l19 19"/>'),
- bell:sv('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'),
- checks:sv('<path d="m2 12.5 4.5 4.5L15 8.5M11 16l1 1 8.5-8.5"/>'),
- down:sv('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'),
- smile:sv('<circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.1 4 2.1 4-2.1 4-2.1"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.4"/>'),
- clip:sv('<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 1 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'),
- send:sv('<path d="M3.4 20.6 21.5 12 3.4 3.4 5.6 11zM5.6 11h6"/>',{fill:'currentColor'}),
- plus:sv('<path d="M12 4.5v15M4.5 12h15"/>'),
- x:sv('<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>'),
- min:sv('<path d="M4.5 12h15"/>'),
- max:sv('<rect x="5" y="5" width="14" height="14" rx=".8"/>'),
- pen:sv('<path d="M16.5 3.6a2.3 2.3 0 0 1 3.3 3.3L7.5 19.2 3.2 20.4l1.2-4.3z"/>'),
- lock:sv('<rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',{w:2}),
- shield:'<svg viewBox="0 0 34 36" fill="none"><path d="M17 2 3.5 7v9.5c0 8.3 5.7 14.8 13.5 17.5 7.8-2.7 13.5-9.2 13.5-17.5V7z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 8.5 9 11.4v5.3c0 5 3.3 8.8 8 10.6z" fill="currentColor"/></svg>',
- group:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.3"/><path d="M5.8 18.5c0-3.2 2.8-5.4 6.2-5.4s6.2 2.2 6.2 5.4z"/><circle cx="5.3" cy="9.6" r="2.4"/><path d="M1 17.7c0-2.3 1.7-3.9 4.3-3.9.6 0 1.1.1 1.6.2-1 1-1.6 2.3-1.7 3.7z"/><circle cx="18.7" cy="9.6" r="2.4"/><path d="M23 17.7c0-2.3-1.7-3.9-4.3-3.9-.6 0-1.1.1-1.6.2 1 1 1.6 2.3 1.7 3.7z"/></svg>',
- cross:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
- emb:'<svg viewBox="0 0 70 70" fill="currentColor"><path d="M35 20l7 4v12c0 6-3.2 10.4-7 12.6-3.8-2.2-7-6.6-7-12.6V24z"/><path d="M35 14l2.4 5h-4.8z"/><path transform="translate(-1 -2)" d="M27 27c-5-1-11-.6-16-3.2 1 2 2.6 3.4 4.4 4.2-2.4.2-4.6-.2-6.8-1.2 1.4 2.4 3.6 3.8 6 4.4-2 .6-4 .6-6 .2 2 2.2 4.8 3.2 7.6 3.2-1.4 1-3 1.6-4.8 1.8 3 1.4 6.4 1.4 9.4.2 2.6-1 4.6-2.8 6.2-4.6z"/><path d="M43 27c5-1 11-.6 16-3.2-1 2-2.6 3.4-4.4 4.2 2.4.2 4.6-.2 6.8-1.2-1.4 2.4-3.6 3.8-6 4.4 2 .6 4 .6 6 .2-2 2.2-4.8 3.2-7.6 3.2 1.4 1 3 1.6 4.8 1.8-3 1.4-6.4 1.4-9.4.2-2.6-1-4.6-2.8-6.2-4.6z"/></svg>'
-};
+var I=window.SNI;
 
 /* ---------- 기본 내용 ---------- */
 var DEF={
