@@ -15,7 +15,7 @@
 .pd .bd-tr{gap:28px}
 .pd .bd-bell{width:26px;height:26px}
 .pd .bd-me{width:42px;height:42px}
-.pd .bd-me svg{width:36px;height:36px}
+
 .pd-crumb{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding-left:30px;border-bottom:1px solid #222c3b;font-size:17px;color:#c9d1dc}
 .pd-crumb>span:first-child svg{width:22px;height:22px;margin-right:6px;color:#c3ccd8}
 .pd-crumb i{display:block;width:16px;height:16px;color:#8f9bad}
