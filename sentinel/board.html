@@ -6,7 +6,7 @@
 <title>SNET 익명게시판</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
-<link rel="stylesheet" href="board.css?v=2">
+<link rel="stylesheet" href="../chat-editor.css?v=1"><link rel="stylesheet" href="board.css?v=3">
 </head>
 <body class="studio">
 <div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
@@ -39,7 +39,6 @@
    </div>
    <div class="bd-right">
     <div class="bd-card"><div class="bd-ct"><span id="icFlame"></span><b data-k="hotT"></b></div><div id="vHot"></div></div>
-    <div class="bd-card"><div class="bd-ct"><span id="icTag"></span><b data-k="tagT"></b></div><div class="bd-tags" id="vTags"></div></div>
    </div>
   </div>
  </div>
@@ -68,16 +67,13 @@
 <label>공지 표시 글자<input id="f_noticeChip"></label>
 <label>공지 작성자<input id="f_noticeBy"></label>
 <label>공지 날짜<input id="f_noticeDate"></label>
-<p class="bd-hint">한 줄에 하나 · <b>제목 | 말머리 | 작성자 | 시간 | 댓글 | 조회</b></p>
-<label class="bd-full">글 목록<textarea id="f_posts" rows="10"></textarea></label>
+<div id="postList"></div>
+<div class="adds"><button type="button" class="ghost" id="addPost">+ 게시글</button></div>
 </div>
 <div class="ps-pn" data-t="오른쪽">
 <label>인기글 제목<input id="f_hotT"></label>
 <p class="bd-hint">한 줄에 하나 · 앞의 3개는 파란 번호로 보여요</p>
 <label class="bd-full">실시간 인기글<textarea id="f_hot" rows="6"></textarea></label>
-<label>태그 제목<input id="f_tagT"></label>
-<p class="bd-hint">띄어쓰기로 구분 · # 은 자동으로 붙어요</p>
-<label class="bd-full">인기 태그<textarea id="f_tags" rows="3"></textarea></label>
 </div>
 <div class="ps-pn" data-t="사진">
 <p class="bd-hint">미리보기의 오른쪽 위 프로필이나 게시판 아이콘을 눌러도 바꿀 수 있어요.</p>
@@ -90,7 +86,7 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="icons.js?v=2"></script>
-<script src="board.js?v=1"></script>
+<script src="board.js?v=2"></script>
 <script src="zoom.js?v=1"></script><script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
 <script src="../cache-clear.js?v=1"></script></body>
 </html>
