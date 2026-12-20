@@ -9,8 +9,23 @@ function rows(){return [].slice.call(document.querySelectorAll('#vMsgs .sn-row')
 function show(k){ // 앞에서 k개 메시지만 보이기 (이름·프로필 묶음은 안에 보이는 메시지가 있을 때만)
  rows().forEach(function(r,i){r.style.display=i<k?'':'none'});
  [].forEach.call($('vMsgs').children,function(g){var any=[].some.call(g.querySelectorAll('.sn-row'),function(r){return r.style.display!=='none'});g.style.display=any?'':'none'});
+ setPreview(k);
 }
-function showAll(){rows().forEach(function(r){r.style.display=''});[].forEach.call($('vMsgs').children,function(g){g.style.display=''})}
+function showAll(){rows().forEach(function(r){r.style.display=''});[].forEach.call($('vMsgs').children,function(g){g.style.display=''});setPreview(-1)}
+/* 왼쪽 목록에서 지금 열린 방의 미리보기·시간을 마지막으로 보인 메시지 기준으로 바꾸기 */
+var orig=null;
+function setPreview(k){
+ var it=document.querySelector('#vList .sn-item.on');if(!it)return;
+ var pv=it.querySelector('.sn-it span'),tm=it.querySelector('.sn-ir span');if(!pv)return;
+ if(k<0){if(orig){pv.textContent=orig.p;if(tm)tm.textContent=orig.t}orig=null;return}
+ if(!orig)orig={p:pv.textContent,t:tm?tm.textContent:''};
+ if(k===0){pv.textContent=orig.p;if(tm)tm.textContent=orig.t;return}
+ var rs=rows(),r=rs[k-1],f=r.querySelector('.sn-file b'),b=r.querySelector('.sn-b'),txt=f?'[파일] '+f.textContent:(b?b.textContent:''),t='';
+ txt=txt.replace(/\s*\n\s*/g,' ');
+ for(var i=k-1;i>=0&&!t;i--){var e=rs[i].querySelector('.sn-t');if(e)t=e.textContent.trim()}
+ if(!$('vInfo').classList.contains('solo')){var g=r.closest('.sn-g'),gn=g&&g.querySelector('.sn-gn');if(gn)txt=gn.textContent+': '+txt}
+ pv.textContent=txt;if(tm&&t)tm.textContent=t;
+}
 function gap(){return GAP[$('animSpeed').value]||GAP.normal}
 function lock(on){busy=on;$('animSave').disabled=on;$('animPlay').disabled=on&&!timer}
 
