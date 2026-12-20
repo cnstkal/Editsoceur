@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>센티넬 등록증</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
+<link rel="stylesheet" href="card.css?v=1">
+</head>
+<body class="studio">
+<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
+<section class="ps-card ps-main">
+<div class="ps-lbl">Live Preview</div>
+<h2>센티넬 등록증</h2>
+<p class="ps-sub">글자를 눌러 바로 고칠 수 있어요 · 사진 칸을 누르면 사진을 넣을 수 있어요</p>
+<div class="ps-stage"><div class="rc-fit" id="fit"><div class="rc-cv" id="cv"><div class="rc-sh"></div><div class="rc" id="rc">
+ <img class="rc-wm" src="logo.png" alt="">
+ <svg class="rc-wave" viewBox="0 0 600 260" preserveAspectRatio="none" id="wave"></svg>
+ <div class="rc-head">
+  <img class="rc-logo" src="logo.png" alt="">
+  <div class="rc-tt"><b data-k="en"></b><span data-k="ko"></span></div>
+  <i class="rc-vr"></i>
+  <div class="rc-org"><b data-k="org"></b><span data-k="orgEn"></span></div>
+ </div>
+ <div class="rc-photo" id="photo"><span class="rc-ph" id="phTxt">사진</span></div>
+ <div class="rc-info">
+  <div class="rc-row"><div class="rc-f"><div class="rc-l"><b data-k="l1"></b><span data-k="l1e"></span></div><div class="rc-v rc-big" data-k="no"></div></div></div>
+  <div class="rc-row"><div class="rc-f"><div class="rc-l"><b data-k="l2"></b><span data-k="l2e"></span></div><div class="rc-v" data-k="name"></div></div><div class="rc-f rc-f2"><div class="rc-l"><b data-k="l3"></b><span data-k="l3e"></span></div><div class="rc-v" data-k="age"></div></div></div>
+  <div class="rc-row"><div class="rc-f"><div class="rc-l"><b data-k="l4"></b><span data-k="l4e"></span></div><div class="rc-v" data-k="cls"></div></div><div class="rc-f rc-f2"><div class="rc-l"><b data-k="l5"></b><span data-k="l5e"></span></div><div class="rc-v" data-k="rank"></div></div></div>
+  <div class="rc-row"><div class="rc-f"><div class="rc-l"><b data-k="l6"></b><span data-k="l6e"></span></div><div class="rc-v" data-k="aff"></div></div><div class="rc-f rc-f2"><div class="rc-l"><b data-k="l7"></b><span data-k="l7e"></span></div><div class="rc-v" data-k="date"></div></div></div>
+ </div>
+ <div class="rc-foot">
+  <div class="rc-bar" id="bar"></div>
+  <i class="rc-vr2"></i>
+  <div class="rc-cert"><b data-k="c1"></b><span data-k="c2"></span><span data-k="c3"></span></div>
+  <div class="rc-holo"><img src="logo-w.png" alt=""></div>
+ </div>
+</div></div></div></div>
+</section>
+<section class="ps-card ps-side">
+<div class="ps-lbl">Edit Panel</div>
+<h2>등록증 수정</h2>
+<div class="ps-edwrap"><div class="editor">
+<div class="ps-pn" data-t="정보">
+<label>등록번호<input id="f_no"></label>
+<label>성명<input id="f_name"></label>
+<label>연령<input id="f_age"></label>
+<label>분류<input id="f_cls"></label>
+<label>등급<input id="f_rank"></label>
+<label>소속<input id="f_aff"></label>
+<label>등록일<input id="f_date"></label>
+</div>
+<div class="ps-pn" data-t="사진">
+<label>증명사진<input type="file" accept="image/*" id="f_photo"></label>
+<p class="rc-hint">미리보기의 사진 칸을 누르거나 Ctrl+V로 붙여 넣어도 돼요.</p>
+<label>사진 크기 <b id="o_pz"></b><input type="range" id="f_pz" min="100" max="300" step="1"></label>
+<label>가로 위치 <b id="o_px"></b><input type="range" id="f_px" min="0" max="100" step="1"></label>
+<label>세로 위치 <b id="o_py"></b><input type="range" id="f_py" min="0" max="100" step="1"></label>
+</div>
+<div class="ps-pn" data-t="제목">
+<label>영문 제목<input id="f_en"></label>
+<label>한글 제목<input id="f_ko"></label>
+<label>발급 기관<input id="f_org"></label>
+<label>기관 영문<input id="f_orgEn"></label>
+<label>증명 문구<input id="f_c1"></label>
+<label>영문 문구 1<input id="f_c2"></label>
+<label>영문 문구 2<input id="f_c3"></label>
+</div>
+<div class="ps-pn" data-t="항목 이름">
+<p class="rc-hint">왼쪽은 한글, 오른쪽은 영문 이름이에요.</p>
+<div class="rc-2"><input id="f_l1"><input id="f_l1e"></div>
+<div class="rc-2"><input id="f_l2"><input id="f_l2e"></div>
+<div class="rc-2"><input id="f_l3"><input id="f_l3e"></div>
+<div class="rc-2"><input id="f_l4"><input id="f_l4e"></div>
+<div class="rc-2"><input id="f_l5"><input id="f_l5e"></div>
+<div class="rc-2"><input id="f_l6"><input id="f_l6e"></div>
+<div class="rc-2"><input id="f_l7"><input id="f_l7e"></div>
+</div>
+</div></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="card.js?v=1"></script>
+<script src="zoom.js?v=1"></script><script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>

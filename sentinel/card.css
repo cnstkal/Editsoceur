@@ -1,0 +1,57 @@
+/* ===== 센티넬 등록증 (1569×1003 캔버스) ===== */
+.rc-fit{width:100%;position:relative;overflow:hidden;border-radius:14px}
+.rc-cv,.rc-cv *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important;box-sizing:border-box}
+.rc-cv{position:absolute;left:0;top:0;width:1569px;height:1003px;transform-origin:0 0;background:linear-gradient(180deg,#eceef3,#e3e6ec)}
+.rc{position:absolute;left:33px;top:37px;width:1504px;height:928px;border-radius:36px;overflow:hidden;color:#262a3f;
+ background:linear-gradient(160deg,#f3f4f8 0%,#eceef4 50%,#e5e8ef 100%);
+ border:3px solid #fafbfd}
+.rc-sh{position:absolute;left:39px;top:47px;width:1492px;height:922px;border-radius:36px;background:rgba(60,66,92,.13);filter:blur(10px)}
+.rc-wm{position:absolute;left:942px;top:205px;width:552px;opacity:.09}
+.rc-wave{position:absolute;left:0;bottom:0;width:820px;height:300px;opacity:.5}
+.rc-head{position:absolute;left:47px;top:26px;right:42px;height:120px;display:flex;align-items:center}
+.rc-logo{width:164px;flex:none;margin-top:2px}
+.rc-tt{margin-left:21px;display:flex;flex-direction:column}
+.rc-tt b{font-size:39px;font-weight:700;color:#363b58;line-height:1.15;letter-spacing:0!important}
+.rc-tt span{font-size:37px;font-weight:500;color:#4b5070;line-height:1.2}
+.rc-vr{width:2px;height:62px;background:#7a7f96;margin-left:auto}
+.rc-org{margin-left:42px;display:flex;flex-direction:column;align-items:flex-end}
+.rc-org b{font-size:35px;font-weight:600;color:#262a3f;line-height:1.25}
+.rc-org span{font-size:19.5px;font-weight:500;color:#2e3248;margin-top:4px;letter-spacing:0!important}
+.rc::before{content:"";position:absolute;left:54px;right:40px;top:145px;height:2px;background:#5c6079}
+.rc-photo{position:absolute;left:54px;top:189px;width:414px;height:518px;border-radius:13px;overflow:hidden;cursor:pointer;
+ background:#cfd2da no-repeat;border:2px dashed #a8adbb;display:flex;align-items:center;justify-content:center}
+.rc-photo.has{border:0}
+.rc-ph{font-size:30px;font-weight:600;color:#8a8fa1}
+.rc-info{position:absolute;left:525px;right:40px;top:165px}
+.rc-row{display:flex;border-bottom:2px solid #6e7289;padding:0 0 0 24px}
+.rc-row:nth-child(1){height:132px;padding-top:20px}
+.rc-row:nth-child(2){height:126px;padding-top:16px}
+.rc-row:nth-child(3){height:129px;padding-top:17px}
+.rc-row:nth-child(4){height:132px;padding-top:22px}
+.rc-f{flex:1;min-width:0}
+.rc-f2{flex:none;width:398px}
+.rc-l{display:flex;align-items:baseline;gap:22px;height:40px}
+.rc-l b{font-size:27px;font-weight:600;color:#262a3f}
+.rc-l span{font-size:21px;font-weight:500;color:#4b5068;letter-spacing:0!important}
+.rc-v{font-size:39px;font-weight:600;color:#1c2033;margin-top:2px;white-space:nowrap}
+.rc-big{font-size:44px;letter-spacing:.01em!important;margin-top:4px}
+.rc-foot{position:absolute;left:62px;right:39px;top:734px;height:124px;display:flex;align-items:center}
+.rc-bar{display:flex;align-items:stretch;width:374px;height:88px;flex:none;margin-top:6px}
+.rc-bar i{display:block;background:#16192a;flex:none}
+.rc-vr2{width:2px;height:94px;background:#7a7f96;margin-left:52px;flex:none}
+.rc-cert{flex:1;min-width:0;margin-left:42px;display:flex;flex-direction:column;gap:6px}
+.rc-cert b{font-size:22px;font-weight:500;color:#262a3f;margin-bottom:6px;white-space:nowrap}
+.rc-cert span{font-size:19.5px;font-weight:500;color:#30344a;letter-spacing:0!important;white-space:nowrap}
+.rc-holo{width:122px;height:122px;flex:none;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#b9c3d6 0%,#e6d7ee 22%,#c3e4ea 40%,#a9b6cf 55%,#efe2c9 72%,#bfc8da 100%);border:1px solid rgba(255,255,255,.7)}
+.rc-holo img{width:104px;opacity:.95}
+/* 바로 편집 */
+.rc [data-k]{outline:1.5px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text}
+.rc [data-k]:hover{outline-color:rgba(91,110,170,.5)}
+.rc [data-k]:focus{outline-color:#5b6eaa}
+.rc-cv.exporting [data-k]{outline:none!important}
+.rc-cv.exporting .rc-photo:not(.has){border-color:transparent}
+.rc-cv.exporting .rc-ph{opacity:0}
+.rc-hint{font-size:13px;line-height:1.6;color:#8a8f98;margin:0 0 12px}
+.rc-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+body.studio .ps-side .rc-2 input{width:100%!important;flex:none!important}
