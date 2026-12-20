@@ -24,13 +24,66 @@ function gray(src,cb){
   x.putImageData(d,0,0);cb(c.toDataURL('image/png'));
  };im.onerror=function(){cb(src)};im.src=src;
 }
+var cur={photo:'',person:''},nat={photo:null,person:null};
+var POS={photo:{x:50,y:50},person:{x:50,y:100}}; // 사진 안에서 보이는 위치 (%)
+var SL={iPW:748,iPH:392,iPZ:100,iQW:205,iQH:300,iQZ:100};
+var OUT={iPW:['oPW','px'],iPH:['oPH','px'],iPZ:['oPZ','%'],iQW:['oQW','px'],iQH:['oQH','px'],iQZ:['oQZ','%']};
 function setImg(key){
- var box=$(key==='photo'?'vPhotoBox':'vPersonBox'),img=$(key==='photo'?'vPhoto':'vPerson');
  gray(raw[key],function(u){
-  if(u)img.src=u;else img.removeAttribute('src');
-  box.classList.toggle('has-img',!!u);fit();
+  cur[key]=u||'';nat[key]=null;
+  if(!u){layout();return}
+  var im=new Image();im.onload=function(){nat[key]={w:im.naturalWidth,h:im.naturalHeight};layout()};im.src=u;
  });
 }
+// 사진 칸 크기·자리 반영 + 사진을 칸 안에 배치 (html2canvas가 object-fit을 못 그려서 background로 그림)
+function box(key){
+ if(key==='photo'){var top=$('iPPos').value==='top';return{el:$('vPhotoBox'),w:top?1156:+$('iPW').value,h:+$('iPH').value,z:+$('iPZ').value,cover:true}}
+ return{el:$('vPersonBox'),w:+$('iQW').value,h:+$('iQH').value,z:+$('iQZ').value,cover:false};
+}
+function geo(key){
+ var b=box(key),n=nat[key];if(!n)return null;
+ var base=b.cover?Math.max(b.w/n.w,b.h/n.h):Math.min(b.w/n.w,b.h/n.h),k=base*b.z/100;
+ return{b:b,bw:n.w*k,bh:n.h*k};
+}
+function place(key){
+ var b=box(key),g=geo(key),el=b.el;
+ el.classList.toggle('has-img',!!(cur[key]&&g));
+ if(!cur[key]||!g){el.style.backgroundImage='none';return}
+ var p=POS[key];
+ el.style.backgroundImage='url("'+cur[key]+'")';
+ el.style.backgroundSize=g.bw+'px '+g.bh+'px';
+ el.style.backgroundPosition=((b.w-g.bw)*p.x/100)+'px '+((b.h-g.bh)*p.y/100)+'px';
+}
+function layout(){
+ var pos=$('iPPos').value,m=document.querySelector('.np-main'),ph=$('vPhotoBox');
+ m.classList.toggle('right',pos==='right');m.classList.toggle('top',pos==='top');
+ m.style.gridTemplateColumns=pos==='top'?'':$('iPW').value+'px 1fr';
+ ph.style.height=$('iPH').value+'px';
+ var q=$('vPersonBox'),qw=+$('iQW').value,qp=$('iQPos').value;
+ q.style.width=qw+'px';q.style.height=$('iQH').value+'px';q.style.right='auto';
+ q.style.left=(qp==='right'?372-qw:qp==='center'?(372-qw)/2:0)+'px';
+ for(var k in OUT)$(OUT[k][0]).textContent=$(k).value+OUT[k][1];
+ place('photo');place('person');fit();
+}
+// 미리보기에서 사진을 끌어 보이는 부분 옮기기
+function drag(key){
+ var el=box(key).el,st=null;
+ el.addEventListener('pointerdown',function(e){
+  if(!geo(key))return;
+  st={x:e.clientX,y:e.clientY,px:POS[key].x,py:POS[key].y};el.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ el.addEventListener('pointermove',function(e){
+  if(!st)return;var g=geo(key);if(!g)return;
+  var sc=$('fit').clientWidth/1280,dx=(e.clientX-st.x)/sc,dy=(e.clientY-st.y)/sc;
+  var cl=function(v){return Math.max(0,Math.min(100,v))};
+  if(Math.abs(g.b.w-g.bw)>0.5)POS[key].x=cl(st.px+dx/(g.b.w-g.bw)*100);
+  if(Math.abs(g.b.h-g.bh)>0.5)POS[key].y=cl(st.py+dy/(g.b.h-g.bh)*100);
+  place(key);
+ });
+ ['pointerup','pointercancel'].forEach(function(t){el.addEventListener(t,function(){st=null})});
+}
+drag('photo');drag('person');
+Object.keys(SL).concat(['iPPos','iQPos']).forEach(function(k){$(k).addEventListener('input',layout)});
 function render(){
  for(var v in T)$(v).textContent=$(T[v]).value;
  var np=$('np');
@@ -48,15 +101,18 @@ function fill(){
  for(var k in F)$(k).value=DEF[F[k]];
  $('iGray').checked=$('iGrain').checked=$('iPersonOn').checked=true;
  raw.photo=raw.person='';
+ for(var k in SL)$(k).value=SL[k];
+ $('iPPos').value='left';$('iQPos').value='right';
+ POS.photo={x:50,y:50};POS.person={x:50,y:100};
  ['iPhoto','iPerson'].forEach(function(k){$(k).value=''});
- render();setImg('photo');setImg('person');
+ render();layout();setImg('photo');setImg('person');
 }
 Object.keys(F).forEach(function(k){$(k).addEventListener('input',render)});
 ['iGrain','iPersonOn'].forEach(function(k){$(k).addEventListener('change',render)});
 $('iGray').addEventListener('change',function(){setImg('photo');setImg('person')});
 function load(file,key){
  if(!file||!/^image\//.test(file.type))return;
- var r=new FileReader();r.onload=function(){raw[key]=r.result;setImg(key)};r.readAsDataURL(file);
+ var r=new FileReader();r.onload=function(){raw[key]=r.result;POS[key]=key==='photo'?{x:50,y:50}:{x:50,y:100};setImg(key)};r.readAsDataURL(file);
 }
 $('iPhoto').addEventListener('change',function(){load(this.files[0],'photo')});
 $('iPerson').addEventListener('change',function(){load(this.files[0],'person')});

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="news.css">
-<link rel="stylesheet" href="paper.css?v=1">
+<link rel="stylesheet" href="paper.css?v=2">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 </head>
 <body class="studio">
@@ -29,7 +29,7 @@
   <div class="np-rule1"></div>
   <div class="np-head" id="vHead"></div>
   <div class="np-main">
-    <div class="np-photo" id="vPhotoBox"><img id="vPhoto" alt=""><span class="np-ph">사진</span></div>
+    <div class="np-photo" id="vPhotoBox"><span class="np-ph">사진</span></div>
     <p class="np-txt np-jt" id="vBody"></p>
   </div>
   <div class="np-thin"></div>
@@ -37,7 +37,7 @@
     <div class="np-side">
       <div class="np-kick" id="vKick"></div>
       <div class="np-stitle" id="vSTitle"></div>
-      <div class="np-person" id="vPersonBox"><img id="vPerson" alt=""><span class="np-ph">인물</span></div>
+      <div class="np-person" id="vPersonBox"><span class="np-ph">인물</span></div>
     </div>
     <div class="np-cols">
       <p class="np-txt np-jt" id="vSBody"></p>
@@ -62,6 +62,11 @@
 <label>헤드라인<input id="iHead"></label>
 <label>본문<textarea id="iBody" rows="8"></textarea></label>
 <label>메인 사진<input type="file" accept="image/*" id="iPhoto"></label>
+<p class="np-hint">미리보기에서 사진을 끌면 보이는 부분을 옮길 수 있어요</p>
+<label>사진 자리<select id="iPPos"><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위에 크게</option></select></label>
+<label>사진 폭 <b class="np-val" id="oPW"></b><input type="range" id="iPW" min="300" max="900" step="2"></label>
+<label>사진 높이 <b class="np-val" id="oPH"></b><input type="range" id="iPH" min="160" max="720" step="2"></label>
+<label>확대 <b class="np-val" id="oPZ"></b><input type="range" id="iPZ" min="100" max="300"></label>
 </div>
 <div class="ps-pn" hidden>
 <label>분류 (작은 제목)<input id="iKick"></label>
@@ -69,6 +74,11 @@
 <label>본문 (두 단으로 나뉘어요)<textarea id="iSBody" rows="9"></textarea></label>
 <label>기자 · 이메일<input id="iBy"></label>
 <label>인물 사진 (배경 없는 PNG면 더 자연스러워요)<input type="file" accept="image/*" id="iPerson"></label>
+<p class="np-hint">미리보기에서 인물 사진을 끌면 사진 안 위치를 옮길 수 있어요</p>
+<label>인물 자리<select id="iQPos"><option value="right">제목 아래 오른쪽</option><option value="left">제목 아래 왼쪽</option><option value="center">제목 아래 가운데</option></select></label>
+<label>인물 폭 <b class="np-val" id="oQW"></b><input type="range" id="iQW" min="100" max="372" step="2"></label>
+<label>인물 높이 <b class="np-val" id="oQH"></b><input type="range" id="iQH" min="120" max="420" step="2"></label>
+<label>확대 <b class="np-val" id="oQZ"></b><input type="range" id="iQZ" min="100" max="300"></label>
 </div>
 <div class="ps-pn" hidden>
 <div class="ps-tg"><span>사진 흑백으로</span><label class="sw"><input id="iGray" type="checkbox" checked><i></i></label></div>
@@ -83,7 +93,7 @@
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="paper.js?v=1"></script>
+<script src="paper.js?v=2"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>
 <script src="../cache-clear.js?v=1"></script></body>
 </html>

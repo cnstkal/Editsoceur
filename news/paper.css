@@ -10,10 +10,9 @@
 .np-rule1{height:0;border-top:3px solid #141414}
 .np-head{text-align:center;font-size:56px;font-weight:800;line-height:1.2;margin:38px 0 40px;word-break:keep-all;letter-spacing:-.04em!important}
 .np-main{display:grid;grid-template-columns:748px 1fr;gap:30px;align-items:start}
-.np-photo,.np-person{position:relative;overflow:hidden;background:#c9c9c7}
-.np-photo{height:392px}
-.np-photo img,.np-person img{display:block;width:100%;height:100%;object-fit:cover}
-.np-person img{object-fit:contain;object-position:center bottom}
+.np-photo,.np-person{position:relative;overflow:hidden;background-color:#c9c9c7}
+.np-photo{height:392px;background-repeat:no-repeat;cursor:grab;touch-action:none}
+.np-person{background-repeat:no-repeat;cursor:grab;touch-action:none}
 .np-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#8d8d8a}
 .has-img .np-ph{display:none}
 .np-txt{font-family:"Nanum Myeongjo",serif!important;font-size:25.5px;line-height:1.72;white-space:pre-wrap;margin:0}
@@ -24,11 +23,19 @@
 .np-side{position:relative;min-height:330px}
 .np-kick{font-size:23px;font-weight:800;margin-bottom:20px}
 .np-stitle{position:relative;z-index:1;font-size:37px;font-weight:800;line-height:1.36;white-space:pre-wrap;word-break:keep-all;letter-spacing:-.04em!important}
-.np-person{position:absolute;right:0;bottom:0;width:205px;height:300px;background:transparent}
-.np-person:not(.has-img){background:#c9c9c7}
+.np-person{position:absolute;right:0;bottom:0;width:205px;height:300px;background-color:transparent}
+.np-person:not(.has-img){background-color:#c9c9c7}
 .np-person.off{display:none}
 .np-cols{column-count:2;column-gap:56px;column-fill:auto;height:350px}
 .np-cols .np-txt{font-size:25.5px}
 .np-by{font-family:"Nanum Myeongjo",serif!important;text-align:right;font-size:21px;margin-top:12px;break-inside:avoid}
 .np-note{text-align:center;font-size:19px;color:#9b9b98;margin-top:8px}
 .np-note:empty{display:none}
+
+/* 사진 자리: 오른쪽 / 위에 크게 */
+.np-main.right .np-photo{order:2}
+.np-main.top{grid-template-columns:1fr!important}
+.np-hint{font-size:13px;color:#8a8f98;margin:-4px 0 14px}
+.np-val{font-weight:500;color:#e8457a;margin-left:4px}
+.editor select{width:100%;height:46px;padding:0 12px;border:1px solid var(--ln,#e9eaee);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#111}
+.editor input[type=range]{width:100%;accent-color:#e8457a}
