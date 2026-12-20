@@ -9,13 +9,12 @@ var DEF={
  cmtT:'댓글 37',sort:'최신순',ph:'익명으로 댓글을 입력하세요...',reg:'등록',
  cm:'익명 8812 | 14:31 | 32\n처음엔 다 그래. 특히 가이드가 먼저 편하게 다가오면 더 어색할 수 있음...\n시간 좀 지나면 자연스러워지니까 너무 부담 갖지 마.\n\n익명 6637 | 14:34 | 18\n난 오히려 의식 안 하고 지내려고 했더니 더 빨리 편해졌어.\n훈련 외에 가벼운 얘기라도 자주 해봐. 식사나 휴식 시간에.\n\n익명 9021 | 14:39 | 7\n가이드마다 워낙 성향이 다르긴 한데,\n혹시 너 긴장하면 반응이 좀 예민하게 나오는 편이야?\n그럼 가이드가 그것까지 신경 쓰고 더 조심스러워할 수도 있어.',
  hotT:'이 게시판의 인기글',hot:'이번 순환 배치 좀 심하지 않나요\n센티넬 각성 후 체감 변화 질문\n가이드 향수 추천 좀\n방금 훈련장에서 본 거 진짜였나...?\n매칭 후 동거 관련 조언',
- relT:'관련 게시글',rel:'질문 | 매칭 초기, 보통 얼마나 걸리나요? | 익명 5520 | 조회 198\n후기 | 가이드랑 지내면서 달라진 점들 | 익명 9914 | 조회 623\n고민 | 너무 신경 써주는 게 부담스러워요... | 익명 7301 | 조회 287'
 };
-var TXT=['app','appSub','search','st1','st2','board','cat','title','author','date','views','body','up','down','cmtBtn','share','cmtT','sort','ph','reg','hotT','relT'];
+var TXT=['app','appSub','search','st1','st2','board','cat','title','author','date','views','body','up','down','cmtBtn','share','cmtT','sort','ph','reg','hotT'];
 var S={},AV={},ready=false,saveT=null;
 function idb(mode,fn){try{var r=indexedDB.open('editsoceur-snet-post',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){try{fn(r.result.transaction('kv',mode).objectStore('kv'))}catch(e){}}}catch(e){}}
 function save(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(function(){idb('readwrite',function(os){os.put({S:S,AV:AV},'state')})},400)}
-var ic={icShield:'shield',icLock:'lock',icSearch:'search',icBell:'bell',icBack:'back',icChr:'chr',icBm:'bmark',icMore:'hmore',icUp:'up',icDn:'dn',icCmt:'cmt',icShare:'share',icChev:'chev',icImg:'img',icFlame:'flame',icTag:'tag'};
+var ic={icShield:'shield',icLock:'lock',icSearch:'search',icBell:'bell',icBack:'back',icChr:'chr',icBm:'bmark',icMore:'hmore',icUp:'up',icDn:'dn',icCmt:'cmt',icShare:'share',icChev:'chev',icImg:'img',icFlame:'flame'};
 for(var k in ic)$(k).innerHTML=I[ic[k]];
 $('vMenu').innerHTML=[['msg','메시지'],['users','팀 채널'],['mega','공지'],['file','파일'],['msg','익명게시판',1],['user','프로필'],['gear','설정']].map(function(m){return '<a class="'+(m[2]?'on':'')+'">'+I[m[0]]+'<span>'+m[1]+'</span></a>'}).join('');
 function anon(){return AV.anon?'':I.mask}
@@ -30,15 +29,13 @@ function render(){
   return '<div class="pd-c"><div class="pd-av"'+avStyle()+'>'+anon()+'</div><div class="pd-cb"><div class="pd-cn">'+esc(h[0]||'')+'<span>'+esc(h[1]||'')+'</span></div><div class="pd-ct">'+esc(ls.join('\n'))+'</div></div>'+
    '<span class="pd-cmore">'+I.hmore+'</span><div class="pd-cr"><span>'+I.reply+'답글</span><span>'+I.up+esc(h[2]||'0')+'</span></div></div>'}).join('');
  $('vHot').innerHTML=lines(S.hot).map(function(l,i){return '<div class="bd-hot"><em class="'+(i<3?'top':'')+'">'+(i+1)+'</em><span>'+esc(l.trim())+'</span></div>'}).join('');
- $('vRel').innerHTML=lines(S.rel).map(function(l){var p=l.split('|').map(function(x){return x.trim()});
-  return '<div class="pd-r"><div class="pd-rt">'+(p[0]?'<span class="pd-chip">'+esc(p[0])+'</span>':'')+'<span>'+esc(p[1]||'')+'</span></div><div class="pd-rm"><span>'+esc(p[2]||'')+'</span>'+(p[3]?'<i></i><span>'+esc(p[3])+'</span>':'')+'</div></div>'}).join('');
  var me=Q('[data-av="me"]'),an=Q('[data-av="anon"]');
  me.style.backgroundImage=AV.me?'url("'+AV.me+'")':'';me.innerHTML=AV.me?'':I.avatar;
  an.style.backgroundImage=AV.anon?'url("'+AV.anon+'")':'';an.innerHTML=anon();
  fit();save();
 }
 function fit(){var box=$('fit'),bd=$('bd'),s=box.clientWidth/1672;bd.style.transform='scale('+s+')';box.style.height=941*s+'px'}
-var ALL=TXT.concat(['tags','cm','hot','rel']);
+var ALL=TXT.concat(['tags','cm','hot']);
 ALL.forEach(function(k){var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render()})});
 $('f_dot').addEventListener('change',function(){S.dot=this.checked;render()});
 QA('.bd [data-k]').forEach(function(e){
