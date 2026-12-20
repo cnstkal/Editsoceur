@@ -75,3 +75,4 @@
 .pd-rt span:last-child{overflow:hidden;text-overflow:ellipsis}
 .pd-rt .pd-chip{flex:none;border-radius:7px;background:#222d3c;padding:3px 10px}
 .pd-rm{display:flex;align-items:center;gap:12px;margin-top:7px;font-size:16px;color:#8f9bad}
+.pd-cr span:last-child{width:70px;justify-content:flex-start}.pd-cr{gap:24px}
