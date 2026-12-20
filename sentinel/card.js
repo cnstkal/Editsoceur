@@ -33,7 +33,7 @@ function render(){
  $('o_pz').textContent=S.pz+'%';$('o_px').textContent=S.px;$('o_py').textContent=S.py;
  fit();save();
 }
-function fit(){var box=$('fit'),cv=$('cv'),s=box.clientWidth/1569;cv.style.transform='scale('+s+')';box.style.height=1003*s+'px'}
+function fit(){var box=$('fit'),cv=$('cv'),s=box.clientWidth/1504;cv.style.transform='scale('+s+')';box.style.height=928*s+'px'}
 TXT.forEach(function(k){var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render()})});
 ['pz','px','py'].forEach(function(k){$('f_'+k).addEventListener('input',function(){S[k]=+this.value;render()})});
 QA('.rc [data-k]').forEach(function(e){
@@ -68,7 +68,7 @@ $('savePng').onclick=function(){
  var cv=$('cv'),old=cv.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  cv.style.transform='none';cv.classList.add('exporting');
- html2canvas(cv,{scale:2,backgroundColor:null,useCORS:true,width:1569,height:1003}).then(function(c){
+ html2canvas(cv,{scale:2,backgroundColor:null,useCORS:true,width:1504,height:928}).then(function(c){
   cv.style.transform=old;cv.classList.remove('exporting');
   var a=document.createElement('a');a.download='sentinel-card.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){cv.style.transform=old;cv.classList.remove('exporting')});

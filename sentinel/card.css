@@ -1,12 +1,11 @@
-/* ===== 센티넬 등록증 (1569×1003 캔버스) ===== */
+/* ===== 센티넬 등록증 (1504×928, 카드만) ===== */
 .rc-fit{width:100%;position:relative;overflow:hidden;border-radius:14px}
 .rc-cv,.rc-cv *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important;box-sizing:border-box}
-.rc-cv{position:absolute;left:0;top:0;width:1569px;height:1003px;transform-origin:0 0;background:linear-gradient(180deg,#eceef3,#e3e6ec)}
-.rc{position:absolute;left:33px;top:37px;width:1504px;height:928px;border-radius:36px;overflow:hidden;color:#262a3f;
+.rc-cv{position:absolute;left:0;top:0;width:1504px;height:928px;transform-origin:0 0}
+.rc{position:absolute;left:0;top:0;width:1504px;height:928px;border-radius:36px;overflow:hidden;color:#262a3f;
  background:linear-gradient(160deg,#f3f4f8 0%,#eceef4 50%,#e5e8ef 100%);
  border:3px solid #fafbfd}
-.rc-sh{position:absolute;left:39px;top:47px;width:1492px;height:922px;border-radius:36px;background:rgba(60,66,92,.13);filter:blur(10px)}
-.rc-wm{position:absolute;left:942px;top:205px;width:552px;opacity:.09}
+.rc-wm{position:absolute;left:719px;top:262px;width:552px;opacity:.09}
 .rc-wave{position:absolute;left:0;bottom:0;width:820px;height:300px;opacity:.5}
 .rc-head{position:absolute;left:47px;top:26px;right:42px;height:120px;display:flex;align-items:center}
 .rc-logo{width:164px;flex:none;margin-top:2px}
