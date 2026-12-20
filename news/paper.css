@@ -1,0 +1,34 @@
+/* ===== 신문 지면 (1280px 정사각 캔버스, JS가 화면 폭에 맞춰 축소) ===== */
+.np{width:1280px;min-height:1280px;padding:56px 62px 30px;background-color:var(--paper,#e8e8e6);color:#141414;transform-origin:0 0;position:absolute;left:0;top:0;display:flex;flex-direction:column}
+.np.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.np *{letter-spacing:-.02em}
+.np-rule2{height:13px;border-top:4px solid #141414;border-bottom:4px solid #141414;margin:0 0 6px}
+.np-mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:23px;font-weight:700;margin-top:4px}
+.np-mast span:last-child{text-align:right}
+.np-name{font-family:"Black Han Sans",Pretendard,sans-serif!important;font-weight:400;font-size:112px;line-height:1.05;letter-spacing:0!important;padding:0 24px;white-space:nowrap}
+.np-tag{text-align:center;font-size:28px;font-weight:700;margin:4px 0 22px}
+.np-rule1{height:0;border-top:3px solid #141414}
+.np-head{text-align:center;font-size:56px;font-weight:800;line-height:1.2;margin:38px 0 40px;word-break:keep-all;letter-spacing:-.04em!important}
+.np-main{display:grid;grid-template-columns:748px 1fr;gap:30px;align-items:start}
+.np-photo,.np-person{position:relative;overflow:hidden;background:#c9c9c7}
+.np-photo{height:392px}
+.np-photo img,.np-person img{display:block;width:100%;height:100%;object-fit:cover}
+.np-person img{object-fit:contain;object-position:center bottom}
+.np-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#8d8d8a}
+.has-img .np-ph{display:none}
+.np-txt{font-family:"Nanum Myeongjo",serif!important;font-size:25.5px;line-height:1.72;white-space:pre-wrap;margin:0}
+.np-txt *{font-family:inherit!important}
+.np-jt{text-align:justify;text-justify:inter-character;word-break:break-all}
+.np-thin{height:0;border-top:1.5px solid #b9b9b6;margin:40px -10px 34px}
+.np-sub{display:grid;grid-template-columns:372px 1fr;gap:28px;flex:1}
+.np-side{position:relative;min-height:330px}
+.np-kick{font-size:23px;font-weight:800;margin-bottom:20px}
+.np-stitle{position:relative;z-index:1;font-size:37px;font-weight:800;line-height:1.36;white-space:pre-wrap;word-break:keep-all;letter-spacing:-.04em!important}
+.np-person{position:absolute;right:0;bottom:0;width:205px;height:300px;background:transparent}
+.np-person:not(.has-img){background:#c9c9c7}
+.np-person.off{display:none}
+.np-cols{column-count:2;column-gap:56px;column-fill:auto;height:350px}
+.np-cols .np-txt{font-size:25.5px}
+.np-by{font-family:"Nanum Myeongjo",serif!important;text-align:right;font-size:21px;margin-top:12px;break-inside:avoid}
+.np-note{text-align:center;font-size:19px;color:#9b9b98;margin-top:8px}
+.np-note:empty{display:none}
