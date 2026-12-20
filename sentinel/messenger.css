@@ -131,3 +131,6 @@ body.studio .ps-side .sn-full{flex-direction:column;align-items:stretch}
 body.studio .ps-side .sn-full textarea{width:100%;flex:none;font-size:14px;line-height:1.6;font-family:Pretendard,monospace}
 .ps-side .pe .r2{grid-template-columns:1fr 1fr!important}.ps-side .pe label>:is(input,select,textarea){width:100%!important;flex:none!important}
 .emb-img{display:block;width:74px;height:auto;pointer-events:none}.sn-av.ic .emb-img{width:62%}
+.sn-emb.def{position:relative;overflow:hidden;background-image:radial-gradient(circle at 50% 30%,#8a95a5 0%,#59667a 38%,#2f3949 72%,#202833 100%)}
+.sn-emb.def::after{content:"";width:46%;height:46%;margin-top:22%;border-radius:50% 50% 8% 8%;background:#1d2530;opacity:.75}
+.sn-info.solo .sn-phead,.sn-info.solo #vParts{display:none}
