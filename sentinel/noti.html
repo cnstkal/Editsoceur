@@ -6,7 +6,7 @@
 <title>센티넬 알림</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
-<link rel="stylesheet" href="noti.css?v=2">
+<link rel="stylesheet" href="noti.css?v=3">
 </head>
 <body class="studio">
 <div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
@@ -15,12 +15,10 @@
 <h2>센티넬 알림</h2>
 <p class="ps-sub">글자를 눌러 바로 고칠 수 있어요 · 앱 아이콘을 누르면 사진으로 바꿀 수 있어요</p>
 <div class="ps-stage"><div class="nt-fit" id="fit"><div class="nt-cv" id="cv"><div class="nt" id="nt">
- <div class="nt-ic" id="icon"><img class="nt-logo" src="logo-w.png" alt=""><b data-k="icTxt"></b></div>
- <i class="nt-dot" id="dot"></i>
- <i class="nt-vr"></i>
+ <div class="nt-ic" id="icon"><img class="nt-logo" src="logo-w.png" alt=""><b>SNET</b></div>
  <div class="nt-body">
-  <div class="nt-top"><span data-k="app"></span><span class="nt-time" data-k="time"></span><span class="nt-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
-  <div class="nt-title"><b data-k="title"></b><span class="nt-badge" id="badge" data-k="badge"></span></div>
+  <div class="nt-top"><span class="nt-time" data-k="time"></span><span class="nt-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+  <div class="nt-title"><b data-k="title"></b></div>
   <div class="nt-msg" data-k="msg"></div>
  </div>
 </div></div></div></div>
@@ -29,25 +27,18 @@
 <div class="ps-lbl">Edit Panel</div>
 <h2>알림 수정</h2>
 <div class="ps-edwrap"><div class="editor">
+<input type="file" accept="image/*" id="f_icon" hidden>
 <div class="ps-pn" data-t="알림">
-<label>앱 이름<input id="f_app"></label>
 <label>시간<input id="f_time"></label>
 <label>제목<input id="f_title"></label>
-<label>숫자 (비우면 숨김)<input id="f_badge"></label>
 <label>내용<input id="f_msg"></label>
-<div class="ps-tg"><span>파란 점</span><label class="sw"><input id="f_dot" type="checkbox"><i></i></label></div>
-</div>
-<div class="ps-pn" data-t="아이콘">
-<label>아이콘 글자<input id="f_icTxt"></label>
-<label>아이콘 사진<input type="file" accept="image/*" id="f_icon"></label>
-<p class="nt-hint">사진을 넣으면 로고 대신 그 사진이 아이콘이 돼요. 미리보기의 아이콘을 눌러도 돼요.</p>
 </div>
 </div></div>
 <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
 </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="noti.js?v=1"></script>
+<script src="noti.js?v=2"></script>
 <script src="zoom.js?v=1"></script><script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
 <script src="../cache-clear.js?v=1"></script></body>
 </html>
