@@ -26,6 +26,24 @@ t2:[
 ]};
 var PAPER={t1:'#e8e8e6',t2:'#eee7d8'};
 var V={},tpl='t1';
+var DBN='editsoceur-paper',ready=false,saveT=null;
+function idb(mode,fn){
+ try{var r=indexedDB.open(DBN,1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
+  r.onsuccess=function(){try{var tx=r.result.transaction('kv',mode);fn(tx.objectStore('kv'))}catch(e){}};
+ }catch(e){}
+}
+function save(){
+ if(!ready)return;clearTimeout(saveT);
+ saveT=setTimeout(function(){
+  var st={V:V,tpl:tpl,PAPER:PAPER,sl:{},sel:{},chk:{},img:{}};
+  Object.keys(SL).forEach(function(k){st.sl[k]=$(k).value});
+  ['iPPos','iQPos'].forEach(function(k){st.sel[k]=$(k).value});
+  ['iPersonOn','iGray','iGrain'].forEach(function(k){st.chk[k]=$(k).checked});
+  Object.keys(IMG).forEach(function(k){st.img[k]={raw:IMG[k].raw,pos:IMG[k].pos}});
+  idb('readwrite',function(os){os.put(st,'state')});
+ },400);
+}
 var ML={};FIELDS.t1.concat(FIELDS.t2).forEach(function(f){ML[f[1]]=!!f[3]});
 
 /* ---------- 글자: 편집창 ⇄ 미리보기 ---------- */
@@ -33,6 +51,7 @@ function els(k){return QA('[data-k="'+k+'"]')}
 function showText(k,from){
  els(k).forEach(function(e){if(e!==from&&e!==document.activeElement)e.textContent=V[k]});
  var f=$('fld_'+k);if(f&&f!==from&&f!==document.activeElement)f.value=V[k];
+ save();
 }
 function buildFields(){
  var box=$('fields'),last='';box.innerHTML='';
@@ -117,7 +136,7 @@ function layout(){
  q.classList.toggle('off',!$('iPersonOn').checked);
  IMG.main2.el.style.height=$('iMH').value+'px';
  for(var s in OUT)$(OUT[s][0]).textContent=$(s).value+OUT[s][1];
- Object.keys(IMG).forEach(place);fit();
+ Object.keys(IMG).forEach(place);fit();save();
 }
 function load(file,k){
  var o=IMG[k];
@@ -142,7 +161,7 @@ Object.keys(IMG).forEach(function(k){
   if(Math.abs(g.h-g.bh)>.5)o.pos.y=cl(st.py+dy/(g.h-g.bh)*100);
   place(k);
  });
- el.addEventListener('pointerup',function(){if(st&&!st.moved)inp.click();st=null});
+ el.addEventListener('pointerup',function(){if(st&&!st.moved)inp.click();else save();st=null});
  el.addEventListener('pointercancel',function(){st=null});
 });
 // 이미지 복사 후 Ctrl+V: 마지막으로 누른 사진 칸에 (없으면 메인 사진)
@@ -159,6 +178,7 @@ $('iPersonOn').addEventListener('change',layout);
 function cur(){return $(tpl)}
 function style(){
  QA('.np').forEach(function(n){n.style.setProperty('--paper',$('iPaper').value);n.classList.toggle('grain',$('iGrain').checked)});
+ save();
 }
 function setTpl(t){
  tpl=t;
@@ -211,4 +231,21 @@ FIELDS.t1.concat(FIELDS.t2).forEach(function(f){V[f[1]]=f[4];showText(f[1])});
 for(var s in SL)$(s).value=SL[s];
 $('iGray').checked=$('iGrain').checked=true;
 setTpl('t1');
+// 저장해 둔 내용이 있으면 불러오기 (새로고침해도 유지)
+function restore(st){
+ if(st){
+  if(st.V)for(var k in st.V)if(k in V){V[k]=st.V[k];showText(k)}
+  if(st.PAPER){PAPER.t1=st.PAPER.t1||PAPER.t1;PAPER.t2=st.PAPER.t2||PAPER.t2}
+  for(var s in st.sl||{})if($(s))$(s).value=st.sl[s];
+  for(var s2 in st.sel||{})if($(s2))$(s2).value=st.sel[s2];
+  for(var c in st.chk||{})if($(c))$(c).checked=st.chk[c];
+  for(var i in st.img||{})if(IMG[i]&&st.img[i]){IMG[i].raw=st.img[i].raw||'';if(st.img[i].pos)IMG[i].pos=st.img[i].pos}
+  setTpl(st.tpl==='t2'?'t2':'t1');
+  Object.keys(IMG).forEach(function(k){if(IMG[k].raw)setImg(k)});
+ }
+ ready=true;
+}
+var done=false,fin=function(st){if(done)return;done=true;restore(st)};
+setTimeout(function(){fin(null)},1500); // 저장소를 못 쓰는 환경이면 그냥 시작
+idb('readonly',function(os){var g=os.get('state');g.onsuccess=function(){fin(g.result)};g.onerror=function(){fin(null)}});
 })();

@@ -72,7 +72,7 @@
 .np [data-k]:hover{outline-color:rgba(232,69,122,.45)}
 .np [data-k]:focus{outline-color:#e8457a}
 .np:not(.exporting) [data-k]:empty::before{content:"(눌러서 입력)";color:#a9a49a}
-.np .np-img{cursor:pointer}
+.np .np-img{cursor:pointer;position:relative;overflow:hidden}
 .np .np-img:hover{box-shadow:inset 0 0 0 3px rgba(232,69,122,.55)}
 .np.exporting [data-k],.np.exporting .np-img{outline:none!important;box-shadow:none!important}
 .np-tpls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
