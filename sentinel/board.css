@@ -1,5 +1,5 @@
 /* ===== SNET 익명게시판 (1672×940 캔버스) ===== */
-.bd-fit{width:100%;position:relative;overflow:hidden;border-radius:14px}
+.bd-fit{width:100%;position:relative;overflow:hidden}
 .bd,.bd *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important;box-sizing:border-box}
 .bd{position:absolute;left:0;top:0;width:1672px;height:940px;display:flex;transform-origin:0 0;color:#e6ebf2;background:#111925}
 .bd svg{display:block}

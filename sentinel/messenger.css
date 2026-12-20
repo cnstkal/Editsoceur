@@ -1,10 +1,10 @@
 /* ===== SNET 메신저 (1672×941 캔버스, JS가 화면 폭에 맞춰 축소) ===== */
-.sn-fit{width:100%;position:relative;overflow:hidden;border-radius:14px}
+.sn-fit{width:100%;position:relative;overflow:hidden}
 .sn,.sn *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important;box-sizing:border-box}
 .sn{position:absolute;left:0;top:0;width:1672px;height:941px;padding:22px;transform-origin:0 0;color:#e6ebf2;
  background:radial-gradient(ellipse at 30% 20%,#14202f 0%,#0b111a 60%,#080c13 100%)}
 .sn svg{display:block}
-.sn-win{display:flex;width:100%;height:100%;border:1px solid #2a3547;border-radius:10px;overflow:hidden;background:#0f1621;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.sn-win{display:flex;width:100%;height:100%;border:1px solid #2a3547;overflow:hidden;background:#0f1621;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 /* 왼쪽 메뉴 */
 .sn-nav{position:relative;width:216px;flex:none;padding:22px 16px;background:#0f1620;border-right:1px solid #1f2938}
 .sn-logo{display:flex;align-items:center;gap:13px;padding:0 0 0 22px;height:40px}
