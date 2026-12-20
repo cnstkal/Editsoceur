@@ -5,7 +5,7 @@ function sv(p,o){o=o||{};return '<svg viewBox="0 0 24 24" fill="'+(o.fill||'none
 var I=window.SNI={
  msg:sv('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3.5 20l1.2-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.6h.01M12.5 11.6h.01M16.5 11.6h.01" stroke-width="2.4"/>'),
  users:sv('<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20v-1.2A4.8 4.8 0 0 1 7.3 14h3.4a4.8 4.8 0 0 1 4.8 4.8V20"/><path d="M15.5 4.6a3.6 3.6 0 0 1 0 6.8M18.2 14.2a4.8 4.8 0 0 1 3.3 4.6V20"/>'),
- mega:sv('<path d="M4 9.5v5h3l7 4.5v-14L7 9.5z"/><path d="M7 14.5 8.5 20h2.5l-1-5"/><path d="M17.5 9a4 4 0 0 1 0 6"/>'),
+ mega:sv('<path d="M4.5 9h3L15 5v14l-7.5-4h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/><path d="M7.5 15l1.3 4.5h2.4L10 15.9"/><path d="M18.3 9.3a3.8 3.8 0 0 1 0 5.4"/>'),
  file:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
  doc:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',{w:1.4}),
  user:sv('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'),

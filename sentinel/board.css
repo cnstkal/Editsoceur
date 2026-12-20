@@ -60,8 +60,8 @@
 .bd-pt .bd-chip{font-size:14px;background:#222d3c;flex:none}
 .bd-pm{display:flex;align-items:center;gap:12px;margin-top:7px;font-size:17px;color:#99a5b5}
 .bd-pm i{width:1px;height:15px;background:#344053}
-.bd-pr{display:flex;align-items:center;gap:30px;font-size:17px;color:#b7c1ce}
-.bd-pr span{display:flex;align-items:center;gap:8px;min-width:54px}
+.bd-pr{display:flex;align-items:center;gap:18px;font-size:17px;color:#b7c1ce}
+.bd-pr span{display:flex;align-items:center;gap:7px;min-width:50px}
 .bd-pr span:last-child{min-width:62px}
 .bd-pr svg{width:22px;height:22px;color:#b7c1ce}
 /* 오른쪽 카드 */
