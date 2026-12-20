@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>SNET 게시글 상세</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
+<link rel="stylesheet" href="board.css?v=2"><link rel="stylesheet" href="post.css?v=1">
+</head>
+<body class="studio">
+<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
+<section class="ps-card ps-main">
+<div class="ps-lbl">Live Preview</div>
+<h2>SNET 게시글 상세</h2>
+<p class="ps-sub">글자를 눌러 바로 고칠 수 있어요 · 본문은 줄바꿈도 돼요 · 댓글·인기글은 오른쪽에서 수정</p>
+<div class="ps-stage"><div class="bd-fit" id="fit"><div class="bd pd" id="bd">
+ <aside class="bd-nav">
+  <div class="bd-logo"><span class="bd-shield" id="icShield"></span><b data-k="app"></b></div>
+  <div class="bd-logo-sub" data-k="appSub"></div>
+  <nav class="bd-menu" id="vMenu"></nav>
+  <div class="bd-status"><div><i class="bd-dot"></i><span data-k="st1"></span></div><div><span class="bd-lock" id="icLock"></span><span data-k="st2"></span></div></div>
+ </aside>
+ <div class="bd-main">
+  <div class="bd-top">
+   <div class="bd-search"><span id="icSearch"></span><span data-k="search"></span></div>
+   <div class="bd-tr"><span class="bd-bell" id="icBell"></span><i class="bd-vr"></i><div class="bd-me" data-av="me"></div></div>
+  </div>
+  <div class="pd-crumb"><span id="icBack"></span><span data-k="board"></span><i id="icChr"></i><b data-k="cat"></b></div>
+  <div class="pd-cols">
+   <div class="pd-left">
+    <div class="pd-card pd-post">
+     <div class="pd-tools"><span id="icBm"></span><span id="icMore"></span></div>
+     <span class="pd-chip" data-k="cat2"></span>
+     <h1 data-k="title"></h1>
+     <div class="pd-meta"><span data-k="author"></span><i></i><span data-k="date"></span><i></i><span data-k="views"></span></div>
+     <div class="pd-body" data-k="body" data-ml="1"></div>
+     <div class="pd-tags" id="vTags"></div>
+     <div class="pd-acts">
+      <span class="pd-btn"><span id="icUp"></span><span data-k="up"></span></span>
+      <span class="pd-btn"><span id="icDn"></span><span data-k="down"></span></span>
+      <span class="pd-ar"><span class="pd-a"><span id="icCmt"></span><span data-k="cmtBtn"></span></span><i></i><span class="pd-a"><span id="icShare"></span><span data-k="share"></span></span></span>
+     </div>
+    </div>
+    <div class="pd-card pd-cm">
+     <div class="pd-ch"><b data-k="cmtT"></b><span class="pd-sort"><span data-k="sort"></span><i id="icChev"></i></span></div>
+     <div class="pd-in"><div class="pd-av" data-av="anon"></div><div class="pd-box"><span data-k="ph"></span><i id="icImg"></i></div><span class="pd-reg" data-k="reg"></span></div>
+     <div id="vCm"></div>
+    </div>
+   </div>
+   <div class="pd-right">
+    <div class="pd-card pd-side"><div class="bd-ct"><span id="icFlame"></span><b data-k="hotT"></b></div><div id="vHot"></div></div>
+    <div class="pd-card pd-side"><div class="bd-ct"><span id="icTag"></span><b data-k="relT"></b></div><div id="vRel"></div></div>
+   </div>
+  </div>
+ </div>
+</div></div></div>
+</section>
+<section class="ps-card ps-side">
+<div class="ps-lbl">Edit Panel</div>
+<h2>게시글 상세 수정</h2>
+<div class="ps-edwrap"><div class="editor">
+<div class="ps-pn" data-t="게시글">
+<label>게시판 이름<input id="f_board"></label>
+<label>말머리<input id="f_cat"></label>
+<label>제목<input id="f_title"></label>
+<label>작성자<input id="f_author"></label>
+<label>작성 시간<input id="f_date"></label>
+<label>조회수<input id="f_views"></label>
+<label class="bd-full">본문<textarea id="f_body" rows="6"></textarea></label>
+<label>태그 (띄어쓰기)<input id="f_tags"></label>
+<label>추천<input id="f_up"></label>
+<label>비추천<input id="f_down"></label>
+<label>댓글 버튼<input id="f_cmtBtn"></label>
+<label>공유 버튼<input id="f_share"></label>
+</div>
+<div class="ps-pn" data-t="댓글">
+<label>댓글 제목<input id="f_cmtT"></label>
+<label>정렬<input id="f_sort"></label>
+<label>입력창 문구<input id="f_ph"></label>
+<label>등록 버튼<input id="f_reg"></label>
+<p class="bd-hint">댓글끼리는 <b>빈 줄</b>로 구분 · 첫 줄은 <b>이름 | 시간 | 좋아요</b>, 다음 줄부터 내용</p>
+<label class="bd-full">댓글<textarea id="f_cm" rows="12"></textarea></label>
+</div>
+<div class="ps-pn" data-t="오른쪽">
+<label>인기글 제목<input id="f_hotT"></label>
+<p class="bd-hint">한 줄에 하나 · 앞의 3개는 파란 번호</p>
+<label class="bd-full">인기글<textarea id="f_hot" rows="5"></textarea></label>
+<label>관련글 제목<input id="f_relT"></label>
+<p class="bd-hint">한 줄에 하나 · <b>말머리 | 제목 | 작성자 | 조회</b></p>
+<label class="bd-full">관련 게시글<textarea id="f_rel" rows="4"></textarea></label>
+</div>
+<div class="ps-pn" data-t="기본">
+<label>앱 이름<input id="f_app"></label>
+<label>앱 부제<input id="f_appSub"></label>
+<label>검색창 문구<input id="f_search"></label>
+<label>상태 1<input id="f_st1"></label>
+<label>상태 2<input id="f_st2"></label>
+<div class="ps-tg"><span>알림 점</span><label class="sw"><input id="f_dot" type="checkbox"><i></i></label></div>
+</div>
+<div class="ps-pn" data-t="사진">
+<p class="bd-hint">미리보기의 프로필이나 댓글 가면 아이콘을 눌러도 바꿀 수 있어요.</p>
+<label>내 프로필 사진<input type="file" accept="image/*" id="f_me"></label>
+<label>익명 아이콘<input type="file" accept="image/*" id="f_anon"></label>
+</div>
+</div></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="icons.js?v=2"></script>
+<script src="post.js?v=1"></script>
+<script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>
