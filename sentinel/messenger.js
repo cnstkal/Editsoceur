@@ -9,7 +9,7 @@ var DEF={
  app:'SNET',appSub:'Sentinel Network',search:'대화, 사용자, 채널 검색',st1:'연결됨',st2:'암호화 통신 활성화',ph:'메시지를 입력하세요...',me:'나',
  room:'작전팀 A-3',count:'참여자 6명',notice:'[공지] 금일 18:00 작전 브리핑 (지휘부 회의실)',noticeOn:true,
  infoT:'A-3 작전팀',infoD:'센티널 대응 및 현장 임무 수행',
- msgs:'나: 브리핑 자료 수정본 올렸어. | 17:20\n민기: 확인. | 17:21\n여상: 의무실에서 전달 온 거 공유할게.\n여상: [파일] A-3팀_체크리스트_v2.pdf, 3.2MB | 17:22\n홍중: 변경된 동선으로 진행.\n현장 도착 후 바로 통신 열어둬. | 17:23\n윤호: 18시 브리핑 잊지 마. | 17:24',
+ items:[{w:'나',x:'브리핑 자료 수정본 올렸어.',t:'17:20'},{w:'민기',x:'확인.',t:'17:21'},{w:'여상',x:'의무실에서 전달 온 거 공유할게.',t:''},{w:'여상',f:1,fn:'A-3팀_체크리스트_v2.pdf',fs:'3.2MB',t:'17:22'},{w:'홍중',x:'변경된 동선으로 진행.\n현장 도착 후 바로 통신 열어둬.',t:'17:23'},{w:'윤호',x:'18시 브리핑 잊지 마.',t:'17:24'}],
  chats:'#작전팀 A-3 | 윤호: 18시 브리핑 잊지 마. | 17:24 | 무음\n성화 | 응. 끝나고 연락할게. | 16:58 | 고정\n민기 | 아직 안 끝났어? | 15:47 | 1\n+의무실 | [의무 공지] 정기 검진 일정 안내 | 14:22\n*지휘부 | [전달] 작전 계획 수정본 업로드 | 11:03\n홍중 | 자료는 올려뒀어. | 어제\n여상 | 약은 챙겨 먹었지? | 어제\n우영 | 이번 주말에 시간 돼? | 어제\n종호 | 접근 기록 확인했어. | 어제',
  parts:'홍중 | 팀장\n성화 | 센티널\n윤호 | 센티널\n여상 | 의무\n민기 | 지원\n종호 | 통신'
 };
@@ -41,29 +41,32 @@ function renderList(){
    (mark==='무음'?'<span class="sn-mute">'+I.belloff+'</span>':'')+'<div class="sn-ir">'+right+'</div></div>';
  }).join('');
 }
+function wname(it){return it.w==='나'?S.me:it.w}
 function renderMsgs(){
  var groups=[],g=null;
- S.msgs.split('\n').forEach(function(l){
-  if(!l.trim())return;
-  var m=l.match(/^([^:|\s][^:|]{0,11}):\s(.*)$/),t='',body;
-  if(m){var who=m[1].trim();body=m[2]}else body=l;
-  var bar=body.lastIndexOf('|');if(bar>=0){t=body.slice(bar+1).trim();body=body.slice(0,bar).trim()}else body=body.trim();
-  if(m){
-   if(!g||g.who!==who){g={who:who,items:[]};groups.push(g)}
-   g.items.push({text:body,t:t});
-  }else if(g&&g.items.length){var it=g.items[g.items.length-1];it.text+='\n'+body;if(t)it.t=t}
- });
+ S.items.forEach(function(it){var who=wname(it);if(!g||g.who!==who){g={who:who,items:[]};groups.push(g)}g.items.push(it)});
  $('vMsgs').innerHTML=groups.map(function(g){
   var mine=g.who===S.me;
   var rows=g.items.map(function(it){
-   var f=it.text.match(/^\[파일\]\s*(.+?)(?:,\s*([^,]+))?$/),bub;
-   if(f)bub='<div class="sn-file">'+I.doc+'<div><b>'+esc(f[1])+'</b><span>'+esc(f[2]||'')+'</span></div><i>'+I.down+'</i></div>';
-   else bub='<div class="sn-b">'+esc(it.text)+'</div>';
+   var bub=it.f?'<div class="sn-file">'+I.doc+'<div><b>'+esc(it.fn||'')+'</b><span>'+esc(it.fs||'')+'</span></div><i>'+I.down+'</i></div>':'<div class="sn-b">'+esc(it.x||'')+'</div>';
    var tm=it.t?'<span class="sn-t">'+(mine?esc(it.t)+I.checks:esc(it.t))+'</span>':'';
    return mine?'<div class="sn-row sn-me">'+tm+bub+'</div>':'<div class="sn-row">'+bub+tm+'</div>';
   }).join('');
   if(mine)return '<div style="margin-top:4px">'+rows+'</div>';
   return '<div class="sn-g">'+avHtml(g.who,'')+'<div class="sn-gb"><div class="sn-gn">'+esc(g.who)+'</div>'+rows+'</div></div>';
+ }).join('');
+}
+/* 대화 편집 카드 (카카오톡 16:9와 같은 방식) */
+function people(){var set=[];S.chats.split('\n').concat(S.parts.split('\n')).forEach(function(l){var n=split(l)[0];if(n){n=n.replace(/^[#+*]/,'').trim();if(n&&n!==S.room&&n!==S.me&&set.indexOf(n)<0)set.push(n)}});
+ S.items.forEach(function(it){if(it.w!=='나'&&it.w&&set.indexOf(it.w)<0)set.push(it.w)});return set}
+function msgList(){
+ var ps=people();
+ $('msgList').innerHTML=S.items.map(function(it,i){
+  var sel='<label>보낸 사람<select data-f="w">'+ps.map(function(n){return '<option value="'+esc(n)+'"'+(it.w===n?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'<option value="나"'+(it.w==='나'?' selected':'')+'>나 ('+esc(S.me)+')</option></select></label>';
+  var body=it.f?'<div class="r2"><label>파일 이름<input data-f="fn" value="'+esc(it.fn||'')+'"></label><label>용량<input data-f="fs" value="'+esc(it.fs||'')+'"></label></div>'
+   :'<label>내용<textarea rows="2" data-f="x">'+esc(it.x||'')+'</textarea></label>';
+  return '<div class="pe" data-i="'+i+'"><div class="r2">'+sel+'<label>시간<input data-f="t" value="'+esc(it.t||'')+'"></label></div>'+body+
+   '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>';
  }).join('');
 }
 function renderParts(){
@@ -82,7 +85,7 @@ function renderRoom(){
 function names(){
  var set=['__room'];
  S.chats.split('\n').concat(S.parts.split('\n')).forEach(function(l){var n=split(l)[0];if(n){n=n.replace(/^[#+*]/,'').trim();if(n&&n!==S.room&&set.indexOf(n)<0)set.push(n)}});
- S.msgs.split('\n').forEach(function(l){var m=l.match(/^([^:|\s][^:|]{0,11}):\s/);if(m&&set.indexOf(m[1].trim())<0)set.push(m[1].trim())});
+ S.items.forEach(function(it){var n=wname(it);if(n&&set.indexOf(n)<0)set.push(n)});
  return set;
 }
 function fillWho(){
@@ -108,9 +111,17 @@ $('icPen').innerHTML=I.pen;$('icPen2').innerHTML=I.pen;$('icPPlus').innerHTML=I.
 $('vIBtns').innerHTML='<span>'+I.bell+'</span><span>'+I.pin+'</span><span>'+I.phone+'</span><span>'+I.video+'</span>';
 
 /* ---------- 편집창 ⇄ 미리보기 ---------- */
-TXT.concat(['msgs','chats','parts']).forEach(function(k){
- var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render();if(/msgs|chats|parts|room/.test(k))fillWho()});
+TXT.concat(['chats','parts']).forEach(function(k){
+ var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render();if(/chats|parts|room|me/.test(k)){fillWho();msgList()}});
 });
+$('msgList').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;S.items[+pe.dataset.i][f]=e.target.value;render();if(f==='w')fillWho()});
+$('msgList').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;
+ var i=+pe.dataset.i,a=b.dataset.a;
+ if(a==='x')S.items.splice(i,1);else{var k=a==='u'?i-1:i+1;if(k<0||k>=S.items.length)return;var t=S.items[i];S.items[i]=S.items[k];S.items[k]=t}
+ msgList();render();fillWho()});
+QA('[data-add]').forEach(function(b){b.onclick=function(){var last=S.items[S.items.length-1];
+ S.items.push(b.dataset.add==='f'?{w:'나',f:1,fn:'파일.pdf',fs:'1.0MB',t:''}:{w:last?last.w:'나',x:'',t:''});msgList();render();
+ var c=$('msgList').lastElementChild;if(c){c.scrollIntoView({block:'center'});var q=c.querySelector('textarea,input');if(q)q.focus()}}});
 $('f_noticeOn').addEventListener('change',function(){S.noticeOn=this.checked;render()});
 QA('.sn [data-k]').forEach(function(e){
  var k=e.getAttribute('data-k');
@@ -149,10 +160,17 @@ document.addEventListener('paste',function(e){
 });
 
 /* ---------- 버튼 ---------- */
+function fromText(s){var out=[];s.split('\n').forEach(function(l){if(!l.trim())return;
+ var m=l.match(/^([^:|\s][^:|]{0,11}):\s(.*)$/),t='',body=m?m[2]:l,bar=body.lastIndexOf('|');
+ if(bar>=0){t=body.slice(bar+1).trim();body=body.slice(0,bar).trim()}else body=body.trim();
+ if(!m){var p=out[out.length-1];if(p&&!p.f){p.x+='\n'+body;if(t)p.t=t}return}
+ var w=m[1].trim(),f=body.match(/^\[파일\]\s*(.+?)(?:,\s*([^,]+))?$/);
+ out.push(f?{w:w,f:1,fn:f[1],fs:f[2]||'',t:t}:{w:w,x:body,t:t})});return out}
 function load(st){
  S=JSON.parse(JSON.stringify(DEF));AV={};
  if(st){for(var k in st.S)if(k in DEF)S[k]=st.S[k];AV=st.AV||{}}
- TXT.concat(['msgs','chats','parts']).forEach(function(k){$('f_'+k).value=S[k]});
+ if(st&&st.S&&!st.S.items&&typeof st.S.msgs==='string')S.items=fromText(st.S.msgs); // 예전 줄 글 형식 저장본 옮기기
+ TXT.concat(['chats','parts']).forEach(function(k){$('f_'+k).value=S[k]});msgList();
  $('f_noticeOn').checked=!!S.noticeOn;fillWho();render();
 }
 $('reset').onclick=function(){if(confirm('처음 내용으로 되돌릴까요? (넣은 사진도 지워져요)'))load(null)};
