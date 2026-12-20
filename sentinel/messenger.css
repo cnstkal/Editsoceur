@@ -130,3 +130,4 @@
 body.studio .ps-side .sn-full{flex-direction:column;align-items:stretch}
 body.studio .ps-side .sn-full textarea{width:100%;flex:none;font-size:14px;line-height:1.6;font-family:Pretendard,monospace}
 .ps-side .pe .r2{grid-template-columns:1fr 1fr!important}.ps-side .pe label>:is(input,select,textarea){width:100%!important;flex:none!important}
+.emb-img{display:block;width:74px;height:auto;pointer-events:none}.sn-av.ic .emb-img{width:62%}

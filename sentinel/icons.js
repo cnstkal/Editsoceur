@@ -31,7 +31,7 @@ var I=window.SNI={
  shield:'<svg viewBox="0 0 34 36" fill="none"><path d="M17 2 3.5 7v9.5c0 8.3 5.7 14.8 13.5 17.5 7.8-2.7 13.5-9.2 13.5-17.5V7z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 8.5 9 11.4v5.3c0 5 3.3 8.8 8 10.6z" fill="currentColor"/></svg>',
  group:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.3"/><path d="M5.8 18.5c0-3.2 2.8-5.4 6.2-5.4s6.2 2.2 6.2 5.4z"/><circle cx="5.3" cy="9.6" r="2.4"/><path d="M1 17.7c0-2.3 1.7-3.9 4.3-3.9.6 0 1.1.1 1.6.2-1 1-1.6 2.3-1.7 3.7z"/><circle cx="18.7" cy="9.6" r="2.4"/><path d="M23 17.7c0-2.3-1.7-3.9-4.3-3.9-.6 0-1.1.1-1.6.2 1 1 1.6 2.3 1.7 3.7z"/></svg>',
  cross:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
- emb:'<svg viewBox="0 0 70 70" fill="currentColor"><path d="M35 20l7 4v12c0 6-3.2 10.4-7 12.6-3.8-2.2-7-6.6-7-12.6V24z"/><path d="M35 14l2.4 5h-4.8z"/><path transform="translate(-1 -2)" d="M27 27c-5-1-11-.6-16-3.2 1 2 2.6 3.4 4.4 4.2-2.4.2-4.6-.2-6.8-1.2 1.4 2.4 3.6 3.8 6 4.4-2 .6-4 .6-6 .2 2 2.2 4.8 3.2 7.6 3.2-1.4 1-3 1.6-4.8 1.8 3 1.4 6.4 1.4 9.4.2 2.6-1 4.6-2.8 6.2-4.6z"/><path d="M43 27c5-1 11-.6 16-3.2-1 2-2.6 3.4-4.4 4.2 2.4.2 4.6-.2 6.8-1.2-1.4 2.4-3.6 3.8-6 4.4 2 .6 4 .6 6 .2-2 2.2-4.8 3.2-7.6 3.2 1.4 1 3 1.6 4.8 1.8-3 1.4-6.4 1.4-9.4.2-2.6-1-4.6-2.8-6.2-4.6z"/></svg>'
+ emb:'<img class="emb-img" src="logo-w.png" alt="">'
 };
 
 // 게시판용
