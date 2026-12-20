@@ -138,9 +138,53 @@ $('icPen').innerHTML=I.pen;$('icPen2').innerHTML=I.pen;$('icPPlus').innerHTML=I.
 $('vIBtns').innerHTML='<span>'+I.bell+'</span><span>'+I.pin+'</span><span>'+I.phone+'</span><span>'+I.video+'</span>';
 
 /* ---------- 편집창 ⇄ 미리보기 ---------- */
-TXT.concat(['chats','parts']).forEach(function(k){
- var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render();if(/chats|parts|me/.test(k)){fillRoomSel();fillWho();msgList()}});
+TXT.forEach(function(k){
+ var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render();if(k==='me'){fillRoomSel();fillWho();msgList()}});
 });
+/* ---------- 대화 목록·참여자: 한 줄(카드) 하나씩 ---------- */
+var CR=[],PR=[];
+function parseChats(){return S.chats.split('\n').filter(function(l){return l.trim()}).map(function(l){var p=split(l),n=p[0]||'',k='';if(/^[#+*]/.test(n)){k=n[0];n=n.slice(1).trim()}var m=p[3]||'',mk='',num='';if(m==='무음'||m==='고정')mk=m;else if(/^\d+$/.test(m)){mk='num';num=m}return{n:n,pn:n,k:k,p:p[1]||'',t:p[2]||'',mk:mk,num:num}})}
+function serChats(){return CR.map(function(r){var m=r.mk==='num'?(String(r.num).replace(/\D/g,'')||'1'):r.mk;return (r.k||'')+r.n+' | '+String(r.p).replace(/\|/g,'/')+' | '+r.t+(m?' | '+m:'')}).join('\n')}
+function parseParts(){return S.parts.split('\n').filter(function(l){return l.trim()}).map(function(l){var p=split(l);return{n:p[0]||'',r:p[1]||'',off:p[2]==='off'?'off':''}})}
+function serParts(){return PR.map(function(r){return r.n+' | '+String(r.r).replace(/\|/g,'/')+(r.off?' | off':'')}).join('\n')}
+function opts(list,cur){return list.map(function(o){return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+var OPS='<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
+function chatCards(){
+ $('chatCards').innerHTML=CR.map(function(r,i){
+  return '<div class="pe" data-i="'+i+'"><label>이름<input data-f="n" value="'+esc(r.n)+'"></label>'+
+   '<div class="r2"><label>종류<select data-f="k">'+opts([['','개인'],['#','단체'],['+','의무 채널 (십자)'],['*','지휘 채널 (엠블럼)']],r.k)+'</select></label><label>시간<input data-f="t" value="'+esc(r.t)+'"></label></div>'+
+   '<label>미리보기<input data-f="p" value="'+esc(r.p)+'"></label>'+
+   '<div class="r2"><label>표시<select data-f="mk">'+opts([['','없음'],['무음','무음'],['고정','고정'],['num','안 읽음']],r.mk)+'</select></label><label>안 읽은 수<input data-f="num" value="'+esc(r.num)+'"></label></div>'+OPS+'</div>';
+ }).join('');
+}
+function partCards(){
+ $('partCards').innerHTML=PR.map(function(r,i){
+  return '<div class="pe" data-i="'+i+'"><div class="r2"><label>이름<input data-f="n" value="'+esc(r.n)+'"></label><label>역할<input data-f="r" value="'+esc(r.r)+'"></label></div>'+
+   '<label>접속 표시<select data-f="off">'+opts([['','접속 중 (초록 점)'],['off','오프라인']],r.off)+'</select></label>'+OPS+'</div>';
+ }).join('');
+}
+function renameName(o,n){ // 방 이름을 바꾸면 그 방의 대화·사진·보낸 사람도 같이 옮기기
+ if(!o||o===n)return true;
+ if(S.convs[n])return false;
+ if(S.room===o)S.room=n;
+ if(S.infoT===o)S.infoT=n,$('f_infoT').value=n;
+ if(S.convs[o]){S.convs[n]=S.convs[o];delete S.convs[o]}
+ if(AV[o]){AV[n]=AV[o];delete AV[o]}
+ Object.keys(S.convs).forEach(function(k){S.convs[k].forEach(function(it){if(it.w===o)it.w=n})});
+ return true;
+}
+function chatsChanged(full){S.chats=serChats();render();if(full){fillRoomSel();fillWho();msgList()}}
+function partsChanged(){S.parts=serParts();render();fillWho();msgList()}
+$('chatCards').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;
+ var r=CR[+pe.dataset.i];r[f]=e.target.value;
+ if(f==='n'){var nn=r.n.trim();if(nn&&nn!==r.pn&&renameName(r.pn,nn))r.pn=nn}
+ chatsChanged(f==='n'||f==='k')});
+$('partCards').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;PR[+pe.dataset.i][f]=e.target.value;partsChanged()});
+function moveRow(arr,pe,b){var i=+pe.dataset.i,a=b.dataset.a;if(a==='x')arr.splice(i,1);else{var k=a==='u'?i-1:i+1;if(k<0||k>=arr.length)return false;var t=arr[i];arr[i]=arr[k];arr[k]=t}return true}
+$('chatCards').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;if(moveRow(CR,pe,b)){chatCards();chatsChanged(true)}});
+$('partCards').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;if(moveRow(PR,pe,b)){partCards();partsChanged()}});
+$('addChat').onclick=function(){var n='새 대화방',c=1;while(CR.some(function(r){return r.n===n}))n='새 대화방 '+(++c);CR.push({n:n,pn:n,k:'',p:'',t:'',mk:'',num:''});chatCards();chatsChanged(true);var el=$('chatCards').lastElementChild;el.scrollIntoView({block:'center'});el.querySelector('input').select()};
+$('addPart').onclick=function(){PR.push({n:'새 참여자',r:'',off:''});partCards();partsChanged();var el=$('partCards').lastElementChild;el.scrollIntoView({block:'center'});el.querySelector('input').select()};
 $('msgList').addEventListener('input',function(e){var pe=e.target.closest('.pe'),f=e.target.dataset.f;if(!pe||!f)return;S.items[+pe.dataset.i][f]=e.target.value;render();if(f==='w')fillWho()});
 $('msgList').addEventListener('click',function(e){var b=e.target.closest('[data-a]'),pe=e.target.closest('.pe');if(!b||!pe)return;
  var i=+pe.dataset.i,a=b.dataset.a;
@@ -206,7 +250,8 @@ function load(st){
   if(AV.__room){if(!AV[S.room])AV[S.room]=AV.__room;delete AV.__room}
  }
  S.items=S.convs[S.room]||(S.convs[S.room]=[]);
- TXT.concat(['chats','parts']).forEach(function(k){$('f_'+k).value=S[k]});
+ TXT.forEach(function(k){$('f_'+k).value=S[k]});
+ CR=parseChats();PR=parseParts();chatCards();partCards();
  fillRoomSel();msgList();
  $('f_noticeOn').checked=!!S.noticeOn;fillWho();render();
 }

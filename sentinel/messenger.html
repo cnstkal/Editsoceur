@@ -84,12 +84,13 @@
 <p class="sn-hint">같은 사람이 연달아 보내면 한 묶음으로 보여요 · 시간은 비워도 돼요 · 보낸 사람 목록은 목록·참여자 탭의 이름이에요</p>
 </div>
 <div class="ps-pn" data-t="목록">
-<p class="sn-hint">한 줄에 하나 · <b>이름 | 미리보기 | 시간 | 표시</b><br>표시: <b>무음</b>, <b>고정</b>, 숫자(안 읽음) · 이름 앞 <b>#</b> 단체, <b>+</b> 십자, <b>*</b> 엠블럼<br>방 이름과 같은 줄이 선택된 방으로 보여요</p>
-<label class="sn-full">대화 목록<textarea id="f_chats" rows="14"></textarea></label>
+<div id="chatCards"></div>
+<div class="adds"><button type="button" class="ghost" id="addChat">+ 대화방</button></div>
+<p class="sn-hint">어떤 방이 열려 있는지는 채팅방 탭의 <b>대화방 선택</b>이나 미리보기 목록에서 골라요 · 이름을 바꾸면 그 방의 대화·사진도 같이 따라와요</p>
 </div>
 <div class="ps-pn" data-t="참여자">
-<p class="sn-hint">한 줄에 하나 · <b>이름 | 역할</b> · 끝에 <b>| off</b>를 붙이면 초록 점이 빠져요</p>
-<label class="sn-full">참여자<textarea id="f_parts" rows="10"></textarea></label>
+<div id="partCards"></div>
+<div class="adds"><button type="button" class="ghost" id="addPart">+ 참여자</button></div>
 </div>
 <div class="ps-pn" data-t="사진">
 <p class="sn-hint">사람을 고르고 사진을 넣으면 목록·대화·참여자 사진이 한 번에 바뀌어요. 미리보기의 프로필 사진을 눌러도 돼요.</p>
@@ -102,7 +103,7 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="icons.js?v=4"></script>
-<script src="messenger.js?v=5"></script>
+<script src="messenger.js?v=6"></script>
 <script src="zoom.js?v=1"></script><script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
 <script src="../cache-clear.js?v=1"></script></body>
 </html>
