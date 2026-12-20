@@ -137,3 +137,11 @@ body.studio .ps-side .sn-full textarea{width:100%;flex:none;font-size:14px;line-
 .sn-av.def::after{display:none}
 .sn-av.def svg,.sn-emb.def svg{width:112%;height:112%;flex:none;margin-bottom:-12%}
 .sn-item{cursor:pointer}
+/* 애니메이션 저장 */
+.sn-anim{display:flex;flex-direction:column;gap:10px;margin:16px 0 12px;padding:14px;border:1px solid #e3e5e8;border-radius:16px;background:#fafafb}
+.sn-anim label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:#6b717b}
+.sn-anim select{width:100%;height:44px;padding:0 12px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:#111}
+.sn-anim-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sn-anim-b button{height:46px;border:1px solid #e3e5e8;border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#222;cursor:pointer}
+.sn-anim-b #animSave{background:#2f3a4f;border-color:#2f3a4f;color:#fff}
+.sn-anim-b button:disabled{opacity:.6;cursor:default}
