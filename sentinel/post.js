@@ -79,7 +79,7 @@ $('savePng').onclick=function(){
  var bd=$('bd'),old=bd.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  bd.style.transform='none';bd.classList.add('exporting');
- html2canvas(bd,{scale:2,backgroundColor:'#111925',useCORS:true,width:1672,height:941}).then(function(c){
+ html2canvas(bd,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941}).then(function(c){
   bd.style.transform=old;bd.classList.remove('exporting');
   var a=document.createElement('a');a.download='snet-post.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){bd.style.transform=old;bd.classList.remove('exporting')});

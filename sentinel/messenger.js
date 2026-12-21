@@ -25,7 +25,7 @@ function save(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(function()
 function avHtml(name,cls,kind){
  var k=kind||'',u=AV[name];
  if(k==='#'&&!u)return '<div class="sn-av ic '+cls+'" data-av="'+esc(name)+'">'+I.group+'</div>';
- if(k==='+'&&!u)return '<div class="sn-av ic '+cls+'" data-av="'+esc(name)+'" style="color:#f1f4f8">'+I.cross+'</div>';
+ if(k==='+'&&!u)return '<div class="sn-av ic '+cls+'" data-av="'+esc(name)+'" style="color:#d64545">'+I.cross+'</div>';
  if(k==='*'&&!u)return '<div class="sn-av ic '+cls+'" data-av="'+esc(name)+'">'+I.emb+'</div>';
  return '<div class="sn-av '+(u?'':'def ')+cls+'" data-av="'+esc(name)+'"'+(u?' style="background-image:url(\''+u+'\')"':'')+'>'+(u?'':I.avatar)+'</div>';
 }
@@ -99,9 +99,9 @@ function selectRoom(name){
 function renderRoom(){
  var k=rowKind(S.room),u=AV[S.room],h=$('vRoomAv'),e=$('vRoomEmb');
  h.setAttribute('data-av',S.room);e.setAttribute('data-av',S.room);
- var cross='<span style="display:flex;width:46px;height:46px;color:#f1f4f8">'+I.cross+'</span>';
+ var cross='<span style="display:flex;width:46px;height:46px;color:#d64545">'+I.cross+'</span>';
  if(k==='#'){h.className='sn-av sn-room ic';h.innerHTML=u?'':I.group;e.className='sn-emb';e.innerHTML=u?'':I.emb}
- else if(k==='+'){h.className='sn-av sn-room ic';h.innerHTML=u?'':'<span style="display:flex;width:60%;height:60%;color:#f1f4f8">'+I.cross+'</span>';e.className='sn-emb';e.innerHTML=u?'':cross}
+ else if(k==='+'){h.className='sn-av sn-room ic';h.innerHTML=u?'':'<span style="display:flex;width:60%;height:60%;color:#d64545">'+I.cross+'</span>';e.className='sn-emb';e.innerHTML=u?'':cross}
  else if(k==='*'){h.className='sn-av sn-room ic';h.innerHTML=u?'':I.emb;e.className='sn-emb';e.innerHTML=u?'':I.emb}
  else{h.className='sn-av sn-room'+(u?'':' def');h.innerHTML=u?'':I.avatar;e.className='sn-emb'+(u?'':' def');e.innerHTML=u?'':I.avatar}
  [h,e].forEach(function(x){x.style.backgroundImage=u?'url("'+u+'")':'';x.style.backgroundSize='cover'});
@@ -261,7 +261,7 @@ $('savePng').onclick=function(){
  var sn=$('sn'),old=sn.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  sn.style.transform='none';sn.classList.add('exporting');
- html2canvas(sn,{scale:2,backgroundColor:'#0b111a',useCORS:true,width:1672,height:941}).then(function(c){
+ html2canvas(sn,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941}).then(function(c){
   sn.style.transform=old;sn.classList.remove('exporting');
   var a=document.createElement('a');a.download='snet.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){sn.style.transform=old;sn.classList.remove('exporting')});

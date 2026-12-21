@@ -35,7 +35,7 @@ function shots(n,set){
   (function next(){
    if(k>n){done();ok(out);return}
    show(k);set(k,n);
-   html2canvas(sn,{scale:2,backgroundColor:'#111925',useCORS:true,width:1672,height:941,logging:false}).then(function(c){out.push(c);k++;next()}).catch(function(e){done();no(e)});
+   html2canvas(sn,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941,logging:false}).then(function(c){out.push(c);k++;next()}).catch(function(e){done();no(e)});
   })();
  });
 }
@@ -98,7 +98,7 @@ function open(caps,n){
   '<div class="an-speed">'+SPEEDS.map(function(v,i){return '<button type="button" data-s="'+i+'"'+(i===1?' class="on"':'')+'>'+v[0]+'</button>'}).join('')+'</div>'+
   '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
  document.body.appendChild(box);
- var q=function(c){return box.querySelector(c)},cv=q('canvas'),g=cv.getContext('2d');cv.style.background='#111925';
+ var q=function(c){return box.querySelector(c)},cv=q('canvas'),g=cv.getContext('2d');cv.style.background='#ffffff';
  var d=SPEEDS[1][1],raf=0,alive=true,busy=false,last=-1;
  function info(){q('.an-info').textContent='영상 길이 약 '+Math.round(total(n,d))+'초 · '+cv.width+'×'+cv.height}
  function draw(k){if(k!==last){g.drawImage(caps[k],0,0);last=k}}

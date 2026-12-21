@@ -31,7 +31,7 @@ var I=window.SNI={
  shield:'<svg viewBox="0 0 34 36" fill="none"><path d="M17 2 3.5 7v9.5c0 8.3 5.7 14.8 13.5 17.5 7.8-2.7 13.5-9.2 13.5-17.5V7z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 8.5 9 11.4v5.3c0 5 3.3 8.8 8 10.6z" fill="currentColor"/></svg>',
  group:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.3"/><path d="M5.8 18.5c0-3.2 2.8-5.4 6.2-5.4s6.2 2.2 6.2 5.4z"/><circle cx="5.3" cy="9.6" r="2.4"/><path d="M1 17.7c0-2.3 1.7-3.9 4.3-3.9.6 0 1.1.1 1.6.2-1 1-1.6 2.3-1.7 3.7z"/><circle cx="18.7" cy="9.6" r="2.4"/><path d="M23 17.7c0-2.3-1.7-3.9-4.3-3.9-.6 0-1.1.1-1.6.2 1 1 1.6 2.3 1.7 3.7z"/></svg>',
  cross:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
- emb:'<img class="emb-img" src="logo-w.png" alt="">'
+ emb:'<img class="emb-img" src="logo.png" alt="">'
 };
 
 // 게시판용
@@ -49,6 +49,6 @@ I.back=sv('<path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>');
 I.hmore=sv('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.8"/>');
 I.chr=sv('<path d="m9 6 6 6-6 6"/>');
 I.chev=sv('<path d="m6 9 6 6 6-6"/>');
-I.mask='<svg viewBox="0 0 40 40" fill="currentColor"><path d="M5 9c5 1.6 10 2.4 15 2.4S30 10.6 35 9c.6 9-1.8 17.2-7 20.4-2.6 1.6-5.4 1-8-1-2.6 2-5.4 2.6-8 1C6.8 26.2 4.4 18 5 9z"/><path d="M10.5 18.5c1.6-1.6 4.4-2 6.6-.4-1.4 1.8-4.4 2.2-6.6.4zM29.5 18.5c-1.6-1.6-4.4-2-6.6-.4 1.4 1.8 4.4 2.2 6.6.4zM15.5 24.5c2.8 1.4 6.2 1.4 9 0" fill="#141c28" stroke="#141c28" stroke-width="1.6" stroke-linecap="round"/></svg>';
+I.mask='<svg viewBox="0 0 40 40" fill="currentColor"><path d="M5 9c5 1.6 10 2.4 15 2.4S30 10.6 35 9c.6 9-1.8 17.2-7 20.4-2.6 1.6-5.4 1-8-1-2.6 2-5.4 2.6-8 1C6.8 26.2 4.4 18 5 9z"/><path d="M10.5 18.5c1.6-1.6 4.4-2 6.6-.4-1.4 1.8-4.4 2.2-6.6.4zM29.5 18.5c-1.6-1.6-4.4-2-6.6-.4 1.4 1.8 4.4 2.2 6.6.4zM15.5 24.5c2.8 1.4 6.2 1.4 9 0" fill="#e9ebee" stroke="#e9ebee" stroke-width="1.6" stroke-linecap="round"/></svg>';
 I.avatar='<svg viewBox="0 0 40 40" fill="currentColor"><circle cx="20" cy="15" r="7.5"/><path d="M5.5 35c1.5-7 7.4-11 14.5-11s13 4 14.5 11z"/></svg>';
 })();
