@@ -11,7 +11,9 @@ body:'15년째 활동 중인 박성화는 공개 연애 중이던 연인과 결�
 img:''
 };
 var F={iCat:'cat',iTitle:'title',iPress:'press',iIn:'inp',iUp:'up',iRep:'rep',iBody:'body'};
-var photos=[];
+var photos=[],phLoaded=false;
+function savePh(){if(phLoaded&&window.psState)psState.set('photos',photos)}
+(function loadPh(n){if(window.psState)psState.get('photos').then(function(v){if(v&&v.length&&!photos.length){photos=v;render()}phLoaded=true;savePh()});else if(n<50)setTimeout(function(){loadPh(n+1)},100);else phLoaded=true})(0);
 
 function render(){
 $('vCat').textContent=$('iCat').value;
@@ -33,6 +35,7 @@ if(p.cap){var c=document.createElement('div');c.className='cap';c.textContent=p.
 return f;
 }
 function renderBody(){
+savePh();
 var b=$('vBody'),ps=paras();b.innerHTML='';
 function put(n){photos.forEach(function(p){if(Math.min(p.after,ps.length)===n)b.appendChild(mkImg(p))})}
 put(0);
