@@ -20,30 +20,35 @@ function release(){for(var u in held){if(held[u]===2)revoke.call(URL,u)}held={}}
 function css(){
   if(document.getElementById('spv-css'))return;
   var s=document.createElement('style');s.id='spv-css';
-  s.textContent='.spv{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:flex;flex-direction:column;opacity:0;transition:opacity .22s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
-  +'.spv.on{opacity:1}'
-  +'.spv-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 56px) 18px 18px;display:flex;flex-direction:column;align-items:center;gap:16px}'
-  +'.spv-sc img{display:block;max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;transform:scale(.86) translateY(24px);opacity:0;transition:transform .34s cubic-bezier(.2,.9,.3,1.2),opacity .25s ease;-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important;pointer-events:auto!important}'
-  +'.spv.on .spv-sc img{transform:none;opacity:1}'
-  +'.spv-tip{color:rgba(255,255,255,.75);font:500 13px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;text-align:center;padding:0 18px 10px}'
-  +'.spv-bar{display:flex;gap:10px;padding:0 18px calc(env(safe-area-inset-bottom) + 18px)}'
+  s.textContent='.spv{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,0);display:flex;align-items:flex-end;justify-content:center;transition:background .25s ease}'
+  +'.spv.on{background:rgba(0,0,0,.55)}'
+  +'.spv-card{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.9,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.25);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}'
+  +'.spv.on .spv-card{transform:none}'
+  +'.spv-grab{width:40px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 10px}'
+  +'.spv-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}'
+  +'.spv-hd b{font-size:17px;font-weight:700;color:#111}'
+  +'.spv-hd button{width:32px;height:32px;border:0;border-radius:50%;background:#f2f3f5;color:#555;font-size:18px;line-height:32px;padding:0;cursor:pointer}'
+  +'.spv-sc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;background:#f2f3f5;border-radius:14px;padding:12px}'
+  +'.spv-sc img{flex:0 0 100%;scroll-snap-align:center;display:block;width:100%;height:56vh;object-fit:contain;-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important;pointer-events:auto!important}'
+  +'.spv-tip{color:#8a8f98;font-size:13px;text-align:center;margin:12px 0}'
+  +'.spv-bar{display:flex;gap:10px}'
   +'.spv-bar button{flex:1;height:52px;border:0;border-radius:14px;font:700 16px -apple-system,"Apple SD Gothic Neo",sans-serif;cursor:pointer}'
-  +'.spv-x{background:rgba(255,255,255,.16);color:#fff}.spv-s{background:#e8457a;color:#fff}';
+  +'.spv-open .cc-btn{display:none!important}.spv-x{background:#f2f3f5;color:#333}.spv-s{background:#e8457a;color:#fff}';
   document.head.appendChild(s);
 }
 function open(){
   if(ov)return;css();
   ov=document.createElement('div');ov.className='spv';
-  ov.innerHTML='<div class="spv-sc"></div><div class="spv-tip">이미지를 꾹 눌러 사진에 저장할 수도 있어요</div><div class="spv-bar"><button type="button" class="spv-x">닫기</button><button type="button" class="spv-s">저장</button></div>';
-  ov.querySelector('.spv-x').onclick=close;
+  ov.innerHTML='<div class="spv-card"><div class="spv-grab"></div><div class="spv-hd"><b>저장 미리보기</b><button type="button" class="spv-c" aria-label="닫기">✕</button></div><div class="spv-sc"></div><div class="spv-tip">이미지를 꾹 눌러 사진에 바로 저장할 수도 있어요</div><div class="spv-bar"><button type="button" class="spv-x">취소</button><button type="button" class="spv-s">저장</button></div></div>';
+  ov.querySelector('.spv-x').onclick=close;ov.querySelector('.spv-c').onclick=close;
   ov.querySelector('.spv-s').onclick=saveAll;
-  ov.addEventListener('click',function(e){if(e.target===ov||e.target.classList.contains('spv-sc'))close()});
-  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  document.body.appendChild(ov);document.documentElement.classList.add('spv-open');
   requestAnimationFrame(function(){requestAnimationFrame(function(){ov&&ov.classList.add('on')})});
 }
 function close(){
-  if(!ov)return;var o=ov;ov=null;o.classList.remove('on');
-  setTimeout(function(){o.remove();release()},230);items=[];
+  if(!ov)return;var o=ov;ov=null;o.classList.remove('on');document.documentElement.classList.remove('spv-open');
+  setTimeout(function(){o.remove();release()},330);items=[];
 }
 function add(a){
   var it={href:a.getAttribute('href'),name:a.getAttribute('download')||'image.png'};

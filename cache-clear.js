@@ -6,7 +6,7 @@
   // 모바일 저장 미리보기(save-preview.js)를 같은 폴더에서 함께 불러옴
   (function () {
     var me = document.currentScript, base = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/Editsoceur/";
-    var t = document.createElement("script"); t.src = base + "save-preview.js?v=1"; (document.head || document.documentElement).appendChild(t);
+    var t = document.createElement("script"); t.src = base + "save-preview.js?v=2"; (document.head || document.documentElement).appendChild(t);
   })();
   var KEY = "cc-sig:" + location.pathname;
 
@@ -48,6 +48,7 @@
   function add() {
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "캐시삭제"; b.setAttribute("data-html2canvas-ignore", "true");
+    b.className = "cc-btn";
     b.style.cssText = "position:fixed;top:10px;right:10px;z-index:2147483647;height:32px;padding:0 12px;border:0;border-radius:10px;background:#e8457a;color:#fff;font:600 13px/1 -apple-system,'Pretendard',sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)";
     b.onclick = function () { b.disabled = true; b.textContent = "삭제 중…"; localStorage.removeItem(KEY); clearAll().then(function () { location.reload(); }); };
     document.documentElement.appendChild(b);
