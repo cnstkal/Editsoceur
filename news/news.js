@@ -2,7 +2,7 @@
 var $=function(i){return document.getElementById(i)};
 var DEF={
 cat:'생활 · 문화',
-title:'박성화, 결혼 소식 직접 전해…‘인생의\n새로운 장’',
+title:'박성화, 결혼 소식 직접 전해…‘인생의 새로운 장’',
 press:'레몬경제',
 inp:'입력 2025.06.22 12:10',
 up:'업데이트 2025.06.22 12:23',
