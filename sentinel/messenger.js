@@ -261,7 +261,7 @@ $('savePng').onclick=function(){
  var sn=$('sn'),old=sn.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  sn.style.transform='none';sn.classList.add('exporting');
- html2canvas(sn,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941}).then(function(c){
+ html2canvas(sn,{scale:3,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941}).then(function(c){
   sn.style.transform=old;sn.classList.remove('exporting');
   var a=document.createElement('a');a.download='snet.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){sn.style.transform=old;sn.classList.remove('exporting')});

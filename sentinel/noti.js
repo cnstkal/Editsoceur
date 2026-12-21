@@ -45,7 +45,7 @@ $('savePng').onclick=function(){
  var cv=$('cv'),old=cv.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  cv.style.transform='none';cv.classList.add('exporting');
- html2canvas(cv,{scale:2,backgroundColor:null,useCORS:true,width:1400,height:380}).then(function(c){
+ html2canvas(cv,{scale:4,backgroundColor:null,useCORS:true,width:1400,height:380}).then(function(c){
   cv.style.transform=old;cv.classList.remove('exporting');
   var a=document.createElement('a');a.download='sentinel-noti.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){cv.style.transform=old;cv.classList.remove('exporting')});

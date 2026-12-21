@@ -68,7 +68,7 @@ $('savePng').onclick=function(){
  var cv=$('cv'),old=cv.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  cv.style.transform='none';cv.classList.add('exporting');
- html2canvas(cv,{scale:2,backgroundColor:null,useCORS:true,width:1504,height:928}).then(function(c){
+ html2canvas(cv,{scale:3,backgroundColor:null,useCORS:true,width:1504,height:928}).then(function(c){
   cv.style.transform=old;cv.classList.remove('exporting');
   var a=document.createElement('a');a.download='sentinel-card.png';a.href=c.toDataURL('image/png');a.click();
  }).catch(function(){cv.style.transform=old;cv.classList.remove('exporting')});
