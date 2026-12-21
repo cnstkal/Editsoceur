@@ -77,9 +77,8 @@
 .pd-rm{display:flex;align-items:center;gap:12px;margin-top:7px;font-size:16px;color:#5c6675}
 .pd-cr span:last-child{width:70px;justify-content:flex-start}.pd-cr{gap:24px}
 .pd-card.pd-post,.pd-card.pd-cm{border:0;border-radius:0;background:transparent}
-/* 추천·비추천·공유를 한 묶음으로 (오른쪽 댓글 버튼은 아래 댓글 제목과 겹쳐서 숨김) */
-.pd-acts{gap:8px}
-.pd-ar{margin-left:0;padding-right:0;gap:8px}
-.pd-ar>i,.pd-ar>.pd-a:first-child{display:none}
-.pd-ar>.pd-a{height:38px;padding:0 18px 0 16px;border-radius:19px;background:#e1e4e8;gap:10px}
+/* 추천·비추천은 동그란 배경 없이 글자+아이콘만, 오른쪽은 댓글 | 공유 */
+.pd-acts{gap:22px}
+.pd-btn{height:auto;padding:0;border-radius:0;background:none}
+.pd-ch>b{display:none}.pd-ch .pd-sort{margin-left:auto}
 .pd-card.pd-cm{padding-top:14px}
