@@ -82,3 +82,7 @@
 .pd-btn{height:auto;padding:0;border-radius:0;background:none}
 .pd-ch>b{display:none}.pd-ch .pd-sort{margin-left:auto}
 .pd-card.pd-cm{padding-top:14px}
+.pd-ch{display:none}
+.pd-left{gap:0}
+.pd-post{padding-bottom:0}
+.pd-card.pd-cm{padding-top:12px}
