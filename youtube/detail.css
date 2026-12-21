@@ -90,3 +90,14 @@
 #df .ma span+svg+svg{margin-left:34px}
 #df .mr{margin-top:28px;height:20px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
 #df .cth{position:absolute;left:23.5px;top:29px;bottom:10px;width:19.5px;border-left:1.5px solid #dcdcdc;border-bottom:1.5px solid #dcdcdc;border-bottom-left-radius:18px!important}
+/* 댓글 모드: 제목·채널 칸을 숨기고 영상 바로 아래에 댓글 시트 */
+#df.cmode .dsh{display:none}
+#df.cmode .dl{top:281px;background:#fff}
+#df .dch{position:relative;height:116px;border-bottom:1px solid #e3e3e3}
+#df .dhd{position:absolute;left:50%;margin-left:-19.5px;top:8px;width:39px;height:4px;border-radius:2px!important;background:#d0d0d0}
+#df .dti{position:absolute;left:16px;top:28px;font-size:20px;font-weight:700;line-height:28px}
+#df .din{position:absolute;right:40px;top:30px}
+#df .dcx2{position:absolute;right:10px;top:34px}
+#df .dchip{position:absolute;left:16px;top:75px;display:flex;gap:8px}
+#df .dchip span{width:66px;height:32px;border-radius:10px!important;background:#f2f2f2;font-size:15px;font-weight:600;line-height:32px;text-align:center;white-space:nowrap}
+#df .dchip span.on{background:#0f0f0f;color:#fff}

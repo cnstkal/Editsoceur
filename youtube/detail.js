@@ -14,7 +14,12 @@ CH='<svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#0f0f0f" s
 function cmts(){var h='';(S.cl.l||[]).forEach(function(x){
 h+='<div class="mi">'+(x.av?'<i class="mav" style="'+bgi(x.av)+'"></i>':'<i class="mav" style="background-color:'+esc(x.cl||'#999')+'">'+esc(x.lt)+'</i>')+(x.rp?'<i class="cth"></i>':'')+
 '<div class="mb"><div class="mh">'+esc(x.h)+'<i class="md"></i>'+esc(x.time)+'</div><div class="mt">'+ts(x.x)+'</div><div class="ma">'+IC(UP,0,x.liked)+'<span>'+esc(x.lk)+'</span>'+IC(UP,1,x.disliked)+IC(RP)+'</div>'+(x.rp?'<div class="mr">답글 '+esc(x.rp)+'개'+CH+'</div>':'')+'</div></div>'});
-return '<div class="dcl">'+(h||'<div class="dce">불러온 댓글이 없어요</div>')+'</div>'}
+var c=S.cl,a=String(c.act||'0');
+var hd='<div class="dch"><i class="dhd"></i><div class="dti">'+esc(c.ti||'댓글')+'</div>'+
+'<svg class="din" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2.100"><circle cx="12" cy="12" r="10"/><text x="12" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#0f0f0f" stroke="none">i</text></svg>'+
+'<svg class="dcx2" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f0f0f" stroke-width="2.600" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>'+
+'<div class="dchip"><span'+(a==='0'?' class="on"':'')+'>'+esc(c.c1||'인기순')+'</span><span'+(a==='1'?' class="on"':'')+'>'+esc(c.c2||'최신순')+'</span></div></div>';
+return hd+'<div class="dcl">'+(h||'<div class="dce">불러온 댓글이 없어요</div>')+'</div>'}
 var S,STORE='editsoceur-youtube-detail-v2';
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('영상 세부 데이터 저장 실패',e)}}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -34,6 +39,7 @@ $('dS').textContent='좋아요 '+m.lk+' · 조회수 '+m.vw+' · '+m.time;
 $('dA0').style.cssText=bgi(m.av);$('dSb').textContent=m.sub;
 $('dCn').textContent=S.c.cnt;$('dCx').innerHTML=ts(S.c.x);$('dCa').style.cssText=bgi(S.c.av);
 var u=S.u;
+$('df').classList.toggle('cmode',!!S.cl.on);
 if(S.cl.on){$('dL').innerHTML=cmts();$('clInfo').textContent='불러온 댓글 '+(S.cl.l||[]).length+'개';return}
 $('clInfo').textContent='불러온 댓글 '+(S.cl.l||[]).length+'개';
 $('dL').innerHTML='<div class="dcd"><div class="dth" style="'+bgi(u.th)+'">'+(u.dur?'<div class="dur">'+esc(u.dur)+'</div>':'')+'<div class="dpb"><i style="width:'+pc(u.pg)+'%"></i></div></div><div class="dif"><i class="dav" style="'+bgi(u.av)+'"></i><div class="dtx"><div class="dtt">'+esc(u.n)+'</div><div class="dmt">'+esc(u.ch)+(u.bd?BD:'')+'<span>▷'+esc(u.vw)+'</span><span class="dsep">·</span><span>'+esc(u.time)+'</span></div></div></div>'+DOTS+'</div>'}
@@ -49,7 +55,7 @@ function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JS
 $('reset').onclick=function(){load(true)};
 $('clLoad').onclick=function(){var d=null;try{d=JSON.parse(localStorage.getItem('editsoceur-youtube-comments-v1')||'null')}catch(e){}
 if(!d||!d.l||!d.l.length){alert("'유튜브 댓글' 페이지에서 먼저 댓글을 만들어 주세요.");return}
-S.cl.l=d.l;S.cl.on=true;set();persist();render()};
+S.cl.l=d.l;S.cl.ti=d.ti;S.cl.c1=d.c1;S.cl.c2=d.c2;S.cl.act=d.act;S.cl.on=true;set();persist();render()};
 $('dLkU').addEventListener('click',function(){S.m.liked=!S.m.liked;if(S.m.liked)S.m.disliked=false;persist();render()});
 $('dLkD').addEventListener('click',function(){S.m.disliked=!S.m.disliked;if(S.m.disliked)S.m.liked=false;persist();render()});
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
