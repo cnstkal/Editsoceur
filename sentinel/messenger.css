@@ -67,8 +67,8 @@
 .sn-notice svg{width:24px;height:24px;color:#c6cfdb}
 .sn-notice [data-k]{flex:1}
 .sn-notice i svg{width:20px;height:20px}
-.sn-notice.off{visibility:hidden}
-.sn-msgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:12px 0 20px}
+.sn-notice.off{display:none}
+.sn-msgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:0 0 20px}
 .sn-g{display:flex;gap:16px;margin-top:16px}
 .sn-g .sn-av{width:50px;height:50px}
 .sn-gb{display:flex;flex-direction:column;gap:10px;min-width:0}
