@@ -1,32 +1,58 @@
-/* 미리보기 확대 버튼: 누르면 화면 가득 크게 보기 (그 상태에서도 글자 수정 가능) · Esc나 닫기로 돌아오기 */
+/* 미리보기 돋보기 (포토샵 돋보기처럼): 돋보기를 켜고 누른 곳을 중심으로 확대 · 확대된 상태에서 끌어서 이동 · 축소/맞춤 */
 (function(){
 var box=document.getElementById('fit');if(!box)return;
 var cv=box.firstElementChild,stage=box.parentNode;
 var st=document.createElement('style');
-st.textContent='.zm-btn{display:flex;margin:12px 0 0 auto;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:17px;background:rgba(20,28,40,.82);color:#fff;font:600 13px Pretendard,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}'+
- '.zm-btn svg{width:16px;height:16px}'+
- '.zm-bg{position:fixed;inset:0;z-index:9998;background:rgba(5,8,12,.88)}'+
- 'body.zm-on #fit{position:fixed!important;z-index:9999;left:50%;top:calc(50% - 28px);transform:translate(-50%,-50%);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}'+
- 'body.zm-on .zm-btn{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:10000;background:#fff;color:#111}'+
- 'body.zm-on{overflow:hidden}';
+st.textContent='.zm-in{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}'+
+ '.zm-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:12px 0 0}'+
+ '.zm-bar button{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:17px;background:rgba(20,28,40,.82);color:#fff;font:600 13px Pretendard,sans-serif;cursor:pointer}'+
+ '.zm-bar button svg{width:16px;height:16px}'+
+ '.zm-bar button.on{background:#e8457a}'+
+ '.zm-bar button:disabled{opacity:.4;cursor:default}'+
+ '.zm-bar b{min-width:44px;text-align:right;font:600 13px Pretendard,sans-serif;color:#8a8f98}'+
+ '#fit.zm-mode{cursor:zoom-in;touch-action:none}#fit.zm-mode.zm-drag{cursor:grabbing}'+
+ '#fit.zm-mode *{cursor:inherit!important}';
 document.head.appendChild(st);
-var bg=document.createElement('div');bg.className='zm-bg';bg.hidden=true;document.body.appendChild(bg);
-var btn=document.createElement('button');btn.type='button';btn.className='zm-btn';stage.parentNode.insertBefore(btn,stage.nextSibling);
-var IN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>크게 보기',
-    OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>닫기';
-function size(){
- if(!document.body.classList.contains('zm-on')){box.style.width='';return}
- var W=cv.offsetWidth,H=cv.offsetHeight,vw=innerWidth-24,vh=innerHeight-80;
- box.style.width=Math.min(vw,vh*W/H)+'px';
-}
-function set(on){
- document.body.classList.toggle('zm-on',on);bg.hidden=!on;btn.innerHTML=on?OUT:IN;
- size();window.dispatchEvent(new Event('resize'));
-}
-btn.onclick=function(){set(!document.body.classList.contains('zm-on'))};
-bg.onclick=function(){set(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('zm-on'))set(false)});
-window.addEventListener('resize',function(){if(document.body.classList.contains('zm-on')){var w=box.style.width;size();if(w!==box.style.width)window.dispatchEvent(new Event('resize'))}});
-document.addEventListener('click',function(e){if(e.target.id==='savePng'&&document.body.classList.contains('zm-on'))set(false)},true);
-set(false);
+var wrap=document.createElement('div');wrap.className='zm-in';box.insertBefore(wrap,cv);wrap.appendChild(cv);
+var bar=document.createElement('div');bar.className='zm-bar';
+bar.innerHTML='<b id="zmPct">100%</b>'+
+ '<button type="button" id="zmOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg>축소</button>'+
+ '<button type="button" id="zmFit">맞춤</button>'+
+ '<button type="button" id="zmTool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>돋보기</button>';
+stage.parentNode.insertBefore(bar,stage.nextSibling);
+var $=function(i){return document.getElementById(i)};
+var Z=1,tx=0,ty=0,MAX=8,mode=false;
+function clamp(){var w=box.clientWidth,h=box.clientHeight;tx=Math.min(0,Math.max(w-w*Z,tx));ty=Math.min(0,Math.max(h-h*Z,ty))}
+function apply(){clamp();wrap.style.transform=Z===1?'':'translate('+tx+'px,'+ty+'px) scale('+Z+')';$('zmPct').textContent=Math.round(Z*100)+'%';$('zmOut').disabled=Z===1;$('zmFit').disabled=Z===1}
+function zoomAt(x,y,nz){nz=Math.max(1,Math.min(MAX,nz));var px=(x-tx)/Z,py=(y-ty)/Z;Z=nz;tx=box.clientWidth/2-px*Z;ty=box.clientHeight/2-py*Z;apply()}
+function reset(){Z=1;tx=ty=0;apply()}
+function setMode(on){mode=on;box.classList.toggle('zm-mode',on);$('zmTool').classList.toggle('on',on);if(on&&document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+$('zmTool').onclick=function(){setMode(!mode)};
+$('zmOut').onclick=function(){zoomAt(box.clientWidth/2,box.clientHeight/2,Z/2)};
+$('zmFit').onclick=reset;
+/* 돋보기 모드: 누르면 그 자리 2배씩 확대, 끌면 이동 (글자 편집은 막음) */
+var down=null;
+box.addEventListener('pointerdown',function(e){
+ if(!mode&&Z===1)return;
+ if(!mode)return;
+ e.preventDefault();e.stopPropagation();
+ var r=box.getBoundingClientRect();down={x:e.clientX,y:e.clientY,tx:tx,ty:ty,moved:false,rx:r.left,ry:r.top};
+ try{box.setPointerCapture(e.pointerId)}catch(_){}
+},true);
+box.addEventListener('pointermove',function(e){
+ if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;
+ if(!down.moved&&Math.abs(dx)+Math.abs(dy)>6&&Z>1){down.moved=true;box.classList.add('zm-drag')}
+ if(down.moved){tx=down.tx+dx;ty=down.ty+dy;apply()}
+},true);
+box.addEventListener('pointerup',function(e){
+ if(!down)return;var d=down;down=null;box.classList.remove('zm-drag');
+ if(!d.moved)zoomAt(e.clientX-d.rx,e.clientY-d.ry,Z*2);
+},true);
+box.addEventListener('pointercancel',function(){down=null;box.classList.remove('zm-drag')},true);
+['mousedown','click','dblclick'].forEach(function(t){box.addEventListener(t,function(e){if(mode){e.preventDefault();e.stopPropagation()}},true)});
+/* 저장할 때는 원래 크기로 */
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#savePng,#anim');if(t&&Z!==1)reset()},true);
+window.addEventListener('resize',function(){if(Z!==1)apply()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMode(false);reset()}});
+apply();
 })();
