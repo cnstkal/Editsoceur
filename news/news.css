@@ -14,11 +14,12 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .meta .bar{width:2px;height:15px;background:#555;margin:0 14px 0 14px}
 .meta .up{margin-left:14px}
 .rep{margin-top:26px;font-size:21px;font-weight:700;color:#111;line-height:30px}
-.photo{margin:0 0 20px;height:625px;background:#ddd;overflow:hidden}
+.fig{margin:0 0 20px}
+.cap{margin-top:10px;font-size:20px;line-height:30px;color:#888;white-space:pre-wrap}
+.photo{margin:0;height:625px;background:#ddd;overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo:first-child{margin-top:0}
 .bp{margin-bottom:20px;white-space:pre-wrap}
-.phrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.phrow{flex-wrap:wrap;display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .phrow img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#ddd}
 .phrow select{flex:1;height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
 .phrow button{height:44px;padding:0 14px;border-radius:12px;background:#f2f3f5;font-size:14px;font-weight:600}
@@ -82,3 +83,5 @@ body.studio{background:#fff;overflow-x:hidden}
 .ps-seg{margin-top:0}
 .ps-acts{position:sticky;bottom:0;margin:16px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#fff;z-index:5}
 }
+
+.phrow .phcap{flex:1 1 100%;height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:#fff}

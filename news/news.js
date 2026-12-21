@@ -25,13 +25,16 @@ renderList();
 fit();
 }
 function paras(){return $('iBody').value.split(/\n\s*\n/).filter(function(s){return s.trim()})}
-function mkImg(src){
+function mkImg(p){
+var f=document.createElement('div');f.className='fig';
 var d=document.createElement('div');d.className='photo';
-var i=document.createElement('img');i.alt='';i.onload=fit;i.src=src;d.appendChild(i);return d;
+var i=document.createElement('img');i.alt='';i.onload=fit;i.src=p.src;d.appendChild(i);f.appendChild(d);
+if(p.cap){var c=document.createElement('div');c.className='cap';c.textContent=p.cap;f.appendChild(c)}
+return f;
 }
 function renderBody(){
 var b=$('vBody'),ps=paras();b.innerHTML='';
-function put(n){photos.forEach(function(p){if(Math.min(p.after,ps.length)===n)b.appendChild(mkImg(p.src))})}
+function put(n){photos.forEach(function(p){if(Math.min(p.after,ps.length)===n)b.appendChild(mkImg(p))})}
 put(0);
 ps.forEach(function(t,k){var d=document.createElement('div');d.className='bp';d.textContent=t;b.appendChild(d);put(k+1)});
 }
@@ -48,7 +51,9 @@ s.value=Math.min(p.after,n);
 s.onchange=function(){p.after=+s.value;renderBody();fit()};
 var x=document.createElement('button');x.type='button';x.textContent='삭제';
 x.onclick=function(){photos.splice(idx,1);render()};
-row.appendChild(t);row.appendChild(s);row.appendChild(x);L.appendChild(row);
+var ci=document.createElement('input');ci.className='phcap';ci.placeholder='사진 설명 (선택)';ci.value=p.cap||'';
+ci.oninput=function(){p.cap=ci.value;renderBody();fit()};
+row.appendChild(t);row.appendChild(s);row.appendChild(x);row.appendChild(ci);L.appendChild(row);
 });
 }
 function fit(){
@@ -65,7 +70,7 @@ Object.keys(F).forEach(function(k){$(k).addEventListener('input',render)});
 $('phAdd').onclick=function(){
 var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
 inp.onchange=function(){var f=inp.files[0];if(!f)return;
-var r=new FileReader();r.onload=function(){photos.push({src:r.result,after:0});render()};r.readAsDataURL(f)};
+var r=new FileReader();r.onload=function(){photos.push({src:r.result,after:0,cap:''});render()};r.readAsDataURL(f)};
 inp.click();
 };
 $('reset').onclick=fill;
