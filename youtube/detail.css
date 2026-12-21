@@ -73,3 +73,20 @@
 /* 가운뎃점: 앞뒤 간격을 똑같이 */
 #df .dmt .dsep{margin:0 6px!important}
 #df .dmt span.dsep+span{margin-left:0!important}
+
+/* 다음 영상 대신 댓글 목록 */
+.dhint{font-size:12px;color:#8a8f98;margin:0 0 10px}
+#df .dcl{padding-top:13px}
+#df .dce{padding:20px 12px;color:#606060;font-size:14px}
+#df .mi{position:relative;margin-bottom:27px}
+#df .mav{position:absolute;left:12px;top:0;width:24px;height:24px;border-radius:50%!important;background:#999 center/cover;color:#fff;font-size:13px;font-weight:500;font-style:normal;display:flex;align-items:center;justify-content:center}
+#df .mb{margin:0 16px 0 48px}
+#df .mh{height:18px;line-height:18px;font-size:13px;color:#606060;white-space:nowrap}
+#df .md{display:inline-block;width:3px;height:3px;border-radius:50%!important;background:#606060;margin:0 7px;vertical-align:middle}
+#df .mt{margin-top:1px;font-size:15px;line-height:23.3px;white-space:pre-wrap;overflow-wrap:break-word}
+#df .ma{margin-top:13px;height:18px;display:flex;align-items:center;font-size:13px;color:#333}
+#df .ma span{margin:0 0 0 5px}
+#df .ma span+svg{margin-left:11.5px}
+#df .ma span+svg+svg{margin-left:34px}
+#df .mr{margin-top:28px;height:20px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+#df .cth{position:absolute;left:23.5px;top:29px;bottom:10px;width:19.5px;border-left:1.5px solid #dcdcdc;border-bottom:1.5px solid #dcdcdc;border-bottom-left-radius:18px!important}
