@@ -30,13 +30,15 @@ function setMode(on){mode=on;box.classList.toggle('zm-mode',on);$('zmTool').clas
 $('zmTool').onclick=function(){setMode(!mode)};
 $('zmOut').onclick=function(){zoomAt(box.clientWidth/2,box.clientHeight/2,Z/2)};
 $('zmFit').onclick=reset;
-/* 돋보기 모드: 누르면 그 자리 2배씩 확대, 끌면 이동 (글자 편집은 막음) */
+/* 돋보기 모드: 누르면(왼쪽 클릭) 그 자리 2배씩 확대, 오른쪽 클릭은 축소, 끌면 이동 (글자 편집은 막음) */
 var down=null;
 box.addEventListener('pointerdown',function(e){
  if(!mode&&Z===1)return;
  if(!mode)return;
  e.preventDefault();e.stopPropagation();
- var r=box.getBoundingClientRect();down={x:e.clientX,y:e.clientY,tx:tx,ty:ty,moved:false,rx:r.left,ry:r.top};
+ var r=box.getBoundingClientRect();
+ if(e.button===2){zoomAt(e.clientX-r.left,e.clientY-r.top,Z/2);return} // PC: 오른쪽 클릭은 그 자리 축소
+ down={x:e.clientX,y:e.clientY,tx:tx,ty:ty,moved:false,rx:r.left,ry:r.top};
  try{box.setPointerCapture(e.pointerId)}catch(_){}
 },true);
 box.addEventListener('pointermove',function(e){
@@ -49,7 +51,7 @@ box.addEventListener('pointerup',function(e){
  if(!d.moved)zoomAt(e.clientX-d.rx,e.clientY-d.ry,Z*2);
 },true);
 box.addEventListener('pointercancel',function(){down=null;box.classList.remove('zm-drag')},true);
-['mousedown','click','dblclick'].forEach(function(t){box.addEventListener(t,function(e){if(mode){e.preventDefault();e.stopPropagation()}},true)});
+['mousedown','click','dblclick','contextmenu'].forEach(function(t){box.addEventListener(t,function(e){if(mode){e.preventDefault();e.stopPropagation()}},true)});
 /* 저장할 때는 원래 크기로 */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#savePng,#anim');if(t&&Z!==1)reset()},true);
 window.addEventListener('resize',function(){if(Z!==1)apply()});
