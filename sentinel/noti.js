@@ -41,14 +41,22 @@ function load(st){
 }
 $('reset').onclick=function(){if(confirm('처음 내용으로 되돌릴까요? (넣은 사진도 지워져요)'))load(null)};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드';setTimeout(fit,0)};
+function ell(e){ // html2canvas는 text-overflow:ellipsis를 못 그려서, 넘치는 글자를 직접 '…'으로 줄여 준다
+ var full=e.textContent;if(e.scrollWidth<=e.clientWidth+1)return function(){};
+ var lo=0,hi=full.length;
+ while(lo<hi){var mid=Math.ceil((lo+hi)/2);e.textContent=full.slice(0,mid).replace(/\s+$/,'')+'…';if(e.scrollWidth<=e.clientWidth+1)lo=mid;else hi=mid-1}
+ e.textContent=full.slice(0,lo).replace(/\s+$/,'')+'…';
+ return function(){e.textContent=full};
+}
 $('savePng').onclick=function(){
  var cv=$('cv'),old=cv.style.transform;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  cv.style.transform='none';cv.classList.add('exporting');
- html2canvas(cv,{scale:4,backgroundColor:null,useCORS:true,width:1400,height:380}).then(function(c){
-  cv.style.transform=old;cv.classList.remove('exporting');
+ var undo=QA('.nt-msg,.nt-title b').map(ell);
+ html2canvas(cv,{scale:2,backgroundColor:null,useCORS:true,width:1400,height:380}).then(function(c){
+  undo.forEach(function(f){f()});cv.style.transform=old;cv.classList.remove('exporting');
   var a=document.createElement('a');a.download='sentinel-noti.png';a.href=c.toDataURL('image/png');a.click();
- }).catch(function(){cv.style.transform=old;cv.classList.remove('exporting')});
+ }).catch(function(){undo.forEach(function(f){f()});cv.style.transform=old;cv.classList.remove('exporting')});
 };
 window.addEventListener('resize',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
