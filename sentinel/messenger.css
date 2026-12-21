@@ -107,7 +107,7 @@
 .sn-itabs span{position:relative;width:76px;text-align:center;padding:0 0 15px}
 .sn-itabs span.on{color:#f2f5f9;font-weight:700}
 .sn-itabs span.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:3px;border-radius:2px;background:#9fc0ea}
-.sn-card{align-self:stretch;display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding:16px 16px 16px 16px;border:1px solid #222d3d;border-radius:10px;background:#151e2b}
+.sn-card{align-self:stretch;display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding:16px 0;border:0;border-radius:0;background:transparent}
 .sn-card b{display:block;font-size:17px;font-weight:600;color:#eef2f7}
 .sn-card span{display:block;margin-top:6px;font-size:15px;color:#cfd7e2}
 .sn-card i svg{width:20px;height:20px;color:#aeb9c7}
@@ -138,3 +138,4 @@ body.studio .ps-side .sn-full textarea{width:100%;flex:none;font-size:14px;line-
 .sn-av.def svg,.sn-emb.def svg{width:112%;height:112%;flex:none;margin-bottom:-12%}
 .sn-item{cursor:pointer}
 /* 애니메이션 저장 */
+.sn-card>i{display:none}
