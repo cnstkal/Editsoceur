@@ -15,14 +15,13 @@
 <div class="ps-lbl">Live Preview</div>
 <h2>뉴스 기사</h2>
 <p class="ps-sub">기사 화면을 확인하고, 아래·오른쪽에서 바로 수정해요</p>
-<div class="ps-stage"><div class="ps-fit" id="fit"><div class="art" id="art">
+<div class="ps-stage"><div class="ps-fit" id="fit"><div class="art" id="art"><div class="col" id="col">
 <div class="cat" id="vCat"></div>
 <h1 class="ttl" id="vTitle"></h1>
 <div class="meta"><span id="vPress"></span><i class="bar"></i><span id="vIn"></span><span class="up" id="vUp"></span></div>
 <div class="rep" id="vRep"></div>
-<div class="photo" id="vPhoto"><img id="vImg" alt=""></div>
 <div class="body" id="vBody"></div>
-</div></div></div>
+</div></div></div></div>
 </section>
 <section class="ps-card ps-side">
 <div class="ps-lbl">Edit Panel</div>
@@ -41,8 +40,9 @@
 <label>본문 (빈 줄로 문단 구분)<textarea id="iBody" rows="14"></textarea></label>
 </div>
 <div class="ps-pn" hidden>
-<div class="ps-tg"><span>기사 사진 표시</span><label class="sw"><input id="iImgOn" type="checkbox" checked><i></i></label></div>
-<label class="ps-addp">+ 사진 변경<input class="ps-sr" id="iPhoto" type="file" accept="image/*"></label>
+<p class="ps-hint">사진을 추가하고, 들어갈 문단 위치를 골라요</p>
+<div id="phList"></div>
+<button type="button" class="ps-addp" id="phAdd">+ 사진 추가</button>
 </div>
 </div></div>
 <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>

@@ -5,17 +5,24 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 
 /* ===== 기사 화면 (1560px 기준 캔버스, JS가 화면폭에 맞춰 축소) ===== */
 .ps-fit{width:100%;position:relative;overflow:hidden}
-.art{width:1560px;padding:84px 0 70px 350px;background:#fff;color:#111;transform-origin:0 0;position:absolute;left:0;top:0}
-.art>*{width:898px}
+.art{width:1560px;padding:0 0 0 350px;background:transparent;color:#111;transform-origin:0 0;position:absolute;left:0;top:0}
+.col{width:1002px;padding:84px 26px 70px;background:#fff}
+.col>*{width:898px}
 .cat{font-size:27px;font-weight:500;color:#666;line-height:36px}
-.ttl{margin-top:33px;font-size:46px;font-weight:600;line-height:62px;color:#111;width:660px;word-break:keep-all;white-space:pre-wrap;letter-spacing:-.03em}
+.ttl{margin-top:33px;font-size:46px;font-weight:600;line-height:62px;color:#111;width:898px;word-break:keep-all;white-space:pre-wrap;letter-spacing:-.03em}
 .meta{margin-top:30px;padding-bottom:26px;border-bottom:1px solid #eee;font-size:21px;color:#6e6e6e;display:flex;align-items:center;white-space:nowrap}
 .meta .bar{width:2px;height:15px;background:#555;margin:0 14px 0 14px}
 .meta .up{margin-left:14px}
 .rep{margin-top:26px;font-size:21px;font-weight:700;color:#111;line-height:30px}
-.photo{margin-top:58px;height:625px;background:#ddd;overflow:hidden}
+.photo{margin:0 0 42px;height:625px;background:#ddd;overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo.off{display:none}
+.photo:first-child{margin-top:0}
+.bp{margin-bottom:42px;white-space:pre-wrap}
+.phrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.phrow img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#ddd}
+.phrow select{flex:1;height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+.phrow button{height:44px;padding:0 14px;border-radius:12px;background:#f2f3f5;font-size:14px;font-weight:600}
+.ps-hint{font-size:13px;color:#8a8f98;margin:0 0 12px}
 .body{margin-top:62px;font-size:26px;line-height:42px;color:#222;white-space:pre-wrap;word-break:break-all;width:950px}
 
 /* ===== 스튜디오 레이아웃 (instagram/studio.css 기준) ===== */
@@ -25,7 +32,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .ps-pvbtn{height:52px;padding:0 36px;border-radius:14px;background:#15161a;color:#fff;font-size:16px;font-weight:600}
 .ps-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr);gap:24px;align-items:stretch}
 .ps-card{background:#fff;border-radius:26px;padding:34px 36px;box-shadow:0 1px 2px rgba(0,0,0,.04);min-width:0}
-.ps-main{background:#eceef2}
+.ps-main{background:transparent!important;box-shadow:none!important}
 .ps-lbl{font-size:12px;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase}
 .ps-main h2,.ps-side>h2{font-size:26px;font-weight:700;margin:8px 0 6px}
 .ps-sub{font-size:15px;color:#8a8f98}
@@ -56,7 +63,7 @@ body.pvmode .ps-grid{grid-template-columns:1fr}
 body.pvmode .ps-wrap{padding:0;max-width:none}
 body.pvmode .ps-top{margin:0;padding:10px 14px;background:#fff}
 body.pvmode .ps-pvbtn{height:40px;padding:0 18px;font-size:14px;border-radius:12px}
-body.pvmode .ps-main{padding:0;border-radius:0;box-shadow:none;background:#fff}
+body.pvmode .ps-main{padding:0;border-radius:0;box-shadow:none;background:transparent}
 body.pvmode .ps-main .ps-lbl,body.pvmode .ps-main h2,body.pvmode .ps-main .ps-sub{display:none}
 body.pvmode .ps-stage{padding-top:0}
 body.pvmode{background:#fff}

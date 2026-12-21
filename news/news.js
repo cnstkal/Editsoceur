@@ -11,7 +11,7 @@ body:'15년째 활동 중인 박성화는 공개 연애 중이던 연인과 결�
 img:''
 };
 var F={iCat:'cat',iTitle:'title',iPress:'press',iIn:'inp',iUp:'up',iRep:'rep',iBody:'body'};
-var photo=DEF.img;
+var photos=[];
 
 function render(){
 $('vCat').textContent=$('iCat').value;
@@ -20,10 +20,36 @@ $('vPress').textContent=$('iPress').value;
 $('vIn').textContent=$('iIn').value;
 $('vUp').textContent=$('iUp').value;
 $('vRep').textContent=$('iRep').value;
-$('vBody').textContent=$('iBody').value;
-if(photo)$('vImg').src=photo;else $('vImg').removeAttribute('src');
-$('vPhoto').classList.toggle('off',!$('iImgOn').checked||!photo);
+renderBody();
+renderList();
 fit();
+}
+function paras(){return $('iBody').value.split(/\n\s*\n/).filter(function(s){return s.trim()})}
+function mkImg(src){
+var d=document.createElement('div');d.className='photo';
+var i=document.createElement('img');i.alt='';i.onload=fit;i.src=src;d.appendChild(i);return d;
+}
+function renderBody(){
+var b=$('vBody'),ps=paras();b.innerHTML='';
+function put(n){photos.forEach(function(p){if(Math.min(p.after,ps.length)===n)b.appendChild(mkImg(p.src))})}
+put(0);
+ps.forEach(function(t,k){var d=document.createElement('div');d.className='bp';d.textContent=t;b.appendChild(d);put(k+1)});
+}
+function renderList(){
+var L=$('phList'),n=paras().length;
+if(L.contains(document.activeElement))return;
+L.innerHTML='';
+photos.forEach(function(p,idx){
+var row=document.createElement('div');row.className='phrow';
+var t=document.createElement('img');t.src=p.src;t.alt='';
+var s=document.createElement('select');
+for(var k=0;k<=n;k++){var o=document.createElement('option');o.value=k;o.textContent=k?k+'문단 뒤':'본문 맨 위';s.appendChild(o)}
+s.value=Math.min(p.after,n);
+s.onchange=function(){p.after=+s.value;renderBody();fit()};
+var x=document.createElement('button');x.type='button';x.textContent='삭제';
+x.onclick=function(){photos.splice(idx,1);render()};
+row.appendChild(t);row.appendChild(s);row.appendChild(x);L.appendChild(row);
+});
 }
 function fit(){
 var box=$('fit'),art=$('art'),s=box.clientWidth/1560;
@@ -32,15 +58,16 @@ box.style.height=art.offsetHeight*s+'px';
 }
 function fill(){
 for(var k in F)$(k).value=DEF[F[k]];
-$('iImgOn').checked=true;photo=DEF.img;
+photos=[];
 render();
 }
 Object.keys(F).forEach(function(k){$(k).addEventListener('input',render)});
-$('iImgOn').addEventListener('change',render);
-$('iPhoto').addEventListener('change',function(){
-var f=this.files[0];if(!f)return;
-var r=new FileReader();r.onload=function(){photo=r.result;$('iImgOn').checked=true;render()};r.readAsDataURL(f);
-});
+$('phAdd').onclick=function(){
+var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+inp.onchange=function(){var f=inp.files[0];if(!f)return;
+var r=new FileReader();r.onload=function(){photos.push({src:r.result,after:0});render()};r.readAsDataURL(f)};
+inp.click();
+};
 $('reset').onclick=fill;
 
 var tabs=document.querySelectorAll('#seg button'),pns=document.querySelectorAll('.ps-pn');
@@ -57,7 +84,7 @@ setTimeout(fit,0);
 $('savePng').onclick=function(){
 var art=$('art'),old=art.style.transform;
 art.style.transform='none';
-html2canvas(art,{scale:4,backgroundColor:'#fff',useCORS:true,width:1560,height:art.offsetHeight}).then(function(c){
+var col=$('col');html2canvas(col,{scale:4,backgroundColor:null,useCORS:true,width:col.offsetWidth,height:col.offsetHeight}).then(function(c){
 art.style.transform=old;
 var a=document.createElement('a');a.download='news.png';a.href=c.toDataURL('image/png');a.click();
 }).catch(function(){art.style.transform=old});
@@ -65,7 +92,5 @@ var a=document.createElement('a');a.download='news.png';a.href=c.toDataURL('imag
 
 window.addEventListener('resize',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-$('vImg').addEventListener('load',fit);
-$('vImg').addEventListener('error',function(){photo='';render()});
 fill();
 })();
