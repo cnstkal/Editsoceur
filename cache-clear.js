@@ -3,6 +3,11 @@
    localStorage 의 편집 내용은 건드리지 않음. 오른쪽 상단 "캐시삭제" 버튼은 수동으로 같은 일을 함. */
 (function () {
   if (window.__ccLoaded) return; window.__ccLoaded = true;
+  // 모바일 저장 미리보기(save-preview.js)를 같은 폴더에서 함께 불러옴
+  (function () {
+    var me = document.currentScript, base = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/Editsoceur/";
+    var t = document.createElement("script"); t.src = base + "save-preview.js?v=1"; (document.head || document.documentElement).appendChild(t);
+  })();
   var KEY = "cc-sig:" + location.pathname;
 
   function clearAll() {

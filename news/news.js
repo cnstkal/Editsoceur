@@ -89,10 +89,10 @@ setTimeout(fit,0);
 $('savePng').onclick=function(){
 var art=$('art'),old=art.style.transform;
 art.style.transform='none';
-var col=$('col');html2canvas(col,{scale:4,backgroundColor:null,useCORS:true,width:col.offsetWidth,height:col.offsetHeight}).then(function(c){
+var col=$('col'),sc=Math.min(3,Math.sqrt(16e6/(col.offsetWidth*col.offsetHeight)));html2canvas(col,{scale:sc,backgroundColor:null,useCORS:true,width:col.offsetWidth,height:col.offsetHeight}).then(function(c){
 art.style.transform=old;
 var a=document.createElement('a');a.download='news.png';a.href=c.toDataURL('image/png');a.click();
-}).catch(function(){art.style.transform=old});
+}).catch(function(e){art.style.transform=old;alert('저장 실패: '+(e&&e.message||e))});
 };
 
 window.addEventListener('resize',fit);
