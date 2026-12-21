@@ -6,7 +6,7 @@
 <title>센티넬 알림</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2">
-<link rel="stylesheet" href="noti.css?v=5">
+<link rel="stylesheet" href="noti.css?v=6">
 </head>
 <body class="studio">
 <div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button">미리보기 모드</button></header><div class="ps-grid">
@@ -32,13 +32,14 @@
 <label>시간<input id="f_time"></label>
 <label>제목<input id="f_title"></label>
 <label>내용<input id="f_msg"></label>
+<label>배경 투명도 <b id="o_op"></b><input type="range" id="f_op" min="0" max="100" step="1"></label>
 </div>
 </div></div>
 <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div>
 </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="noti.js?v=3"></script>
-<script src="zoom.js?v=3"></script><script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
+<script src="noti.js?v=4"></script>
+<script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script>
 <script src="../cache-clear.js?v=1"></script></body>
 </html>

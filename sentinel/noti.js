@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)},QA=function(s){return [].slice.call(document.querySelectorAll(s))};
-var DEF={time:'지금',title:'제3작전팀(팀 채팅)',msg:'오후 작전 관련 공지 확인 부탁드립니다.'};
+var DEF={time:'지금',title:'제3작전팀(팀 채팅)',msg:'오후 작전 관련 공지 확인 부탁드립니다.',op:100};
 var TXT=['time','title','msg'];
 var S={},IC=null,ready=false,saveT=null;
 function idb(mode,fn){try{var r=indexedDB.open('editsoceur-sentinel-noti',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){try{fn(r.result.transaction('kv',mode).objectStore('kv'))}catch(e){}}}catch(e){}}
@@ -8,10 +8,12 @@ function save(){if(!ready)return;clearTimeout(saveT);saveT=setTimeout(function()
 function render(){
  TXT.forEach(function(k){QA('.nt [data-k="'+k+'"]').forEach(function(e){if(e!==document.activeElement)e.textContent=S[k]})});
  var ic=$('icon');ic.classList.toggle('has',!!IC);ic.style.backgroundImage=IC?'url("'+IC+'")':'';
+ $('nt').style.setProperty('--a',S.op/100);$('o_op').textContent=S.op+'%';
  fit();save();
 }
 function fit(){var box=$('fit'),cv=$('cv'),s=box.clientWidth/1400;cv.style.transform='scale('+s+')';box.style.height=380*s+'px'}
 TXT.forEach(function(k){var f=$('f_'+k);f.addEventListener('input',function(){S[k]=f.value;render()})});
+$('f_op').addEventListener('input',function(){S.op=+this.value;render()});
 QA('.nt [data-k]').forEach(function(e){
  var k=e.getAttribute('data-k');
  e.style.setProperty('font-size',getComputedStyle(e).fontSize,'important'); // 공통 스크립트의 16px 고정 막기
@@ -35,7 +37,7 @@ document.addEventListener('paste',function(e){if(e.target.closest&&e.target.clos
 function load(st){
  S=JSON.parse(JSON.stringify(DEF));IC=null;
  if(st){for(var k in st.S)if(k in DEF)S[k]=st.S[k];IC=st.IC||null}
- TXT.forEach(function(k){$('f_'+k).value=S[k]});render();
+ TXT.forEach(function(k){$('f_'+k).value=S[k]});$('f_op').value=S.op;render();
 }
 $('reset').onclick=function(){if(confirm('처음 내용으로 되돌릴까요? (넣은 사진도 지워져요)'))load(null)};
 $('pvBtn').onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드';setTimeout(fit,0)};
