@@ -9,21 +9,21 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 .col{width:1002px;min-height:1782px;padding:84px 26px 70px;background:#fff}
 .col>*{width:898px}
 .cat{font-size:27px;font-weight:500;color:#666;line-height:36px}
-.ttl{margin-top:33px;font-size:46px;font-weight:600;line-height:62px;color:#111;width:898px;word-break:keep-all;white-space:pre-wrap;letter-spacing:-.03em}
-.meta{margin-top:30px;padding-bottom:26px;border-bottom:1px solid #eee;font-size:21px;color:#6e6e6e;display:flex;align-items:center;white-space:nowrap}
+.ttl{margin-top:16px;font-size:46px;font-weight:600;line-height:62px;color:#111;width:898px;word-break:keep-all;white-space:pre-wrap;letter-spacing:-.03em}
+.meta{margin-top:16px;padding-bottom:26px;border-bottom:1px solid #eee;font-size:21px;color:#6e6e6e;display:flex;align-items:center;white-space:nowrap}
 .meta .bar{width:2px;height:15px;background:#555;margin:0 14px 0 14px}
 .meta .up{margin-left:14px}
 .rep{margin-top:26px;font-size:21px;font-weight:700;color:#111;line-height:30px}
-.photo{margin:0 0 42px;height:625px;background:#ddd;overflow:hidden}
+.photo{margin:0 0 20px;height:625px;background:#ddd;overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo:first-child{margin-top:0}
-.bp{margin-bottom:42px;white-space:pre-wrap}
+.bp{margin-bottom:20px;white-space:pre-wrap}
 .phrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .phrow img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#ddd}
 .phrow select{flex:1;height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
 .phrow button{height:44px;padding:0 14px;border-radius:12px;background:#f2f3f5;font-size:14px;font-weight:600}
 .ps-hint{font-size:13px;color:#8a8f98;margin:0 0 12px}
-.body{margin-top:62px;font-size:26px;line-height:42px;color:#222;white-space:pre-wrap;word-break:break-all;width:950px}
+.body{margin-top:28px;font-size:26px;line-height:42px;color:#222;white-space:pre-wrap;word-break:break-all;width:950px}
 
 /* ===== 스튜디오 레이아웃 (instagram/studio.css 기준) ===== */
 .ps-wrap{max-width:1480px;margin:0 auto;padding:40px 48px 56px}
