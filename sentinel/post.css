@@ -34,9 +34,9 @@
 .pd-meta{display:flex;align-items:center;gap:14px;margin-top:4px;padding-bottom:14px;border-bottom:1px solid #d3d7dc;font-size:17px;color:#545d6a}
 .pd-meta i,.pd-ar i,.pd-rm i{display:block;width:1px;height:15px;background:#c1c6ce}
 .pd-body{margin-top:10px;font-size:17px;line-height:25px;color:#1b1d1e;white-space:pre-wrap;min-height:25px}
-.pd-tags{display:flex;gap:10px;margin:14px 0 12px}
+.pd-tags{display:none}
 .pd-tags span{padding:5px 13px;border-radius:7px;background:#dde0e4;font-size:15px;font-weight:600;color:#1b1d1e}
-.pd-acts{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid #d3d7dc}
+.pd-acts{display:flex;align-items:center;gap:12px;margin-top:18px}
 .pd-btn{display:flex;align-items:center;gap:10px;height:38px;padding:0 18px 0 16px;border-radius:19px;background:#e1e4e8;font-size:17px;color:#1b1d1e}
 .pd-btn svg,.pd-a svg{width:23px;height:23px;color:#30353d}
 .pd-ar{margin-left:auto;display:flex;align-items:center;gap:16px;padding-right:10px;font-size:17px;color:#1b1d1e}
