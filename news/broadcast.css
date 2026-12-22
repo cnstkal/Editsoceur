@@ -8,20 +8,27 @@
 /* 왼쪽 위 띠 */
 .bc-tag{position:absolute;left:71px;top:55px}
 .bc-t1,.bc-t2{display:block;white-space:nowrap;font-weight:700;overflow:hidden}
-.bc-t1{height:46px;line-height:46px;padding:6px 12px 0 13px;background:var(--bc,#162468);color:#fff;font-size:31px;line-height:40px}
-.bc-t2{height:50px;line-height:44px;margin-top:1px;padding:6px 12px 0 13px;background:#ebecec;color:#0e111c;font-size:37px}
+.bc-t1{height:46px;line-height:46px;padding:6px 12px 0 13px;background:var(--bt,#1b2662);color:#fff;font-size:31px;line-height:40px}
+.bc-t2{height:50px;line-height:44px;margin-top:1px;padding:6px 12px 0 13px;background:linear-gradient(90deg,rgba(0,0,0,.035),rgba(0,0,0,0) 6%),linear-gradient(#ececec,#e8e8e8);color:#0b0d1a;font-size:37px}
 .bc-t1>i,.bc-t2>i{font-style:normal;display:inline-block;transform-origin:0 50%}
 /* 오른쪽 위 로고 */
-.bc-logo{position:absolute;right:75px;top:65px;text-align:right;color:#eceef1;text-shadow:0 0 6px rgba(0,0,0,.18)}
+.bc-logo{position:absolute;right:75px;top:65px;text-align:right;color:#fff;opacity:.8}
 #bc .bc-logo b{display:block;font-size:60px;font-weight:700;line-height:60px;letter-spacing:4.5px!important;margin-right:-4.5px}
 #bc .bc-logo span{letter-spacing:1.7px!important;margin-right:4.3px}
-.bc-logo span{display:block;margin-top:-2px;font-size:28px;font-weight:500;line-height:28px;color:#dde4e8}
+.bc-logo span{display:block;margin-top:-2px;font-size:28px;font-weight:500;line-height:28px;color:#fff}
 .bc-logo span.dot::after{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:#f0303a;margin-left:7px;vertical-align:3px}
 /* 하단 자막 */
 .bc-low{position:absolute;left:85px;top:893px;width:1760px;height:138px;display:flex;box-shadow:0 0 10px rgba(0,0,0,.28)}
-.bc-lb{flex:none;width:153px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.26)) var(--bc,#162468);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1}
-#bc .bc-lb b{display:block;font-size:37px;font-weight:800;line-height:40px;transform:scaleX(1.16)}
-.bc-lb span{font-size:30px;font-weight:700;line-height:30px;margin-top:4px}
+/* KBN NEWS 로고 칸: 파란 그라데이션 + 오른쪽 밝은 빛줄기, 몬세라트 글꼴 */
+.bc-lb{flex:none;width:187px;position:relative;overflow:hidden;background:
+linear-gradient(101deg,rgba(0,0,0,0) 85%,rgba(120,160,215,.5) 93%,rgba(165,198,232,.8) 100%),
+linear-gradient(112deg,rgba(0,0,0,0) 56%,rgba(110,150,215,.32) 66%,rgba(0,0,0,0) 78%),
+linear-gradient(90deg,rgba(8,0,40,.18),rgba(8,0,40,0) 22%),
+linear-gradient(180deg,rgba(0,0,0,0),rgba(8,0,40,.12) 35%,rgba(8,0,40,.5) 56%,rgba(8,0,40,.55)),
+var(--bc,#2a4790)}
+#bc .bc-lb b,#bc .bc-lb span{position:absolute;left:36px;display:block;white-space:nowrap;font-family:Montserrat,"Noto Sans KR",sans-serif!important;line-height:1;transform-origin:0 0}
+#bc .bc-lb b{top:var(--kt,20px);font-size:53px;font-weight:700;color:#ecf0f9}
+#bc .bc-lb span{top:var(--nt,74px);font-size:38px;font-weight:400;color:#f3f6fb}
 .bc-hl{flex:1;min-width:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 4%,rgba(0,0,0,0) 72%,rgba(0,0,0,.06) 90%,rgba(0,0,0,.12)),linear-gradient(#efefef,#e9e9e9);color:#10131f;display:flex;align-items:center;padding:19px 28px 0 54px;overflow:hidden}
 .bc-hl span{display:block;white-space:nowrap;font-weight:700;line-height:1;transform-origin:0 50%}
 .bc-tag.off,.bc-logo.off,.bc-low.off{display:none}
