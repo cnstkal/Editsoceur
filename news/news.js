@@ -60,7 +60,13 @@ row.appendChild(t);row.appendChild(s);row.appendChild(x);row.appendChild(ci);L.a
 });
 }
 function fit(){
-var box=$('fit'),art=$('art'),s=box.clientWidth/1560;
+var box=$('fit'),art=$('art'),col=$('col');
+/* 항상 9:16: 짧으면 아래 흰 여백, 길면 양옆 흰 여백으로 비율 고정 */
+col.style.width='1002px';col.style.minHeight='0';
+var W=Math.max(1002,Math.ceil(col.offsetHeight*9/16));
+col.style.width=W+'px';col.style.minHeight=Math.ceil(W*16/9)+'px';
+art.style.width=(350+W+208)+'px';
+var s=box.clientWidth/art.offsetWidth;
 art.style.transform='scale('+s+')';
 box.style.height=art.offsetHeight*s+'px';
 }
