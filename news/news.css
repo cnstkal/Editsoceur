@@ -100,3 +100,6 @@ body.studio{background:#fff;overflow-x:hidden}
 .col{box-sizing:border-box}
 /* 미리보기: 기사 영역만 꽉 차게 */
 .art{padding:0!important}
+/* 사진: 자르지 않고 원래 비율 그대로 */
+.photo{height:auto!important;background:none!important}
+.photo img{height:auto!important;object-fit:initial!important}
