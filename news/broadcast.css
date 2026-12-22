@@ -7,15 +7,15 @@
 .bc-ph.off{display:none}
 /* 왼쪽 위 띠 */
 .bc-tag{position:absolute;left:71px;top:55px}
-.bc-t1,.bc-t2{display:block;white-space:nowrap;font-weight:700;overflow:hidden}
-.bc-t1{height:46px;line-height:46px;padding:6px 12px 0 13px;background:var(--bt,#1b2662);color:#fff;font-size:31px;line-height:40px}
-.bc-t2{height:50px;line-height:44px;margin-top:1px;padding:6px 12px 0 13px;background:linear-gradient(90deg,rgba(0,0,0,.035),rgba(0,0,0,0) 6%),linear-gradient(#ececec,#e8e8e8);color:#0b0d1a;font-size:37px}
-.bc-t1>i,.bc-t2>i{font-style:normal;display:inline-block;transform-origin:0 50%}
+.bc-t1,.bc-t2{position:relative;display:block;white-space:nowrap;font-weight:700;overflow:hidden;line-height:1}
+.bc-t1{height:46px;padding:0;background:var(--bt,#1b2662);color:#fff;font-size:31px}
+.bc-t2{height:50px;margin-top:1px;padding:0;background:linear-gradient(90deg,rgba(0,0,0,.035),rgba(0,0,0,0) 6%),linear-gradient(#ececec,#e8e8e8);color:#0b0d1a;font-size:37px}
+.bc-t1>i,.bc-t2>i{position:absolute;left:13px;top:0;font-style:normal;display:block;line-height:1;transform-origin:0 0}
 /* 오른쪽 위 로고 */
-.bc-logo{position:absolute;right:75px;top:65px;text-align:right;color:#fff;opacity:.8}
-#bc .bc-logo b{display:block;font-size:60px;font-weight:700;line-height:60px;letter-spacing:4.5px!important;margin-right:-4.5px}
-#bc .bc-logo span{letter-spacing:1.7px!important;margin-right:4.3px}
-.bc-logo span{display:block;margin-top:-2px;font-size:28px;font-weight:500;line-height:28px;color:#fff}
+.bc-logo{position:absolute;inset:0;color:#fff;opacity:.8;pointer-events:none}
+#bc .bc-logo b,#bc .bc-logo span{position:absolute;top:0;display:block;white-space:nowrap;font-family:Montserrat,"Noto Sans KR",sans-serif!important;line-height:1;transform-origin:100% 0;color:#fff}
+#bc .bc-logo b{right:76px;font-size:64px;font-weight:700}
+#bc .bc-logo span{right:79px;font-size:30px;font-weight:400}
 .bc-logo span.dot::after{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:#f0303a;margin-left:7px;vertical-align:3px}
 /* 하단 자막 */
 .bc-low{position:absolute;left:85px;top:893px;width:1760px;height:138px;display:flex;box-shadow:0 0 10px rgba(0,0,0,.28)}
@@ -27,8 +27,8 @@ linear-gradient(90deg,rgba(8,0,40,.18),rgba(8,0,40,0) 22%),
 linear-gradient(180deg,rgba(0,0,0,0),rgba(8,0,40,.12) 35%,rgba(8,0,40,.5) 56%,rgba(8,0,40,.55)),
 var(--bc,#2a4790)}
 #bc .bc-lb b,#bc .bc-lb span{position:absolute;left:36px;display:block;white-space:nowrap;font-family:Montserrat,"Noto Sans KR",sans-serif!important;line-height:1;transform-origin:0 0}
-#bc .bc-lb b{top:var(--kt,20px);font-size:53px;font-weight:700;color:#ecf0f9}
-#bc .bc-lb span{top:var(--nt,74px);font-size:38px;font-weight:400;color:#f3f6fb}
-.bc-hl{flex:1;min-width:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 4%,rgba(0,0,0,0) 72%,rgba(0,0,0,.06) 90%,rgba(0,0,0,.12)),linear-gradient(#efefef,#e9e9e9);color:#10131f;display:flex;align-items:center;padding:19px 28px 0 54px;overflow:hidden}
-.bc-hl span{display:block;white-space:nowrap;font-weight:700;line-height:1;transform-origin:0 50%}
+#bc .bc-lb b{top:0;font-size:53px;font-weight:700;color:#ecf0f9}
+#bc .bc-lb span{top:0;font-size:38px;font-weight:400;color:#f3f6fb}
+.bc-hl{flex:1;min-width:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 4%,rgba(0,0,0,0) 72%,rgba(0,0,0,.06) 90%,rgba(0,0,0,.12)),linear-gradient(#efefef,#e9e9e9);color:#10131f;position:relative;overflow:hidden}
+.bc-hl span{position:absolute;left:54px;top:0;display:block;white-space:nowrap;font-weight:700;line-height:1;transform-origin:0 0}
 .bc-tag.off,.bc-logo.off,.bc-low.off{display:none}
