@@ -68,9 +68,10 @@ $('iTh_del').onclick=function(){S.th=''; $('iTh').value=''; persist(); render();
   $('iRo').addEventListener('change',function(){S.ro=this.checked;persist();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('pf'),{scale:Math.min(4,Math.sqrt(16e6/(W()*$('pf').offsetHeight))),width:W(),height:$('pf').offsetHeight,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
+    var pf=$('pf'),tf=pf.style.transform;pf.style.transform='none';
+    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('pf'),{windowWidth:W()+200,scale:Math.min(4,Math.sqrt(16e6/(W()*$('pf').offsetHeight))),width:W(),height:$('pf').offsetHeight,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){pf.style.transform=tf;
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='youtube-detail-pc.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
-    }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
+    }).catch(function(){pf.style.transform=tf;b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
   addEventListener('resize',fit);
   load(false);
 })();
