@@ -1,22 +1,24 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={iHl:'퇴역 신청 반려 잇따라…센티넬 복무 강제 논란 재점화',iT1:'KBN 뉴스데스크',iT2:'퇴역 신청 반려 잇따라…논란 재점화',iLg:'KBN',iLv:'LIVE',iL1:'KBN',iL2:'NEWS',iHs:'69',iCl:'#25409a'};
+var DEF={iHl:'퇴역 신청 반려 잇따라…센티넬 복무 강제 논란 재점화',iT1:'KBN 뉴스데스크',iT2:'퇴역 신청 반려 잇따라…논란 재점화',iLg:'KBN',iLv:'LIVE',iL1:'KBN',iL2:'NEWS',iHz:'83',iBc:'#162468'};
 var TG={iTagOn:true,iLogoOn:true,iLowOn:true,iDot:false};
-var photo='',STORE='editsoceur-broadcast-v1';
+var CX=0.965,C1=0.958,C2=0.8645,photo='',STORE='editsoceur-broadcast-v1';
 function load(){try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){return null}}
 function save(){var o={};Object.keys(DEF).forEach(function(k){o[k]=$(k).value});Object.keys(TG).forEach(function(k){o[k]=$(k).checked});try{localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
 function fill(o){Object.keys(DEF).forEach(function(k){$(k).value=o&&o[k]!=null?o[k]:DEF[k]});Object.keys(TG).forEach(function(k){$(k).checked=o&&o[k]!=null?o[k]:TG[k]})}
 function cover(){var im=$('vImg');if(!photo||!im.naturalWidth)return;var s=Math.max(1920/im.naturalWidth,1080/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
 im.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(1920-w)/2+'px;top:'+(1080-h)/2+'px'}
+/* 원본처럼 장평을 좁힌 글자에 맞춰 띠 너비 계산 */
+function cond(el,t,cx){el.textContent='';var i=document.createElement('i');i.textContent=t;el.appendChild(i);i.style.transform='scaleX('+cx+')';el.style.width='';var cs=getComputedStyle(el);el.style.width=Math.ceil(i.offsetWidth*cx+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight))+'px'}
 function render(){
-$('bc').style.setProperty('--bc',$('iCl').value||DEF.iCl);
-$('vT1').textContent=$('iT1').value;$('vT2').textContent=$('iT2').value;
+$('bc').style.setProperty('--bc',$('iBc').value||DEF.iBc);
+cond($('vT1'),$('iT1').value,C1);cond($('vT2'),$('iT2').value,C2);
 $('vT1').style.display=$('iT1').value?'':'none';$('vT2').style.display=$('iT2').value?'':'none';
 $('vLg').textContent=$('iLg').value;$('vLv').textContent=$('iLv').value;$('vLv').className=$('iDot').checked?'dot':'';
 $('vL1').textContent=$('iL1').value;$('vL2').textContent=$('iL2').value;
-var hl=$('vHl');hl.textContent=$('iHl').value.replace(/\n/g,' ');hl.style.fontSize=(parseFloat($('iHs').value)||69)+'px';
+var hl=$('vHl');hl.textContent=$('iHl').value.replace(/\n/g,' ');hl.style.fontSize=(parseFloat($('iHz').value)||69)+'px';
 /* 자막이 칸보다 길면 가로로만 살짝 줄여서 한 줄 유지 */
-hl.style.transform='none';var room=hl.parentNode.clientWidth-94,w=hl.scrollWidth;if(w>room&&room>0)hl.style.transform='scaleX('+(room/w)+')';
+hl.style.transform='none';var room=hl.parentNode.clientWidth-85,w=hl.scrollWidth*CX;hl.style.transform='scaleX('+(w>room&&room>0?CX*room/w:CX)+')';
 $('vTag').classList.toggle('off',!$('iTagOn').checked);$('vLogo').classList.toggle('off',!$('iLogoOn').checked);$('vLow').classList.toggle('off',!$('iLowOn').checked);
 $('vPh').classList.toggle('off',!photo);
 fit();save()}
