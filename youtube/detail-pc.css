@@ -70,8 +70,13 @@ body.studio .ps-main .ps-frame{display:block!important;width:100%}
 .ds{top:940px}
 .cm{top:1069px}
 /* 채널 옆 알림(종) 버튼 숨김 */
-.ch .sb{display:none!important}
+
 /* 답글 표시: 모바일처럼 연결선 + 검은 굵은 글씨 */
 .c1{position:relative}
 .c1.hr::before{content:'';position:absolute;left:34px;top:66px;bottom:17px;width:30px;border-left:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;border-bottom-left-radius:22px}
 .c1 .rr{margin-top:22px;margin-left:0;font-size:19px;font-weight:700;color:#0f0f0f;display:flex;align-items:center;gap:10px;height:34px}
+/* 검은 구독 버튼, 인증 배지 */
+.ch .sbk{margin-left:24px;height:52px;padding:0 24px;border-radius:26px;background:#0f0f0f;color:#fff;font-size:20px;font-weight:600;display:flex;align-items:center;flex:none}
+.ch .nm b{display:flex!important;align-items:center;gap:6px}
+#pf .ch .nm svg.vf{width:20px;height:20px}
+.ch .sbon{position:static!important;margin-left:24px;flex:none}

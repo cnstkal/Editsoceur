@@ -29,7 +29,7 @@
   function chips(){return String(S.chips||'').split(',').map(function(s){return s.trim()}).filter(Boolean).map(function(s){var on=s[0]==='*';return '<span class="c'+(on?' on':'')+'">'+esc(on?s.slice(1):s)+'</span>'}).join('')}
   function render(){
     var h='<div class="vd" style="'+bg(S.th)+'"></div><div class="ti">'+esc(S.ti)+'</div>';
-    h+='<div class="ch"><div class="pf" style="'+bg(S.pf)+'"></div><div class="nm"><b>'+esc(S.cn)+'</b><span>구독자 '+esc(S.sb)+'</span></div><div class="sb">'+I.bl+I.cv+'</div>'+
+    h+='<div class="ch"><div class="pf" style="'+bg(S.pf)+'"></div><div class="nm"><b>'+esc(S.cn)+(S.vf?'<svg class="vf" viewBox="0 0 24 24" style="fill:#606060;stroke:none"><path d="M12 2 14.4 4.300 17.700 4.100 18.500 7.300 21.400 9 20 12l1.400 3-2.900 1.700-.8 3.200-3.300-.2L12 22l-2.400-2.300-3.300.2-.8-3.200L2.600 15 4 12 2.600 9l2.900-1.700.8-3.200 3.300.2z"/><path d="m8 12.200 2.700 2.700L16.200 9.400" style="fill:none;stroke:#fff;stroke-width:2.200"/></svg>':'')+'</b><span>구독자 '+esc(S.sb)+'</span></div>'+(S.ss==='none'?'':S.ss==='on'?'<div class="sb sbon">'+I.bl+I.cv+'</div>':'<div class="sbk">'+esc(S.st||'구독')+'</div>')+
       '<div class="acts"><div class="pill">'+I.up+esc(S.lk)+'<i></i>'+I.dn+'</div><div class="pill round">'+I.sh+'</div><div class="pill round">'+I.more+'</div></div></div>';
     h+='<div class="ds"><b>조회수 '+esc(S.vw)+'&nbsp;&nbsp;'+esc(S.ag)+'</b><br>'+esc(S.ds)+(S.more?'<span class="more">'+esc(S.more)+'</span>':'')+'</div>';
     h+='<div class="cm"><h4>댓글 '+esc(S.cm)+'개<span>'+I.sort+'정렬 기준</span></h4>';
@@ -46,8 +46,8 @@
   var PT=0;function persist(){clearTimeout(PT);PT=setTimeout(save,400)}addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
   function W(){return S&&S.ro===false?1380:1920}
   function fit(){var w=W();$('pf').style.width=w+'px';var k=Math.min(1,$('pw').clientWidth/w);$('pf').style.transform='scale('+k+')';$('pf').style.height='auto';$('pf').style.overflow='visible';var base=$('pf').getBoundingClientRect().top,bottom=Math.max(1080,$('pf').scrollHeight);$('pf').querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();bottom=Math.max(bottom,(r.bottom-base)/k)});var h=Math.max(1080,bottom+40);$('pf').style.height=h+'px';$('pw').style.height=h*k+'px'}
-  function set(){$('iTi').value=S.ti;$('iCn').value=S.cn;$('iSb').value=S.sb;$('iLk').value=S.lk;$('iVw').value=S.vw;$('iAg').value=S.ag;$('iDs').value=S.ds;$('iCm').value=S.cm;$('iCh').value=S.chips;$('iRo').checked=S.ro!==false}
-  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.c))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}['chips','pf'].forEach(function(k){if(S[k]==null)S[k]=DEF[k]});if(S.ro==null)S.ro=true;set();list();render()}
+  function set(){$('iTi').value=S.ti;$('iCn').value=S.cn;$('iSb').value=S.sb;$('iLk').value=S.lk;$('iVw').value=S.vw;$('iAg').value=S.ag;$('iDs').value=S.ds;$('iCm').value=S.cm;$('iCh').value=S.chips;$('iRo').checked=S.ro!==false;$('iSs').value=S.ss||'off';$('iVf').checked=!!S.vf;$('iSt').value=S.st}
+  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.c))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}['chips','pf'].forEach(function(k){if(S[k]==null)S[k]=DEF[k]});if(S.ss==null)S.ss='off';if(S.vf==null)S.vf=false;if(S.st==null)S.st='구독';if(S.ro==null)S.ro=true;set();list();render()}
   var TX={iTi:'ti',iCn:'cn',iSb:'sb',iLk:'lk',iVw:'vw',iAg:'ag',iDs:'ds',iCm:'cm',iCh:'chips'};
   Object.keys(TX).forEach(function(id){$(id).addEventListener('input',function(){S[TX[id]]=this.value;persist();render()})});
   function rf(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
@@ -64,6 +64,7 @@ $('iTh_del').onclick=function(){S.th=''; $('iTh').value=''; persist(); render();
   $('xc').addEventListener('click',clk('c'));$('xr').addEventListener('click',clk('r'));
   $('addC').onclick=function(){S.c.push({n:'@user',ag:'1일 전',t:'댓글입니다',l:'1',r:'',av:''});persist();list();render()};
   $('addR').onclick=function(){S.r.push({t:'임시 추천 영상 제목입니다',c:'임시 채널',vw:'1만',ag:'1일 전',d:'',th:''});persist();list();render()};
+  $('iSs').addEventListener('change',function(){S.ss=this.value;persist();render()});$('iVf').addEventListener('change',function(){S.vf=this.checked;persist();render()});$('iSt').addEventListener('input',function(){S.st=this.value;persist();render()});
   $('iRo').addEventListener('change',function(){S.ro=this.checked;persist();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';

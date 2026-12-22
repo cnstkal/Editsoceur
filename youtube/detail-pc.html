@@ -6,7 +6,7 @@
 <title>YouTube PC 영상 상세</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="back.css?v=1">
-<link rel="stylesheet" href="detail-pc.css?v=6">
+<link rel="stylesheet" href="detail-pc.css?v=7">
 <style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <style id="pc-mobile-lock">html,body{overflow-x:hidden;max-width:100vw}</style>
@@ -27,6 +27,9 @@
   <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">채널 프로필 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iPf" type="file" accept="image/*"></label><button class="upl-del" id="iPf_del" type="button">삭제</button></div></div>
   <label>칩 (쉼표로 구분, 선택은 앞에 *)<input id="iCh"></label>
   <div class="row"><label>채널 이름<input id="iCn"></label><label>구독자<input id="iSb"></label></div>
+  <div class="row"><label>구독 버튼 글자<input id="iSt"></label></div>
+  <div class="row"><label>구독 버튼<select id="iSs"><option value="off">구독 전 (검은 구독 버튼)</option><option value="on">구독 중 (알림 종 버튼)</option><option value="none">숨김</option></select></label></div>
+  <div class="ps-tg"><span>채널 인증 배지</span><label class="sw"><input id="iVf" type="checkbox"><i></i></label></div>
   <div class="row"><label>좋아요<input id="iLk"></label><label>조회수<input id="iVw"></label><label>올린 시기<input id="iAg"></label></div>
   <label>설명 (줄바꿈 가능)<textarea id="iDs" rows="4"></textarea></label>
 </div>
@@ -41,7 +44,7 @@
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="detail-pc.js?v=5"></script>
+<script src="detail-pc.js?v=6"></script>
 <script src="back.js?v=1"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
