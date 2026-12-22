@@ -59,3 +59,7 @@ body{background:#f6f6f6;color:#0f0f0f}
 .tback{top:auto;bottom:96px;left:14px}
 .add>div:last-child{flex:1;border-bottom:1px solid #ccc;padding:6px 4px;font-size:16px;color:#606060}
 .add>.pf{flex:none}
+
+/* 미리보기 크게: 폰용 폭 제한 해제 */
+body.studio .ps-main .ps-stage{max-width:none!important;width:100%}
+body.studio .ps-main .ps-frame{display:block!important;width:100%}

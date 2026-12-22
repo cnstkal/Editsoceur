@@ -33,8 +33,8 @@
     h+='<div class="ds"><b>조회수 '+esc(S.vw)+'&nbsp;&nbsp;'+esc(S.ag)+'</b><br>'+esc(S.ds)+(S.more?'<span class="more">'+esc(S.more)+'</span>':'')+'</div>';
     h+='<div class="cm"><h4>댓글 '+esc(S.cm)+'개<span>'+I.sort+'정렬 기준</span></h4>';
     S.c.forEach(function(c){h+='<div class="c1"><div class="pf" style="'+bg(c.av)+'"></div><div class="b"><div class="h"><b>'+esc(c.n)+'</b>'+esc(c.ag)+'</div><div class="t">'+tx(c.t)+'</div><div class="l"><span>'+I.thumb+esc(c.l)+'</span><span>'+I.dn+'</span><span class="rp">답글</span></div>'+(c.r?'<div class="rr">'+esc(c.r)+' '+I.tri+'</div>':'')+'</div><div class="dots">'+I.dots+'</div></div>'});
-    h+='</div><div class="rl"><div class="rc">'+chips()+'</div>';
-    S.r.forEach(function(r){h+='<div class="ri"><div class="th" style="'+bg(r.th)+'">'+(r.d?'<span class="dur">'+esc(r.d)+'</span>':'')+'</div><div><div class="tx">'+esc(r.t)+'</div><div class="m">'+esc(r.c)+'<br>조회수 '+esc(r.vw)+'회 · '+esc(r.ag)+'</div></div></div>'});
+    h+='</div>';if(S.ro!==false){h+='<div class="rl"><div class="rc">'+chips()+'</div>';
+    S.r.forEach(function(r){h+='<div class="ri"><div class="th" style="'+bg(r.th)+'">'+(r.d?'<span class="dur">'+esc(r.d)+'</span>':'')+'</div><div><div class="tx">'+esc(r.t)+'</div><div class="m">'+esc(r.c)+'<br>조회수 '+esc(r.vw)+'회 · '+esc(r.ag)+'</div></div></div>'});}
     h+='</div>';
     $('pf').innerHTML=h;
     fit()}
@@ -42,9 +42,10 @@
     S.r.forEach(function(x,i){r+='<div class="xc" data-i="'+i+'" data-k="r"><div class="row"><label>제목<input data-f="t" value="'+esc(x.t)+'"></label><label>채널<input data-f="c" value="'+esc(x.c)+'"></label></div><div class="row"><label>길이<input data-f="d" value="'+esc(x.d)+'"></label><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label><label>시기<input data-f="ag" value="'+esc(x.ag)+'"></label></div><label>썸네일 사진<input type="file" accept="image/*" data-f="th"></label><div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
     $('xc').innerHTML=c;$('xr').innerHTML=r}
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
-  function fit(){var k=Math.min(1,$('pw').clientWidth/1920);$('pf').style.transform='scale('+k+')';$('pf').style.height='auto';$('pf').style.overflow='visible';var base=$('pf').getBoundingClientRect().top,bottom=Math.max(1080,$('pf').scrollHeight);$('pf').querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();bottom=Math.max(bottom,(r.bottom-base)/k)});var h=Math.max(1080,bottom+40);$('pf').style.height=h+'px';$('pw').style.height=h*k+'px'}
-  function set(){$('iTi').value=S.ti;$('iCn').value=S.cn;$('iSb').value=S.sb;$('iLk').value=S.lk;$('iVw').value=S.vw;$('iAg').value=S.ag;$('iDs').value=S.ds;$('iCm').value=S.cm;$('iCh').value=S.chips}
-  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.c))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}['chips','pf'].forEach(function(k){if(S[k]==null)S[k]=DEF[k]});set();list();render()}
+  function W(){return S&&S.ro===false?1380:1920}
+  function fit(){var w=W();$('pf').style.width=w+'px';var k=Math.min(1,$('pw').clientWidth/w);$('pf').style.transform='scale('+k+')';$('pf').style.height='auto';$('pf').style.overflow='visible';var base=$('pf').getBoundingClientRect().top,bottom=Math.max(1080,$('pf').scrollHeight);$('pf').querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();bottom=Math.max(bottom,(r.bottom-base)/k)});var h=Math.max(1080,bottom+40);$('pf').style.height=h+'px';$('pw').style.height=h*k+'px'}
+  function set(){$('iTi').value=S.ti;$('iCn').value=S.cn;$('iSb').value=S.sb;$('iLk').value=S.lk;$('iVw').value=S.vw;$('iAg').value=S.ag;$('iDs').value=S.ds;$('iCm').value=S.cm;$('iCh').value=S.chips;$('iRo').checked=S.ro!==false}
+  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.c))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}['chips','pf'].forEach(function(k){if(S[k]==null)S[k]=DEF[k]});if(S.ro==null)S.ro=true;set();list();render()}
   var TX={iTi:'ti',iCn:'cn',iSb:'sb',iLk:'lk',iVw:'vw',iAg:'ag',iDs:'ds',iCm:'cm',iCh:'chips'};
   Object.keys(TX).forEach(function(id){$(id).addEventListener('input',function(){S[TX[id]]=this.value;persist();render()})});
   function rf(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
@@ -61,9 +62,10 @@ $('iTh_del').onclick=function(){S.th=''; $('iTh').value=''; persist(); render();
   $('xc').addEventListener('click',clk('c'));$('xr').addEventListener('click',clk('r'));
   $('addC').onclick=function(){S.c.push({n:'@user',ag:'1일 전',t:'댓글입니다',l:'1',r:'',av:''});persist();list();render()};
   $('addR').onclick=function(){S.r.push({t:'임시 추천 영상 제목입니다',c:'임시 채널',vw:'1만',ag:'1일 전',d:'',th:''});persist();list();render()};
+  $('iRo').addEventListener('change',function(){S.ro=this.checked;persist();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('pf'),{scale:4,width:1920,height:$('pf').offsetHeight,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
+    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('pf'),{scale:Math.min(4,Math.sqrt(16e6/(W()*$('pf').offsetHeight))),width:W(),height:$('pf').offsetHeight,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='youtube-detail-pc.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
     }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
   addEventListener('resize',fit);
