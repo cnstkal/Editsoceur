@@ -6,7 +6,7 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 /* ===== 기사 화면 (1560px 기준 캔버스, JS가 화면폭에 맞춰 축소) ===== */
 .ps-fit{width:100%;position:relative;overflow:hidden}
 .art{width:1560px;padding:0 0 0 350px;background:transparent;color:#111;transform-origin:0 0;position:absolute;left:0;top:0}
-.col{width:1002px;min-height:1782px;padding:84px 26px 70px;background:#fff}
+.col{width:1002px;padding:84px 26px 70px;background:#fff}
 .col>*{width:898px}
 .cat{font-size:27px;font-weight:500;color:#666;line-height:36px}
 .ttl{margin-top:16px;font-size:46px;font-weight:600;line-height:62px;color:#111;width:898px;word-break:keep-all;white-space:pre-wrap;letter-spacing:-.03em}
@@ -97,6 +97,4 @@ body.studio{background:#fff;overflow-x:hidden}
 .fig{margin-bottom:28px}
 .body{font-size:33px;line-height:54px;word-break:keep-all;overflow-wrap:break-word}
 .bp{margin-bottom:30px}
-/* 글 영역 폭은 고정, 화면이 넓어지면 가운데 정렬 */
-.col>*{max-width:882px;margin-left:auto!important;margin-right:auto!important}
 .col{box-sizing:border-box}

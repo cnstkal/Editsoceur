@@ -61,10 +61,12 @@ row.appendChild(t);row.appendChild(s);row.appendChild(x);row.appendChild(ci);L.a
 }
 function fit(){
 var box=$('fit'),art=$('art'),col=$('col');
-/* 항상 9:16: 짧으면 아래 흰 여백, 길면 양옆 흰 여백으로 비율 고정 */
-col.style.width='1002px';col.style.minHeight='0';
-var W=Math.max(1002,Math.ceil(col.offsetHeight*9/16));
-col.style.width=W+'px';col.style.minHeight=Math.ceil(W*16/9)+'px';
+/* 가로 16:9: 글이 가로로 넓게 퍼지도록 폭을 찾아 비율을 맞춤 (억지 여백 없음) */
+col.style.minHeight='0';
+var lo=1002,hi=6000,W=lo;
+for(var it=0;it<16;it++){var mid=(lo+hi)/2;col.style.width=mid+'px';if(col.offsetHeight*16/9>mid)lo=mid;else hi=mid}
+W=Math.ceil(hi);col.style.width=W+'px';
+col.style.minHeight=Math.ceil(W*9/16)+'px';
 art.style.width=(350+W+208)+'px';
 var s=box.clientWidth/art.offsetWidth;
 art.style.transform='scale('+s+')';
