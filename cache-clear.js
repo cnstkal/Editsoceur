@@ -6,7 +6,7 @@
   // 모바일 저장 미리보기(save-preview.js)와 새로고침 내용 유지(persist.js)를 같은 폴더에서 함께 불러옴
   (function () {
     var me = document.currentScript, base = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/Editsoceur/";
-    ["save-preview.js?v=2", "persist.js?v=1"].forEach(function (f) { var t = document.createElement("script"); t.src = base + f; (document.head || document.documentElement).appendChild(t); });
+    ["save-preview.js?v=2", "persist.js?v=2"].forEach(function (f) { var t = document.createElement("script"); t.src = base + f; (document.head || document.documentElement).appendChild(t); });
   })();
   var KEY = "cc-sig:" + location.pathname;
 
