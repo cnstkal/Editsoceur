@@ -70,12 +70,28 @@ $('addC').onclick=function(){S.cl.l.push({h:'@username',time:'1시간 전',x:'',
 
 $('dLkU').addEventListener('click',function(){S.m.liked=!S.m.liked;if(S.m.liked)S.m.disliked=false;persist();render()});
 $('dLkD').addEventListener('click',function(){S.m.disliked=!S.m.disliked;if(S.m.disliked)S.m.liked=false;persist();render()});
-$('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
-return html2canvas($('df'),{scale:Math.max(4,Math.min(8,Math.sqrt(16e6/($('df').offsetWidth*$('df').scrollHeight)))),useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
+/* 저장 직전: svg 아이콘을 고해상도 이미지로, 배경 사진(cover)을 실제 img로 바꿔 선명하게 캡처 */
+function prep(root){var undo=[],ps=[];
+[].slice.call(root.querySelectorAll('svg')).forEach(function(sv){var r=sv.getBoundingClientRect();if(!r.width)return;var c=sv.cloneNode(true);
+if(!c.getAttribute('viewBox'))c.setAttribute('viewBox','0 0 '+(sv.getAttribute('width')||r.width)+' '+(sv.getAttribute('height')||r.height));
+c.setAttribute('width',r.width*4);c.setAttribute('height',r.height*4);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.removeAttribute('style');
+var im=new Image();im.className=sv.getAttribute('class')||'';im.setAttribute('style',sv.getAttribute('style')||'');im.style.width=r.width+'px';im.style.height=r.height+'px';im.style.display='inline-block';
+im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
+var par=sv.parentNode;par.replaceChild(im,sv);undo.push(function(){par.replaceChild(sv,im)});ps.push(im.decode?im.decode().catch(function(){}):Promise.resolve())});
+[].slice.call(root.querySelectorAll('*')).forEach(function(el){var bg=getComputedStyle(el).backgroundImage,m=/^url\("?(.*?)"?\)$/.exec(bg);if(!m)return;
+var src=m[1],w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ps.push(new Promise(function(ok){var im=new Image();im.onload=function(){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;
+im.style.cssText='position:absolute;left:'+(w-iw)/2+'px;top:'+(h-ih)/2+'px;width:'+iw+'px;height:'+ih+'px;max-width:none;pointer-events:none;border-radius:0';
+var o={bi:el.style.backgroundImage,ov:el.style.overflow,pos:el.style.position};var cs=getComputedStyle(el);
+el.style.backgroundImage='none';el.style.overflow='hidden';if(cs.position==='static')el.style.position='relative';el.insertBefore(im,el.firstChild);
+undo.push(function(){im.remove();el.style.backgroundImage=o.bi;el.style.overflow=o.ov;el.style.position=o.pos});ok()};im.onerror=function(){ok()};im.src=src}))});
+return Promise.all(ps).then(function(){return function(){undo.reverse().forEach(function(f){f()})}})}
+$('savePng').onclick=function(){var b=this,t=b.textContent,restore=function(){};b.disabled=true;b.textContent='저장 중...';
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return prep($('df'))}).then(function(rs){restore=rs;
+return html2canvas($('df'),{scale:Math.max(4,Math.min(8,Math.sqrt(16e6/($('df').offsetWidth*$('df').scrollHeight)))),useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){restore();
 c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);var n=new Date(),z=function(x,l){return String(x).padStart(l||2,'0')};a.download='youtube-detail-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+z(n.getHours())+z(n.getMinutes())+z(n.getSeconds())+z(n.getMilliseconds(),3)+'.png';
 document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
-}).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
+}).catch(function(){restore();b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
 load(false);
 })();

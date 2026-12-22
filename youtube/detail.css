@@ -104,3 +104,6 @@
 .eb{flex:1;height:38px;border:1px solid #dbdbdb;border-radius:8px;background:#f6f6f6;font-weight:700;margin-bottom:12px}
 .dpf input{font-size:13px}
 #cPrev[hidden],#cList[hidden]{display:none!important}
+/* 저장 캡처 때 svg가 img로 바뀌어도 아이콘 간격 유지 */
+#df .ma span+img{margin-left:11.5px}
+#df .ma span+img+img{margin-left:34px}
