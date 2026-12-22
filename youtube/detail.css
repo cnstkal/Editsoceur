@@ -101,3 +101,6 @@
 #df .dchip{position:absolute;left:16px;top:75px;display:flex;gap:8px}
 #df .dchip span{width:66px;height:32px;border-radius:10px!important;background:#f2f2f2;font-size:15px;font-weight:600;line-height:32px;text-align:center;white-space:nowrap}
 #df .dchip span.on{background:#0f0f0f;color:#fff}
+.eb{flex:1;height:38px;border:1px solid #dbdbdb;border-radius:8px;background:#f6f6f6;font-weight:700;margin-bottom:12px}
+.dpf input{font-size:13px}
+#cPrev[hidden],#cList[hidden]{display:none!important}

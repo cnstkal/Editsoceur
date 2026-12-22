@@ -3,7 +3,7 @@ var $=function(i){return document.getElementById(i)};
 var DEF={time:'9:41',bat:'80',chg:false,
 m:{gs:false,thRaw:'',th:'',n:'샘플 영상 제목입니다. 여기에 원하는 제목을 적어 주세요',h:'@samplechannel',lk:'4.3천개',vw:'1.2만회',time:'2시간 전',sub:'구독',pg:'20'},
 c:{cnt:'350',x:'샘플 댓글입니다.\n여기에 원하는 댓글 내용을 적어 주세요.'},
-cl:{on:false,l:[]},
+cl:{on:false,ti:'댓글',c1:'인기순',c2:'최신순',act:'0',l:[{h:'@username',time:'1일 전',x:'샘플 댓글입니다. 여기에 내용을 적어 주세요',lk:'1.3천',rp:'15',lt:'U',cl:'#5b3fc4'},{h:'@sample2',time:'23시간 전',x:'두 번째 샘플 댓글이에요',lk:'268',rp:'',lt:'S',cl:'#3a9ea0'}]},
 u:{n:'다른 샘플 영상의 긴 제목 예시입니다',ch:'샘플 채널',bd:true,vw:'12만',time:'5시간 전',dur:'28:40',pg:'100'}};
 var BD='<svg width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#606060"/><path d="M13 6v7.200a2.600 2.600 0 1 0 1.500 2.300V9h3V6z" fill="#fff"/></svg>',
 DOTS='<svg class="ddt" width="16" height="5" viewBox="0 0 16 5" fill="#0f0f0f"><circle cx="2.500" cy="2.500" r="2.300"/><circle cx="8" cy="2.500" r="2.300"/><circle cx="13.500" cy="2.500" r="2.300"/></svg>';
@@ -19,7 +19,7 @@ var hd='<div class="dch"><i class="dhd"></i><div class="dti">'+esc(c.ti||'댓글
 '<svg class="din" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2.100"><circle cx="12" cy="12" r="10"/><text x="12" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#0f0f0f" stroke="none">i</text></svg>'+
 '<svg class="dcx2" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0f0f0f" stroke-width="2.600" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>'+
 '<div class="dchip"><span'+(a==='0'?' class="on"':'')+'>'+esc(c.c1||'인기순')+'</span><span'+(a==='1'?' class="on"':'')+'>'+esc(c.c2||'최신순')+'</span></div></div>';
-return hd+'<div class="dcl">'+(h||'<div class="dce">불러온 댓글이 없어요</div>')+'</div>'}
+return hd+'<div class="dcl">'+(h||'')+'</div>'}
 var S,STORE='editsoceur-youtube-detail-v2';
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('영상 세부 데이터 저장 실패',e)}}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -39,9 +39,8 @@ $('dS').textContent='좋아요 '+m.lk+' · 조회수 '+m.vw+' · '+m.time;
 $('dA0').style.cssText=bgi(m.av);$('dSb').textContent=m.sub;
 $('dCn').textContent=S.c.cnt;$('dCx').innerHTML=ts(S.c.x);$('dCa').style.cssText=bgi(S.c.av);
 var u=S.u;
-$('df').classList.toggle('cmode',!!S.cl.on);
-if(S.cl.on){$('dL').innerHTML=cmts();$('clInfo').textContent='불러온 댓글 '+(S.cl.l||[]).length+'개';return}
-$('clInfo').textContent='불러온 댓글 '+(S.cl.l||[]).length+'개';
+$('df').classList.toggle('cmode',!!S.cl.on);$('cPrev').hidden=!!S.cl.on;$('cList').hidden=!S.cl.on;
+if(S.cl.on){$('dL').innerHTML=cmts();return}
 $('dL').innerHTML='<div class="dcd"><div class="dth" style="'+bgi(u.th)+'">'+(u.dur?'<div class="dur">'+esc(u.dur)+'</div>':'')+'<div class="dpb"><i style="width:'+pc(u.pg)+'%"></i></div></div><div class="dif"><i class="dav" style="'+bgi(u.av)+'"></i><div class="dtx"><div class="dtt">'+esc(u.n)+'</div><div class="dmt">'+esc(u.ch)+(u.bd?BD:'')+'<span>▷'+esc(u.vw)+'</span><span class="dsep">·</span><span>'+esc(u.time)+'</span></div></div></div>'+DOTS+'</div>'}
 function get(p){return p.split('.').reduce(function(o,k){return o&&o[k]},S)}
 function put(p,v){var a=p.split('.'),l=a.pop();a.reduce(function(o,k){return o[k]},S)[l]=v}
@@ -51,11 +50,24 @@ function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.rea
 els.forEach(function(e){
 if(e.type==='file')e.addEventListener('change',function(){if(e.files[0])rd(e.files[0],function(d){put(e.dataset.k,d);if(e.dataset.k==='m.thRaw')buildTh();persist();render()})});
 else{var h=function(){put(e.dataset.k,e.type==='checkbox'?e.checked:e.value);if(e.dataset.k==='m.gs')buildTh();persist();render()};e.addEventListener('input',h);e.addEventListener('change',h)}});
-function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!S.m||!S.c||!S.u)throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}if(!S.cl)S.cl={on:false,l:[]};if(S.m.th&&!S.m.thRaw)S.m.thRaw=S.m.th;buildTh();set();render()}
+function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!S.m||!S.c||!S.u)throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}if(!S.cl)S.cl=JSON.parse(JSON.stringify(DEF.cl));['ti','c1','c2','act'].forEach(function(k){if(S.cl[k]==null)S.cl[k]=DEF.cl[k]});if(!S.cl.l)S.cl.l=[];if(S.m.th&&!S.m.thRaw)S.m.thRaw=S.m.th;buildTh();set();list();render()}
 $('reset').onclick=function(){load(true)};
-$('clLoad').onclick=function(){var d=null;try{d=JSON.parse(localStorage.getItem('editsoceur-youtube-comments-v1')||'null')}catch(e){}
-if(!d||!d.l||!d.l.length){alert("'유튜브 댓글' 페이지에서 먼저 댓글을 만들어 주세요.");return}
-S.cl.l=d.l;S.cl.ti=d.ti;S.cl.c1=d.c1;S.cl.c2=d.c2;S.cl.act=d.act;S.cl.on=true;set();persist();render()};
+function list(){var h='';S.cl.l.forEach(function(x,i){
+h+='<div class="ec" data-i="'+i+'"><div class="row"><label>아이디<input data-f="h" value="'+esc(x.h)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label></div>'+
+'<label>내용<textarea rows="3" data-f="x">'+esc(x.x)+'</textarea></label>'+
+'<div class="row"><label>좋아요<input data-f="lk" value="'+esc(x.lk)+'"></label><label>답글 수(비우면 숨김)<input data-f="rp" value="'+esc(x.rp)+'"></label></div>'+
+'<div class="row"><label>프로필 글자<input data-f="lt" value="'+esc(x.lt)+'"></label><label>프로필 색<input data-f="cl" value="'+esc(x.cl)+'"></label></div>'+
+'<div class="row"><label class="dpf">프로필 사진 '+(x.av?'(있음)':'')+'<input type="file" accept="image/*" data-f="av"></label></div>'+
+'<div class="row"><button type="button" class="eb" data-a="u">↑</button><button type="button" class="eb" data-a="d">↓</button><button type="button" class="eb" data-a="x">✕ 삭제</button></div></div>'});
+$('clist').innerHTML=h}
+var CL=$('clist'),ix=function(e){return +e.target.closest('.ec').dataset.i};
+CL.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f||e.target.type==='file')return;S.cl.l[ix(e)][f]=e.target.value;persist();render()});
+CL.addEventListener('change',function(e){var t=e.target;if(t.type==='file'&&t.files[0]){var o=S.cl.l[ix(e)];rd(t.files[0],function(d){o.av=d;persist();list();render()})}});
+CL.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.cl.l;
+if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
+persist();list();render()});
+$('addC').onclick=function(){S.cl.l.push({h:'@username',time:'1시간 전',x:'',lk:'',rp:'',lt:'',cl:'#999999'});persist();list();render()};
+
 $('dLkU').addEventListener('click',function(){S.m.liked=!S.m.liked;if(S.m.liked)S.m.disliked=false;persist();render()});
 $('dLkD').addEventListener('click',function(){S.m.disliked=!S.m.disliked;if(S.m.disliked)S.m.liked=false;persist();render()});
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
