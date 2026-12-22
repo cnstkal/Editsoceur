@@ -63,3 +63,9 @@ article h1 em{font-style:normal;color:#56bb6f;font-size:14px;font-weight:500;mar
 
 /* 뒤로 버튼 통일 */
 .ps-back,.ed-back,a.back{color:#e8457a!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}
+/* 카테고리(연예) 글자 크기를 제목과 같게, 위아래 여백·제목~날짜 간격 축소 */
+body .board h2{font-size:18px!important;line-height:1.35!important;margin:0!important;padding:8px 10px 2px!important}
+body .board{padding-bottom:6px!important}
+body .board h2 .star{font-size:13px}
+body article h1{padding-top:12px!important}
+body .meta{padding-top:5px!important}
