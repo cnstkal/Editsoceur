@@ -67,7 +67,7 @@ var lo=1002,hi=6000,W=lo;
 for(var it=0;it<16;it++){var mid=(lo+hi)/2;col.style.width=mid+'px';if(col.offsetHeight*16/9>mid)lo=mid;else hi=mid}
 W=Math.ceil(hi);col.style.width=W+'px';
 col.style.minHeight=Math.ceil(W*9/16)+'px';
-art.style.width=(350+W+208)+'px';
+art.style.width=W+'px';
 var s=box.clientWidth/art.offsetWidth;
 art.style.transform='scale('+s+')';
 box.style.height=art.offsetHeight*s+'px';
