@@ -54,7 +54,7 @@
   function fld(k,label,ta){return '<label>'+label+(ta?'<textarea data-k="'+k+'" rows="5"></textarea>':'<input data-k="'+k+'">')+'</label>'}
   function cmPanel(){
     var h='<h2>댓글</h2>'+fld('cnt','댓글 수 (제목 옆 숫자)');
-    S.comments.forEach(function(c,i){h+='<div class="card"><h3>댓글 '+(i+1)+'</h3><label>닉네임<input data-c="'+i+'" data-f="name"></label><label>'+(IZ?'시간':'날짜')+'<input data-c="'+i+'" data-f="time"></label><label>내용<textarea data-c="'+i+'" data-f="text" rows="3"></textarea></label><button type="button" class="ghost" data-del="'+i+'">이 댓글 삭제</button></div>'});
+    S.comments.forEach(function(c,i){h+='<div class="card"><h3>댓글 '+(i+1)+'</h3><label>닉네임<input data-c="'+i+'" data-f="name"></label><label>'+(IZ?'시간':'날짜')+(i===0&&S.comments.length>1?' <small style="color:#8a8f98;font-weight:400">(바꾸면 모든 댓글에 적용)</small>':'')+'<input data-c="'+i+'" data-f="time"></label><label>내용<textarea data-c="'+i+'" data-f="text" rows="3"></textarea></label><button type="button" class="ghost" data-del="'+i+'">이 댓글 삭제</button></div>'});
     return h+'<button type="button" class="addc" id="addCm">+ 댓글 추가</button>';
   }
   var P=[['기본','<h2>기본</h2>'+fld('board',IZ?'게시판 이름':'카테고리 이름')+'<label>비율<select data-k="ratio"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>'],
@@ -80,7 +80,9 @@
     [].forEach.call(ed.querySelectorAll('[data-c]'),function(e){e.value=S.comments[e.dataset.c][e.dataset.f]});
   }
   ed.addEventListener('input',function(e){var x=e.target;
-    if(x.dataset.k)S[x.dataset.k]=x.value;else if(x.dataset.c)S.comments[x.dataset.c][x.dataset.f]=x.value;else return;apply()});
+    if(x.dataset.k)S[x.dataset.k]=x.value;else if(x.dataset.c){S.comments[x.dataset.c][x.dataset.f]=x.value;
+      /* 첫 댓글의 날짜·시간을 바꾸면 모든 댓글에 같이 적용 */
+      if(x.dataset.c==='0'&&x.dataset.f==='time'){S.comments.forEach(function(c){c.time=x.value});[].forEach.call(ed.querySelectorAll('[data-f="time"][data-c]'),function(e){if(e!==x)e.value=x.value})}}else return;apply()});
   ed.addEventListener('change',function(e){var x=e.target;if(!x.dataset.imgadd)return;var fs=[].slice.call(x.files||[]);if(!fs.length)return;
     Promise.all(fs.map(function(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})})).then(function(urls){S.imgs=S.imgs.concat(urls);build();apply()})});
   ed.addEventListener('click',function(e){var x=e.target;
