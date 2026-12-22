@@ -21,11 +21,14 @@ var hd='<div class="dch"><i class="dhd"></i><div class="dti">'+esc(c.ti||'댓글
 '<div class="dchip"><span'+(a==='0'?' class="on"':'')+'>'+esc(c.c1||'인기순')+'</span><span'+(a==='1'?' class="on"':'')+'>'+esc(c.c2||'최신순')+'</span></div></div>';
 return hd+'<div class="dcl">'+(h||'')+'</div>'}
 var S,STORE='editsoceur-youtube-detail-v2';
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('영상 세부 데이터 저장 실패',e)}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('영상 세부 데이터 저장 실패',e)}}
+var PT=0;function persist(){clearTimeout(PT);PT=setTimeout(save,400)}addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+var UC=new Map();function U(u){if(!u||String(u).slice(0,5)!=='data:')return u;var c=UC.get(u);if(c)return c;try{var i=u.indexOf(','),meta=u.slice(5,i),raw=/;base64/.test(meta)?atob(u.slice(i+1)):decodeURIComponent(u.slice(i+1)),a=new Uint8Array(raw.length);for(var k=0;k<raw.length;k++)a[k]=raw.charCodeAt(k);c=URL.createObjectURL(new Blob([a],{type:meta.split(';')[0]}))}catch(e){c=u}UC.set(u,c);return c}
+
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function pc(v){v=parseFloat(v);return isNaN(v)?0:Math.max(0,Math.min(100,v))}
 function ts(t){return esc(t).replace(/(\d{1,2}:\d{2}(?::\d{2})?)/g,'<span class="tsl">$1</span>')}
-function bgi(u){return u?"background-image:url('"+u+"')":''}
+function bgi(u){return u?"background-image:url('"+U(u)+"')":''}
 var KEYC={};
 function keyGreen(src,cb){
 var im=new Image();im.onload=function(){var m=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);try{var d=x.getImageData(0,0,c.width,c.height),p=d.data;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2];var df=g-Math.max(r,b);if(df>45)p[i+3]=0;else if(df>20)p[i+3]=Math.round(p[i+3]*(45-df)/25)}x.putImageData(d,0,0);cb(c.toDataURL('image/png'))}catch(e){cb(src)}};im.onerror=function(){cb(src)};im.src=src}

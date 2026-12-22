@@ -1,0 +1,77 @@
+/* 편집 패널 정리: 탭 안의 입력칸을 묶음(프로필·글·시간·숫자·사진·표시 설정)으로 모아 제목 붙은 카드로 보여줌.
+   이미 제목(h2/h3)이나 카드(.ec)로 나뉜 탭은 건드리지 않음. 입력칸은 옮기기만 하므로 동작은 그대로. */
+(function(){
+if(window.__psOrganize)return;window.__psOrganize=true;
+var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|kakaostory|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
+if(!ON)return;
+
+var G=[
+ {k:'pf',t:'프로필',rx:/이름|아이디|닉네임|계정|채널|작성자|사용자|유저|상대|프로필 ?이름|핸들|팔로워|팔로잉|구독자|소개|바이오|인증/},
+ {k:'tx',t:'글 내용',rx:/내용|제목|캡션|본문|문구|설명|텍스트|메시지|글|댓글 ?내용|해시태그|태그|음악|노래|가수|곡|가사|위치|장소|링크/},
+ {k:'tm',t:'시간 · 날짜',rx:/시간|날짜|시각|일시|시기|몇 ?분|전$|요일|기간|업로드/},
+ {k:'nm',t:'반응 수치',rx:/좋아요|댓글 ?수|^댓글$|저장|공유|조회|리트윗|리포스트|마음|멘션|하트|추천|팔로|구독|재생|방문|시청자|개수|배지|카운트|답글 ?수/},
+ {k:'et',t:'기타',rx:null},
+ {k:'ph',t:'사진',rx:null},
+ {k:'op',t:'표시 설정',rx:null}
+];
+function txt(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function kind(b){
+  if(b.matches('.upl')||b.querySelector('.upl,input[type=file]')&&!b.querySelector('input:not([type=file]):not([type=checkbox]),textarea,select'))return 'ph';
+  if(b.matches('.ps-tg,.ek,.sw')||(b.querySelector('input[type=checkbox]')&&!b.querySelector('input:not([type=checkbox]),textarea,select')))return 'op';
+  if(!b.querySelector('input,textarea,select'))return null; /* 버튼·안내문 등: 앞 블록을 따라감 */
+  var lab=b.querySelector('label');var t=lab?txt(lab):txt(b);
+  for(var i=0;i<4;i++)if(G[i].rx.test(t))return G[i].k;
+  return 'et';
+}
+function css(){
+  if(document.getElementById('pso-css'))return;
+  var s=document.createElement('style');s.id='pso-css';
+  s.textContent='body.studio .ps-side .pso{padding:16px 0 4px;margin:0;border-top:1px solid #eef0f2}'
+  +'body.studio .ps-side .pso:first-child{border-top:0;padding-top:4px}'
+  +'body.studio .ps-side .pso>h4{margin:0 0 10px;font-size:13px;font-weight:700;color:#8a8f98;letter-spacing:.02em}'
+  +'body.studio .ps-side .pso-op .ps-tg,body.studio .ps-side .pso-op>label{min-height:44px;margin:0!important;display:flex!important;align-items:center;justify-content:space-between;flex-direction:row!important}'
+  +'body.studio .ps-side .pso .upl{margin-bottom:12px}';
+  document.head.appendChild(s);
+}
+function organize(pn){
+  if(pn.__pso)return;
+  if(pn.querySelector('h2,h3,.ec,.pso'))return;            /* 이미 나뉜 탭 */
+  var blocks=[];
+  [].slice.call(pn.children).forEach(function(b){
+    if(b.matches('script,style,template'))return;
+    var kids=[].slice.call(b.children);
+    /* 여러 칸이 한 줄(.row)에 섞여 있으면 칸별로 나눠서 분류 */
+    if(/\brow\b/.test(b.className)&&b.attributes.length===1&&kids.length>1&&kids.every(function(k){return k.tagName==='LABEL'})){
+      kids.forEach(function(k){k.__rowCls=b.className;blocks.push(k)});b.__emptyRow=true;
+    }else blocks.push(b);
+  });
+  if(blocks.length<4)return;
+  var buckets={},last='et',order=[];
+  blocks.forEach(function(b){var k=kind(b)||last;last=k;(buckets[k]=buckets[k]||[]).push(b)});
+  var used=G.filter(function(g){return buckets[g.k]});
+  if(used.length<2)return;
+  pn.__pso=true;css();
+  used.forEach(function(g){
+    var c=document.createElement('div');c.className='pso pso-'+g.k;
+    var h=document.createElement('h4');h.textContent=g.t;c.appendChild(h);
+    var row=null;
+    buckets[g.k].forEach(function(b){
+      if(b.__rowCls&&!b.querySelector('textarea,input[type=checkbox],input[type=file]')){
+        if(!row||row.children.length>=2){row=document.createElement('div');row.className=b.__rowCls;c.appendChild(row)}
+        row.appendChild(b);
+      }else{row=null;c.appendChild(b)}
+    });
+    pn.appendChild(c);
+  });
+  [].slice.call(pn.children).forEach(function(b){if(b.__emptyRow&&!b.children.length)b.remove()});
+}
+function run(){
+  var side=document.querySelector('.ps-side');if(!side)return;
+  var pns=side.querySelectorAll('.ps-pn');
+  if(pns.length)[].forEach.call(pns,organize);
+  else{var ed=side.querySelector('.editor,.ed');if(ed)organize(ed)}
+}
+/* 탭 나누기(studio.js 등)가 끝난 뒤 실행 */
+function start(){setTimeout(run,0)}
+if(document.readyState==='complete')start();else window.addEventListener('load',start);
+})();
