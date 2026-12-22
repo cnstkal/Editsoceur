@@ -95,7 +95,7 @@ body.studio{background:#fff;overflow-x:hidden}
 .rep{font-size:24px;line-height:34px}
 .cap{font-size:24px;line-height:34px;margin-top:12px}
 .fig{margin-bottom:28px}
-.body{font-size:33px;line-height:54px;word-break:keep-all;overflow-wrap:break-word}
+.body{font-size:33px;line-height:54px;word-break:break-all}
 .bp{margin-bottom:30px}
 .col{box-sizing:border-box}
 /* 미리보기: 기사 영역만 꽉 차게 */
