@@ -63,3 +63,9 @@ body{background:#f6f6f6;color:#0f0f0f}
 /* 미리보기 크게: 폰용 폭 제한 해제 */
 body.studio .ps-main .ps-stage{max-width:none!important;width:100%}
 body.studio .ps-main .ps-frame{display:block!important;width:100%}
+/* 영상 화면 16:9 (1276x718), 아래 요소도 같은 만큼 위로 */
+.vd{height:718px}
+.ti{top:791px}
+.ch{top:848px}
+.ds{top:940px}
+.cm{top:1069px}
