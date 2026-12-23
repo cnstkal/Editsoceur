@@ -2,7 +2,7 @@
 var $=function(i){return document.getElementById(i)};
 var DEF={iHl:'퇴역 신청 반려 잇따라…센티넬 복무 강제 논란 재점화',iT1:'KBN 뉴스데스크',iT2:'퇴역 신청 반려 잇따라…논란 재점화',iLg:'KBN',iLv:'LIVE',iL1:'KBN',iL2:'NEWS',iHz:'83',iBc:'#2a4790'};
 var TG={iTagOn:true,iLogoOn:true,iLowOn:true,iDot:false};
-var CX=0.965,C1=0.958,C2=0.8774,photo='',STORE='editsoceur-broadcast-v1';
+var CX=1.07,C1=0.958,C2=0.8774,photo='',STORE='editsoceur-broadcast-v1';
 function load(){try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){return null}}
 function save(){var o={};Object.keys(DEF).forEach(function(k){o[k]=$(k).value});Object.keys(TG).forEach(function(k){o[k]=$(k).checked});try{localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
 function fill(o){Object.keys(DEF).forEach(function(k){$(k).value=o&&o[k]!=null?o[k]:DEF[k]});Object.keys(TG).forEach(function(k){$(k).checked=o&&o[k]!=null?o[k]:TG[k]})}
@@ -25,7 +25,7 @@ function layout(){
       tx(t,a[2],a[3],71+13,55+el.offsetTop+a[5],a[4])})
   }
   if($('iLowOn').checked){
-    var fs=parseFloat($('iHz').value)||83,t=$('iHl').value.replace(/\n/g,' '),f='700 '+fs+'px '+NK;x.font=f;var w=x.measureText(t).width*CX,room=1573-71;
+    var fs=parseFloat($('iHz').value)||83,t=$('iHl').value.replace(/\n/g,' '),f='800 '+fs+'px '+NK;x.font=f;var w=x.measureText(t).width*CX,room=1573-71;
     tx(t,f,'#10131f',272+40,893+69+.3614*fs,w>room?CX*room/w:CX);
     ink($('iL1').value,'700 53px '+MS,'#ecf0f9',125,959,108);ink($('iL2').value,'400 38px '+MS,'#f3f6fb',125.5,1000,107);
   }
@@ -39,7 +39,7 @@ function layout(){
 }
 /* 글꼴(쓰는 글자 묶음까지) 다 받은 뒤 다시 배치 */
 function needFonts(){if(!document.fonts||!document.fonts.load)return Promise.resolve();var k=$('iHl').value+$('iT1').value+$('iT2').value,l=$('iL1').value+$('iLg').value,n=$('iL2').value+$('iLv').value;
-  return Promise.all([document.fonts.load('700 40px "Noto Sans KR"',k||'가'),document.fonts.load('700 40px Montserrat',l||'A'),document.fonts.load('400 40px Montserrat',n||'A')]).catch(function(){})}
+  return Promise.all([document.fonts.load('700 40px "Noto Sans KR"',k||'가'),document.fonts.load('800 40px "Noto Sans KR"',k||'가'),document.fonts.load('700 40px Montserrat',l||'A'),document.fonts.load('400 40px Montserrat',n||'A')]).catch(function(){})}
 function render(){
 $('bc').style.setProperty('--bc',$('iBc').value||DEF.iBc);var hx=($('iBc').value||DEF.iBc).replace('#',''),rgb=[0,2,4].map(function(i){return parseInt(hx.substr(i,2),16)||0}),dk=[15,5,50];$('bc').style.setProperty('--bt','rgb('+rgb.map(function(v,i){return Math.round(v*.5+dk[i]*.5)}).join(',')+')');
 /* 자막이 칸보다 길면 가로로만 살짝 줄여서 한 줄 유지 */
