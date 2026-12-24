@@ -18,11 +18,11 @@
   ]};
   var G = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; };
   var IC = {
-    back: G('<path d="M15 5l-7 7 7 7"/>', 2.4), search: G('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
-    call: G('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'),
-    menu: G('<path d="M4 7h16M4 12h16M4 17h16"/>'), plus: G('<path d="M12 5v14M5 12h14"/>', 2.4),
-    hash: G('<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>', 2.2), chev: G('<path d="M9 5l7 7-7 7"/>', 3),
-    smile: '<svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="1.6" fill="#2b2f36"/><circle cx="15" cy="10" r="1.6" fill="#2b2f36"/><path d="M7.5 14c1.2 3 7.8 3 9 0" stroke="#2b2f36" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+    back: G('<path d="m15 4-8 8 8 8"/>', 2.1), search: G('<path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM21 21l-5-5"/>', 1.9),
+    call: G('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>', 1.9),
+    menu: G('<path d="M3 6.500h18M3 12h18M3 17.500h18"/>', 1.9), plus: G('<path d="M12 4v16M4 12h16"/>', 2),
+    hash: G('<path d="M9.700 4 7.700 20M16.300 4l-2 16M4.500 9h16M3.500 15h16"/>', 1.9), chev: G('<path d="M9 5l7 7-7 7"/>', 3),
+    smile: G('<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8.700 9.300v1M15.300 9.300v1M8 14c1.800 2.600 6.200 2.600 8 0"/>', 1.9)
   };
   var AVATAR = '<svg viewBox="0 0 100 100"><defs><linearGradient id="kav" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffc1ae"/><stop offset="1" stop-color="#ff9a8b"/></linearGradient></defs><rect width="100" height="100" fill="url(#kav)"/><g fill="#fff" fill-opacity=".94"><circle cx="50" cy="40" r="17"/><ellipse cx="50" cy="98" rx="34" ry="34"/></g></svg>';
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -33,7 +33,7 @@
   function render() {
     if (S.comp === undefined) S.comp = true;
     $("cap").classList.toggle("nocomp", !S.comp); if ($("iComp")) $("iComp").checked = !!S.comp;
-    $("ph").textContent = S.ctxt != null ? S.ctxt : "메시지 입력"; $("ctxtBox").hidden = !S.comp;
+    $("ph").textContent = S.ctxt != null ? S.ctxt : "메시지 입력"; $("ctxtBox").hidden = !S.comp; $("ph").classList.toggle("hint", S.ctxt == null || S.ctxt === "메시지 입력"); $("back").classList.toggle("un", !!S.un);
     $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = S.room;
     $("tools").innerHTML = IC.search + IC.call + IC.menu;
     $("plus").innerHTML = IC.plus; $("hash").innerHTML = IC.hash; $("smile").innerHTML = IC.smile;

@@ -96,3 +96,17 @@ svg{display:block}
 .bsvg{position:absolute;top:0;left:0;z-index:-1;overflow:visible;pointer-events:none}
 .bsvg path{fill:#fff}
 .me .bsvg path{fill:#ffe600}
+
+/* ===== 새 모양: 비치는 버튼, 둥근 네모 사진, 떠 있는 입력창, 대화는 입력창 바로 위부터 ===== */
+#chat{flex:1 0 auto;justify-content:flex-end}
+.head{border-bottom:0;padding:calc(var(--r)*18) calc(var(--r)*22) calc(var(--r)*12)}
+.pill{height:calc(var(--r)*82);border-radius:calc(var(--r)*41);background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.5);box-shadow:none}
+.back{min-width:calc(var(--r)*82);justify-content:center;padding:0 calc(var(--r)*22) 0 calc(var(--r)*18);font-size:calc(var(--r)*31);font-weight:500}.back:not(.un){padding:0}
+.back svg{width:calc(var(--r)*42);height:calc(var(--r)*42)}
+.tools{padding:0 calc(var(--r)*26);gap:calc(var(--r)*34)}.tools svg{width:calc(var(--r)*42);height:calc(var(--r)*42)}
+.title{font-size:calc(var(--r)*33);font-weight:600;color:#191919}
+.row .av{border-radius:38%}
+.comp{margin:calc(var(--r)*8) calc(var(--r)*22) calc(var(--r)*26);height:calc(var(--r)*88);border-radius:calc(var(--r)*44);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:0 calc(var(--r)*20) 0 calc(var(--r)*14);gap:calc(var(--r)*8)}
+.comp .btn{width:calc(var(--r)*60);height:calc(var(--r)*60)}.comp .btn svg{width:calc(var(--r)*44);height:calc(var(--r)*44)}
+.comp .smile{width:calc(var(--r)*60);height:calc(var(--r)*60);background:none}.comp .smile svg{width:calc(var(--r)*48);height:calc(var(--r)*48)}
+.ph{font-size:calc(var(--r)*30);color:#191919;padding-left:0}.ph.hint{color:#9a9ea4}

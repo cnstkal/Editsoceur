@@ -2,8 +2,8 @@
   var $=function(i){return document.getElementById(i)},STORE='kakao_chats_v1';
   var D=[['소윤','사진을 보냈습니다.','11월 8일','',3,1,1,0],['하늘','ㅋㅋㅋㅋ 그거 진짜였어?','오전 9:35','',0,0,0,0],['우리반 단톡방','서연: 내일 시간표 바뀌었대 확인해봐','오전 8:01','12',2,0,0,1],['엄마','밥 먹었니? 늦지 말고 들어와','어제','1',1,0,0,0],['지우','휴~~ 다행이다 진짜','어제','',4,0,0,0],['카카오톡 선물하기','충전결제 리워드로 267P가 적립되었습니다.','어제','',4,0,0,0],['카카오톡 지갑','인증이 완료되었습니다.','어제','5',0,0,0,0]];
   var DEF={tu:'340',b1:'340',b2:'1',dot:true,r:D.map(function(a){return{n:a[0],m:a[1],t:a[2],u:a[3],c:a[4],me:!!a[5],pin:!!a[6],mute:!!a[7],img:''}})};
-  var S,PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="#9a9fa6"><path d="M8 3h8l-1 6 3 3v2H13v7l-1 2-1-2v-7H6v-2l3-3z"/></svg>',
-      MU='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a9fa6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h12l-1.500-2V10a4.500 4.500 0 0 0-9 0v5zM10 20h4M8.500 8.500l7 7"/></svg>';
+  var S,PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="#a3a8ae" fill-rule="evenodd"><path d="M8 3h8l-.8 1.800V10l2.800 3v1.500h-5V21l-1 1-1-1v-6.500H6V13l2.800-3V4.800z"/></svg>',
+      MU='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a8ae" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 9.500a5.500 5.500 0 0 1 9-4.200M17.500 9.500c0 4.500 2 6 2 7.500H7M10 20.500h4M4 3.500l16 17"/></svg>';
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){
