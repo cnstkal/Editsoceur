@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>지도 앱 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../map/index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>지도 앱 화면</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=2"></script>
+<script src="pre.js?v=2"></script>
+<script src="lib/faceid/base.js?v=2"></script>
+<script src="lib/home/base.js?v=2"></script>
+<script src="lib/island/base.js?v=2"></script>
+<script src="lib/island/acts.js?v=2"></script>
+<script src="lib/control/base.js?v=2"></script>
+<script src="lib/calls/base.js?v=2"></script>
+<script src="lib/keys/base.js?v=2"></script>
+<script src="lib/maps/base.js?v=2"></script>
+<script src="lib/maps/a.js?v=2"></script>
+<script src="lib/maps/b.js?v=2"></script>
+<script>window.SCR={"key":"map","name":"지도 앱 화면","anim":0,"groups":[["지도",[["maps-launch",2.4,"기본 지도"],["maps-layer-change",2.2,"지도 모드 고르기"],["maps-satellite",2.2,"위성 지도"],["maps-3d-view",2.4,"3D 지도"],["maps-overlay-toggle",2.8,"교통 정보"],["maps-current-location",3,"현재 위치"]]],["검색·장소",[["maps-search-open",2.4,"검색"],["maps-search-type",3.4,"검색어 입력"],["maps-search-result",2.8,"검색 결과"],["maps-search-pins",2.4,"결과 핀"],["maps-pin-select",2,"고른 핀"],["maps-place-card-open",2.6,"장소 카드"],["maps-place-card-expand",2.4,"장소 카드 크게"],["maps-place-share",2.4,"장소 공유"],["maps-saved-places",1.6,"저장한 장소"]]],["길찾기",[["maps-directions-open",3.4,"경로 화면"],["maps-directions-input",2.4,"출발지 입력"],["maps-route-alternatives",2.8,"여러 경로"],["maps-route-traffic",2.6,"막히는 길 표시"],["maps-stop-add",3.4,"경유지 추가"],["maps-route-mode",2.8,"도보로 보기"],["maps-route-options",2.6,"경로 옵션"]]],["내비게이션",[["maps-navigation-drive",3,"운전 안내"],["maps-navigation-turn",2,"회전 안내"],["maps-navigation-overview",2.4,"전체 경로"],["maps-navigation-recalculate",2.6,"경로 다시 찾기"],["maps-navigation-arrival",3.4,"도착"],["maps-walking-navigation",3.4,"도보 안내"]]],["대중교통",[["maps-transit-route",3.6,"대중교통 경로"],["maps-transit-steps",3,"순서 목록"],["maps-transit-board",3,"타고 내리는 곳"]]],["따로 쓰는 조각 (투명 배경)",[["maps-pin-drop",1.8,"장소 핀"],["maps-asset-marker",2,"지도 표시"],["maps-asset-place-card",2.2,"장소 이름표"],["maps-asset-chip",2,"경로 말풍선"],["maps-navigation-card",2,"방향 안내 카드"],["maps-navigation-eta",2,"도착 정보 카드"],["maps-transit-card",2.4,"대중교통 카드"],["maps-category-chips",2,"카테고리 줄"],["maps-asset-route",2.6,"경로 선"],["maps-asset-ground",1,"지도 배경"]]]]}</script>
+<script src="shell.js?v=2"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>

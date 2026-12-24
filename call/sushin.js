@@ -79,3 +79,14 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()},{passiv
 document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
 load(false);
 })();
+
+/* 가벼운 움직임 (저장 결과에는 들어가지 않게 저장하는 동안 멈춤) */
+(function(){
+var f=document.getElementById('cf'),s=document.getElementById('iSt'),t=0,h=0;
+function wait(){f.classList.toggle('wait',s.value==='0'&&!h)}
+function go(){if(h)return;clearTimeout(t);f.classList.remove('go','wait');void f.offsetWidth;f.classList.add('go');t=setTimeout(function(){f.classList.remove('go');wait()},900)}
+function stop(){clearTimeout(t);clearTimeout(h);f.classList.remove('go','wait');h=setTimeout(function(){h=0;wait()},6000)}
+s.addEventListener('change',go);
+['savePng','anim'].forEach(function(i){document.getElementById(i).addEventListener('click',stop,true)});
+go();
+})();

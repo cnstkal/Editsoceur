@@ -6,7 +6,7 @@
 #cap button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #cap i{font-style:normal}
 #cap svg{display:block;width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#cap .glass{background:#fff;box-shadow:0 6px 24px #00000014,0 0 0 .7px #0000001f}
+#cap .glass{background:#fff;box-shadow:0 8px 26px #0000001c,0 0 0 .5px #0000000f}
 #cap .pill{height:44px;border-radius:22px;display:flex;align-items:center}
 #cap header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px;margin-bottom:2px}
 #cap .back{gap:10px;padding:0 18px 0 12px;font-size:20px;font-weight:500}
@@ -22,11 +22,10 @@
 #cap .day{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:3px 2px 0;min-width:0}
 #cap .day b{flex:none;width:28px;height:28px;margin-bottom:2px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 #cap .day.we b{color:#8a8a8e}
-#cap .day.now b{background:#ed4a47;color:#fff}
-#cap .ev{flex:none;display:flex;align-items:center;gap:2px;width:fit-content;min-width:44px;max-width:72px;justify-content:center;height:15px;margin-bottom:2px;padding:0 4px;border-radius:4px;overflow:hidden;font-size:10.5px;font-weight:600;text-align:center;background:color-mix(in srgb,var(--c) 20%,#fff);color:color-mix(in srgb,var(--c) 50%,#000)}
+#cap .day.now b{background:#ff3b30;color:#fff}
+#cap .ev{flex:none;display:flex;align-items:center;gap:2px;width:calc(100% - 4px);max-width:112px;justify-content:flex-start;height:15px;margin-bottom:2px;padding:0 4px;border-radius:5px;overflow:hidden;font-size:10.5px;font-weight:600;text-align:left;background:color-mix(in srgb,var(--c) 20%,#fff);color:color-mix(in srgb,var(--c) 48%,#000)}
 .ev span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
 .ev.long span{-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
-#cap .holiday{border-radius:9px}
 .holiday::before{content:"★";flex:none;width:13px;height:13px;border-radius:50%;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center}
 .day small{font-size:10px;line-height:12px;color:#8a8a8e}
 #bar{position:absolute;left:28px;right:28px;bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -37,11 +36,11 @@
 /* 세로 */
 #cap.tall{--date:52px;--pitch:20px;width:393px;height:852px;padding:59px 0 76px}
 #cap.tall header{margin:0}
-#cap.tall #title{position:static;flex:none;height:56px;padding:12px 20px 0;text-align:left;font-size:34px}
+#cap.tall #title{position:static;flex:none;height:56px;padding:12px 19px 0;font-weight:800;text-align:left;font-size:34px}
 #cap.tall .day{padding-top:8px}
 #cap.tall .day b{width:39px;height:39px;margin-bottom:6px;font-size:20px}
-#cap.tall .ev{min-width:34px;max-width:52px;padding:0 3px;height:18px;font-size:12px}
-#cap.tall #bar{bottom:28px}
+#cap.tall .ev{width:52px;height:17px;font-size:11.5px}
+#cap.tall #bar{bottom:26px}
 #cap.tall #today,#cap.tall .icons{height:48px;border-radius:24px}
 
 /* 투명 저장: 흰 바탕 제거 / 바탕만 저장: 일정만 숨김 */
@@ -87,3 +86,5 @@ body.studio .ps-main{border-radius:0}
 .an-box .an-speed button.on{background:#fde8ef;color:#e8457a;box-shadow:inset 0 0 0 2px #e8457a}
 .an-box .an-save{background:#e8457a;color:#fff}
 .an-box button:disabled{opacity:.5;cursor:default}
+
+.cal-more{display:inline-flex;align-items:center;min-height:44px;margin:0 84px 0 auto;padding:0 16px;border-radius:12px;background:#fde8ef;color:#e8457a;font-size:14px;font-weight:700;text-decoration:none}
