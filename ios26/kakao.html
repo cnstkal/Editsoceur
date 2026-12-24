@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>카카오톡 전체 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../kakao/index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>카카오톡 전체 화면</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=2"></script>
+<script src="pre.js?v=2"></script>
+<script src="lib/faceid/base.js?v=2"></script>
+<script src="lib/home/base.js?v=2"></script>
+<script src="lib/island/base.js?v=2"></script>
+<script src="lib/island/acts.js?v=2"></script>
+<script src="lib/control/base.js?v=2"></script>
+<script src="lib/calls/base.js?v=2"></script>
+<script src="lib/keys/base.js?v=2"></script>
+<script src="lib/maps/base.js?v=2"></script>
+<script src="lib/safari/base.js?v=2"></script>
+<script src="lib/safari/parts.js?v=2"></script>
+<script src="lib/popup/base.js?v=1"></script>
+<script src="lib/insta/base.js?v=1"></script>
+<script src="lib/kakao/base.js?v=1"></script>
+<script src="lib/kakao/screens.js?v=1"></script>
+<script src="lib/kakao/01-friends.js?v=1"></script>
+<script src="lib/kakao/02-list.js?v=1"></script>
+<script src="lib/kakao/03-room.js?v=1"></script>
+<script src="lib/kakao/04-actions.js?v=1"></script>
+<script src="lib/kakao/05-menu.js?v=1"></script>
+<script src="lib/kakao/06-media.js?v=1"></script>
+<script src="lib/kakao/07-emoticon.js?v=1"></script>
+<script src="lib/kakao/08-open.js?v=1"></script>
+<script src="lib/kakao/09-profile.js?v=1"></script>
+<script src="lib/kakao/10-call.js?v=1"></script>
+<script src="lib/kakao/11-search.js?v=1"></script>
+<script src="lib/kakao/12-notify.js?v=1"></script>
+<script>window.SCR={"key":"kakao","name":"카카오톡 전체 화면","anim":0,"groups":[["대화방",[["ka-room-history",3.8,"1:1 대화"],["ka-group-open",4.8,"그룹 대화"],["ka-room-send",2.1,"메시지 쓰는 중"],["ka-room-read",1.2,"안 읽은 대화 (1)"],["ka-group-mention",1.5,"@ 이름 부르기"],["ka-room-date",2.4,"날짜 바뀐 대화"],["ka-room-date",2.4,"여기까지 읽음",{"dv":"u"}],["ka-room-notice",2.5,"공지 펼친 대화방"],["ka-group-join-leave",2,"들어왔습니다"],["ka-group-join-leave",2,"나갔습니다",{"dir":"x"}],["ka-room-background",3.6,"배경 바꾼 대화방",{"cl":"3"}]]],["메시지 기능",[["ka-msg-hold",1.8,"길게 누르기 메뉴"],["ka-msg-react",3,"공감 남긴 말"],["ka-msg-reply",5,"답장"],["ka-msg-delete",4.2,"삭제된 메시지"],["ka-msg-delete",2.2,"삭제 고르기"],["ka-msg-edit",5,"수정된 메시지"],["ka-msg-select",2.6,"여러 개 고르기"],["ka-msg-capture",2.8,"대화 캡처"],["ka-msg-thread",4,"댓글"],["ka-msg-forward",2.7,"전달"],["ka-search-in-room",3.2,"대화 검색"]]],["사진·파일·이모티콘",[["ka-photo-pick",4.9,"사진 여러 장"],["ka-photo-pick",4.9,"사진 한 장",{"pc":"1"}],["ka-photo-pick",2.5,"앨범에서 고르기"],["ka-photo-view",1.5,"사진 크게 보기"],["ka-video-send",3.7,"동영상"],["ka-file-send",3.7,"파일"],["ka-file-send",3.7,"전송 실패",{"fs":"x"}],["ka-share-cards",3.2,"위치"],["ka-share-cards",3.2,"연락처",{"cd":"c"}],["ka-share-cards",3.2,"일정",{"cd":"e"}],["ka-voice-message",5.6,"음성 메시지"],["ka-group-vote",4.6,"투표"],["ka-attach-panel",1.5,"더하기 판"],["ka-emo-panel",1.5,"이모티콘 판"],["ka-emo-send",3.8,"큰 이모티콘"],["ka-gift-send",3,"선물"]]],["채팅 목록",[["ka-chats-open",2.4,"채팅 목록"],["ka-chats-folder",2.8,"안 읽은 채팅"],["ka-chats-menu",1.6,"길게 누르기 메뉴"],["ka-chats-swipe",1.7,"옆으로 밀기"],["ka-chats-leave",1.7,"나가기 확인"],["ka-chats-create",1.2,"새 채팅"],["ka-search-all",4.6,"통합 검색"],["ka-drawer-open",1.8,"채팅방 서랍"],["ka-room-settings",3,"채팅방 설정"]]],["친구·프로필",[["ka-friends-open",2.4,"친구 목록"],["ka-friends-news",2.8,"친구 소식"],["ka-friends-add",1.8,"친구 추가"],["ka-friends-qr",2.4,"QR로 친구 추가"],["ka-group-members",2.9,"친구 프로필"],["ka-profile-me",2.3,"내 프로필"],["ka-profile-posts",1.6,"프로필 게시물"],["ka-profile-music",3.8,"프로필 음악"],["ka-profile-dday",3.7,"디데이"]]],["통화",[["ka-voice-answer",1.2,"보이스톡 받기"],["ka-call-start",2.6,"보이스톡 연결 중"],["ka-voice-timer",2,"보이스톡 통화 중"],["ka-face-connect",3.4,"페이스톡"],["ka-voice-record-play",1.2,"통화 녹음"],["ka-call-end",3,"통화 기록"],["ka-call-end",3,"부재중",{"ce":"m"}]]],["오픈채팅·더보기",[["ka-open-home",2.4,"지금 (오픈채팅)"],["ka-short-watch",2.4,"숏폼"],["ka-open-join",0.3,"오픈채팅방 소개"],["ka-open-category",2.8,"주제별 둘러보기"],["ka-open-link",1.6,"초대 링크"],["ka-more-open",2.4,"더보기"],["ka-more-service",2,"카카오페이",{"mo":"won"}],["ka-emo-store",2.6,"이모티콘샵"]]],["알림",[["ka-push-banner",1.6,"위쪽 알림"],["ka-push-lock",2.7,"잠금 화면 알림"],["ka-push-reply",2.6,"알림에서 답장"],["ka-push-call",1.6,"보이스톡 수신"],["ka-app-badge",2.2,"앱 아이콘 숫자"]]]]}</script>
+<script src="shell.js?v=2"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>

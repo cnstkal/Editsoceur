@@ -24,7 +24,7 @@
     hash: G('<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>', 2.2), chev: G('<path d="M9 5l7 7-7 7"/>', 3),
     smile: '<svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="1.6" fill="#2b2f36"/><circle cx="15" cy="10" r="1.6" fill="#2b2f36"/><path d="M7.5 14c1.2 3 7.8 3 9 0" stroke="#2b2f36" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
   };
-  var AVATAR = '<svg viewBox="0 0 34 34"><rect width="34" height="34" fill="#f3d9c7"/><path d="M4 34c1-8 6-11 13-11s12 3 13 11z" fill="#6f8fb3"/><ellipse cx="17" cy="15" rx="6.5" ry="7.5" fill="#f6dcc8"/><path d="M9.5 15c-1-8 4-11 8-11s9 3 7.5 11c-1-4-3-6-7.5-6s-6.5 2-8 6z" fill="#3a2a22"/></svg>';
+  var AVATAR = '<svg viewBox="0 0 100 100"><defs><linearGradient id="kav" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffc1ae"/><stop offset="1" stop-color="#ff9a8b"/></linearGradient></defs><rect width="100" height="100" fill="url(#kav)"/><g fill="#fff" fill-opacity=".94"><circle cx="50" cy="40" r="17"/><ellipse cx="50" cy="98" rx="34" ry="34"/></g></svg>';
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
