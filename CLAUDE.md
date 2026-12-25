@@ -26,3 +26,7 @@
 ## ios26 폴더 (음악·전화·지도·캘린더 iOS 26 화면)
 - `ios26/lib/`는 Edit_video 저장소의 그리기 파일을 그대로 복사한 것. 모양을 고칠 때는 Edit_video에서 고친 뒤 다시 복사한다. 예외: `lib/ios/kit.js`의 `scan(c,t)`(지금 장면에 보이는 문구만 찾기)는 여기에만 있다.
 - `ios26/shell.js`가 화면 고르기·문구/사진 바꾸기·저장을 맡고, 각 페이지의 `window.SCR`에 화면 목록(모션 id, 보여 줄 시각, 이름)이 있다.
+
+## buddy 폴더 (버디버디 PC 화면)
+- `buddy/lib/`는 Edit_video 저장소의 `ios/kit.js`, `buddy/art.js`, `buddy/m/*.js`를 그대로 복사한 것. 모양은 Edit_video에서 고친 뒤 다시 복사한다. `lib/one.js`(지금 장면의 문구·사진 찾기)만 여기에 있다.
+- 화면 고르기·저장은 `ios26/shell.js`를 같이 쓰고(`SCR.pc=1`), 화면 목록은 `buddy/index.html`의 `window.SCR`에 있다.

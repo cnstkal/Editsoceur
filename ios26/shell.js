@@ -1,12 +1,12 @@
 /* iOS 26 화면 모음 공용: 화면 고르기 · 문구/사진 바꾸기 · PNG 저장 (페이지마다 window.SCR 을 먼저 정한다)
-   SCR={key,name,anim(움직임·영상 저장),groups:[[묶음,[[모션 id, 보여 줄 시각, 이름, {옵션}]…]]…]} */
+   SCR={key,name,anim(움직임·영상 저장), pc(아이폰 화면이 아님: 공통 설정 숨김),groups:[[묶음,[[모션 id, 보여 줄 시각, 이름, {옵션}]…]]…]} */
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.SCR,KEY='ed-ios26-'+A.key;
 var ALL=[];A.groups.forEach(function(g){g[1].forEach(function(s){var c=K.clips.find(function(q){return q.id===s[0]});if(!c)return console.error('없는 화면',s[0]);ALL.push({g:g[0],c:c,t:s[1],n:s[2],o:s[3]||{},k:s[0]+'@'+s[2]})})});
 var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);K.square=!S.round}
+function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);K.square=!S.round;if(K.mark)K.mark()}
 function phone(c){return typeof c.box[0]!=='function'&&c.box[0]===393&&c.box[1]===852}
 function pos(s){return S.pos[s.k]==null?s.t:S.pos[s.k]}
 /* 여백 없이 딱 맞게 그림. px = 가로 1pt 를 몇 픽셀로 */
@@ -44,7 +44,7 @@ var db=new Promise(function(r){try{var q=indexedDB.open(KEY,1);q.onupgradeneeded
 function put(k,v){return db.then(function(d){if(!d)return;var s=d.transaction('img','readwrite').objectStore('img');v?s.put(v,k):s.delete(k)})}
 function load(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas'),x;c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,c.width,c.height);c.alpha=/png|webp|gif/.test(f.type)&&[[0,0],[c.width-1,0],[0,c.height-1],[c.width-1,c.height-1]].some(function(p){return x.getImageData(p[0],p[1],1,1).data[3]<128});return c})}
 /* 공통 설정 */
-function common(){var b=$('common');b.innerHTML='';b.append(seg('화면 모드',[[false,'라이트'],[true,'다크']],S.dark,function(v){S.dark=v;keep();later()}),seg('기본 문구 언어',[['ko','한국어'],['en','English']],S.lang,function(v){S.lang=v;keep();fields();later()}),seg('위쪽 시간·아일랜드·신호',[[false,'보이기'],[true,'숨기기']],S.nobar,function(v){S.nobar=v;keep();later()}),seg('화면 모서리',[[false,'각지게'],[true,'아이폰처럼 둥글게']],S.round,function(v){S.round=v;keep();later()}))}
+function common(){var b=$('common');b.innerHTML='';if(A.pc)return;b.append(seg('화면 모드',[[false,'라이트'],[true,'다크']],S.dark,function(v){S.dark=v;keep();later()}),seg('기본 문구 언어',[['ko','한국어'],['en','English']],S.lang,function(v){S.lang=v;keep();fields();later()}),seg('위쪽 시간·아일랜드·신호',[[false,'보이기'],[true,'숨기기']],S.nobar,function(v){S.nobar=v;keep();later()}),seg('화면 모서리',[[false,'각지게'],[true,'아이폰처럼 둥글게']],S.round,function(v){S.round=v;keep();later()}))}
 /* 아이폰 이모지 글꼴은 쓰는 글자만 받아 온다 */
 function emo(){if(K.APPLE)return Promise.resolve();sync(cur);var u=K.scan(cur.c,pos(cur)),x=Object.keys(u.t).map(function(k){return S.edit[k]!=null?S.edit[k]:u.t[k]}).join('');return Promise.race([document.fonts.load('17px Emj',x||'가').catch(function(){}),new Promise(function(r){setTimeout(r,12000)})])}
 function msg(s){$('msg').textContent=s||''}

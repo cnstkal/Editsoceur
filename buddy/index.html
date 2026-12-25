@@ -1,2 +1,36 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script src="../nozoom.js?v=1"></script><meta charset="UTF-8"><script src="../save-name.js"></script><meta http-equiv="refresh" content="0; url=buddybuddy.html"><title>buddy</title><script>location.replace("buddybuddy.html");</script></head><body><script src="../cache-clear.js?v=1"></script></body></html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=1"></script>
+<title>버디버디</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ios26/emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../ios26/shell.css?v=2"><style>@font-face{font-family:Galmuri11;src:url(font/Galmuri11.woff2) format("woff2")}@font-face{font-family:Galmuri11;font-weight:700;src:url(font/Galmuri11-Bold.woff2) format("woff2")}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>버디버디</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/kit.js?v=1"></script><script src="lib/one.js?v=1"></script><script src="lib/art.js?v=1"></script>
+<script src="lib/base.js?v=1"></script><script src="lib/screens.js?v=1"></script><script src="lib/screens2.js?v=1"></script><script src="lib/01-login.js?v=1"></script><script src="lib/02-main.js?v=1"></script><script src="lib/03-chat.js?v=1"></script><script src="lib/04-note.js?v=1"></script><script src="lib/05-friend.js?v=1"></script><script src="lib/06-file.js?v=1"></script><script src="lib/07-hompy.js?v=1"></script><script src="lib/08-alert.js?v=1"></script>
+<script>window.SCR={"key":"buddy","name":"버디버디","anim":0,"pc":1,"groups":[["로그인",[["bd-login-open",1.2,"로그인 창",{"mc":"n"}],["bd-login-type",4.4,"아이디 친 모습",{"mc":"n"}],["bd-login-fail",2.2,"비밀번호 틀림",{"mc":"n"}]]],["메인 창",[["bd-main-open",1.5,"친구 목록",{"mc":"n"}],["bd-main-status",2.1,"상태 바꾸기",{"mc":"n"}],["bd-main-context",2.6,"친구 오른쪽 클릭",{"mc":"n"}],["bd-main-tabs",2.7,"왼쪽 탭",{"mc":"n"}]]],["대화",[["bd-talk-chat",6.4,"1:1 대화",{"mc":"n"}],["bd-talk-group",4.6,"여러 명 대화",{"mc":"n"}],["bd-talk-photo",2.6,"사진 보내기",{"mc":"n"}],["bd-talk-emoticon",2.4,"이모티콘 고르기",{"mc":"n"}]]],["쪽지",[["bd-note-in",1.6,"받은 쪽지",{"mc":"n"}],["bd-note-write",3.2,"쪽지 쓰기",{"mc":"n"}],["bd-ani-in",2,"애니쪽지",{"mc":"n"}]]],["그 밖의 창",[["bd-friend-info",2,"친구 정보",{"mc":"n"}],["bd-hompy-open",2.2,"버디홈피",{"mc":"n"}],["bd-chat-room",6.4,"버디챗 방",{"mc":"n"}],["bd-toast",1.5,"알림 풍선",{"mc":"n"}],["bd-friend-ask",1.4,"친구 요청",{"mc":"n"}]]]]};
+/* 도트 그림과 글꼴을 받은 뒤에 화면 고르기를 켬 */
+(function(){var on=0;function add(u,f){var s=document.createElement('script');s.src=u;s.onload=f;document.body.append(s)}function go(){if(on++)return;add('../ios26/shell.js?v=3',function(){add('../kakao/studio.js')})}BD.ready("ic-add ic-ani ic-avatar ic-bell ic-box ic-cam ic-chat ic-clip ic-clock ic-conf ic-cool ic-disk ic-door ic-emo ic-file ic-find ic-foff ic-fon ic-font ic-game ic-home ic-img ic-info ic-lock ic-manage ic-mark ic-memo ic-mic ic-music ic-note ic-os-ask ic-os-err ic-os-info ic-os-warn ic-pclk ic-pen ic-play ic-ppl ic-share ic-shoeg ic-sms ic-st-away ic-st-boy ic-st-busy ic-st-call ic-st-eat ic-st-girl ic-st-lack ic-st-off ic-st-on ic-st-study ic-star ic-talk ic-trash ic-who ib-action ib-bubble ib-buddy ib-event ib-game ib-gpad ib-hompy ib-key ib-letter ib-mapan ib-memo ib-mrb ib-music ib-pc ib-s-gpad ib-s-mapan ib-s-mrb ib-s-music ib-s-talkpc ib-talkpc logo-g logo-y login".split(' ')).then(go);setTimeout(go,8000)})()</script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>
+<script src="../cache-clear.js?v=1"></script></body>
+</html>

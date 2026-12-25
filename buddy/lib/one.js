@@ -1,0 +1,2 @@
+/* kit.js 바로 다음에 불러온다. shell.js 가 쓰는 "지금 장면에 보이는 문구·사진만 찾기" */
+(function(){var L0=K.L,T0=K.T,s0=K.slot,u=null,v=document.createElement('canvas').getContext('2d');K.T=function(s){if(u)u.t[s]=s;return T0(s)};K.slot=function(k,n){if(u)u.p[k]=n;return s0(k,n)};K.scan=function(c,t){var r=u={t:{},p:{}};v.canvas.width=48;v.canvas.height=96;try{K.render(v,c,t,{exit:false})}finally{u=null}return r};K.O.edit=K.O.edit||{}})();
