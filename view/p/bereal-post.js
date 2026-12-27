@@ -1,0 +1,4 @@
+/* 비리얼 카메라(cam)와 올리기 전 화면(send): bereal/screens.js, 앞뒤 사진 자리는 bereal/base.js 의 dual */
+(function(){var d=VW.d,K=d.K,B=BR,q=B.q,X=16,Y=150,W=361,H=481;function two(b,s){d.img(b,X,Y,W,H,20,{bg:'#0c0c0d'});if(s!=null){K.rr(X+9.2,Y+9.2,115.6,152.6,16,'#000');d.img(s,X+11,Y+11,112,149,14.5,{bg:'#2a2a2e'})}}
+VW.page({el:'#snap',name:'bereal',png:'#save',dark:function(){return true},draw:function(){var a=d.v('iM')!=='b',b=d.u('#vB'),s=d.c('tS')?d.u('#vS'):null;K.rr(0,0,393,900,0,'#000');q('down',28,83,24,'#fff');if(a){d.mid('BeReal.',196.5,90,25,800,'#fff');d.mid(d.v('iT'),196.5,131,22,800,'#fff');two(b,s);q('boltx',74,716,29,'#fff');K.cir(196.5,716,37,null,'#fff',6);q('flip',319,716,29,'#fff')}
+ else{if(d.c('tL'))d.mid(d.v('iL'),196.5,90,25,800,'#fff');K.txt('글을 남겨 보세요...',20,133,16,400,'#8f8f95');two(b,s);if(d.c('tX')){K.cir(349,178,17,'rgba(0,0,0,.45)');q('x',349,178,15,'#fff',{w:2.4})}}return a?810:660}})})();

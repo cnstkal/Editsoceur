@@ -1,0 +1,3 @@
+/* 메모: notes/base.js 의 doc(날짜·본문)과 nbot(아래 단추). 16:9 는 가로 700, 9:16 은 393 */
+(function(){var d=VW.d,K=d.K,NW=NO,p={el:'#vp',name:'memo',top:0,get w(){return d.v('iRatio')==='9:16'?393:700},get min(){return d.v('iRatio')==='9:16'?699:394},max:'none',draw:function(){var W=p.w,H=p.min,y=W<500?74:52,on=d.c('iTb');VW.cv.style.maxWidth=W<500?'390px':'none';K.rr(0,0,W,20000,0,d.v('iBg')||'#fff');d.mid(d.v('iDate'),W/2,y-19,13,500,NW.ST?'rgba(40,40,48,.62)':'#888');
+ d.v('iBody').split('\n').forEach(function(s){var L=s?K.wrap(s,W-40,17,400):[''];L.forEach(function(l){K.txt(l,20,y+20,17,400,'#111114');y+=25});y+=5});var B=Math.max(H,y+(on?76:20));if(on){NW.pill(27,B-66,190,['chk','clip','pen'],{});NW.cb('comp',W-48,B-43,{})}return B}};VW.page(p)})();

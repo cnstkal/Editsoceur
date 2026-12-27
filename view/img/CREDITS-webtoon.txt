@@ -1,0 +1,5 @@
+webtoon/img 의 그림은 Pepper&Carrot(https://www.peppercarrot.com) 1~23화의 원화입니다.
+Art: David Revoy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+고친 것: 글자 없는 그림을 컷별로 자르고 크기를 줄였으며, 표지에는 지어낸 샘플 제목을 얹었습니다.
+샘플 작품의 제목·작가·이야기는 원작과 관계가 없습니다.
+제목 글꼴: Black Han Sans, Do Hyeon, Jua, Gugi, East Sea Dokdo, Song Myung, Yeon Sung, Nanum Brush Script (SIL OFL 1.1)

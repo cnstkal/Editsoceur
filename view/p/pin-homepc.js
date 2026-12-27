@@ -1,0 +1,3 @@
+/* 핀터레스트 PC 홈: pinterest/m/screens.js 의 ph (side·top·pL). 창은 1200 */
+(function(){var d=VW.d,K=d.K,P=PI;VW.page({el:'#pw',name:'pinterest-pc',w:1200,top:0,min:675,draw:function(){K.rr(0,0,1200,20000,0,'#fff');var L=d.all('#mas .hp-pin').map(function(e){var i=e.querySelector('.hp-i'),h=parseFloat(i.style.height)||446;return{u:d.src(e,'.hp-i'),s:d.g(e,'.hp-t span'),r:h/357}});
+ var y=VW.pins(L,{c:5,g:16,x:88,w:1096,y:132});P.tabs(P.TBS,0,92,104,{g:24});P.top({s:d.v('iSr')});var a=d.u('#vAv');d.img(a,1124,22,36,36,18,{no:function(){var m=d.pic(d.art('n6'));if(m)K.cover(m,1124,22,36,36)}});P.side(0);d.img(a,21,649,30,30,15,{no:function(){var m=d.pic(d.art('n6'));if(m)K.cover(m,21,649,30,30)}});return Math.max(700,y)}})})();

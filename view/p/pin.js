@@ -1,0 +1,3 @@
+/* 핀터레스트 벽돌 배치와 카드: pinterest/m/base.js 의 lay·card */
+(function(){var d=VW.d,K=d.K,P=PI;VW.pins=function(L,o){/* L=[{u,s,r}] */var c=o.c,g=o.g,w=(o.w-g*(c-1))/c,h=Array(c).fill(o.y);L.forEach(function(e,i){var m=0;for(var j=1;j<c;j++)if(h[j]<h[m]-.5)m=j;var x=o.x+m*(w+g),y=h[m],H=w*e.r;P.im1(e.u,i,x,y,w,H,16);P.sq(x+w-23,y+H-23,0);K.txt(d.cut(e.s,w-38,12.5,600),x+5,y+H+18,12.5,600,'#111');P.q('dots',x+w-14,y+H+14,17);h[m]+=H+28+g});return Math.max.apply(null,h)};
+P.im1=function(u,i,x,y,w,h,r){d.img(u,x,y,w,h,r,{no:function(){var m=d.pic(d.art(P.PD[P.HL[i%26]][0]));if(m)K.cover(m,x,y,w,h);else K.rr(x,y,w,h,0,'#e9e9e9')}})};})();

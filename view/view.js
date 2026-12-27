@@ -35,7 +35,7 @@ var d={K:K,pic:pic,flow:flow,put:put,
  mid:function(s,x,y,z,w,c){K.txt(s,x-K.tw(s,z,w||400)/2,y,z,w||400,c)},
  cut:function(s,mx,z,w){s=String(s);if(K.tw(s,z,w||400)<=mx)return s;var a=Array.from(s);while(a.length&&K.tw(a.join('')+'…',z,w||400)>mx)a.pop();return a.join('')+'…'},
  path:function(p,x,y,s,o){var g=K.c(),v=o.vb||24;g.save();g.translate(x-s/2,y-s/2);g.scale(s/v,s/v);g.lineCap=g.lineJoin='round';var a=new Path2D(p);if(o.f){g.fillStyle=o.f;g.fill(a,o.eo?'evenodd':'nonzero')}if(o.c){g.strokeStyle=o.c;g.lineWidth=o.w||2;g.stroke(a)}g.restore()},
- /* 기본 그림(view/img). 사진을 안 넣은 자리에 */art:function(n){return window.VIEW_ROOT+'img/'+n+'.jpg'},
+ /* 기본 그림(view/img). 사진을 안 넣은 자리에 */art:function(n){return window.VIEW_ROOT+'img/'+n+(/\./.test(n)?'':'.jpg')},
  redraw:redraw,anim:null};
 /* 프롬·버블·위버스·에브리타임 아이콘. 없는 이름은 인스타 것 */
 d.fq=function(n,x,y,s,c,o){if(typeof o==='number')o={w:o};o=o||{};if(n!=='heart'&&n!=='more'&&!o.f&&window.FA&&FA.I[n])FO.q(n,x,y,s,c,o.w);else IG.q(n,x,y,s,c,o)};d.fib=function(n,x,y,s,o){d.fq(n,x,y,s,o&&o.c,o)};

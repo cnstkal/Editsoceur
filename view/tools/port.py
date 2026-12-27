@@ -13,3 +13,6 @@ import glob
 os.makedirs(D+'/img',exist_ok=True)
 for q in glob.glob(S+'/tiktok/v/*.jpg')+glob.glob(S+'/pinterest/p/*.jpg')+glob.glob(S+'/fromm/p/*.jpg'):shutil.copy(q,D+'/img/'+os.path.basename(q))
 print(len(files),'files')
+# 웹툰 표지(글씨 없는 그림)와 회차 그림. Pepper&Carrot CC BY 4.0
+for n in ['a-w'+str(i) for i in (22,7,1,13,3,16,6,11,23,9,14,17)]+['p7-'+str(i) for i in (13,8,6,4,2,0,1,3)]:shutil.copy(S+'/webtoon/img/'+n+'.webp',D+'/img/wt-'+n+'.webp')
+shutil.copy(S+'/webtoon/CREDITS.txt',D+'/img/CREDITS-webtoon.txt')
