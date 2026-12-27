@@ -9,17 +9,28 @@
   function av(x,s){return '<i class="av c'+x.c+'"'+(x.img?' style="background-image:url('+x.img+')"':'')+'>'+(s||'')+'</i>'}
   function sec(t,n){return '<div class="fs">'+t+'<small>'+esc(n)+'</small>'+DN+'</div>'}
   function av(x,i,y,r){var im=KV.pic(x.img);if(im)K.clip(39-r,y-r,2*r,2*r,r*.8,function(){K.cover(im,39-r,y-r,2*r,2*r)});else K.quiet(function(){KK.av(1+(x.c%9),39,y,r)})}
-  function paint(){var A=KK,L=K.L,sb=A.sb(),y=154;A.bg();
+  function paint(){var A=KK,L=K.L,sb=A.sb(),y=154-offset();A.bg();
     var head=function(t,n){A.sec(t,y+24,{n:K.T(String(n)),f:1});y+=44};
     var u=S.r.filter(function(x){return x.up});
     if(S.up&&u.length){head('업데이트 프로필',u.length);u.slice(0,5).forEach(function(x,i){var X=45+i*74,im=KV.pic(x.img);if(im)K.clip(X-28,y,56,56,22,function(){K.cover(im,X-28,y,56,56)});else K.quiet(function(){KK.av(1+(x.c%9),X,y+28,28)});K.txt(x.n,X,y+74,12.5,400,null,'center')});y+=92}
     GR.forEach(function(g){var l=S.r.filter(function(x){return x.g===g[0]});if(!l.length)return;
-      head(g[1],g[0]==='a'?S.cnt:l.length);l.forEach(function(x,i){if(y<780){av(x,i,y+33,24);K.txt(x.n,75,y+(x.m?30:39),16,500);if(x.m)K.txt(x.m,75,y+50,13.5,400,sb);if(g[0]==='b'){K.rr(308,y+18,69,30,15,null,A.LN(),1);K.txt('선물하기',342.5,y+38,12.5,500,null,'center')}}y+=66})});
+      head(g[1],g[0]==='a'?S.cnt:l.length);l.forEach(function(x,i){if(y<780&&y>60){av(x,i,y+33,24);K.txt(x.n,75,y+(x.m?30:39),16,500);if(x.m)K.txt(x.m,75,y+50,13.5,400,sb);if(g[0]==='b'){K.rr(308,y+18,69,30,15,null,A.LN(),1);K.txt('선물하기',342.5,y+38,12.5,500,null,'center')}}y+=66})});
     K.rr(-2,-2,397,160,0,A.bgc());
     var me=KV.pic(S.mp);A.hd('',{ic:['find','uaddk','gift','set']});
     K.rr(12,62,40,40,0,A.bgc());if(me)K.clip(15,63,34,34,14,function(){K.cover(me,15,63,34,34)});else K.quiet(function(){A.av(0,32,80,17)});
     K.txt(S.me,57,86.5,18.5,700);
     A.chips(110,[['친구'],['소식']],0);A.nav(0,{a:1})}
+  /* 영상은 스크롤만: 처음 1초 멈춤 → 끝까지 내림 → 1초 멈춤. 빠르기는 미리보기 창에서 고름 */
+  var SPEED={slow:110,mid:240,fast:460};
+  function far(){var h=0;if(S.up&&S.r.some(function(x){return x.up}))h+=136;GR.forEach(function(g){var n=S.r.filter(function(x){return x.g===g[0]}).length;if(n)h+=44+66*n});return Math.max(0,154+h-760)}
+  function moving(d,sp){return d?Math.max(.8,d/SPEED[sp]):0}
+  function offset(){var an=KV.anim;if(!an)return 0;var d=far(),m=moving(d,an.speed);if(!m)return 0;
+    var k=Math.min(1,Math.max(0,(an.u-1)/m)),r=.12,v=1/(1-r); /* 처음과 끝만 살짝 천천히, 가운데는 같은 빠르기 */
+    return d*(k<r?v*k*k/(2*r):k>1-r?1-v*(1-k)*(1-k)/(2*r):v*(k-r/2))}
+  function video(){var d=far(),pics=S.r.map(function(x){return x.img}).concat(S.mp).filter(Boolean);
+    return{pick:'mid',picks:[['slow','느리게'],['mid','보통'],['fast','빠르게']],
+      make:function(sp){return{sec:Math.round((d?1+moving(d,sp)+1:2)*30)/30,name:'kakao-friends-scroll-'+sp,anim:function(u){return{u:u,speed:sp}}}},
+      ready:new Promise(function(ok){var t=Date.now();(function w(){if(pics.every(function(p){return KV.pic(p)})||Date.now()-t>6000)ok();else setTimeout(w,60)})()})}}
   function render(){paint.on?KV.redraw():KV.draw(paint);paint.on=1}
   function list(){
     $('el').innerHTML=S.r.map(function(x,i){
@@ -44,6 +55,7 @@
   L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.r,j=a==='u'?i-1:i+1;
     if(a==='x')m.splice(i,1);else if(m[j]){var t=m[i];m[i]=m[j];m[j]=t}
     persist();list();render()});
+  VIDEO(video);
   $('addR').onclick=function(){S.r.push({n:'이름',m:'',c:0,g:'a',up:false,img:''});persist();list();render()};
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){KV.png('kakao-friends',this)};

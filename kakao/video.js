@@ -32,6 +32,20 @@ function chooser(q,first,note){return function(box,swap,saveBtn){
       KV.anim=null;busy=false;saveBtn.disabled=false;saveBtn.style.opacity='';saveBtn.textContent=label;KV.redraw()}
     if(done[key])swap(done[key],m.name+'.mp4')}
   paint()}}
+/* 미리보기 창에서 하나를 고르는 단추(q.picks=[[값,이름]…], q.make(값)). 고른 모양은 한 번만 만듦 */
+function picker(q,first,note){return function(box,swap,saveBtn){
+  var cur=q.pick,done={},btn={};done[cur]=first;
+  box.style.cssText='display:flex;gap:8px;margin:12px 0 0';
+  q.picks.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k[1];btn[k[0]]=b;box.appendChild(b);
+    b.onclick=function(){if(busy||cur===k[0])return;cur=k[0];render()}});
+  function paint(){for(var k in btn){var on=k===cur;btn[k].style.cssText='flex:1;height:44px;border-radius:12px;font:700 15px -apple-system,sans-serif;cursor:pointer;border:1.5px solid '+(on?'#e8457a;background:#fde8ef;color:#e8457a':'#e3e5e9;background:#fff;color:#8a8f98');btn[k].setAttribute('aria-pressed',on)}}
+  async function render(){paint();var key=cur,m=q.make(key),label=saveBtn.textContent;
+    if(!done[key]){busy=true;stop=false;saveBtn.disabled=true;saveBtn.style.opacity=.5;
+      try{done[key]=await make(m.sec,m.anim,function(p){saveBtn.textContent='만드는 중 '+Math.round(p*100)+'%';if(!box.isConnected)stop=true})}
+      catch(x){if(x.message!=='stop')note.textContent='저장하지 못했어요. ('+x.message+')'}
+      KV.anim=null;busy=false;saveBtn.disabled=false;saveBtn.style.opacity='';saveBtn.textContent=label;KV.redraw()}
+    if(done[key]&&cur===key)swap(done[key],m.name+'.mp4')}
+  paint()}}
 /* PNG 저장 옆에 'MP4 저장'. get() 은 누를 때 지금 탭의 {key 페이스톡이면 'f', time, screen} */
 window.VIDEO=function(get){
   var acts=document.querySelector('.ps-acts'),b=document.createElement('button'),note=document.createElement('p'),label='MP4 저장';
@@ -42,7 +56,7 @@ window.VIDEO=function(get){
   b.onclick=async function(e){e.preventDefault();if(busy){stop=true;return}
     var q=get();if(q.err){note.textContent=q.err;return}
     busy=true;stop=false;note.textContent='만드는 동안 단추를 다시 누르면 멈춰요.';
-    try{if(q.ready)await q.ready;var m=q.modes?q.make(true,false):q;var out=await make(m.sec,m.anim,function(p){b.textContent=Math.round(p*100)+'%'});down(out,m.name+'.mp4',q.modes?chooser(q,out,note):null);note.textContent=Math.round(m.sec)+'초 영상을 만들었어요.'}
+    try{if(q.ready)await q.ready;var m=q.modes?q.make(true,false):q.picks?q.make(q.pick):q;var out=await make(m.sec,m.anim,function(p){b.textContent=Math.round(p*100)+'%'});down(out,m.name+'.mp4',q.modes?chooser(q,out,note):q.picks?picker(q,out,note):null);note.textContent=Math.round(m.sec)+'초 영상을 만들었어요.'}
     catch(x){note.textContent=x.message==='stop'?'멈췄어요.':x.message==='mp4'?'이 브라우저는 MP4 저장이 안 돼요.':'저장하지 못했어요. ('+x.message+')'}
     KV.anim=null;busy=false;b.textContent=label;KV.redraw()}};
 /* 통화: 1초씩 세고 길이 = '통화 시간' 칸 */
