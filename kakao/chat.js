@@ -21,20 +21,53 @@
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
 
   // ===== 미리보기 렌더링 =====
+  /* 영상 시간표: 위에서부터 하나씩. 키보드를 켜면 내 글은 입력칸에 치고 보내기를 누른 뒤 올라감 */
+  function rate(x) { return Math.min(15, Math.max(9, KY.strokes(x).length / 3.2)); }
+  function plan() {
+    var t = .6, L = S.items.map(function (m) {
+      var e = { m: m };
+      if (m.k === "d") { e.at = t; t += .5; }
+      else if (m.me && S.kb && !m.img && String(m.t || "").trim()) {
+        e.ty = t; e.rt = rate(m.t); e.send = KY.ty(0, t, KY.strokes(m.t), e.rt).end + .35; e.at = e.send + .03; t = e.at + .8;
+      } else { e.at = t; t += m.me ? 1 : Math.min(2, .9 + String(m.t || "").length * .03); }
+      return e;
+    });
+    return { L: L, sec: Math.round((t + 1) * 30) / 30 };
+  }
+  // ===== 미리보기 렌더링 (영상일 때는 KV.anim.u 초의 모습) =====
   function paint() {
     KV.img("kav1", S.av);
-    var lines = S.items.map(function (m) {
-      if (m.k === "d") return [{ day: m.t }];
+    var an = KV.anim, t = an ? an.u : 0, P = an ? an.P : null, lines = [], typed = "", keys = { h: {} }, send = 0, press = 0, caret = S.kb ? 1 : 0;
+    S.items.forEach(function (m, i) {
+      var e = P && P.L[i], k = 1;
+      if (e) {
+        if (e.ty != null && t >= e.ty && t < e.send) {
+          var y = KY.ty(t, e.ty, KY.strokes(m.t), e.rt); typed = y.s; keys = y;
+          send = Math.max(send, K.E(t, e.ty + .05, .12) - K.E(t, e.send, .12)); press = Math.max(press, K.press(t, e.send - .13));
+          caret = y.done ? KY.blink(t, 0) : 1;
+        }
+        if (t < e.at) return;
+        k = K.S(t, e.at, .42, 1);
+      }
+      if (m.k === "d") { lines.push([{ day: m.t }, k]); return; }
       var q = { s: m.t || " ", tm: m.tm || " " }; if (m.me) { q.me = 1; if (m.rd) q.rd = 1; } else q.u = 1;
       if (m.img) { var im = KV.pic(m.img), w = 210, h = im ? Math.min(300, w * im.naturalHeight / im.naturalWidth) : 210;
         q.c = { w: w, h: h, nb: 1, f: function (x, y) { if (im) K.clip(x, y, w, h, 16, function () { K.cover(im, x, y, w, h); }); else K.rr(x, y, w, h, 16, "#dde3ea"); } }; }
-      return [q, 1, { ta: m.tm || q.rd ? 1 : 0, n: S.room }];
+      lines.push([q, k, { ta: m.tm || q.rd ? 1 : 0, n: S.room }]);
     });
-    KK.chat(lines, { ti: S.room, nc: !S.comp, ph: S.ctxt != null ? S.ctxt : "메시지 입력", over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
+    if (an && S.kb && !typed) caret = KY.blink(t, 0);
+    KK.chat(lines, { ti: S.room, nc: !S.comp && !S.kb, ph: S.ctxt != null ? S.ctxt : "메시지 입력", k: S.kb ? 1 : 0, s: typed, on: caret, sk: send, ps: press, over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
+    if (S.kb) IG.kb(1, keys);
+  }
+  /* MP4: 사진을 다 읽은 뒤 만듦 */
+  function video() {
+    var P = plan(), pics = S.items.map(function (m) { return m.img; }).filter(Boolean);
+    return { sec: P.sec, name: "kakao-chat" + (S.kb ? "-keyboard" : ""), anim: function (u) { return { u: u, P: P }; },
+      ready: new Promise(function (ok) { var t0 = Date.now(); (function w() { if (pics.every(function (d) { return KV.pic(d); }) || Date.now() - t0 > 6000) ok(); else setTimeout(w, 60); })(); }) };
   }
   function render() {
     if (S.comp === undefined) S.comp = true;
-    if ($("iComp")) $("iComp").checked = !!S.comp; $("ctxtBox").hidden = !S.comp;
+    if ($("iComp")) $("iComp").checked = !!S.comp; if ($("iKb")) $("iKb").checked = !!S.kb; $("ctxtBox").hidden = !S.comp;
     if (paint.on) KV.redraw(); else { paint.on = 1; KV.draw(paint); }
   }
 
@@ -58,6 +91,7 @@
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
   $("iComp").onchange = function () { S.comp = this.checked; persist(); render(); };
+  $("iKb").onchange = function () { S.kb = this.checked; persist(); render(); };
   $("iCtxt").oninput = function () { S.ctxt = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { S.av = r.result; persist(); render(); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
@@ -96,5 +130,6 @@
   });
   $("reset").onclick = function () { load(true); };
   $("save").onclick = function () { KV.png("kakao-chat", this); };
+  VIDEO(video);
   load(false);
 })();
