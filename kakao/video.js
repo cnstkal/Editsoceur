@@ -1,15 +1,16 @@
-/* 통화 영상 저장. 통화 중: 00:01 부터 '통화 시간' 까지 1초씩 셈. 거는 중: 점 세 개가 차례로 움직임. 걸려 온 전화: 끝나기 1초 전에 고른 버튼(수신·거절)이 눌림. 길이(초) = 통화 시간 칸.
-   VIDEO(get) → PNG 저장 옆 'MP4 저장' 단추 */
+/* 영상(MP4) 저장. VIDEO(get) → PNG 저장 옆 'MP4 저장' 단추.
+   get() 은 누를 때 {sec 길이(초), name 파일 이름, anim(초) 그 순간의 KV.anim 값, ready 사진을 기다리는 약속} 이나 {err 안내 글} 을 돌려줌.
+   통화 화면(call)과 프로필 게시물(profile)이 같이 씀. */
 (function(){
 var W=886,H=1822,FPS=30,busy=false,stop=false;
 function secs(s){var p=String(s).trim().split(':');if(!p.length||p.length>3||p.some(function(x){return!/^\d+$/.test(x)}))return 0;return p.reduce(function(a,x){return a*60+ +x},0)}
 function fmt(n){var z=function(x){return (x<10?'0':'')+x},h=Math.floor(n/3600),m=Math.floor(n/60)%60;return(h?h+':':'')+z(m)+':'+z(n%60)}
 function wait(){return new Promise(function(r){var c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)})}
 function down(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
-async function make(N,prog){
-  var n=N*FPS,cv=document.createElement('canvas'),i,bg='#fff';cv.width=W;cv.height=H;
+async function make(N,anim,prog){
+  var n=Math.round(N*FPS),cv=document.createElement('canvas'),i,bg='#fff';cv.width=W;cv.height=H;
   var x=cv.getContext('2d');
-  function shot(){KV.anim={time:fmt(Math.floor(i/FPS)+1),t:3+i/FPS,u:i/FPS,len:N};KV.frame(x,bg)}
+  function shot(){KV.anim=anim(i/FPS);KV.frame(x,bg)}
   if(!window.VideoEncoder)throw new Error('mp4');
   var cfg={codec:'avc1.640033',width:W,height:H,bitrate:12e6,framerate:FPS,latencyMode:'quality'};if(!(await VideoEncoder.isConfigSupported(cfg)).supported)throw new Error('mp4');
   var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},fastStart:'in-memory'}),bad,en=new VideoEncoder({output:function(a,b){mux.addVideoChunk(a,b)},error:function(e){bad=e}});en.configure(cfg);
@@ -24,11 +25,14 @@ window.VIDEO=function(get){
   b.style.cssText='order:9;flex:2;min-width:0;height:52px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:700;background:#e8457a;color:#fff;cursor:pointer';
   note.style.cssText='font-size:13px;color:#6b717b;margin:8px 0 0;line-height:1.5';note.setAttribute('role','status');acts.after(note);
   b.onclick=async function(e){e.preventDefault();if(busy){stop=true;return}
-    var q=get(),N=secs(q.time);
-    if(!N){note.textContent='통화 시간을 00:12 처럼 적어 주세요.';return}
-    if(N>600){note.textContent='10:00까지 저장할 수 있어요.';return}
+    var q=get();if(q.err){note.textContent=q.err;return}
     busy=true;stop=false;note.textContent='만드는 동안 단추를 다시 누르면 멈춰요.';
-    try{var out=await make(N,function(p){b.textContent=Math.round(p*100)+'%'});down(out,(q.key?'kakao-facetalk':'kakao-voicetalk')+'-'+N+'s.mp4');note.textContent=N+'초 영상을 만들었어요.'}
+    try{if(q.ready)await q.ready;var out=await make(q.sec,q.anim,function(p){b.textContent=Math.round(p*100)+'%'});down(out,q.name+'.mp4');note.textContent=Math.round(q.sec)+'초 영상을 만들었어요.'}
     catch(x){note.textContent=x.message==='stop'?'멈췄어요.':x.message==='mp4'?'이 브라우저는 MP4 저장이 안 돼요.':'저장하지 못했어요. ('+x.message+')'}
     KV.anim=null;busy=false;b.textContent=label;KV.redraw()}};
+/* 통화: 1초씩 세고 길이 = '통화 시간' 칸 */
+window.VIDEO.call=function(q){var N=secs(q.time);
+  if(!N)return{err:'통화 시간을 00:12 처럼 적어 주세요.'};
+  if(N>600)return{err:'10:00까지 저장할 수 있어요.'};
+  return{sec:N,name:(q.key?'kakao-facetalk':'kakao-voicetalk')+'-'+N+'s',anim:function(u){return{time:fmt(Math.floor(u+1e-6)+1),t:3+u,u:u,len:N}}}};
 })();

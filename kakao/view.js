@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded',function(){var pane=document.queryS
 var KV=window.KV={
  draw:function(f){fn=f;now()},redraw:redraw,frame:frame,square:square,
  img:function(k,u){if(!u){delete K.O.img[k];delete imgs[k];return redraw()}var o=imgs[k];if(o&&o.u===u){if(o.im.complete&&o.im.naturalWidth)K.O.img[k]=o.im;return o.im}var im=new Image();o=imgs[k]={u:u,im:im};im.onload=function(){if(imgs[k]===o){K.O.img[k]=im;redraw()}};im.src=u;return im},
- pic:function(u){if(!u)return null;var k='_'+u.length+u.slice(-40);KV.img(k,u);return K.O.img[k]||null},
+ pic:function(u){if(!u)return null;var k='_'+u; /* 사진이 많아도 서로 섞이지 않게 내용 전체를 열쇠로 */KV.img(k,u);return K.O.img[k]||null},
  png:function(name,b){var t=b.textContent;b.disabled=true;b.textContent='저장 중...';(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){now();cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')})}};
 if(document.fonts){[400,500,600,700,800].forEach(function(w){document.fonts.load(w+' 17px Pretendard','가A').then(redraw,function(){})});document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',redraw)}
 })();

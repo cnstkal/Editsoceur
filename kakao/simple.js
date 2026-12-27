@@ -62,7 +62,7 @@ load();fields();KV.draw(paint);
 /* 보이스톡·페이스톡 탭을 누르면 미리보기도 그 통화로 (탭 줄은 studio.js 가 만듦) */
 if(KIND==='call')document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ps-seg button');if(!b||b.textContent!=='보이스톡'&&b.textContent!=='페이스톡')return;S.v.mode=b.textContent==='페이스톡'?'f':'';persist();KV.redraw()});
 /* 영상: 00:01부터 통화 시간까지 */
-if(KIND==='call')VIDEO(function(){var k=S.v.mode==='f'?'f':'';return{key:k,time:v('time'+k,'00:12'),screen:v('st'+k,'talk')}});
+if(KIND==='call')VIDEO(function(){var k=S.v.mode==='f'?'f':'';return VIDEO.call({key:k,time:v('time'+k,'00:12')})});
 $('savePng').onclick=function(){KV.png('kakao-'+(KIND==='call'&&S.v.mode==='f'?'facetalk':KIND),this)};
 $('reset').onclick=function(){load(true);K.O.edit={};Object.keys(K.O.img).forEach(function(k){delete K.O.img[k]});fields();KV.redraw()};
 })();
