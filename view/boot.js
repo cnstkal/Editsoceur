@@ -34,7 +34,7 @@ var APP={
  zoom:'zoom/art.js zoom/m/base.js zoom/m/people.js'
 };
 /*END*/
-var UT=['x','tiktok']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
+var UT=['x','tiktok','every']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
 var app=V.split('-')[0],list=BASE.split(' ').concat((APP[app]||'').split(' ').filter(Boolean)).map(function(p){return 'lib/'+p}).concat(['view.js']).concat(UT.indexOf(app)>=0?['p/'+app+'.js']:[],['p/'+V+'.js']);
 window.VIEW_ROOT=R;
 /* 순서를 지켜 실행(async=false). 먼저 받아 두므로 빠르다 */

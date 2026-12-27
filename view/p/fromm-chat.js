@@ -1,0 +1,10 @@
+/* 프롬 대화방 */
+(function(){var d=VW.d,F=FO,K=d.K,TX='#3c3b42',SB='#a4a4ab';
+function items(){var pv='';return d.all('#msgs > *').map(function(m){if(/\bdt\b/.test(m.className)){pv='d';var s=m.textContent.trim();return{h:54,g:0,len:4,draw:function(y){var w=K.tw(s,12.5)+32;K.rr(196.5-w/2,y+12,w,30,15,'#f8f8fb');d.mid(s,196.5,y+31.5,12.5,400,'#8f8f97')}}}
+ var me=/\bme\b/.test(m.className),b=m.querySelector('.bb'),p=m.querySelector('.pic'),first=!me&&pv!=='y',g=pv==='d'?6:(me?'m':'y')===pv?8:18,tm=d.g(m,'.tm'),rd=d.g(m,'.read-mark'),typ=/\btyp\b/.test(m.className),z=b&&!typ?d.bub(b.textContent,238,16,22,15,9.5):null,w,h;pv=me?'m':'y';
+ if(p){var im=d.pic(d.u(p));w=216;h=im?Math.min(300,Math.max(110,216*im.naturalHeight/im.naturalWidth)):162}else if(typ){w=66;h=41}else{w=z.w;h=z.h}
+ return{h:h+(first?26:0),g:g,me:me,len:b?b.textContent.length:8,draw:function(y){if(first){d.av(d.src(m,'.av'),35,y+21,21);K.txt(d.g(m,'.nm'),64,y+16,13,400,'#8f8f97');y+=26}var x=me?379-w:64;if(p)d.img(d.u(p),x,y,w,h,16);else{K.rr(x,y,w,h,Math.min(20,h/2),me?F.PK:'#f3f3f5');if(me)K.rr(x+w-20,y,20,20,5,F.PK);if(typ)[0,1,2].forEach(function(i){K.cir(x+20+i*13,y+20.5,3.6,me?'#fff':'#b4b4ba')});else z.put(x,y,me?'#fff':TX)}
+  if(tm)me?d.right(tm,x-6,y+h-4,12,400,'#b3b3ba'):K.txt(tm,x+w+6,y+h-4,12,400,'#b3b3ba');if(rd)me?d.right(rd,x-6,y+h-19,11.5,500,F.PK):0}}})}
+VW.page({el:'#fm',name:'fromm',video:function(){return d.steps(items().map(function(i){return i.len}))},draw:function(){var inp=d.shown('.ib'),bg=d.u('#fm');return d.chat({top:110,bot:inp?84:20,pad:14,items:items(),bg:function(B){K.rr(0,0,393,B,0,'#fff');if(bg)d.img(bg,0,44,393,B-44)},
+ head:function(){K.rr(0,0,393,110,0,'#fff');d.fib('back',30,80,24,{c:TX});d.mid(d.t('#vTitle'),196.5,86,17.5,600,TX);d.fib('bell',320,80,23,{c:TX});d.fib('menu',362,80,24,{c:TX});K.rr(0,109,393,.8,0,'#efeff2')},
+ foot:function(Y){if(!inp)return;K.rr(0,Y,393,90,0,'#fff');K.rr(16,Y+8,361,44,22,'#f3f3f5');K.txt(d.cut(d.t('#vHint'),270,16),34,Y+35.500,16,400,SB);d.fq('smile',352,Y+30,24,TX)}})}})})();

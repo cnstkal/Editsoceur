@@ -36,6 +36,8 @@ var d={K:K,pic:pic,flow:flow,put:put,
  cut:function(s,mx,z,w){s=String(s);if(K.tw(s,z,w||400)<=mx)return s;var a=Array.from(s);while(a.length&&K.tw(a.join('')+'…',z,w||400)>mx)a.pop();return a.join('')+'…'},
  path:function(p,x,y,s,o){var g=K.c(),v=o.vb||24;g.save();g.translate(x-s/2,y-s/2);g.scale(s/v,s/v);g.lineCap=g.lineJoin='round';var a=new Path2D(p);if(o.f){g.fillStyle=o.f;g.fill(a,o.eo?'evenodd':'nonzero')}if(o.c){g.strokeStyle=o.c;g.lineWidth=o.w||2;g.stroke(a)}g.restore()},
  redraw:redraw,anim:null};
+/* 프롬·버블·위버스·에브리타임 아이콘. 없는 이름은 인스타 것 */
+d.fq=function(n,x,y,s,c,o){if(typeof o==='number')o={w:o};o=o||{};if(n!=='heart'&&n!=='more'&&!o.f&&window.FA&&FA.I[n])FO.q(n,x,y,s,c,o.w);else IG.q(n,x,y,s,c,o)};d.fib=function(n,x,y,s,o){d.fq(n,x,y,s,o&&o.c,o)};
 /* 대화방(인스타 DM·X·틴더…): items=[{h 높이, g 위 간격, len 글자 수, draw(y)}]. 대화는 입력칸 바로 위에서 시작하고, 길면 그림이 아래로 길어짐.
    o: top 머리 아래 자리, bot 입력칸 높이, head(), foot(Y 입력칸 위쪽), bg(B) → 맨 아래 y. 영상이면 d.anim={n,k} 만큼만 보임 */
 d.chat=function(o){var l=o.items,A=d.anim,n=A&&A.n!=null?A.n:l.length,T=0,i;for(i=0;i<n;i++)T+=(l[i].h+(i?l[i].g||0:0))*(A&&i===n-1?Math.min(1,A.k*1.6):1);
@@ -45,10 +47,10 @@ d.bub=function(s,mx,z,lh,px,py,w){var l=flow([[s,{w:w||400}]],mx-2*px,z),W=0;l.f
 /* 대화 줄마다 하나씩 나오는 영상 시간표 */
 d.steps=function(lens){var at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.4,.9+n*.045)});return{sec:t+.9,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,k:n?K.S?Math.max(.01,Math.min(1,1-Math.pow(1-Math.min(1,(u-at[n-1])/.32),3))):1:1,u:u}}}};
 var TOP=0;
-function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;
+function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;if(d.its)d.its=[];
   K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;ctx.restore()}},0,{exit:false,bg:bg});return bot}
 var probe=document.createElement('canvas').getContext('2d');
-function now(){wait=0;if(!P)return;if(oldBox&&P.off)flip(!!P.off(d));if(OFF)return;try{
+function now(){wait=0;if(!P)return;if(oldBox)flip(d.v('iR')==='16:9'||!!(P.off&&P.off(d)));if(OFF)return;try{
   var W=P.w||393,px=W>500?2:3;d.anim=null;
   probe.canvas.width=W>500?300:393;probe.canvas.height=probe.canvas.width;var b=one(probe,20000);H=Math.max(P.min==null?808:P.min,Math.ceil(b-TOP));
   var w=Math.round(W*px),h=Math.min(16000,Math.round(H*px));if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;one(cx,H,P.bg===null?undefined:P.bg)}catch(e){console.error('view',e)}}
@@ -56,6 +58,10 @@ function redraw(){if(!wait)wait=requestAnimationFrame(now)}
 function save(b){var t=b.textContent;b.disabled=true;b.textContent='저장 중...';(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){now();cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=P.name+'.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t;setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)},'image/png')})}
 /* 지금 모습을 폭 w 의 캔버스로 */
 function shot(w){now();var c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(w*H/(P.w||393));one(c.getContext('2d'),H,P.bg===null?undefined:P.bg);return c}
+/* 댓글·글처럼 하나씩 등장시키는 줄: y=d.it(y,function(){…;return 아래 y}). VW.parts() 가 줄을 뺀 바탕과 줄마다의 그림을 돌려줌(에타·위버스 애니메이션) */
+d.it=function(y,f){if(d.its)d.its.push({y:y});if(d.hid){var b;K.G({dy:1e5},function(){b=f()});if(d.its)d.its[d.its.length-1].e=b;return b}var e=f();if(d.its)d.its[d.its.length-1].e=e;return e};
+function parts(){if(!P||OFF)return null;now();var W=P.w||393,full;d.its=[];full=shot(W*3);var its=d.its;d.its=null;d.hid=1;var base=shot(W*3);d.hid=0;now();
+  return{base:base,full:full,W:W,H:H,items:its.map(function(i,n){var c=document.createElement('canvas'),y=i.y-TOP,h=i.e-i.y;c.width=W*3;c.height=Math.max(1,Math.round(h*3));c.getContext('2d').drawImage(full,0,-y*3);return{idx:n,x:0,y:y,w:W,h:h,cx:0,cw:W,arrow:null,img:c}})}}
 /* 원래 코드가 미리보기 전체를 찍을 때(릴스·스토리 영상 등)는 새 그림을 줌 */
 function mine(el){return P&&!OFF&&el&&(el===host||el.contains(host)||P.cap&&el.matches&&el.matches(P.cap)||host.contains(el)&&el.offsetWidth>host.offsetWidth*.97&&el.offsetHeight>host.offsetHeight*.97)}
 function hook(o,k,sc){var f=o&&o[k];if(!f||f.vw)return;o[k]=function(el,q){if(!mine(el))return f.apply(this,arguments);q=q||{};var c=shot(Math.min(4320,(q[sc]||2)*el.offsetWidth));return Promise.resolve(k==='toPng'?c.toDataURL('image/png'):k==='toBlob'?new Promise(function(r){c.toBlob(r)}):c)};o[k].vw=1}
@@ -73,11 +79,11 @@ function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;El
   cv.style.touchAction='none';['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(e){var t=q(sel);if(!t||OFF)return;if(n==='pointerdown'){try{cv.setPointerCapture(e.pointerId)}catch(x){}ids[e.pointerId]=1}if(!ids[e.pointerId])return;if(n!=='pointerdown'&&n!=='pointermove')delete ids[e.pointerId];
     var a=cv.getBoundingClientRect(),b=t.getBoundingClientRect(),k=b.width/a.width;t.dispatchEvent(new PointerEvent(n,{bubbles:false,pointerId:e.pointerId,pointerType:e.pointerType,clientX:b.left+(e.clientX-a.left)*k,clientY:b.top+(e.clientY-a.top)*k}));redraw()})});
   cv.addEventListener('wheel',function(e){var t=q(sel);if(!t||OFF)return;e.preventDefault();t.dispatchEvent(new WheelEvent('wheel',{deltaY:e.deltaY,cancelable:true}));redraw()},{passive:false})}
-/* P.off(d) 가 참이면(예: 16:9 스토리) 원래 미리보기를 그대로 보여 줌 */
+/* 비율 칸(iR)이 16:9 이거나 P.off(d) 가 참이면 원래 미리보기를 그대로 보여 줌 */
 var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
 window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
 window.VW={d:d,redraw:redraw,save:save,cv:cv,
- page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
+ parts:parts,page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
   try{O.dark=p.dark?!!p.dark(d):false;P.draw&&one(probe,808)}catch(e){console.error('view',e);return} /* 못 그리면 원래 미리보기 */
   cv.id='vwCv';cv.style.cssText='display:block;width:100%;max-width:'+(p.max||(p.w>500?'none':'390px'))+';height:auto;margin:0 auto;border-radius:0;'+(p.bg===null?'background:repeating-conic-gradient(#8c8c8c 0 25%,#7d7d7d 0 50%) 0 0/20px 20px;':'')+'touch-action:pan-y';
   var box=document.createElement('div');box.className='vw-old';box.setAttribute('aria-hidden','true');box.style.cssText='position:absolute;left:-12000px;top:0;width:'+Math.max(320,host.offsetWidth||390)+'px;pointer-events:none';

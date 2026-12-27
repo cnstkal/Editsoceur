@@ -9,6 +9,8 @@
 
   // ----- 캡처: 본문(댓글 숨김) 한 장 + 댓글 카드 한 장씩 -----
   function snapshot() {
+    var v = window.VW && VW.parts && VW.parts();          // 새 미리보기(view/)가 켜져 있으면 그 그림을 나눠 씀
+    if (v) { HDR = 67; BAR = 76; MIDH = LH - HDR - BAR; return Promise.resolve({ base: v.base, bar: v.full, H: v.H, items: v.items, bottom: v.items.reduce(function (a, i) { return Math.max(a, i.y + i.h); }, 0) }); }
     var wp = $("wp"), wr = wp.getBoundingClientRect();
     var cms = [].slice.call(wp.querySelectorAll(".cm"));
     cms.forEach(function (c) { c.style.visibility = "hidden"; });
@@ -86,7 +88,7 @@
     });
     cx.restore();
     cx.drawImage(L.base, 0, 0, L.base.width, HDR * 3, 0, 0, W, HDR * S);
-    cx.drawImage(L.base, 0, (L.H - BAR) * 3, L.base.width, BAR * 3, 0, (LH - BAR) * S, W, BAR * S);
+    cx.drawImage(L.bar || L.base, 0, (L.H - BAR) * 3, L.base.width, BAR * 3, 0, (LH - BAR) * S, W, BAR * S);
   }
 
   // ----- 재생 루프 (미리보기 / 녹화 공용) -----
