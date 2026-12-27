@@ -32,13 +32,15 @@
       cap.className = base; cap.style.transform = "none";
       var top = cap.getBoundingClientRect().top, chat = CH();
       r.height = cap.offsetHeight;
+      r.kbH = window.KBW && cap.querySelector(".kbd:not([hidden])") ? KBW.H : 0;   // 키보드 켜기
       r.head = cap.querySelector(".head").offsetHeight;
       r.pad = parseFloat(getComputedStyle(chat).paddingBottom);
       r.items = [].filter.call(chat.children, function (n) { return !n.classList.contains("typ"); }).map(function (n) {
         var b = n.getBoundingClientRect(), pic = n.querySelector(".b.img img");
         // 사진을 위치 바로 옮겼으면 옮긴 자리까지 한 칸으로 봐서, 애니메이션에서 사진이 행 밖으로 잘리지 않게 함
         if (pic) { var pb = pic.getBoundingClientRect(); b = { top: Math.min(b.top, pb.top), bottom: Math.max(b.bottom, pb.bottom) }; }
-        return { top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
+        var bb = n.querySelector(".b");
+        return { say: n.classList.contains("me") && !pic && bb ? bb.textContent : "", top: b.top - top, bottom: b.bottom - top, len: n.textContent.length, date: n.classList.contains("date"), extra: n.classList.contains("tail") ? 12 : 2 }; });
       // 대화가 아주 길면 브라우저 캔버스 한계를 넘지 않도록 배율을 낮춤
       r.ratio = Math.min(K, Math.sqrt(16000000 / (960 * r.height)));
       return shot(base, r.ratio);
@@ -105,9 +107,13 @@
     r.bar = { top: B.top - C.top, h: B.height, x: T.left - C.left, w: T.width, mid: T.top - C.top + T.height / 2 - (B.top - C.top),
       size: parseFloat(css.fontSize), font: css.fontWeight + " ", family: css.fontFamily, text: bar.dataset.text || "" };
     box.className = "itext"; bar.className = "ibar empty";
+    if (r.kbH) {   // 키보드 켜기: 치기 전에는 안내 글만, 치는 동안은 보내기 단추
+      span.textContent = "메시지 입력";
+      var hs = bar.querySelector(".ihash").getBoundingClientRect(); r.bar.send = { x: hs.left - C.left + hs.width / 2, y: hs.top - B.top + hs.height / 2 };
+    }
     return shot(base, r.ratio).then(function (c) {
       r.bar.empty = c;
-      if (!r.bar.text) { r.bar.holder = null; return r; }
+      if (!r.bar.text && !r.kbH) { r.bar.holder = null; return r; }
       span.textContent = ""; bar.className = "ibar typing";
       return shot(base, r.ratio).then(function (d) { r.bar.typing = d; return r; });
     }).finally(restore);
@@ -126,16 +132,28 @@
     return out;
   }
   function drawBar(g, s, tl, t, height) {
-    var b = s.bar, q = s.ratio, y = (height || H / K) - b.h, n = 0;
+    var b = s.bar, q = s.ratio, y = (height || H / K) - b.h - (s.kbH || 0), n = 0;
+    var key = null, live = null;
+    (tl.types || []).forEach(function (w) { if (t >= w.a && t < w.send) { var i = Math.floor((t - w.a) / w.step); live = w.keys[Math.min(w.keys.length - 1, i)].s; if (i < w.keys.length && (t - w.a) % w.step < w.step * .75) key = w.keys[i].k; } });
     if (tl.keys && t >= tl.typeAt) n = Math.min(tl.keys.length - 1, Math.floor((t - tl.typeAt) / tl.step) + 1);
-    var str = tl.keys ? tl.keys[n] : "", img = str ? b.typing : b.empty;
+    var str = live !== null ? live : tl.keys ? tl.keys[n] : "", img = str && b.typing ? b.typing : b.empty;
+    if (s.kbH) {
+      if (tl.fk && live === null && n > 0 && t < tl.typeAt + (n - 1) * tl.step + tl.step * .75) key = tl.fk[n - 1].k;
+      g.save(); g.scale(K, K); KBW.draw(g, y + b.h, key); g.restore();
+    }
     g.drawImage(img, 0, b.top * q, img.width, b.h * q, 0, y * K, W, b.h * K);
     if (!str) return;
+    if (s.kbH && b.send) {
+      var w = (tl.types || []).filter(function (v) { return t >= v.a && t < v.send; })[0], pr = w && t > w.send - .15 ? .88 : 1, sx = b.send.x * K, sy = (y + b.send.y) * K;
+      g.save(); g.translate(sx, sy); g.scale(pr * K, pr * K); g.fillStyle = "#f7f7f7"; g.fillRect(-23, -23, 46, 46);
+      g.fillStyle = "#fee500"; g.beginPath(); g.arc(0, 0, 21, 0, 7); g.fill(); g.strokeStyle = "#111"; g.lineWidth = 2.6; g.lineCap = g.lineJoin = "round";
+      g.beginPath(); g.moveTo(0, 9); g.lineTo(0, -9); g.moveTo(-7.5, -2); g.lineTo(0, -9.5); g.lineTo(7.5, -2); g.stroke(); g.restore();
+    }
     g.save(); g.beginPath(); g.rect(b.x * K, y * K, b.w * K, b.h * K); g.clip();
     g.font = b.font + b.size * K + "px " + b.family; g.textBaseline = "middle"; g.fillStyle = "#111";
     var tw = g.measureText(str).width / K, x = b.x - Math.max(0, tw + 3 - b.w);
     g.fillText(str, x * K, (y + b.mid) * K);
-    var typing = t < tl.typeAt + (tl.keys.length - 1) * tl.step;
+    var typing = live !== null || (tl.keys && t < tl.typeAt + (tl.keys.length - 1) * tl.step);
     if (typing || Math.floor(t * 2) % 2 === 0) g.fillRect((x + tw + 1) * K, (y + b.mid - b.size * .6) * K, 1.5 * K, b.size * 1.2 * K);
     g.restore();
   }
@@ -224,17 +242,23 @@
   }
 
   // ----- 타임라인: 직전 말풍선 길이만큼 읽을 시간을 준다 -----
-  function timeline(items, speed, text, typs) {
-    var t = LEAD, typ = [], at = [], end = 0;
+  function timeline(items, speed, text, typs, kb) {
+    var t = LEAD, typ = [], at = [], end = 0, types = [];
     var put = function (i) { (typs || []).forEach(function (x) { if (x.idx === i) { typ.push({ x: x, a: t, b: t + x.sec * speed }); t += x.sec * speed + RISE; end = Math.max(end, t); } }); };
     items.forEach(function (m, i) {
-      put(i); at.push(t); end = Math.max(end, t + RISE);
+      put(i);
+      if (kb && m.say) {   // 내 글: 입력칸에 치고 보낸 뒤에 말풍선이 올라옴
+        var ks = KBW.strokes(m.say), step = Math.max(.05, Math.min(.11, 3.2 / ks.length)) * speed, send = t + ks.length * step + .35 * speed;
+        types.push({ a: t, keys: ks, step: step, send: send }); t = send;
+      }
+      at.push(t); end = Math.max(end, t + RISE);
       t += (m.date ? 0.8 : Math.min(2.2, 0.95 + m.len * 0.035)) * speed;
     });
     put(items.length);
-    var tl = { at: at, typ: typ, total: Math.max(end, items.length ? at[at.length - 1] + RISE : 0) + TAIL };
+    var tl = { at: at, typ: typ, types: types, total: Math.max(end, items.length ? at[at.length - 1] + RISE : 0) + TAIL };
     if (text) {   // 말풍선이 다 나온 뒤 입력창에 타이핑
-      tl.keys = keystrokes(text); tl.step = 0.09 * speed;
+      tl.fk = kb ? KBW.strokes(text) : null;
+      tl.keys = tl.fk ? [""].concat(tl.fk.map(function (x) { return x.s; })) : keystrokes(text); tl.step = 0.09 * speed;
       tl.typeAt = (items.length ? at[at.length - 1] + RISE : LEAD) + 0.6 * speed;
       tl.total = tl.typeAt + (tl.keys.length - 1) * tl.step + TAIL;
     }
@@ -245,7 +269,7 @@
   // ----- 길게: 세로를 고정하지 않고 위에서부터 대화 길이만큼 쌓음 -----
   function longLayout(s) {
     var offset = Math.min(0, s.head + GAP - s.items[0].top);   // 짧은 대화의 위쪽 빈칸 제거
-    var h = Math.max(H / K, s.items[s.items.length - 1].bottom + offset + s.pad + (s.bar ? s.bar.h : 0));
+    var h = Math.max(H / K, s.items[s.items.length - 1].bottom + offset + s.pad + (s.bar ? s.bar.h : 0) + (s.kbH || 0));
     // 가로 폭은 항상 고정(LONGK 배율), 대화가 길어지면 세로만 길어짐 (배율을 줄여서 가로가 좁아지지 않음)
     var k = LONGK;
     return { offset: offset, h: h, k: k, W: Math.round(960 * k / 2) * 2, H: Math.round(h * k / 2) * 2 };
@@ -286,7 +310,7 @@
   function draw(g, s, tl, t) {
     if (s.phone) return drawPhone(g, s, tl, t);
     if (s.long) return drawLong(g, s, tl, t);
-    var floor = H / K - (s.bar ? s.bar.h : 0), base = floor - Math.min(s.pad, BOTPAD), q = s.ratio;
+    var floor = H / K - (s.bar ? s.bar.h : 0) - (s.kbH || 0), base = floor - Math.min(s.pad, BOTPAD), q = s.ratio;
     g.globalAlpha = 1; g.fillStyle = OPT.bg; g.fillRect(0, 0, W, H);
     // 지금까지 나온 말풍선 중 마지막 것이 화면 아래에 오도록 전체를 부드럽게 밀어올림
     var shift = null;
@@ -417,7 +441,7 @@
     var frame = function (t) { draw(g, s, tl, t); };
     var length = function () { q(".an-info").textContent = "영상 길이 약 " + Math.round(tl.total) + "초 · " + cv.width + "×" + cv.height; };
     function play() {
-      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text && !OPT.noType, s.typs); length();
+      cancelAnimationFrame(raf); tl = timeline(s.items, speed, s.bar && s.bar.text && !OPT.noType, s.typs, s.kbH); length();
       var t0 = null;
       raf = requestAnimationFrame(function step(now) {
         if (t0 === null) t0 = now;

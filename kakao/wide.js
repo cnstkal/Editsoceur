@@ -43,8 +43,9 @@
     $("tools").innerHTML = IC.search + IC.box + IC.menu;
     $("cap").classList.toggle("sq", S.avShape === "sq");
     var typed = String(S.typing || "").replace(/\s*\n\s*/g, " "), bar = $("ibar");
-    bar.hidden = !S.bar; bar.dataset.text = typed; bar.classList.toggle("has", !!typed);
-    $("cap").classList.toggle("withbar", !!S.bar);
+    bar.hidden = !S.bar && !S.kb; bar.dataset.text = typed; bar.classList.toggle("has", !!typed);
+    $("cap").classList.toggle("withbar", !!(S.bar || S.kb));
+    var kb = $("kbd"); kb.hidden = !S.kb; if (S.kb) { var kg = kb.getContext("2d"); kg.setTransform(2, 0, 0, 2, 0, 0); KBW.draw(kg, 0, null); }
     $("iPlus").innerHTML = IC.plus; $("iSmile").innerHTML = IC.smile; $("iHash").innerHTML = IC.hash;
     var box = $("iText"); box.firstChild.textContent = typed || "메시지 입력"; box.classList.remove("long");
     box.classList.toggle("long", box.firstChild.offsetWidth > box.clientWidth);   // 길면 끝부분이 보이게
@@ -125,10 +126,11 @@
     if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
     if (!Array.isArray(S.mem)) S.mem = [];
-    $("iBar").value = S.bar ? "1" : "0"; $("iType").value = S.typing || ""; $("iGname").value = S.gname || ""; members(); $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
+    $("iKb").checked = !!S.kb; $("iBar").value = S.bar ? "1" : "0"; $("iType").value = S.typing || ""; $("iGname").value = S.gname || ""; members(); $("iRoom").value = S.room; $("iUn").value = S.un; $("iAvShape").value = S.avShape === "sq" ? "sq" : "circle"; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); list(); render(); };
+  $("iKb").onchange = function () { S.kb = this.checked ? 1 : 0; persist(); render(); };
   $("iBar").onchange = function () { S.bar = +this.value; persist(); render(); };
   $("iType").oninput = function () { S.typing = this.value; persist(); render(); };
   $("iGname").oninput = function () { S.gname = this.value; persist(); render(); };
