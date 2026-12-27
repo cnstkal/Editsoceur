@@ -8,7 +8,7 @@
     KK.prof(u,{n:S.name,st:'',nog:1});
     K.rr(0,752,393,126,26,'rgba(255,255,255,.24)','rgba(255,255,255,.35)',.8);K.rr(179,764,35,4,2,'rgba(255,255,255,.75)');
     S.g.slice(0,3).forEach(function(d,i){var im=KV.pic(d),X=16+i*121;if(im)K.clip(X,780,119,159,10,function(){K.cover(im,X,780,119,159)})})}
-  function render(){paint.on?KV.redraw():KV.draw(paint,1);paint.on=1}
+  function render(){paint.on?KV.redraw():KV.draw(paint);paint.on=1}
   function list(){
     $('elG').innerHTML=S.g.map(function(x,i){return '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px;border:1px solid #e5e5e5;border-radius:12px"><img src="'+x+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px"><span style="flex:1;font-size:13px">사진 '+(i+1)+'</span><button type="button" class="ghost" data-i="'+i+'" style="width:auto;margin:0;padding:0 12px">삭제</button></div>'}).join('')}
   function load(reset){
