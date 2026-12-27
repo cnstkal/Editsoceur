@@ -20,6 +20,7 @@ var P={
    return[[],who,who.concat(fc)]},
   draw:function(){var n=+v('n',2),face=S.v.mode==='f',k=face?'f':'',st=v('st'+k,'talk'),an=KV.anim,time=an?an.time:v('time'+k,'00:12'),t=an?an.t:3,A=KK,o={u:1};
    if(n>2){for(var i=1;i<n;i++)sw('p'+i,US[i]);o.ti=v('ti','대학교 친구들');o.face=[1,2,3];o.ppl=[];for(var j=0;j<n;j++)o.ppl.push(j)}else sw('name','민지');
+   if(st!=='talk')o.mid=1;
    if(st==='ring'){o.ring=[1,0,0];o.vt=face;o.st='';o.ppl=null}
    else if(st==='ing'){o.st='연결 중';o.dots=1;o.ppl=null;if(face)o.fc=1}
    else{o.st=time;o.go=1;if(face){o.v=1;o.go=n>2?1:0;o.fc=n>2?1:0}}
