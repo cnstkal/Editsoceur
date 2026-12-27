@@ -6,12 +6,10 @@
       MU='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a8ae" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 9.500a5.500 5.500 0 0 1 9-4.200M17.500 9.500c0 4.500 2 6 2 7.500H7M10 20.500h4M4 3.500l16 17"/></svg>';
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function render(){
-    $('tU').textContent=S.tu;$('tU').style.display=S.tu?'':'none';
-    $('cL').innerHTML=S.r.map(function(x){
-      return '<div class="cr"><i class="av c'+x.c+'"'+(x.img?' style="background-image:url('+x.img+')"':'')+'></i><div class="mid"><div class="nm2">'+(x.me?'<i class="me2">나</i>':'')+esc(x.n)+(x.pin?PIN:'')+(x.mute?MU:'')+'</div><div class="pv">'+esc(x.m)+'</div></div><div class="rt"><span>'+esc(x.t)+'</span>'+(x.u?'<span class="bd">'+esc(x.u)+'</span>':'')+'</div></div>'}).join('');
-    [['kB1',S.b1],['kB2',S.b2]].forEach(function(a){var e=$(a[0]);e.textContent=a[1];e.style.display=a[1]?'flex':'none'});
-    $('kDot').style.display=S.dot?'block':'none'}
+  function paint(){var rows=S.r.map(function(x,i){KV.img('kcrv'+i,x.img);return[1+(x.c%9),x.n,x.m,x.t,x.u,{pin:x.pin,mute:x.mute,me:x.me},'v'+i]});
+    var n={};if(S.b2)n[2]=S.b2;n[1]=S.b1||0;if(!S.dot)n[4]=0;
+    KK.chats({ls:rows,tot:S.tu||'',nb:n})}
+  function render(){paint.on?KV.redraw():KV.draw(paint);paint.on=1}
   function list(){
     $('el').innerHTML=S.r.map(function(x,i){var ck=function(f,l){return '<label><input type="checkbox" data-f="'+f+'"'+(x[f]?' checked':'')+'>'+l+'</label>'};
       return '<div class="pe" data-i="'+i+'"><label>이름<input data-f="n" value="'+esc(x.n)+'"></label><label>마지막 메시지<textarea data-f="m" rows="2">'+esc(x.m)+'</textarea></label>'+
@@ -35,12 +33,7 @@
     persist();list();render()});
   $('addR').onclick=function(){S.r.push({n:'이름',m:'',t:'어제',u:'',c:0,me:false,pin:false,mute:false,img:''});persist();list();render()};
   $('reset').onclick=function(){load(true)};
-  $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
-      return html2canvas($('kf'),{scale:4,useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
-      c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='kakao-chats.png';
-        document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
-    }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
+  $('savePng').onclick=function(){KV.png('kakao-chats',this)};
   document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
   load(false);
 })();

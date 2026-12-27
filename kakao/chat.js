@@ -16,43 +16,26 @@
     { k: "m", me: 1, t: "학식 아니면 다 좋음" },
     { k: "m", me: 1, t: "ㅎㅎㅎㅎㅎ", tm: "오전 10:33", rd: 1 }
   ]};
-  var G = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; };
-  var IC = {
-    back: G('<path d="m15 4-8 8 8 8"/>', 2.1), search: G('<path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM21 21l-5-5"/>', 1.9),
-    call: G('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>', 1.9),
-    menu: G('<path d="M3 6.500h18M3 12h18M3 17.500h18"/>', 1.9), plus: G('<path d="M12 4v16M4 12h16"/>', 2),
-    hash: G('<path d="M9.700 4 7.700 20M16.300 4l-2 16M4.500 9h16M3.500 15h16"/>', 1.9), chev: G('<path d="M9 5l7 7-7 7"/>', 3),
-    smile: G('<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8.700 9.300v1M15.300 9.300v1M8 14c1.800 2.600 6.200 2.600 8 0"/>', 1.9)
-  };
-  var AVATAR = '<svg viewBox="0 0 100 100"><defs><linearGradient id="kav" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffc1ae"/><stop offset="1" stop-color="#ff9a8b"/></linearGradient></defs><rect width="100" height="100" fill="url(#kav)"/><g fill="#fff" fill-opacity=".94"><circle cx="50" cy="40" r="17"/><ellipse cx="50" cy="98" rx="34" ry="34"/></g></svg>';
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
 
   // ===== 미리보기 렌더링 =====
+  function paint() {
+    KV.img("kav1", S.av);
+    var lines = S.items.map(function (m) {
+      if (m.k === "d") return [{ day: m.t }];
+      var q = { s: m.t || " ", tm: m.tm || " " }; if (m.me) { q.me = 1; if (m.rd) q.rd = 1; } else q.u = 1;
+      if (m.img) { var im = KV.pic(m.img), w = 210, h = im ? Math.min(300, w * im.naturalHeight / im.naturalWidth) : 210;
+        q.c = { w: w, h: h, nb: 1, f: function (x, y) { if (im) K.clip(x, y, w, h, 16, function () { K.cover(im, x, y, w, h); }); else K.rr(x, y, w, h, 16, "#dde3ea"); } }; }
+      return [q, 1, { ta: m.tm || q.rd ? 1 : 0, n: S.room }];
+    });
+    KK.chat(lines, { ti: S.room, nc: !S.comp, ph: S.ctxt != null ? S.ctxt : "메시지 입력", over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
+  }
   function render() {
     if (S.comp === undefined) S.comp = true;
-    $("cap").classList.toggle("nocomp", !S.comp); if ($("iComp")) $("iComp").checked = !!S.comp;
-    $("ph").textContent = S.ctxt != null ? S.ctxt : "메시지 입력"; $("ctxtBox").hidden = !S.comp; $("ph").classList.toggle("hint", S.ctxt == null || S.ctxt === "메시지 입력"); $("back").classList.toggle("un", !!S.un);
-    $("back").innerHTML = IC.back + (S.un ? esc(S.un) : ""); $("title").textContent = S.room;
-    $("tools").innerHTML = IC.search + IC.call + IC.menu;
-    $("plus").innerHTML = IC.plus; $("hash").innerHTML = IC.hash; $("smile").innerHTML = IC.smile;
-    var chat = $("chat"); chat.innerHTML = ""; var prev = null;
-    S.items.forEach(function (m) {
-      if (m.k === "d") { var d = el("div", "date", m.t); d.insertAdjacentHTML("beforeend", IC.chev); chat.append(d); prev = null; return; }
-      var me = !!m.me, first = me !== prev; prev = me;
-      var row = el("div", "row" + (me ? " me" : "") + (first ? " first tail" : "")), col = el("div", "col");
-      if (!me) {
-        if (first) { var av = el("div", "av"); if (S.av) av.style.backgroundImage = "url(" + S.av + ")"; else av.innerHTML = AVATAR; row.append(av); col.append(el("div", "name", S.room)); }
-        else row.append(el("div", "sp"));
-      }
-      var line = el("div", "line"), bb = el("div", "b" + (m.img ? " img" : ""), m.img ? null : m.t);
-      if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); }
-      line.append(bb);
-      if (m.tm || (me && m.rd)) { var tm = el("div", "tm"); if (me && m.rd) tm.append(el("span", "rd", "1")); tm.append(m.tm || ""); line.append(tm); }
-      col.append(line); row.append(col); chat.append(row);
-      if (first && !m.img && window.KBubble) KBubble.attach(bb);
-    });
+    if ($("iComp")) $("iComp").checked = !!S.comp; $("ctxtBox").hidden = !S.comp;
+    if (paint.on) KV.redraw(); else { paint.on = 1; KV.draw(paint); }
   }
 
   // ===== 편집기 =====
@@ -112,17 +95,6 @@
     };
   });
   $("reset").onclick = function () { load(true); };
-  $("save").onclick = async function () {
-    var b=this,t=b.textContent,el=$("cap");b.disabled=true;b.textContent="고화질 저장 중...";
-    try {
-      if(document.fonts&&document.fonts.ready) await document.fonts.ready;
-      var waits=[];Array.prototype.forEach.call(el.querySelectorAll("img"),function(im){if(im.decode)waits.push(im.decode().catch(function(){}));else if(!im.complete)waits.push(new Promise(function(ok){im.onload=im.onerror=ok}))});
-      await Promise.all(waits);await new Promise(function(ok){requestAnimationFrame(function(){requestAnimationFrame(ok)})});
-      var c=await capChat(el,{scale:7,useCORS:true,allowTaint:false,backgroundColor:null,logging:false,imageTimeout:20000});
-      var bl=await new Promise(function(ok){c.toBlob(ok,"image/png")});if(!bl)throw new Error("PNG encode failed");
-      var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="kakao-chat.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
-    }catch(err){console.error(err);alert("PNG 저장에 실패했습니다.");}
-    finally{b.disabled=false;b.textContent=t;}
-  };
+  $("save").onclick = function () { KV.png("kakao-chat", this); };
   load(false);
 })();
