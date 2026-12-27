@@ -1,6 +1,6 @@
 /* 유튜브 PC 영상 보기: youtube/pc.html#/watch (폭 1280) */
 (function(){var d=VW.d,K=d.K,y=d.yt,I='#0f0f0f',S='#606060',G='#f2f2f2',ic=MM.ico;VW.page({el:'#pf',top:0,w:1280,min:800,name:'youtube-watch-pc',draw:function(){y.pc({slim:1});var rl=!!d.q('.rl');
- y.th(d.u('.vd'),0,96,76,790.4,444.6,12);var T=d.flow([[d.t('.ti'),{w:800}]],790,20),t=548;d.put(T,96,t,20,27,I);t+=T.length*27-3.5;/* 571.6 */
+ d.img(d.u('.vd'),96,76,790.4,444.6,12,{bg:getComputedStyle(d.q('.vd')).backgroundColor});/* 사진이 없으면 원래처럼 초록 */var T=d.flow([[d.t('.ti'),{w:800}]],790,20),t=548;d.put(T,96,t,20,27,I);t+=T.length*27-3.5;/* 571.6 */
  y.av(d.src('.ch .pf'),116,t+20,20,d.t('.nm b'),0);var nm=d.t('.nm b'),sb=d.t('.nm span'),nw=Math.max(K.tw(nm,15.5,700)+(d.q('.nm .vf')?18:0),K.tw(sb,12));y.b(nm,146,t+2.5,19,15.5,700);if(d.q('.nm .vf'))ic('seal-check',146+K.tw(nm,15.5,700)+10,t+12,15,S,1);y.b(sb,146,t+23.5,14,12,400,S);
  var X=146+nw+10,k=d.t('.sbk'),on=d.q('.sbon');if(on){K.rr(X,t+1.5,109.6,37,19,G);ic('bell',X+25,t+20,18,I);y.b('구독중',X+40,t+1.5,37,14.5,600);ic('caret-down',X+87,t+20,13,I)}else if(k){var kw=K.tw(k,14.5,600)+32;K.rr(X,t+1.5,kw,37,19,I);y.b(k,X+16,t+1.5,37,14.5,600,'#fff')}
  var R=886.4;[['bookmark-simple','저장'],['share-fat','공유']].forEach(function(e){R-=78.6;K.rr(R,t+2,78.6,36,18,G);ic(e[0],R+24,t+20,20,I);y.b(e[1],R+40,t+2,36,14,600);R-=8});var lk=d.t('.acts .pill'),lw=K.tw(lk,14,600)+100;R-=lw;K.rr(R,t+2,lw,36,18,G);ic('thumbs-up',R+24,t+20,20,I);y.b(lk,R+40,t+2,36,14,600);K.rr(R+lw-49,t+10,1,20,0,'#ccc');ic('thumbs-down',R+lw-24,t+20,20,I);

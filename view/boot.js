@@ -20,7 +20,7 @@ var APP={
  naver:'naver/base.js naver/screens.js',
  gpt:'chatgpt/art.js chatgpt/m/base.js chatgpt/m/screens.js',
  youtube:'live/icons.js live/icons2.js live/mm.js youtube/base.js youtube/05-set.js',
- netflix:'netflix/art.js netflix/live/data.js netflix/m/base.js netflix/m/scenes.js netflix/m/pc-parts.js',
+ netflix:'netflix/art.js netflix/live/data.js netflix/m/base.js',
  sc:'soundcloud/art.js soundcloud/a/peaks.js soundcloud/m/base.js soundcloud/m/screens.js',
  spotify:'spotify/art.js spotify/live/data.js spotify/m/base.js',
  webtoon:'live/icons.js live/mm.js webtoon/data.js webtoon/icons.js',

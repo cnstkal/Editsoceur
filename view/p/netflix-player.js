@@ -1,0 +1,3 @@
+/* 넷플릭스 재생(눕힌 폰): base.js 의 player */
+(function(){var d=VW.d,K=d.K,N=NX;VW.page({el:'#pf',top:0,w:852,min:393,name:'netflix-player',draw:function(){var H=7.142857,sk=d.c('iSkOn')?0:H,pl=d.c('iPlOn')?0:H;d.nf.play(852,393,{sub:d.v('iSb')||'',p:{0:sk,1:pl,2:sk}});
+ if(d.c('iBrOn')){d.path('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.400-1.400',66,120,22,{c:'#fff',w:1.8});var b=Math.max(0,Math.min(100,+d.v('iBr')||0))*1.25;K.rr(63,140,6,125,3,'#5a5a5a');K.clip(63,140,6,125,3,function(){K.rr(63,265-b,6,b,0,'#fff')})}return 393}})})();

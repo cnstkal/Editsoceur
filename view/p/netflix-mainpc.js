@@ -1,0 +1,2 @@
+/* 넷플릭스 PC 홈: netflix/m/pc-parts.js 의 home (위 메뉴 top, 줄 wrow, 폭 1200) */
+(function(){var d=VW.d,K=d.K,N=NX,n=d.nf;VW.page({el:'#nx',top:0,w:1200,min:700,name:'netflix-home-pc',draw:function(){K.rr(0,0,1200,9000,0,N.DK);n.me();N.top(0,{sd:1});var y=96;n.rows().forEach(function(r,j){K.txt(r[0],48,y+16,19,700,'#e5e5e5');r[1].forEach(function(c,i){var X=48+i*(r[2]?275:225);if(X>1200)return;if(r[2]){N.num(i+1,X-6,y+204,150);n.po(c,j*5+i,X+66,y+32,114,171)}else n.po(c,j*5+i,X,y+30,218,122.6,20)});y+=r[2]?232:192});return Math.max(700,y+10)}})})();

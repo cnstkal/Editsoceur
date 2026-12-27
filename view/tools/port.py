@@ -8,4 +8,8 @@ shutil.rmtree(L,ignore_errors=True)
 for p in files:
     os.makedirs(os.path.dirname(L+'/'+p),exist_ok=True);shutil.copy(S+'/'+p,L+'/'+p)
 shutil.copy(S+'/ios/mp4-muxer.min.js',L+'/ios/mp4-muxer.min.js')
+# 기본 그림(가상 인물·포스터)도 같이
+import glob
+os.makedirs(D+'/img',exist_ok=True)
+for q in glob.glob(S+'/tiktok/v/*.jpg')+glob.glob(S+'/pinterest/p/*.jpg')+glob.glob(S+'/fromm/p/*.jpg'):shutil.copy(q,D+'/img/'+os.path.basename(q))
 print(len(files),'files')

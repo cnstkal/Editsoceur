@@ -1,0 +1,4 @@
+/* 넷플릭스 홈: netflix/m/scenes.js 의 home 과 base.js 의 row·dock */
+(function(){var d=VW.d,K=d.K,N=NX,n=d.nf;VW.page({el:'#nx',name:'netflix-home',bar:80,draw:function(){K.rr(0,0,393,20000,0,'#000');K.rr(0,0,393,620,0,K.grad(0,0,0,620,['#24193c','#000']));N.logo(30,78,32);var x=56;d.all('#nCh > i').forEach(function(e,i){x+=N.chip(e.textContent.trim(),x,62,{d:i===3})+7});K.rr(340,60,53,36,0,'rgba(0,0,0,0)');
+ var y=116;n.rows().forEach(function(r,j){K.txt(d.cut(r[0],365,18,700),14,y+18,18,700,'#fff');var st=r[2]?170:122;r[1].forEach(function(c,i){var X=14+i*st;if(X>400)return;if(r[2])N.num(i+1,X-4,y+204,150);n.po(c,j*5+i,r[2]?X+56:X,y+32,114,171)});y+=222});
+ var B=Math.max(852,y+84);if(d.hid)return B;var tb=!d.q('iTab')&&document.getElementById('iTab');if(!tb||tb.checked)K.G({dy:B-852},function(){n.me();N.dock(0,{})});else return Math.max(852,y+10);return B-14}})})();
