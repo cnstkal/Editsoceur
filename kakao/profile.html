@@ -25,23 +25,29 @@
   <label>이름<input id="iName"></label>
   <label class="file">프로필 사진<input id="iPa" type="file" accept="image/*"></label><button class="upl-del" id="iPa_del" type="button">삭제</button>
   <label class="file">배경 사진 (회색 덧씌움)<input id="iBgImg" type="file" accept="image/*"></label><button class="upl-del" id="iBgImg_del" type="button">삭제</button>
-  <h2>게시물 사진</h2>
-  <label class="file">사진 여러 장 추가 (한 번에 선택)<input id="iG" type="file" accept="image/*" multiple data-nokeep></label>
+  <h2>게시물</h2>
+  <label>게시물 칸<select id="iPost" data-nokeep><option value="">보이기</option><option value="off">숨기기</option></select></label>
+  <div id="postBox">
+  <label class="file">게시물 사진 추가 (앞의 3장이 보임)<input id="iG" type="file" accept="image/*" multiple data-nokeep></label>
   <div id="elG"></div>
+  </div>
   </div>
   <div data-who="me" hidden>
   <label>이름<input id="iName_me"></label>
   <label class="file">프로필 사진<input id="iPa_me" type="file" accept="image/*"></label><button class="upl-del" id="iPa_me_del" type="button">삭제</button>
   <label class="file">배경 사진 (회색 덧씌움)<input id="iBgImg_me" type="file" accept="image/*"></label><button class="upl-del" id="iBgImg_me_del" type="button">삭제</button>
-  <h2>게시물 사진</h2>
-  <label class="file">사진 여러 장 추가 (한 번에 선택)<input id="iG_me" type="file" accept="image/*" multiple data-nokeep></label>
+  <h2>게시물</h2>
+  <label>게시물 칸<select id="iPost_me" data-nokeep><option value="">보이기</option><option value="off">숨기기</option></select></label>
+  <div id="postBox_me">
+  <label class="file">게시물 사진 추가 (앞의 3장이 보임)<input id="iG_me" type="file" accept="image/*" multiple data-nokeep></label>
   <div id="elG_me"></div>
+  </div>
   </div>
 </div>
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="lib/ios/kit.js?v=2"></script><script src="lib/kakao/fixed.js?v=2"></script><script src="lib/faceid/base.js?v=2"></script><script src="lib/home/base.js?v=2"></script><script src="lib/island/base.js?v=2"></script><script src="lib/island/acts.js?v=2"></script><script src="lib/control/base.js?v=2"></script><script src="lib/calls/base.js?v=2"></script><script src="lib/keys/base.js?v=2"></script><script src="lib/maps/base.js?v=2"></script><script src="lib/safari/base.js?v=2"></script><script src="lib/safari/parts.js?v=2"></script><script src="lib/popup/base.js?v=2"></script><script src="lib/insta/base.js?v=2"></script><script src="lib/kakao/base.js?v=2"></script><script src="lib/kakao/color-icons.js?v=2"></script><script src="lib/kakao/screens.js?v=2"></script><script src="lib/kakao/sheets.js?v=4"></script><script src="lib/ios/talk.js?v=2"></script><script src="lib/kakao/01-friends.js?v=2"></script><script src="lib/kakao/02-list.js?v=2"></script><script src="lib/kakao/03-room.js?v=2"></script><script src="lib/kakao/03-scene.js?v=2"></script><script src="lib/kakao/03-act.js?v=2"></script><script src="lib/kakao/03-talk.js?v=2"></script><script src="lib/kakao/03-talk-ui.js?v=2"></script><script src="lib/kakao/03-media.js?v=2"></script><script src="lib/kakao/04-actions.js?v=2"></script><script src="lib/kakao/05-menu.js?v=2"></script><script src="lib/kakao/06-open.js?v=2"></script><script src="lib/kakao/07-profile.js?v=4"></script><script src="lib/kakao/08-call.js?v=2"></script><script src="lib/kakao/09-search.js?v=2"></script><script src="lib/kakao/10-notify.js?v=2"></script><script src="lib/kakao/11-parts.js?v=2"></script><script src="lib/kakao/12-old.js?v=2"></script><script src="view.js?v=6"></script>
-<script src="profile.js?v=4"></script>
+<script src="profile.js?v=5"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>

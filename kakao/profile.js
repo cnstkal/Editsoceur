@@ -6,8 +6,10 @@
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function paint(){var u=ME?0:1;KV.img('kpb0',S.bgImg);KV.img('kav'+u,S.pa);
     KK.prof(u,{n:S.name,st:'',nog:1});
+    /* 게시물 칸: 끄면 통째로 사라지고, 사진이 없는 자리는 회색 모양만 */
+    if(S.post===false)return;
     K.rr(0,752,393,126,26,'rgba(255,255,255,.24)','rgba(255,255,255,.35)',.8);K.rr(179,764,35,4,2,'rgba(255,255,255,.75)');
-    S.g.slice(0,3).forEach(function(d,i){var im=KV.pic(d),X=16+i*121;if(im)K.clip(X,780,119,159,10,function(){K.cover(im,X,780,119,159)})})}
+    [0,1,2].forEach(function(i){var d=S.g[i],im=d&&KV.pic(d),X=16+i*121;if(im)K.clip(X,780,119,159,10,function(){K.cover(im,X,780,119,159)});else K.rr(X,780,119,159,10,'#d9dce1')})}
   function render(){paint.on?KV.redraw():KV.draw(paint);paint.on=1}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
   [false,true].forEach(function(me){
@@ -19,7 +21,8 @@
     o.load=function(reset){
       if(reset){try{localStorage.removeItem(STORE)}catch(e){}o.S=def(me)}
       else{try{var v=localStorage.getItem(STORE);o.S=v?JSON.parse(v):def(me);if(!o.S||!Array.isArray(o.S.g))throw 0}catch(e){o.S=def(me)}}
-      $('iName'+x).value=o.S.name;list();show()};
+      $('iName'+x).value=o.S.name;$('iPost'+x).value=o.S.post===false?'off':'';$('postBox'+x).hidden=o.S.post===false;list();show()};
+    $('iPost'+x).addEventListener('change',function(){o.S.post=this.value!=='off';$('postBox'+x).hidden=!o.S.post;persist();show()});
     $('iName'+x).addEventListener('input',function(){o.S.name=this.value;persist();show()});
     [['iBgImg','bgImg'],['iPa','pa']].forEach(function(q){
       $(q[0]+x).addEventListener('change',function(){if(this.files[0])rd(this.files[0],function(d){o.S[q[1]]=d;persist();show()})});
