@@ -44,7 +44,7 @@
 ### 메신저 · 통화
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
-| `kakao/` | 카카오톡 | `index`(목록), `chats`, `chat`(채팅방), `friends`, `profile`, `wide`(16:9 채팅) |
+| `kakao/` | 카카오톡 | `index`(목록), `chats`, `chat`(채팅방), `friends`, `profile`, `myprofile`, `noti`, `open`, `search`, `voice`, `face`, `home`, `wide`(16:9 채팅). 미리보기 그림은 `lib/`(Edit_video 복사본) |
 | `imessage/` | iMessage | `message`(채팅), `wide`(16:9) |
 | `galaxy-messages/` | 갤럭시 문자 | `galaxysms` |
 | `telegram/` | 텔레그램 | `telegram`(채팅) |

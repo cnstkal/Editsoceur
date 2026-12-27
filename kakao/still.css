@@ -1,0 +1,21 @@
+/* 에딧소스 편집 화면 모양. 미리보기 그림만 Edit_video 것. 영상에 관한 것은 숨김 */
+body.studio{background:#f2f3f5}
+.top{padding:14px 16px 4px}.top h1,.top a+a{display:none}.top .back{color:#e8457a;font-weight:700}
+.grid{display:block;max-width:560px;margin:0 auto;padding:0 12px 24px}
+.view,.side{position:static!important;background:#fff;border-radius:26px;padding:24px 20px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04);top:auto!important;max-height:none!important;height:auto!important;overflow:visible!important}
+.lbl{font-size:12px;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase}
+.view>h2,.side>h2{font-size:22px;font-weight:700;margin:6px 0 14px}
+#mov,#mp4,#fade,#part,.view .acts,.view .now,#prog,.seek,.seqb,.ln.spd,#note,.tabs,.sets,#chips,#list,.side details.opt:not(.ed){display:none!important}
+.side details.ed{display:block;background:none;border:0;padding:0;box-shadow:none}.side details.ed>summary{display:none}
+#edit .scp,#edit>p.none,#edit .tks>p.none,#edit .plv,#edit>button.main,#edit>details.more,#edit .tk>b{display:none!important}
+.pseg{display:flex;background:#eef0f3;border-radius:16px;padding:5px;margin:0 0 20px}
+.pseg button{flex:1;height:44px;border:0;background:transparent;border-radius:12px;font:inherit;font-size:15px;color:#6b717b}
+.pseg button.on{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#edit .plc,#edit .tks>details{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 24px!important}
+#edit .plc>.plt{display:block;font-size:17px;font-weight:700;margin:0 0 12px}
+#edit .plf input:not([type=file]),#edit .cmf input:not([type=file]),#edit .tkr input:not([type=checkbox]):not([type=color]){height:50px;border:1px solid #e3e5e8;border-radius:14px;background:#fff;font-size:16px;padding:0 16px;box-sizing:border-box;width:100%}
+#edit .photo{border:1px solid #e9eaee;border-radius:14px;background:#fff;padding:10px;margin:0 0 8px}
+#edit .photo canvas{width:52px;height:52px;border-radius:10px;background:#f5f5f7}
+.pacts{display:flex;gap:8px;margin-top:8px}
+.pacts button{height:52px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:700}
+.pacts .r{flex:1;background:#f2f3f5;color:#222}.pacts .s{flex:2;background:#e8457a;color:#fff}

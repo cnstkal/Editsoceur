@@ -1,0 +1,9 @@
+/* 03 채팅방: 메시지 주고받기 */
+(function(){
+const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,press,touch}=K,{mid}=FID,A=KK,I=IG,{W,Z,KT,c01,opt,lb,lp,lt,lu,seg,V,F,DIR,push,ty,kb,tp,IOe,tl,tm,cut,pic,movie,sh,list,spin}=I,{ink}=PH,{YL,BD,DK,CY,PH0,ki,ib,US,nm,face,av,badge,chips,nav,TX,hd,top,sec,btn,toast,rad,sw,rows,menu,mb,mh,chat,comp,TK,GK,al,bgc,cbg,fil,sb,LN,card,bg,frow,friends,CL,CY0,CH,crow,FD,chats,OL,now,prof,CD,emo,atx,att,album,call,cbt,drawer,sfield,mark}=A;
+const inp=(t,a,s,r)=>{const y=ty(t,a,s,r||12);return y};
+/* 들어가기·나오기는 늘 옆에서 서서히 밀려 옴(사용자 요청: 하드 컷 아님) */
+const slide=(k,A,B)=>{const u=c01(k);if(u<.999)G({dx:-110*u},()=>{A();lb(()=>G({a:.12*u},()=>rr(-2,-2,397,860,0,'#000')))});if(u>.001)G({dx:393*(1-u)},()=>clip(0,0,393,852,0,B))};
+V(3,'ka-room-open','채팅방 들어가기·나오기',2.600,'채팅 목록, 대화방|채팅방 줄을 누르면 대화방이 오른쪽에서 밀려 들어옴 (뒤로를 누르면 오른쪽으로 나감)|채팅 목록|대화방',2,t=>{const x=opt('dir')==='x',a=.8,k=x?1-S(t,a,.5,1):S(t,a,.5,1);slide(k,()=>chats({r:{0:{p:x?0:press(t,a-.14),bk:x?0:1-E(t,a+.3,.15)}},tot:x||t>a+.3?T('13'):T('15')}),()=>{const e=CL()[0],gr=Array.isArray(e[0]),name=gr?e[1]:K.tk('kc-'+e[6]+'-n',e[1]),l=al(0,gr);if(!gr)l.forEach(q=>{if(q[0].s!=null&&!q[0].me){q[0]=Object.assign({},q[0],{u:e[0]});q[2]={n:name}}});chat(l,Object.assign({pb:x?press(t,a-.13):0,ti:name},gr?{n:(e[5]||{}).n||4}:{}))});tp(x?37:190,x?80:CY0+34,t,a-.050)},{parts:[.7,1.800],opts:[DIR('들어가기','나오기')]});
+const LONG=()=>[{day:L('2026년 12월 24일 목요일','Thursday, December 24, 2026')},{u:1,s:L('어제 사진 봤어?','Did you see the photos?')},{me:1,s:L('응 진짜 잘 나왔더라','Yes, they came out great')},{u:1,s:L('그중에 바다 사진이 제일 좋아','I like the sea one best')},{me:1,s:L('나도 그거 배경으로 해 놨어','I set it as my wallpaper')},{u:1,s:L('다음에는 산으로 가자','Mountains next time')},{u:1,s:L('도시락 싸서!','With packed lunch!')},{me:1,s:L('김밥은 내가 쌀게','I’ll make gimbap')},{u:1,s:L('그럼 나는 과일','I’ll bring fruit then')}].concat(TK().slice(1));
+})();

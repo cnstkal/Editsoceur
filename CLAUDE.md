@@ -30,3 +30,9 @@
 ## buddy 폴더 (버디버디 PC 화면)
 - `buddy/lib/`는 Edit_video 저장소의 `ios/kit.js`, `buddy/art.js`, `buddy/m/*.js`를 그대로 복사한 것. 모양은 Edit_video에서 고친 뒤 다시 복사한다. `lib/one.js`(지금 장면의 문구·사진 찾기)만 여기에 있다.
 - 화면 고르기·저장은 `ios26/shell.js`를 같이 쓰고(`SCR.pc=1`), 화면 목록은 `buddy/index.html`의 `window.SCR`에 있다.
+
+## kakao 폴더 (카카오톡 화면, 이미지 전용)
+- 메뉴 `index.html` → 화면마다 한 페이지. **편집칸은 에딧소스 모양(탭·라벨·사진 칸·초기화/PNG 저장), 미리보기만 Edit_video 그림(사용자 요청).** 모양은 `still.css`·`still.js`.
+- `lib/`와 화면 페이지는 `python3 -I kakao/tools/port.py <Edit_video 폴더>`로 다시 만든다(손으로 고치지 않음). 저장 칸은 `ed-kakao`.
+- 영상·전환 효과 원본은 Edit_video `kakao/`에 있다.
+- `wide.html`과 `anim.js`·`studio.js` 등은 다른 앱도 쓰므로 지우지 않는다.
