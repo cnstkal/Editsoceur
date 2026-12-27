@@ -1,0 +1,62 @@
+/* 06 PC 웹 · 07 부품 */
+(function(){
+const {lerp,E,S,IO,T,G,clip,rr,cir,tw,grad,wrap,shade}=K,{c01,lb,lp,lu,lt,seg,opt,tl,tm,cut}=IG,{hit,pr,seq,AP,tr}=FO,{RD,W,SB,DK,WW,HH,F,VP,q,logo,word,TI,ID,ti,pic,big,po,av,pn,btn,age,meta,bar,plus,num,toast,cur,spin,player,mouse,win,top,hero,vid0,wrow,rd,PIi}=NX,D=(p,o)=>Object.assign({parts:p},o),id=a=>a.map(x=>ID[x]),HOT=id(['t6','t1','t11','t13','t17','t22']),CW=id(['t1','t3','t24']),POP=id(['t2','t4','t16','t15','t24','t9']);
+const home=o=>{o=o||{};const y=o.y||0;G({dy:-y},()=>{if(y<520)hero(0,{u:o.u,ap:o.ap,my:o.my,p:o.p});wrow(T(pn(0)+' 님이 시청 중인 콘텐츠'),CW,484,{cw:1,ap:o.ap&&(j=>o.ap(j+1)),sk:o.sk});wrow(T('지금 뜨는 콘텐츠'),HOT,676,{sk:o.sk,dx:o.dx,ap:o.ap&&(j=>o.ap(j+3))});wrow(T('넷플릭스 인기 콘텐츠'),POP,864,{});wrow(T('최신 콘텐츠'),id(['t17','t11','t4','t22','t13','t1']),1052,{})});top(0,{sd:y>12})};
+/* 올리면 커지는 카드. k 커진 정도 */
+const hov=(i,x,y,k,o)=>{o=o||{};const w=218,h=122.6,W1=318,u=k,cx=Math.max(24+W1/2,Math.min(WW-24-W1/2,x+w/2)),s=lerp(w/W1,1,u),X=lerp(x+w/2,cx,u)-W1/2,Y=lerp(y+h/2-178.9/2,y+h/2-178.9/2-36,u);G({s,x:X+W1/2,y:Y+89.5},()=>{const g=K.c();lb(()=>{if(u>.02)shade(26,8,`rgba(0,0,0,${.75*c01(u)})`,()=>rr(X,Y,W1,178.9+c01(u)*146,8,'#181818'))});if(u>.35)G({a:c01((u-.35)*2)},()=>{rd('play',X+36,Y+212,40,{w:1,p:o.pl});rd('my',X+84,Y+212,40,{k:o.my,h:o.mh,p:o.mp});rd(o.lk||'like',X+132,Y+212,40,{});rd('down',X+W1-36,Y+212,40,{h:o.dh});meta(i,X+17,Y+255);tl(T(TI[i].m2.concat(TI[i].g[0]).join(' • ')),X+17,Y+288,14,400,W)});lp(()=>{clip(X,Y,W1,178.9,8,()=>{vid0(i,X,Y,W1,178.9,o.u||0);rr(X,Y+90,W1,90,0,grad(0,Y+90,0,Y+180,['rgba(0,0,0,0)','rgba(0,0,0,.7)']))})});tl(ti(i),X+16,Y+162,28,900,W)})},OI=seg('i','포스터',[['','라테가 식기 전에'],['1','불꽃놀이 작전'],['3','과녁']]);
+const mod=(i,o)=>{o=o||{};const t=TI[i],y=o.y||0,X=190,MW=820,m=t.k==='m';lb(()=>shade(40,10,'rgba(0,0,0,.6)',()=>rr(X,24,MW,HH,9,'#181818')));clip(X,24,MW,HH,9,()=>G({dy:-y},()=>{lp(()=>{vid0(i,X,24,MW,420,o.u);rr(X,230,MW,216,0,grad(0,230,0,446,['rgba(24,24,24,0)','#181818']))});lu(()=>{cir(X+MW-34,58,19,'#181818');q('x',X+MW-34,58,20)});AP(o.ap,0,()=>{tl(ti(i),X+42,330,50,900,W);btn(X+42,366,136,44,T('재생'),{ic:'play',z:17,r:5,p:(o.p||{}).pl});rd('my',X+204,388,42,{k:o.my});rd('like',X+256,388,42)});AP(o.ap,1,()=>{meta(i,X+42,470);lt(()=>wrap(T(t.d),470,15.5,400).slice(0,3).forEach((l,j)=>tl(l,X+42,506+j*25,15.500,400,W)));[['출연: ',t.c.map(c=>NFD.CA[c]).join(', ')],['장르: ',t.g.join(', ')],['특징: ',t.m2.join(', ')]].forEach(([a,b],j)=>{tl(T(a+b),X+560,475+j*25,14,400,'#ccc')})});
+ if(!m)AP(o.ap,2,()=>{tl(T('회차'),X+42,622,23,700,W);lb(()=>rr(X+MW-222,594,180,40,5,'#2b2b2b'));const s=o.s||0;tl(T(`시즌 ${s+1} (에피소드 ${t.s[s].length}개)`),X+MW-208,619.500,14.500,700,W);lu(()=>q('down',X+MW-58,614,14));t.s[s].slice(0,4).forEach((n,j)=>{const Y=650+j*108;lb(()=>{if(o.eh===j)rr(X+42,Y,MW-84,106,5,'#2c2c2c');rr(X+42,Y,MW-84,1,0,'#404040')});AP(o.eap,j,()=>{tm(''+(j+1),X+76,Y+61,22,400,'#d2d2d2');pic(i,X+110,Y+17,130,73,4);tl(T(n),X+262,Y+58,16,700,W)},16)})})}))};
+/* PC 화면: 한 모션. 고른 동작에 따라 이어 그림 */
+VP('home','PC 화면',2.800,'위 메뉴, 큰 배너, 가로 줄|배너 글이 올라오고 포스터가 하나씩 선명해짐|빈 칸|PC 홈',2,t=>{switch((K.O.opt||{})['jn_nf-pc-home']){
+case 'nf-pc-scroll':{win(()=>home({u:1,y:K.roll(t,250*E(t,.5,.7)+260*E(t,1.500,.7),250,510),dx:200*E(t,2.600,.7)}));mouse(t,[[0,640,560],[2.400,1172,330],[2.600,1172,330,1],[3.900,1100,420]]);break}
+case 'nf-pc-hover':{const n=opt('i'),j=n===''?2:n==='1'?0:4,i=HOT[j],x=48+j*225,y=676+30-430,k=S(t,1.050,.38,1)*(1-E(t,3.500,.25)),c=2.300,X=Math.max(24,Math.min(WW-342,x+109-159)),Y=y-64;win(()=>{home({u:1,y:430});if(k>.003)hov(i,x,y,k,{my:E(t,c,.32),mp:pr(t,c),mh:E(t,1.900,.2),u:t*1.5});});mouse(t,[[0,640,640],[.950,x+109,y+44+70],[1.700,x+109,y+44+70],[c,X+84,Y+44+212,1],[3.250,X+90,Y+44+216],[3.750,x+130,690]]);break}
+case 'nf-pc-open':{const i=1,j=1,x=48+225,y=676+30-430,a=1.600,k=S(t,.75,.38,1),u=S(t,a+.08,.42,1);win(()=>{home({u:1,y:430});if(u<.5)hov(HOT[j],x,y,k,{dh:E(t,1.300,.2),u:t});if(u>.003){lb(()=>rr(0,0,WW,HH,0,`rgba(0,0,0,${.7*c01(u)})`));G({a:c01(u*1.6),s:.88+.12*u,x:600,y:360},()=>mod(0,{ap:seq(t,a+.2,.08),u:t,y:210*E(t,2.700,.7)}))}});const X=x+109-159;mouse(t,[[0,640,640],[.650,x+109,y+44+70],[1.100,x+109,y+44+70],[a,X+318-36,y-64+44+212,1],[2.700,640,520]]);break}
+case 'nf-pc-player':{const u=(1-E(t,1.700,.35))+E(t,2.600,.2)*(1-E(t,4.100,.35)),z=opt('m')==='f',c=3.200,n=opt('m')==='n'&&t>c+.2;win(()=>{player(WW,HH-44,{pc:1,k:n?.001:.42+t/3120+(opt('m')===''?10/3120*E(t,c,.2):0),u:t+(n?5:0),ui:u,ep:n?T('시즌 1:4화 "불 꺼진 창"'):undefined,sub:n?'':T(t<2.5?'불빛이 하나씩 켜지고 있어.':'오늘은 멀리 돌아서 갈까?'),h:opt('m')==='n'?{next:E(t,2.950,.15)}:{f10:E(t,2.950,.15)},fl:opt('m')===''?c01((t-c)/.6):0})});if(t<1.850||t>2.550)mouse(t,[[0,600,420],[1,680,470],[2.600,690,480],[c,opt('m')==='n'?WW-286:164,HH-42,1],[4,opt('m')==='n'?WW-280:176,HH-46]]);break}
+default:{return win(()=>home({u:t*.6,ap:seq(t,.25,.09),sk:j=>E(t,.6+j*.1,.4)}));}}},K.one('jn_nf-pc-home',['nf-pc-home','nf-pc-scroll','nf-pc-hover','nf-pc-open','nf-pc-player'],[D([.6,2]),
+ D([.5,3.600]),
+ D([.9,3.100],{opts:[OI]}),
+ D([.6,3.300]),
+ D([.8,4.100],{opts:[seg('m','누를 단추',[['','10초 앞으로'],['n','다음 화']])]})]));
+K.acts('jn_nf-pc-home',[['nf-pc-home','PC 홈 열기'],['nf-pc-scroll','PC 홈 둘러보기'],['nf-pc-hover','포스터에 마우스 올리기'],['nf-pc-open','PC 상세 창 열기'],['nf-pc-player','PC 재생기']],{'nf-pc-home':{dur:2.8,parts:[0.6,2],box:[1240,760],spec:{"el":"위 메뉴, 큰 배너, 가로 줄","steps":"배너 글이 올라오고 포스터가 하나씩 선명해짐","enter":"빈 칸","hold":"","exit":"PC 홈"},rl:null,ond:0,poster:null,k:["mc:,n"]},
+'nf-pc-scroll':{dur:4.2,parts:[0.5,3.6],box:[1240,760],spec:{"el":"배너, 여러 줄","steps":"휠로 내리면 위 메뉴가 검게 바뀌고 줄이 이어짐","enter":"홈 맨 위","hold":"","exit":"아래쪽 줄"},rl:null,ond:0,poster:null,k:["mc:,n"]},
+'nf-pc-hover':{dur:4.2,parts:[0.9,3.1],box:[1240,760],spec:{"el":"포스터, 재생·찜·좋아요 단추","steps":"올리면 카드가 부드럽게 커지고 찜을 누르면 체크로 바뀜","enter":"홈","hold":"","exit":"커진 카드"},rl:null,ond:0,poster:null,k:["i:,1,3","mc:,n"]},
+'nf-pc-open':{dur:3.8,parts:[0.6,3.3],box:[1240,760],spec:{"el":"커진 카드, 상세 창","steps":"아래 화살표를 누르면 상세 창이 떠오르고 회차가 보임","enter":"홈","hold":"","exit":"상세 창"},rl:null,ond:0,poster:null,k:["mc:,n"]},
+'nf-pc-player':{dur:5,parts:[0.8,4.1],box:[1240,760],spec:{"el":"영상, 조작 막대, 자막","steps":"마우스를 멈추면 단추가 사라지고 움직이면 다시 나타남","enter":"재생 중","hold":"","exit":"단추가 사라진 화면"},rl:null,ond:0,poster:null,k:["m:,n","mc:,n"]}});
+VP('search','PC 검색',4.600,'검색창, 결과 포스터|돋보기를 누르면 칸이 펼쳐지고 치는 대로 결과가 나옴|홈|검색 결과',2,t=>{const s=T('스릴러'),a=.7,y=IG.ty(t,1.400,s,6),v=t<1.400?'':y.s||'',on=t>1.700,R=id(['t1','t2','t12','t16','t8','t14','t17']);win(()=>{if(!on)home({u:1});else{lb(()=>rr(0,0,WW,HH,0,DK));tl(T('관련 콘텐츠: 스릴러 | 한국 드라마 | SF | 호러'),48,112,15,400,'#aaa');R.forEach((i,j)=>AP(seq(t,1.700,.06),j,()=>po(i,48+(j%5)*225,140+Math.floor(j/5)*160,218,122.6,{z:20,r:5}),20))}top(on?-1:0,{sk:S(t,a+.05,.35,1),s:v,cu:t>a+.3?t:null,sd:on})});mouse(t,[[0,640,500],[a,1052,44+31,1],[1.500,930,320],[4,840,420]])},D([.6,3.700],{rlx:1}));
+/* ── 07 부품 ── */
+const PS=seg('i','작품',[['','밤의 끝에서'],['5','불꽃놀이'],['1','눈보라'],['10','라테'],['7','달이 뜨지']]),pi=()=>+opt('i')||0;
+/* 교체용 부품: 한 모션. 고른 동작에 따라 이어 그림 */
+F('logo','교체용 부품',[400,200],2.200,'로고|톡 커지며 나타남',t=>{switch((K.O.opt||{})['jn_nf-asset-logo']){
+case 'nf-asset-poster':{const k=S(t,.15,.55,.85);G({s:.88+.12*k,a:c01(k*1.5),dy:30*(1-k),x:140,y:205},()=>po(pi(),20,20,240,360,{z:42,r:12}));break}
+case 'nf-asset-top10':{const n=+opt('n')||1,k=S(t,.1,.5,.85),u=S(t,.35,.5,.85);G({a:c01(k*1.5),dx:-24*(1-k)},()=>num(n,n>9?-8:26,246,n>9?250:290));G({a:c01(u*1.5),dx:40*(1-u)},()=>po(pi(),204,14,162,243,{z:27,r:8}));break}
+case 'nf-asset-play':{const a=1.300,s=T('내가 찜한 콘텐츠');AP(seq(t,.15,.12),0,()=>btn(14,18,136,46,T('재생'),{ic:'play',z:17,p:opt('b')?pr(t,a):0}));AP(seq(t,.15,.12),1,()=>{const p=opt('b')?0:pr(t,a);G({s:1-.05*p,x:263,y:41},()=>{lb(()=>rr(160,18,206,46,6,'#4e4e52'));plus(186,41,23,opt('b')?0:E(t,a,.35));tl(s,206,47,16.5,700,W)})});hit(opt('b')?82:263,41,t,a);break}
+case 'nf-asset-rate':{const j=opt('r')===''?1:+opt('r')-1,k=S(t,.15,.4,.75),a=1.200;G({s:.7+.3*k,a:c01(k*1.5),x:170,y:60},()=>{lb(()=>rr(14,14,312,92,22,'#2b2b2b'));[['dis','disf','맘에 안 들어요'],['like','likef','좋아요'],['love','love','최고예요!']].forEach((r,i)=>{const x=66+i*104,on=i===j&&t>a;lu(()=>G({s:1+(i===j?.35*Math.sin(PIi*c01((t-a)/.4)):0),x,y:48},()=>q(on?r[1]:r[0],x,48,30,on||t<a?W:'#888')));tm(T(r[2]),x,88,13,on?700:500,on?W:'#bbb')})});hit(66+j*104,48,t,a);break}
+case 'nf-asset-player':{return player(852,393,{i:pi(),k:.42+t/3120,u:t,ui:E(t,.4,.25)*(1-E(t,2.900,.35)),ep:TI[pi()].k==='m'?'':T('시즌 1:3화 "비 오는 13번 버스"'),sub:opt('s')?'':T('오늘은 멀리 돌아서 갈까?'),sa:E(t,1,.15)});break}
+case 'nf-asset-bar':{const k=lerp(.2,.72,E(t,.4,2.2)),n=3120;G({a:E(t,.05,.25)},()=>{tl(NX.fmt(k*n),16,41,17,600,W);tr(NX.fmt(n),624,41,17,600,W);bar(84,33,472,k,5);lu(()=>cir(84+472*k,35.5,10,RD))});break}
+case 'nf-asset-sub':{return G({a:IO(t,.2,2.150,.12)},()=>lt(()=>shade(7,1,'#000',()=>FID.mid(T('오늘은 멀리 돌아서 갈까?'),380,50,34,600,W))));break}
+case 'nf-asset-hover':{const k=S(t,.5,.45,.95);G({dx:0},()=>hov(pi(),66,88,k,{my:E(t,1.700,.32),mp:pr(t,1.700),u:t}));hit(100,231,t,1.700);break}
+case 'nf-asset-spin':{return spin(70,70,44,t);break}
+case 'nf-asset-push':{return NX.ban(S(t,.2,.5,.85)*(1-S(t,2.300,.4,1)),{y:12});break}
+default:{const k=S(t,.2,.6,.75),m=opt('m');G({s:.6+.4*k,a:c01(k*1.5),x:200,y:100},()=>lu(()=>{if(m==='n')logo(200,100,150);else if(m==='i'){rr(128,28,144,144,33,'#000');logo(200,100,92)}else word(200,100,82)}));}}},K.one('jn_nf-asset-logo',['nf-asset-logo','nf-asset-poster','nf-asset-top10','nf-asset-play','nf-asset-rate','nf-asset-player','nf-asset-bar','nf-asset-sub','nf-asset-hover','nf-asset-spin','nf-asset-push'],[D([.8,1.700],{opts:[seg('m','모양',[['','글자 로고'],['n','N 심볼'],['i','앱 아이콘']])]}),
+ D([.8,1.800],{opts:[PS]}),
+ D([.9,1.800],{opts:[seg('n','순위',[['','1위'],['2','2위'],['3','3위'],['10','10위']]),PS]}),
+ D([.7,1.800],{opts:[seg('b','누를 단추',[['','찜'],['1','재생']])]}),
+ D([.7,2],{opts:[seg('r','고를 평가',[['','좋아요'],['3','최고예요!'],['1','맘에 안 들어요']])]}),
+ D([.8,3.500],{opts:[PS,seg('s','자막',[['','있음'],['x','없음']])]}),
+ D([.5,2.700]),
+ D([.5,2.100]),
+ D([.4,2.300],{opts:[PS]}),
+ D([.3,1.700]),
+ D([.7,2.250])]));
+K.acts('jn_nf-asset-logo',[['nf-asset-logo','로고'],['nf-asset-poster','포스터'],['nf-asset-top10','TOP 10 숫자'],['nf-asset-play','재생·찜 단추'],['nf-asset-rate','평가 단추'],['nf-asset-player','가로 재생기'],['nf-asset-bar','진행 막대'],['nf-asset-sub','자막'],['nf-asset-hover','커지는 카드'],['nf-asset-spin','불러오는 원'],['nf-asset-push','푸시 알림']],{'nf-asset-logo':{dur:2.2,parts:[0.8,1.7],box:[400,200],spec:{"el":"로고","steps":"톡 커지며 나타남","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["m:,n,i"]},
+'nf-asset-poster':{dur:2.4,parts:[0.8,1.8],box:[280,410],spec:{"el":"그림, 제목","steps":"아래에서 올라오며 나타남","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["i:,5,1,10,7"]},
+'nf-asset-top10':{dur:2.4,parts:[0.9,1.8],box:[390,270],spec:{"el":"숫자, 포스터","steps":"숫자 위로 포스터가 겹쳐 들어옴","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["n:,2,3,10","i:,5,1,10,7"]},
+'nf-asset-play':{dur:2.4,parts:[0.7,1.8],box:[380,80],spec:{"el":"재생, 내가 찜한 콘텐츠","steps":"차례로 나타나고 누르면 체크로 바뀜","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["b:,1"]},
+'nf-asset-rate':{dur:2.6,parts:[0.7,2],box:[340,120],spec:{"el":"맘에 안 들어요, 좋아요, 최고예요","steps":"펼쳐지고 고른 것이 톡 커짐","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["r:,3,1"]},
+'nf-asset-player':{dur:4,parts:[0.8,3.5],box:[852,393],spec:{"el":"영상, 단추, 진행 막대","steps":"단추가 떴다가 사라지고 영상만 남음","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["i:,5,1,10,7","s:,x"]},
+'nf-asset-bar':{dur:3,parts:[0.5,2.7],box:[640,70],spec:{"el":"빨간 막대, 시간","steps":"막대가 앞으로 차오름","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:[]},
+'nf-asset-sub':{dur:2.4,parts:[0.5,2.1],box:[760,80],spec:{"el":"자막 글","steps":"부드럽게 나타났다 사라짐","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:[]},
+'nf-asset-hover':{dur:3,parts:[0.4,2.3],box:[350,380],spec:{"el":"포스터, 단추, 작품 정보","steps":"작은 포스터가 커지며 정보가 펼쳐짐","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:["i:,5,1,10,7"]},
+'nf-asset-spin':{dur:2,parts:[0.3,1.7],box:[140,140],spec:{"el":"빨간 원","steps":"빙글빙글 돎","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:[]},
+'nf-asset-push':{dur:2.8,parts:[0.7,2.25],box:[393,100],spec:{"el":"앱 아이콘, 작품, 알림 글","steps":"위에서 내려왔다가 올라감","enter":"빈 자리","hold":"","exit":"부품"},rl:null,ond:0,poster:null,k:[]}});
+})();

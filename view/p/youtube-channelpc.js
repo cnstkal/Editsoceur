@@ -1,0 +1,7 @@
+/* 유튜브 PC 채널: youtube/pc.html#/ch (폭 1280) */
+(function(){var d=VW.d,K=d.K,y=d.yt,I='#0f0f0f',S='#606060',G='#f2f2f2',ic=MM.ico;VW.page({el:'#pf',top:0,w:1280,min:800,name:'youtube-channel-pc',draw:function(){var nm=d.t('.c-nm'),av=d.u('.c-av');y.pc({on:0,subs:[{n:nm,u:av}]});
+ y.av(av,302,104,38,nm,0);y.b(nm,362,66,36,30,700);var hd=d.t('.c-hd');y.b(hd,362,106,16,14,400,S);var ds=(d.q('.c-ds').firstChild.textContent||'').trim(),dc=d.cut(ds,600,14);y.b(dc,362,126,16,14,400,S);y.b('...더보기',366+K.tw(dc,14),126,16,14,600);var a=d.t('.c-ds a');if(a)y.b(a,430+K.tw(dc,14),126,16,14,500,'#065fd4');
+ var s=d.t('.c-sub');K.rr(264,160,110,37,19,I);d.mid(s,319,184,14.5,600,'#fff');K.rr(382,160,110,37,19,G);d.mid('가입',437,184,14.5,600,I);
+ var x=264;K.rr(264,259,992,1,0,'#e5e5e5');d.all('.c-tabs > div').forEach(function(e,i){var t=e.textContent,w=K.tw(t,15.5,600)+30,on=/\bon\b/.test(e.className);y.b(t,x+15,211,48,15.5,600,on?I:S);if(on)K.rr(x,258,w,2,0,I);x+=w});
+ y.th(d.u('.c-fth'),0,280,288,300,168.8,9);d.put(d.flow([[d.t('.c-ftt'),{w:600}]],600,19).slice(0,2),591,307,19,25.6,I);y.b(nm,591,317.6,17.5,12.5,400,S);y.b(d.t('.c-ftm'),591,339,17.5,12.5,400,S);ic('dots-three-vertical',1223,305,25,I);K.rr(264,480,992,1,0,'#e5e5e5');y.b(d.t('.c-sc'),264,497,31,18,700);
+ var t=540,m=t;d.all('.c-c').forEach(function(e,i){if(i&&i%3===0)t=m+26;var b=y.gcard({u:d.src(e,'.t'),n:d.g(e,'.tt'),ch:nm,av:av,m:d.g(e,'.m')},i+1,264+i%3*336,t,320);m=i%3?Math.max(m,b):b});return Math.max(807,m+30)}})})();
