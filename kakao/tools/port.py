@@ -11,6 +11,6 @@ for s in re.findall(r'<script src="([^"]+)"',html):
 shutil.rmtree(L,ignore_errors=True)
 for p in files:
     os.makedirs(os.path.dirname(L+'/'+p),exist_ok=True);shutil.copy(S+'/'+p,L+'/'+p)
-# 영상 저장에 쓰는 두 파일 (kakao/video.js)
-for p in ('ios/prores.js','ios/mp4-muxer.min.js'): shutil.copy(S+'/'+p,L+'/'+p)
+# 영상 저장에 쓰는 파일 (kakao/video.js)
+shutil.copy(S+'/ios/mp4-muxer.min.js',L+'/ios/mp4-muxer.min.js')
 open(D+'/lib.list','w').write('\n'.join(files)+'\n')
