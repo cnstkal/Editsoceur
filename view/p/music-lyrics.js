@@ -1,0 +1,10 @@
+/* 음악 가사: music/base.js 의 player(k:1)·ctl, music/screens.js 의 lyrics */
+(function(){var d=VW.d,K=d.K,W='#fff',W6='rgba(255,255,255,.6)',o0=[16,14,24];
+/* bgd 는 색 위에 42% 어두운 막을 덮으므로, 고른 색이 그대로 나오게 미리 밝힘 */
+function up(h){var n=parseInt(String(h).slice(1),16)||0;return'#'+[n>>16&255,n>>8&255,n&255].map(function(v,i){return Math.round(Math.max(0,Math.min(255,(v-.42*o0[i])/.58))).toString(16).padStart(2,'0')}).join('')}
+VW.page({el:'.phone',name:'lyrics',png:'#savePng',dark:function(){return false},draw:function(){MU.CO[3]=[up(d.v('iC1')),up(d.v('iC2')),up(d.v('iC3'))];MU.bgd(3);K.rr(167,65,60,4.5,2.3,'rgba(255,255,255,.4)');
+ var R=[].map.call(document.querySelectorAll('#el .pe'),function(e){return{t:e.querySelector('[data-f=t]').value,s:e.querySelector('[data-f=tr]').value,r:e.querySelector('[data-f=r]').checked}}),at=Math.max(0,Math.min(R.length-1,(+d.v('iAct')||1)-1)),fd=d.c('iFd'),Y=0;
+ R.forEach(function(q){q.y=Y;q.w=[];q.t.split('\n').forEach(function(s){q.w=q.w.concat(K.wrap(s||' ',320,29,800))});q.u=q.s?K.wrap(q.s,320,17,600):[];Y+=q.w.length*36+q.u.length*24+26});
+ if(R.length)K.G({mask:function(c){var g=c.createLinearGradient(0,180,0,545);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.1,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-10,180,420,365)}},function(){R.forEach(function(q,i){var D=Math.abs(i-at),y=262+q.y-R[at].y,X=q.r?361:32;if(y<60||y>640)return;K.G({a:D?(fd?Math.max(.12,.42-.07*D):.55):1,s:D?.96:1,x:X,y:y},function(){q.w.forEach(function(e,n){K.txt(e,X,y+n*36,29,800,W,q.r?'right':'left')});q.u.forEach(function(e,n){K.txt(e,X,y+q.w.length*36-6+n*24,17,600,W,q.r?'right':'left')})})})});
+ var p=d.pic(d.u('#mArt'));K.shade(8,3.2,'rgba(0,0,0,.3)',function(){K.rr(32,91,72,72,7,'#777')});if(p)K.clip(32,91,72,72,7,function(){K.cover(p,32,91,72,72)});else MU.art(0,32,91,72,7);
+ K.txt(d.cut(d.v('iT'),160,17,700),118,123,17,700,W);K.txt(d.cut(d.v('iA'),160,15,400),118,143,15,400,W6);MU.cbtn('star',299,128);MU.cbtn('more',345,128);MU.ctl({on:1,act:{lyr:1}});return 852}})})();
