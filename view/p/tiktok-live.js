@@ -1,0 +1,9 @@
+/* 틱톡 LIVE */
+(function(){var d=VW.d,T=TO,K=d.K,W='#fff',G='rgba(30,30,32,.42)';
+VW.page({el:'#snap',name:'tiktok-live',draw:function(){K.rr(0,0,393,860,0,d.v('iColor')||'#2f3033');if(d.file('fBg'))d.img(d.file('fBg'),0,44,393,808);
+ var n=d.cut(d.v('iName'),110,14,700),lk=d.v('iLikes'),fo=d.c('tFollow'),f=d.v('iFollow'),nw=Math.max(K.tw(n,14,700),K.tw(lk,11.5)+14),fw=fo?K.tw(f,13,700)+30:0,w=46+nw+12+(fo?fw+6:0);K.rr(12,62,w,42,21,G);d.av(d.file('fAv'),34,83,17);K.cir(34,83,19,null,T.PK,2);K.txt(n,58,81,14,700,W);T.q('heart',63,91,10,W,{f:W});K.txt(lk,71,95.500,11.5,500,W);if(fo){K.rr(58+nw+10,69,fw,28,14,T.PK);T.q('plus',58+nw+23,83,11,W,{w:3.4});K.txt(f,58+nw+32,87.7,13,700,W)}
+ T.q('x',368,83,21,W,{w:2.2});var v=d.v('iView'),vw=K.tw(v,12.5,600)+18,x=346-vw;K.rr(x,70,vw,26,13,G);d.mid(v,x+vw/2,87.500,12.5,600,W);d.av(d.file('fV2'),x-18,83,14);d.av(d.file('fV1'),x-44,83,14);
+ var y=772,j=d.v('iJoin');if(j){K.rr(14,y-28,K.tw(j,13.5,500)+42,28,14,G);T.q('users',30,y-14,15,W,{w:2});T.q('user',30,y-14,15,W,{f:W,w:1});K.txt(j,44,y-9.2,13.5,500,W);y-=40}
+ [3,2,1].forEach(function(i){var a=d.v('iC'+i+'n'),t=d.v('iC'+i+'t');if(!a&&!t)return;var l=d.lines(t,280,14.5);y-=l*19+26;d.av(d.file('fA'+i),30,y+17,16);K.txt(a,54,y+13,13.5,600,'rgba(255,255,255,.72)');d.para(t,54,y+32,280,14.5,19,W)});
+ K.cir(32,811,19,'#ff8a1f');d.bag(32,810,W);var s=d.v('iShop');if(s){var sw=Math.max(18,K.tw(s,11,700)+10);K.rr(38,786,sw,18,9,W);d.mid(s,38+sw/2,799,11,700,T.PK)}
+ K.rr(60,791,176,40,20,G);K.txt(d.cut(d.v('iType'),120,15),76,816.500,15,400,'rgba(255,255,255,.85)');T.q('smile',214,811,21,W);[['mus','#ff9f1c',258],['','#fe2c55',306],['share',G,356]].forEach(function(e){K.cir(e[2],811,19,e[1]);if(e[0])T.q(e[0],e[2],811,20,W,{f:e[0]==='share'?W:null});else d.path('M4 9h16v3H4zM5.500 12h13v8.500h-13zM12 9v11.500M12 9C9 9 7 7.500 7.500 5.500S11 4.500 12 9c1-4.500 4-5.500 4.500-3.500S15 9 12 9z',306,810,21,{c:W,w:1.8})});return 852}})})();

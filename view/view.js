@@ -21,6 +21,9 @@ var d={K:K,pic:pic,flow:flow,put:put,
  q:function(s){return q(s,host)||q(s)},all:function(s){return[].slice.call(host.querySelectorAll(s))},
  t:function(s){var e=d.q(s);return e?String(e.textContent).trim():''},
  v:function(i){var e=document.getElementById(i);return e?e.value:''},c:function(i){var e=document.getElementById(i);return !!(e&&e.checked)},
+ /* 캔버스로 그리던 옛 화면은 사진을 파일 칸에서 읽음 */
+ file:function(i){var e=document.getElementById(i),f=e&&e.files&&e.files[0];if(!f)return'';if(!f.vwU)f.vwU=URL.createObjectURL(f);return f.vwU},
+ g:function(e,s){var a=e&&e.querySelector(s);return a?a.textContent.trim():''},src:function(e,s){var a=e&&(s?e.querySelector(s):e);if(!a)return'';if(a.tagName==='IMG')return a.getAttribute('src')?a.src:'';return d.u(a)},
  shown:function(s){var e=d.q(s);if(!e)return false;for(;e&&e!==host.parentNode;e=e.parentNode)if(e.hidden||(e.style&&e.style.display==='none'))return false;return true},
  /* 사진 주소: 배경이나 img */
  u:function(s){var e=d.q(s);if(!e)return'';if(e.tagName==='IMG')return e.getAttribute('src')?e.src:'';var b=e.style.backgroundImage||'';if(!/url\(/.test(b))b=getComputedStyle(e).backgroundImage||'';var m=/url\(["']?(.*?)["']?\)/.exec(b);if(m)return m[1];e=e.querySelector&&e.querySelector('img[src]');return e?e.src:''},
@@ -71,7 +74,7 @@ function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;El
     var a=cv.getBoundingClientRect(),b=t.getBoundingClientRect(),k=b.width/a.width;t.dispatchEvent(new PointerEvent(n,{bubbles:false,pointerId:e.pointerId,pointerType:e.pointerType,clientX:b.left+(e.clientX-a.left)*k,clientY:b.top+(e.clientY-a.top)*k}));redraw()})});
   cv.addEventListener('wheel',function(e){var t=q(sel);if(!t||OFF)return;e.preventDefault();t.dispatchEvent(new WheelEvent('wheel',{deltaY:e.deltaY,cancelable:true}));redraw()},{passive:false})}
 /* P.off(d) 가 참이면(예: 16:9 스토리) 원래 미리보기를 그대로 보여 줌 */
-var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';oldBox.style.position=v?'static':'absolute';oldBox.style.width=v?'':oldBox.dataset.w+'px';oldBox.style.pointerEvents=v?'':'none'}
+var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
 window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
 window.VW={d:d,redraw:redraw,save:save,cv:cv,
  page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
