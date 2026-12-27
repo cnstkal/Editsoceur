@@ -33,6 +33,7 @@
 
 ## kakao 폴더 (카카오톡 화면, 이미지 전용)
 - 메뉴 `index.html` → 화면 페이지. **편집칸은 에딧소스의 것을 그대로 두고 미리보기 그림만 Edit_video 것으로 그린다(사용자 요청).** 친구·채팅 목록·채팅방·프로필은 예전 편집기(`friends.js`·`chats.js`·`chat.js`·`profile.js`)가 값을 `view.js`(`KV`)의 캔버스에 넘긴다. 통화·알림·오픈채팅·검색·홈 화면은 `simple.js`.
-- **보이스톡·페이스톡은 `call.html` 한 페이지의 탭, 상대·내 프로필은 `profile.html`의 탭(사용자 요청).** 탭은 `?k=face`·`?who=me`이고 `persist.js`가 따로 저장한다.
+- **`call.html`은 탭이 기본·보이스톡·페이스톡 한 줄이다(기본/이미지로 나누지 않음, 사용자 요청).** 기본에 같이 쓰는 것(인원·이름·사진), 두 통화 탭에 화면·시간(페이스톡은 화면 사진)을 둔다. 상대·내 프로필은 `profile.html`의 탭(`?who=me`, `persist.js`가 따로 저장).
+- **카카오톡 모든 화면의 기본 탭에 '화면 모서리'(둥글게·각지게)를 둔다(사용자 요청).** `view.js`가 저절로 넣고 값(`kakao_corner`)은 화면끼리 같이 쓴다. 새 화면도 `data-t="기본"` 칸을 둔다.
 - 그리기 코드 `lib/`는 `python3 -I kakao/tools/port.py <Edit_video 폴더>`로 다시 복사하고(손으로 고치지 않음), 파일이 늘면 `lib.list` 순서대로 각 페이지의 script 줄도 맞춘다. 영상·전환 효과는 Edit_video `kakao/`에 있다.
 - `wide.html`과 `anim.js`·`studio.js` 등은 다른 앱도 쓰므로 지우지 않는다.

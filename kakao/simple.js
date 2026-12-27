@@ -1,6 +1,6 @@
 /* 통화·알림·오픈채팅·검색·홈 화면: 에딧소스 편집칸(기본/이미지) + Edit_video 그림. window.PAGE={kind} */
 (function(){
-var KIND=PAGE.kind,face=KIND==='call'&&/k=face/.test(location.search),STORE='kakao_'+KIND+(face?'face':'')+'_v1',$=function(i){return document.getElementById(i)};
+var KIND=PAGE.kind,STORE='kakao_'+KIND+'_v1',$=function(i){return document.getElementById(i)};
 var US=['하루','민지','준호','서연','엄마','지우','도윤','유나','현우','다은'],S;
 function load(reset){if(reset)try{localStorage.removeItem(STORE)}catch(e){}try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){S=null}S=S||{v:{},im:{}}}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){alert('저장 공간이 부족해요. 더 작은 사진을 넣어 주세요.')}}
@@ -9,11 +9,16 @@ var v=function(k,d){return S.v[k]!=null?S.v[k]:d};
 function sw(k,d){var x=v(k,d);if(x!==d)K.O.edit[d]=x||' ';else delete K.O.edit[d]}
 var OPEN,SEARCH=[['q','검색어','파스타'],['r1','채팅방 검색 결과 1','파스타 맛집'],['m1','메시지 1','역 앞에 새로 생긴 파스타집 가자'],['m2','메시지 2','어제 먹은 파스타 진짜 맛있었어'],['m3','메시지 3','저녁은 파스타 해 줄게'],['o1','오픈채팅','집에서 파스타 만들기']];
 var P={
- call:{title:'통화',
-  text:function(){var n=+v('n',2),l=[['st','화면','talk',[['talk','통화 중'],['ing','거는 중'],['ring','걸려 온 전화']]],['n','인원','2',[2,3,4,5,6,7,8,9,10].map(function(i){return[String(i),i+'명']})],[n>2?'ti':'name',n>2?'방 이름':'상대 이름',n>2?'대학교 친구들':'민지'],['time','통화 시간','00:12']];for(var i=1;i<n&&n>2;i++)l.push(['p'+i,'참가자 '+i+' 이름',US[i]]);return l},
-  pics:function(){var n=+v('n',2),l=[['kcall','통화 배경 사진']];for(var i=n>2?0:1;i<n;i++)l.push(['kav'+i,i?(n>2?'참가자 '+i+' 프로필 사진':'상대 프로필 사진'):'내 프로필 사진']);
-   if(face){if(n>2)for(var j=0;j<n;j++)l.push(['kgv'+j,j?'참가자 '+j+' 페이스톡 화면':'내 페이스톡 화면']);else l.push(['kyou','상대 화면'],['kme','내 화면'])}return l},
-  draw:function(){var n=+v('n',2),st=v('st','talk'),time=v('time','00:12'),A=KK,o={u:1};
+ call:{
+  tabs:['기본','보이스톡','페이스톡'],
+  text:function(){var n=+v('n',2),who=[['n','인원','2',[2,3,4,5,6,7,8,9,10].map(function(i){return[String(i),i+'명']})],[n>2?'ti':'name',n>2?'방 이름':'상대 이름',n>2?'대학교 친구들':'민지']];
+   for(var i=1;i<n&&n>2;i++)who.push(['p'+i,'참가자 '+i+' 이름',US[i]]);
+   var one=function(k){return[['st'+k,'화면','talk',[['talk','통화 중'],['ing','거는 중'],['ring','걸려 온 전화']]],['time'+k,'통화 시간','00:12']]};
+   return[who,one(''),one('f')]},
+  pics:function(){var n=+v('n',2),who=[['kcall','통화 배경 사진']],fc=[];for(var i=n>2?0:1;i<n;i++)who.push(['kav'+i,i?(n>2?'참가자 '+i+' 프로필 사진':'상대 프로필 사진'):'내 프로필 사진']);
+   if(n>2)for(var j=0;j<n;j++)fc.push(['kgv'+j,j?'참가자 '+j+' 페이스톡 화면':'내 페이스톡 화면']);else fc.push(['kyou','상대 화면'],['kme','내 화면']);
+   return[who,[],fc]},
+  draw:function(){var n=+v('n',2),face=S.v.mode==='f',k=face?'f':'',st=v('st'+k,'talk'),time=v('time'+k,'00:12'),A=KK,o={u:1};
    if(n>2){for(var i=1;i<n;i++)sw('p'+i,US[i]);o.ti=v('ti','대학교 친구들');o.face=[1,2,3];o.ppl=[];for(var j=0;j<n;j++)o.ppl.push(j)}else sw('name','민지');
    if(st==='ring'){o.ring=[1,0,0];o.vt=face;o.st='';o.ppl=null}
    else if(st==='ing'){o.st='연결 중';o.dots=1;o.ppl=null;if(face)o.fc=1}
@@ -33,18 +38,23 @@ var P={
 var ed=document.querySelector('.ps-edwrap .editor');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function paint(){Object.keys(S.im).forEach(function(k){KV.img(k,S.im[k])});P.draw()}
+/* 탭: 보통은 기본(글)·이미지(사진). 통화는 기본·보이스톡·페이스톡이고 탭마다 글과 사진이 같이 있음 */
+var TABS=P.tabs||['기본','이미지'];
 function fields(){
- var panes=ed.querySelectorAll('.ps-pn'),a=panes[0],b=panes[1];a.textContent='';b.textContent='';
- P.text().forEach(function(q){var l=el('label','',q[1]),i;
+ var panes=ed.querySelectorAll('.ps-pn'),text=P.text(),pics=P.pics();if(!P.tabs){text=[text,[]];pics=[[],pics]}
+ [].forEach.call(panes,function(pane,n){
+ [].slice.call(pane.children).forEach(function(c){if(!c.querySelector||!c.querySelector('#corner'))if(c.id!=='corner')c.remove()});
+ text[n].forEach(function(q){var l=el('label','',q[1]),i;
   if(q[3]){i=el('select');q[3].forEach(function(o){var x=el('option','',o[1]);x.value=o[0];i.append(x)})}else i=el('input');
-  i.value=v(q[0],q[2]);i.oninput=i.onchange=function(){if(S.v[q[0]]===i.value)return;S.v[q[0]]=i.value;persist();if(q[0]==='n'){fields();document.dispatchEvent(new Event('upl-scan'))}KV.redraw()};
-  l.append(i);a.append(l)});
- P.pics().forEach(function(q){var l=el('label','file',q[1]),i=el('input');i.type='file';i.accept='image/*';i.id='f_'+q[0];
+  i.setAttribute('data-nokeep','');i.value=v(q[0],q[2]);i.oninput=i.onchange=function(){if(S.v[q[0]]===i.value)return;S.v[q[0]]=i.value;persist();if(q[0]==='n'){fields();document.dispatchEvent(new Event('upl-scan'))}KV.redraw()};
+  l.append(i);pane.append(l)});
+ pics[n].forEach(function(q){var l=el('label','file',q[1]),i=el('input');i.type='file';i.accept='image/*';i.id='f_'+q[0];i.setAttribute('data-nokeep','');
   i.onchange=function(){var f=i.files[0];if(!f){delete S.im[q[0]];KV.img(q[0],'');persist();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.im[q[0]]=c.toDataURL('image/jpeg',.92);persist();KV.img(q[0],S.im[q[0]])};im.src=r.result};r.readAsDataURL(f)};
-  l.append(i);b.append(l)})}
-['기본','이미지'].forEach(function(n,i){var d=el('div','ps-pn');d.setAttribute('data-t',n);d.hidden=!!i;ed.append(d)});
+  l.append(i);pane.append(l)})})}
+TABS.forEach(function(n,i){var d=el('div','ps-pn');d.setAttribute('data-t',n);d.hidden=!!i;ed.append(d)});
 load();fields();KV.draw(paint,KIND==='call'||KIND==='home'||KIND==='noti');
-if(KIND==='call'){var w=el('div'),s=el('div','ps-seg');[['보이스톡',''],['페이스톡','?k=face']].forEach(function(t){var b=el('button',(t[1]!=='')===face?'on':'',t[0]);b.type='button';b.onclick=function(){location.replace('call.html'+t[1])};s.append(b)});w.append(s);var wrap=document.querySelector('.ps-edwrap');wrap.before(w)}
-$('savePng').onclick=function(){KV.png('kakao-'+(face?'facetalk':KIND),this)};
+/* 보이스톡·페이스톡 탭을 누르면 미리보기도 그 통화로 (탭 줄은 studio.js 가 만듦) */
+if(KIND==='call')document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ps-seg button');if(!b||b.textContent==='기본')return;S.v.mode=b.textContent==='페이스톡'?'f':'';persist();KV.redraw()});
+$('savePng').onclick=function(){KV.png('kakao-'+(KIND==='call'&&S.v.mode==='f'?'facetalk':KIND),this)};
 $('reset').onclick=function(){load(true);K.O.edit={};Object.keys(K.O.img).forEach(function(k){delete K.O.img[k]});fields();KV.redraw()};
 })();
