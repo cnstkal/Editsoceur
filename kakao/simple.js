@@ -13,7 +13,9 @@ var P={
   tabs:['기본','보이스톡','페이스톡'],
   text:function(){var n=+v('n',2),who=[['n','인원','2',[2,3,4,5,6,7,8,9,10].map(function(i){return[String(i),i+'명']})],[n>2?'ti':'name',n>2?'방 이름':'상대 이름',n>2?'대학교 친구들':'민지']];
    for(var i=1;i<n&&n>2;i++)who.push(['p'+i,'참가자 '+i+' 이름',US[i]]);
-   var one=function(k){return[['st'+k,'화면','talk',[['talk','통화 중'],['ing','거는 중'],['ring','걸려 온 전화']]],['time'+k,'통화 시간 (MP4 길이)','00:12']]};
+   var one=function(k){var l=[['st'+k,'화면','talk',[['talk','통화 중'],['ing','거는 중'],['ring','걸려 온 전화']]]];
+     if(v('st'+k,'talk')==='ring')l.push(['btn'+k,'누르는 버튼 (MP4)','yes',[['yes','수신'],['no','거절']]]);
+     l.push(['time'+k,'통화 시간 (MP4 길이)','00:12']);return l};
    return[[],who.concat(one('')),who.concat(one('f'))]},
   pics:function(){var n=+v('n',2),who=[['kcall','통화 배경 사진']],fc=[];for(var i=n>2?0:1;i<n;i++)who.push(['kav'+i,i?(n>2?'참가자 '+i+' 프로필 사진':'상대 프로필 사진'):'내 프로필 사진']);
    if(n>2)for(var j=0;j<n;j++)fc.push(['kgv'+j,j?'참가자 '+j+' 페이스톡 화면':'내 페이스톡 화면']);else fc.push(['kyou','상대 화면'],['kme','내 화면']);
@@ -21,10 +23,13 @@ var P={
   draw:function(){var n=+v('n',2),face=S.v.mode==='f',k=face?'f':'',st=v('st'+k,'talk'),an=KV.anim,time=an?an.time:v('time'+k,'00:12'),t=an?an.t:3,A=KK,o={u:1};
    if(n>2){for(var i=1;i<n;i++)sw('p'+i,US[i]);o.ti=v('ti','대학교 친구들');o.face=[1,2,3];o.ppl=[];for(var j=0;j<n;j++)o.ppl.push(j)}else sw('name','민지');
    if(st!=='talk')o.mid=1;
-   if(st==='ring'){o.ring=[1,0,0];o.vt=face;o.st='';o.ppl=null}
+   var yes=v('btn'+k,'yes')!=='no',at=an?Math.max(.6,an.len-1):0,press=an&&st==='ring'?K.press(an.u,at,.22):0;
+   if(st==='ring'){o.ring=[1,yes?0:1.6*press,yes?1.6*press:0];o.vt=face;o.st='';o.ppl=null}
    else if(st==='ing'){o.st='연결 중';o.dots=1;o.ppl=null;if(face)o.fc=1}
    else{o.st=time;o.go=1;if(face){o.v=1;o.go=n>2?1:0;o.fc=n>2?1:0}}
-   A.call(t,o);if(face&&st==='talk'&&n===2)A.self(t,1)}},
+   A.call(t,o);if(face&&st==='talk'&&n===2)A.self(t,1);
+   /* 걸려 온 전화 영상: 고른 버튼이 눌림(어두워지고 물결이 퍼짐) */
+   if(st==='ring'&&an){var q=A.CP[yes?'yes':'no'],w=(an.u-at)/.55;if(press>.01)K.cir(q[0],q[1],39*(1-.11*press),'rgba(0,0,0,'+.26*press+')');if(w>0&&w<1)K.cir(q[0],q[1],39+30*w,null,'rgba(110,110,118,'+.55*(1-w)+')',4)}}},
  noti:{text:function(){return[['name','보낸 사람','민지'],['body','메시지','7시 어때?']]},
   pics:function(){return[['kav1','프로필 사진'],['kicon','앱 아이콘']]},
   draw:function(){KK.notif.home();KK.notif.card(64,[1,v('name','민지'),v('body','7시 어때?')],{op:1})}},
@@ -47,7 +52,7 @@ function fields(){
  [].slice.call(pane.children).forEach(function(c){if(!c.querySelector||!c.querySelector('#corner'))if(c.id!=='corner')c.remove()});
  text[n].forEach(function(q){var l=el('label','',q[1]),i;
   if(q[3]){i=el('select');q[3].forEach(function(o){var x=el('option','',o[1]);x.value=o[0];i.append(x)})}else i=el('input');
-  i.setAttribute('data-nokeep','');i.setAttribute('data-q',q[0]);i.value=v(q[0],q[2]);i.oninput=i.onchange=function(){if(S.v[q[0]]===i.value)return;S.v[q[0]]=i.value;persist();[].forEach.call(ed.querySelectorAll('[data-q="'+q[0]+'"]'),function(o){if(o!==i)o.value=i.value});if(q[0]==='n'){fields();document.dispatchEvent(new Event('upl-scan'))}KV.redraw()};
+  i.setAttribute('data-nokeep','');i.setAttribute('data-q',q[0]);i.value=v(q[0],q[2]);i.oninput=i.onchange=function(){if(S.v[q[0]]===i.value)return;S.v[q[0]]=i.value;persist();[].forEach.call(ed.querySelectorAll('[data-q="'+q[0]+'"]'),function(o){if(o!==i)o.value=i.value});if(q[0]==='n'||/^stf?$/.test(q[0])){fields();document.dispatchEvent(new Event('upl-scan'))}KV.redraw()};
   l.append(i);pane.append(l)});
  pics[n].forEach(function(q){var l=el('label','file',q[1]),i=el('input');i.type='file';i.accept='image/*';i.id='f'+n+'_'+q[0];i.setAttribute('data-nokeep','');
   i.onchange=function(){var f=i.files[0];if(!f){delete S.im[q[0]];KV.img(q[0],'');persist();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.im[q[0]]=c.toDataURL('image/jpeg',.92);persist();KV.img(q[0],S.im[q[0]])};im.src=r.result};r.readAsDataURL(f)};

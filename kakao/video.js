@@ -1,4 +1,4 @@
-/* 통화 영상 저장. 통화 중: 00:01 부터 '통화 시간' 까지 1초씩 셈. 거는 중: 점 세 개가 차례로 움직임. 길이(초) = 통화 시간 칸.
+/* 통화 영상 저장. 통화 중: 00:01 부터 '통화 시간' 까지 1초씩 셈. 거는 중: 점 세 개가 차례로 움직임. 걸려 온 전화: 끝나기 1초 전에 고른 버튼(수신·거절)이 눌림. 길이(초) = 통화 시간 칸.
    VIDEO(get) → PNG 저장 옆 'MP4 저장' 단추 */
 (function(){
 var W=886,H=1822,FPS=30,busy=false,stop=false;
@@ -9,7 +9,7 @@ function down(b,name){var a=document.createElement('a');a.href=URL.createObjectU
 async function make(N,prog){
   var n=N*FPS,cv=document.createElement('canvas'),i,bg='#fff';cv.width=W;cv.height=H;
   var x=cv.getContext('2d');
-  function shot(){KV.anim={time:fmt(Math.floor(i/FPS)+1),t:3+i/FPS};KV.frame(x,bg)}
+  function shot(){KV.anim={time:fmt(Math.floor(i/FPS)+1),t:3+i/FPS,u:i/FPS,len:N};KV.frame(x,bg)}
   if(!window.VideoEncoder)throw new Error('mp4');
   var cfg={codec:'avc1.640033',width:W,height:H,bitrate:12e6,framerate:FPS,latencyMode:'quality'};if(!(await VideoEncoder.isConfigSupported(cfg)).supported)throw new Error('mp4');
   var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},fastStart:'in-memory'}),bad,en=new VideoEncoder({output:function(a,b){mux.addVideoChunk(a,b)},error:function(e){bad=e}});en.configure(cfg);
@@ -25,7 +25,6 @@ window.VIDEO=function(get){
   note.style.cssText='font-size:13px;color:#6b717b;margin:8px 0 0;line-height:1.5';note.setAttribute('role','status');acts.after(note);
   b.onclick=async function(e){e.preventDefault();if(busy){stop=true;return}
     var q=get(),N=secs(q.time);
-    if(q.screen==='ring'){note.textContent="'걸려 온 전화'는 움직임이 없어요. PNG로 저장해 주세요.";return}
     if(!N){note.textContent='통화 시간을 00:12 처럼 적어 주세요.';return}
     if(N>600){note.textContent='10:00까지 저장할 수 있어요.';return}
     busy=true;stop=false;note.textContent='만드는 동안 단추를 다시 누르면 멈춰요.';
