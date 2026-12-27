@@ -8,20 +8,27 @@
     KK.prof(u,{n:S.name,st:'',nog:1});
     if(S.post!==false)posts(KV.anim)}
   /* 게시물 칸: 끄면 통째로 사라지고, 사진이 없는 자리는 회색 모양만.
-     영상(an)에서는 판이 위로 올라오고, 사진이 한 화면에 안 들어오면 이어서 스크롤 */
-  var TOPY=108,STEP=161;
-  function plan(n){var rows=Math.ceil(Math.max(n,3)/3),dist=Math.max(0,rows*STEP+14-(852-TOPY-28)),sc=dist?Math.max(1.2,dist/280):0;
-    return{dist:dist,sc:sc,sec:Math.round((.6+.8+(dist?.6+sc+1:1.4))*30)/30}}
-  function posts(an){var u=an?an.u:0,n=S.g.length,p=plan(n),k=Math.min(1,Math.max(0,(u-.6)/.8)),e=1-Math.pow(1-k,3),
-      q=p.sc?Math.min(1,Math.max(0,(u-2)/p.sc)):0,off=p.dist*(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2),y=752+(TOPY-752)*e;
+     영상(an): 등장 = 판이 위로 올라오고 사진이 한 화면에 안 들어오면 이어서 스크롤. 퇴장 = 올라간 판이 도로 내려감 */
+  var TOPY=108,STEP=161,IN=.6,MOVE=.8;
+  function plan(n,inn,out){var rows=Math.ceil(Math.max(n,3)/3),dist=Math.max(0,rows*STEP+14-(852-TOPY-28)),sc=dist&&inn?Math.max(1.2,dist/280):0,
+      end=inn?IN+MOVE+(sc?.6+sc+1:1.4):1,total=end+(out?MOVE+.6:0);
+    return{dist:dist,sc:sc,end:end,sec:Math.round(total*30)/30}}
+  function ease(k){k=Math.min(1,Math.max(0,k));return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
+  function posts(an){var n=S.g.length,u=0,e=0,off=0;
+    if(an){u=an.u;var p=plan(n,an.inn,an.out);
+      e=an.inn?1-Math.pow(1-Math.min(1,Math.max(0,(u-IN)/MOVE)),3):1;
+      off=p.sc?p.dist*ease((u-2)/p.sc):0;
+      if(an.out){var back=1-ease((u-p.end)/MOVE);e*=back;off*=back}}
+    var y=752+(TOPY-752)*e;
     if(e>0)K.rr(0,y,393,900-y,26,'rgba(52,62,82,'+.95*e+')');
     K.rr(0,y,393,900-y,26,'rgba(255,255,255,'+.24*(1-e)+')','rgba(255,255,255,.35)',.8);K.rr(179,y+12,35,4,2,'rgba(255,255,255,.75)');
     K.clip(0,y+26,393,852-y-26,0,function(){for(var i=0,m=an?Math.max(n,3):3;i<m;i++){(function(i){var d=S.g[i],im=d&&KV.pic(d),X=16+(i%3)*121,Y=y+28+Math.floor(i/3)*STEP-off;
       if(Y>852||Y+159<0)return;if(im)K.clip(X,Y,119,159,10,function(){K.cover(im,X,Y,119,159)});else K.rr(X,Y,119,159,10,'#d9dce1')})(i)}})}
-  /* MP4: 누르면 사진을 다 읽은 뒤 만듦 */
+  /* MP4: 누르면 사진을 다 읽은 뒤 만듦. 미리보기 창에서 등장·퇴장을 고름 */
   function video(){if(S.post===false)return{err:"'게시물 칸'이 숨겨져 있어요. '보이기'로 바꿔 주세요."};
-    var g=S.g.slice(),p=plan(g.length);
-    return{sec:p.sec,name:(ME?'kakao-myprofile':'kakao-profile')+'-posts',anim:function(u){return{u:u}},
+    var g=S.g.slice(),me=ME;
+    return{modes:true,
+      make:function(inn,out){return{sec:plan(g.length,inn,out).sec,name:(me?'kakao-myprofile':'kakao-profile')+'-posts-'+(inn?'in':'')+(out?'out':''),anim:function(u){return{u:u,inn:inn,out:out}}}},
       ready:new Promise(function(ok){var t=Date.now();(function w(){if(g.every(function(d){return KV.pic(d)})||Date.now()-t>6000)ok();else setTimeout(w,60)})()})}}
   function render(){paint.on?KV.redraw():KV.draw(paint);paint.on=1}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
