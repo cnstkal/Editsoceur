@@ -18,12 +18,12 @@ var P={
   pics:function(){var n=+v('n',2),who=[['kcall','통화 배경 사진']],fc=[];for(var i=n>2?0:1;i<n;i++)who.push(['kav'+i,i?(n>2?'참가자 '+i+' 프로필 사진':'상대 프로필 사진'):'내 프로필 사진']);
    if(n>2)for(var j=0;j<n;j++)fc.push(['kgv'+j,j?'참가자 '+j+' 페이스톡 화면':'내 페이스톡 화면']);else fc.push(['kyou','상대 화면'],['kme','내 화면']);
    return[[],who,who.concat(fc)]},
-  draw:function(){var n=+v('n',2),face=S.v.mode==='f',k=face?'f':'',st=v('st'+k,'talk'),time=v('time'+k,'00:12'),A=KK,o={u:1};
+  draw:function(){var n=+v('n',2),face=S.v.mode==='f',k=face?'f':'',st=v('st'+k,'talk'),an=KV.anim,time=an?an.time:v('time'+k,'00:12'),t=an?an.t:3,A=KK,o={u:1};
    if(n>2){for(var i=1;i<n;i++)sw('p'+i,US[i]);o.ti=v('ti','대학교 친구들');o.face=[1,2,3];o.ppl=[];for(var j=0;j<n;j++)o.ppl.push(j)}else sw('name','민지');
    if(st==='ring'){o.ring=[1,0,0];o.vt=face;o.st='';o.ppl=null}
    else if(st==='ing'){o.st='연결 중';o.dots=1;o.ppl=null;if(face)o.fc=1}
    else{o.st=time;o.go=1;if(face){o.v=1;o.go=n>2?1:0;o.fc=n>2?1:0}}
-   A.call(3,o);if(face&&st==='talk'&&n===2)A.self(3,1)}},
+   A.call(t,o);if(face&&st==='talk'&&n===2)A.self(t,1)}},
  noti:{text:function(){return[['name','보낸 사람','민지'],['body','메시지','7시 어때?'],['clock','시계','9:41']]},
   pics:function(){return[['kav1','프로필 사진'],['kicon','앱 아이콘']]},
   draw:function(){sw('clock','9:41');KK.notif.home();KK.notif.card(54,[1,v('name','민지'),v('body','7시 어때?')],{op:1})}},
@@ -48,6 +48,7 @@ function fields(){
   if(q[3]){i=el('select');q[3].forEach(function(o){var x=el('option','',o[1]);x.value=o[0];i.append(x)})}else i=el('input');
   i.setAttribute('data-nokeep','');i.setAttribute('data-q',q[0]);i.value=v(q[0],q[2]);i.oninput=i.onchange=function(){if(S.v[q[0]]===i.value)return;S.v[q[0]]=i.value;persist();[].forEach.call(ed.querySelectorAll('[data-q="'+q[0]+'"]'),function(o){if(o!==i)o.value=i.value});if(q[0]==='n'){fields();document.dispatchEvent(new Event('upl-scan'))}KV.redraw()};
   l.append(i);pane.append(l)});
+ if(KIND==='call'&&n)pane.append(VIDEO(n===2?'f':'',function(){return v(n===2?'timef':'time','00:12')},function(){return v(n===2?'stf':'st','talk')},function(){S.v.mode=n===2?'f':'';persist()}));
  pics[n].forEach(function(q){var l=el('label','file',q[1]),i=el('input');i.type='file';i.accept='image/*';i.id='f'+n+'_'+q[0];i.setAttribute('data-nokeep','');
   i.onchange=function(){var f=i.files[0];if(!f){delete S.im[q[0]];KV.img(q[0],'');persist();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.im[q[0]]=c.toDataURL('image/jpeg',.92);persist();KV.img(q[0],S.im[q[0]])};im.src=r.result};r.readAsDataURL(f)};
   l.append(i);pane.append(l)})})}

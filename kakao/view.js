@@ -4,7 +4,8 @@
 K.O.opt=K.O.opt||{};
 var cv=document.getElementById('cv'),cx=cv.getContext('2d'),fn=null,dark=0,wait=0,imgs={};
 cv.style.cssText='display:block;width:100%;max-width:390px;height:auto;margin:0 auto';
-function now(){wait=0;if(!fn)return;K.O.bare=square();K.O.nobar=nobar();K.render(cx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){K.clip(0,0,393,852,square()?0:55,function(){fn();PH.bar(dark?'#fff':'#000')})}},0,{exit:false})}
+function frame(ctx,bg){K.O.bare=square();K.O.nobar=nobar();K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){K.clip(0,0,393,852,square()?0:55,function(){fn();PH.bar(dark?'#fff':'#000')})}},0,{exit:false,bg:bg})}
+function now(){wait=0;if(fn)frame(cx)}
 function redraw(){if(!wait)wait=requestAnimationFrame(now)}
 K.O.opt=K.O.opt||{};
 /* 화면 모서리(둥글게·각지게): 카카오톡 모든 화면의 기본 탭에 넣고, 고른 값은 화면끼리 같이 씀 */
@@ -18,7 +19,7 @@ document.addEventListener('DOMContentLoaded',function(){var pane=document.queryS
  function show(){var on=!nobar();b.textContent=on?'켜짐':'꺼짐';b.setAttribute('aria-pressed',on);b.style.cssText='height:50px;min-width:0;width:100%;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;border:1px solid '+(on?'#e8457a':'#e3e5e8')+';background:'+(on?'#e8457a':'#f2f3f5')+';color:'+(on?'#fff':'#6b717b')}
  b.onclick=function(e){e.preventDefault();try{localStorage.setItem('kakao_bar',nobar()?'on':'off')}catch(x){}show();redraw()};show();r.append(b);pane.prepend(l,r)});
 var KV=window.KV={
- draw:function(f,d){fn=f;dark=d;now()},redraw:redraw,bar:function(d){dark=d},
+ draw:function(f,d){fn=f;dark=d;now()},redraw:redraw,frame:frame,square:square,bar:function(d){dark=d},
  img:function(k,u){if(!u){delete K.O.img[k];delete imgs[k];return redraw()}var o=imgs[k];if(o&&o.u===u){if(o.im.complete&&o.im.naturalWidth)K.O.img[k]=o.im;return o.im}var im=new Image();o=imgs[k]={u:u,im:im};im.onload=function(){if(imgs[k]===o){K.O.img[k]=im;redraw()}};im.src=u;return im},
  pic:function(u){if(!u)return null;var k='_'+u.length+u.slice(-40);KV.img(k,u);return K.O.img[k]||null},
  png:function(name,b){var t=b.textContent;b.disabled=true;b.textContent='저장 중...';(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){now();cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')})}};
