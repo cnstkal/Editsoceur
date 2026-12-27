@@ -1,4 +1,4 @@
-/* 통화 영상 저장: 00:01 부터 '통화 시간' 까지 1초씩 세는 영상. 길이(초) = 마지막 숫자.
+/* 통화 영상 저장. 통화 중: 00:01 부터 '통화 시간' 까지 1초씩 셈. 거는 중: 점 세 개가 차례로 움직임. 길이(초) = 통화 시간 칸.
    VIDEO(get) → PNG 저장 옆 'MP4 저장' 단추 */
 (function(){
 var W=886,H=1822,FPS=30,busy=false,stop=false;
@@ -25,7 +25,7 @@ window.VIDEO=function(get){
   note.style.cssText='font-size:13px;color:#6b717b;margin:8px 0 0;line-height:1.5';note.setAttribute('role','status');acts.after(note);
   b.onclick=async function(e){e.preventDefault();if(busy){stop=true;return}
     var q=get(),N=secs(q.time);
-    if(q.screen!=='talk'){note.textContent="'화면'을 '통화 중'으로 골라야 시간이 올라가요.";return}
+    if(q.screen==='ring'){note.textContent="'걸려 온 전화'는 움직임이 없어요. PNG로 저장해 주세요.";return}
     if(!N){note.textContent='통화 시간을 00:12 처럼 적어 주세요.';return}
     if(N>600){note.textContent='10:00까지 저장할 수 있어요.';return}
     busy=true;stop=false;note.textContent='만드는 동안 단추를 다시 누르면 멈춰요.';
