@@ -10,11 +10,11 @@ function now(){wait=0;if(fn)frame(cx)}
 function redraw(){if(!wait)wait=requestAnimationFrame(now)}
 K.O.opt=K.O.opt||{};
 /* 화면 모서리(둥글게·각지게): 카카오톡 모든 화면의 기본 탭에 넣고, 고른 값은 화면끼리 같이 씀 */
-function square(){try{return localStorage.getItem('kakao_corner')==='sq'}catch(e){return false}}
+function square(){try{return localStorage.getItem('kakao_corner')!=='round'}catch(e){return true}}
 document.addEventListener('DOMContentLoaded',function(){var pane=document.querySelector('.ps-pn[data-t="기본"]');if(!pane)return;
  var l=document.createElement('label'),s=document.createElement('select');l.textContent='화면 모서리';s.setAttribute('data-nokeep','');s.id='corner';
- [['','둥글게'],['sq','각지게 (꽉 차게)']].forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=o[1];s.append(x)});
- s.value=square()?'sq':'';s.onchange=function(){try{localStorage.setItem('kakao_corner',s.value)}catch(e){}redraw()};l.append(s);
+ [['sq','각지게 (꽉 차게)'],['round','둥글게']].forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=o[1];s.append(x)});
+ s.value=square()?'sq':'round';s.onchange=function(){try{localStorage.setItem('kakao_corner',s.value)}catch(e){}redraw()};l.append(s);
  pane.prepend(l)});
 var KV=window.KV={
  draw:function(f){fn=f;now()},redraw:redraw,frame:frame,square:square,
