@@ -1,4 +1,4 @@
-/* 통화·알림·오픈채팅·검색·홈 화면: 에딧소스 편집칸(기본/이미지) + Edit_video 그림. window.PAGE={kind} */
+/* 통화 화면: 에딧소스 편집칸(기본/이미지) + Edit_video 그림. window.PAGE={kind} */
 (function(){
 var KIND=PAGE.kind,STORE='kakao_'+KIND+'_v1',$=function(i){return document.getElementById(i)};
 var US=['하루','민지','준호','서연','엄마','지우','도윤','유나','현우','다은'],S;
@@ -7,7 +7,6 @@ function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){al
 var v=function(k,d){return S.v[k]!=null?S.v[k]:d};
 /* 화면에 적힌 글을 통째로 바꿈: 원래 글 → 내 글 */
 function sw(k,d){var x=v(k,d);if(x!==d)K.O.edit[d]=x||' ';else delete K.O.edit[d]}
-var OPEN,SEARCH=[['q','검색어','파스타'],['r1','채팅방 검색 결과 1','파스타 맛집'],['m1','메시지 1','역 앞에 새로 생긴 파스타집 가자'],['m2','메시지 2','어제 먹은 파스타 진짜 맛있었어'],['m3','메시지 3','저녁은 파스타 해 줄게'],['o1','오픈채팅','집에서 파스타 만들기']];
 var P={
  call:{
   tabs:['기본','보이스톡','페이스톡'],
@@ -29,17 +28,7 @@ var P={
    else{o.st=time;o.go=1;if(face){o.v=1;o.go=n>2?1:0;o.fc=n>2?1:0}}
    A.call(t,o);if(face&&st==='talk'&&n===2)A.self(t,1);
    /* 걸려 온 전화 영상: 고른 버튼이 눌림(어두워지고 물결이 퍼짐) */
-   if(st==='ring'&&an){var q=A.CP[yes?'yes':'no'],w=(an.u-at)/.55;if(press>.01)K.cir(q[0],q[1],39*(1-.11*press),'rgba(0,0,0,'+.26*press+')');if(w>0&&w<1)K.cir(q[0],q[1],39+30*w,null,'rgba(110,110,118,'+.55*(1-w)+')',4)}}},
- noti:{text:function(){return[['name','보낸 사람','민지'],['body','메시지','7시 어때?']]},
-  pics:function(){return[['kav1','프로필 사진'],['kicon','앱 아이콘']]},
-  draw:function(){KK.notif.home();KK.notif.card(64,[1,v('name','민지'),v('body','7시 어때?')],{op:1})}},
- open:{text:function(){OPEN=KK.OL().slice(0,7);var l=[];OPEN.forEach(function(e,i){l.push(['n'+i,(i+1)+'번째 방 이름',e[1]],['m'+i,(i+1)+'번째 마지막 메시지',e[2]],['t'+i,(i+1)+'번째 시각',e[3]])});return l},
-  pics:function(){return KK.OL().slice(0,7).map(function(e,i){return['kav'+(e[0]%20),(i+1)+'번째 방 사진']})},
-  draw:function(){var A=KK;A.bg();OPEN.forEach(function(e,i){var q=e.slice();q[1]=v('n'+i,e[1]);q[2]=v('m'+i,e[2]);q[3]=v('t'+i,e[3]);A.crow(q,157+i*A.CH,{})});A.oh(0,{});A.nav(2,{})}},
- search:{text:function(){return SEARCH},pics:function(){return[['kav1','민지 프로필 사진'],['kav2','준호 프로필 사진'],['kav4','엄마 프로필 사진'],['kav12','오픈채팅 사진']]},
-  draw:function(){SEARCH.forEach(function(q){sw(q[0],q[2])});var c=K.clips.find(function(c){return c.id==='ka-search'});delete K.O.opt.jn_sc;c.draw(c.dur-.01,393,852)}},
- home:{tabs:['기본','이미지'],text:function(){return[[],[]]},pics:function(){return[[],[['kicon','카카오톡 아이콘']]]},
-  draw:function(){KK.notif.home()}}
+   if(st==='ring'&&an){var q=A.CP[yes?'yes':'no'],w=(an.u-at)/.55;if(press>.01)K.cir(q[0],q[1],39*(1-.11*press),'rgba(0,0,0,'+.26*press+')');if(w>0&&w<1)K.cir(q[0],q[1],39+30*w,null,'rgba(110,110,118,'+.55*(1-w)+')',4)}}}
 }[KIND];
 var ed=document.querySelector('.ps-edwrap .editor');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}

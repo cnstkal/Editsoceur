@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="wide.css?v=34">
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=4">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../chat-editor.css?v=1"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>#kbd[hidden]{display:none!important}</style></head>
+<link rel="stylesheet" href="../ps-editor.css?v=16"><link rel="stylesheet" href="../chat-editor.css?v=1"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-acts .ps-savers #anim{background:#3c1e1e;color:#fff}.b.cl{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2.4);min-width:calc(var(--u)*17);background:#fff!important;border-radius:calc(var(--u)*2)!important;padding:calc(var(--u)*.95) calc(var(--u)*1.6) calc(var(--u)*.95) calc(var(--u)*1)}.b.cl svg{width:calc(var(--u)*3.7);height:calc(var(--u)*3.7);flex:none}#kbd[hidden]{display:none!important}</style></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -39,21 +39,22 @@
 <div class="ps-pn" data-t="입력창" hidden><h2>입력창</h2>
   <label class="chk"><input type="checkbox" id="iKb">키보드 켜기 (영상에서 내 글을 치는 모습)</label>
   <label>입력창<select id="iBar"><option value="0">숨기기</option><option value="1">보이기</option></select></label>
-  <label>입력창에 칠 텍스트<textarea id="iType" rows="2" placeholder="애니메이션에서 한 글자씩 입력돼요"></textarea></label>
+  <label>입력창에 칠 텍스트<textarea id="iType" rows="2" placeholder="영상에서 한 글자씩 입력돼요"></textarea></label>
 </div>
 <div class="ps-pn" data-t="채팅" hidden><h2>대화</h2>
   <div id="list"></div>
   <div class="adds">
     <button type="button" class="ghost" data-add="f">+ 말풍선</button>
     <button type="button" class="ghost" data-add="d">+ 날짜 구분선</button>
-    <button type="button" class="ghost" data-add="t">+ 입력중 효과 (애니메이션 전용)</button>
+    <button type="button" class="ghost" data-add="t">+ 입력중 효과 (영상 전용)</button>
+    <button type="button" class="ghost" data-add="c">+ 보이스톡·페이스톡</button>
   </div>
 </div>
-</section></div><div class="ps-acts"><div class="ps-modes"><button type="button" id="modeT" class="mode">투명 모드</button><button type="button" id="modeBg" class="mode">바탕만 모드</button><button type="button" id="anim" class="mode">애니메이션</button></div><div class="ps-savers"><button id="reset" class="secondary">초기화</button><button id="save" class="primary">PNG 저장</button></div></div>
+</section></div><div class="ps-acts"><div class="ps-savers"><button id="reset" class="secondary">초기화</button><button id="save" class="primary">PNG 저장</button><button type="button" id="anim">영상 저장</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<script src="bubble.js?v=8"></script><script src="kbd.js?v=1"></script><script src="wide.js?v=43"></script>
+<script src="bubble.js?v=8"></script><script src="lib/kakao/color-icons.js?v=2"></script><script src="kbd.js?v=1"></script><script src="wide.js?v=44"></script>
 <script>window.CHAT_ANIM={bg:"#abc0d1",file:"kakao-chat"};</script>
-<script src="anim.js?v=15"></script>
+<script src="anim.js?v=16"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=3"></script></body>

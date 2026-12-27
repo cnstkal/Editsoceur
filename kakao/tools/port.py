@@ -15,4 +15,10 @@ for p in files:
 shutil.copy(S+'/ios/mp4-muxer.min.js',L+'/ios/mp4-muxer.min.js')
 # 홈 인디케이터(맨 아래 막대)는 늘 없음(사용자 요청)
 f=L+'/kakao/base.js'; t=open(f).read(); b='rr(129,838,135,5,2.500,d?W:ink())'; assert b in t; open(f,'w').write(t.replace(b,'void 0'))
+# 더보기 빨간 점 없음, 단톡 줄 사진을 사람마다 따로(사용자 요청)
+def patch(p,a,b):
+    t=open(L+p).read(); assert a in t,(p,a); open(L+p,'w').write(t.replace(a,b))
+patch('/kakao/base.js','if(b[4]!==0)lu(()=>cir(TX(4)+13,787.500,2.600,BD))','void 0')
+patch('/kakao/base.js','const fc=(m,X,Y,R,j)=>o.num?',"const fc=(m,X,Y,R,j)=>o.keys?face(m,X,Y,R,'단톡 사진 '+(j+1),o.keys[j]):o.num?")
+patch('/kakao/screens.js','if(rid&&isG){const own=','if(rid&&isG&&x.gk){K.quiet(()=>av(x.gk.map((k,j)=>j+1),39,y+34,24,{bg:o.bg?bgc():null,keys:x.gk}));}else if(rid&&isG){const own=')
 open(D+'/lib.list','w').write('\n'.join(files)+'\n')

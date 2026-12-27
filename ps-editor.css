@@ -190,7 +190,7 @@ body.studio .ps-grid{align-items:stretch!important;margin:0!important}
 }
 
 /* ===== 사진 보내기 카드: 변경 글자를 칸 가운데에 ===== */
-body.studio .ps-side .upl .upl-btn{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;height:36px!important;line-height:1!important;padding:0 14px!important}
+body.studio .ps-side .upl .upl-btn,body.studio .ps-side .ps-edwrap .editor .pe .upl label.upl-btn.upl-btn{margin:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;height:36px!important;line-height:1!important;padding:0 14px!important}
 
 /* ===== 저장 버튼 통일 (모든 편집 화면) : 초기화 | PNG 저장 | 애니메이션으로 저장 ===== */
 body.studio .ps-side .ps-acts:not(:has(.ps-modes)){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;margin-top:16px!important}

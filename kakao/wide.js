@@ -28,6 +28,12 @@
     try { var d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (var i = 3; i < d.length; i += 4) if (d[i] < 255) return true; } catch (e) {}
     return false;
   }
+  // 보이스톡·페이스톡 말풍선(흰 카드). 그림은 lib/kakao/color-icons.js 와 같은 길
+  function callT(m) { return m.st === "end" ? m.d || "00:00" : m.st === "no" ? "취소" : m.st === "miss" ? "부재중" : m.v === "f" ? "페이스톡" : "보이스톡"; }
+  function callI(m) {
+    var l = (window.KCI || {})["r" + (m.v === "f" ? "vid" : "call") + (m.st === "no" || m.st === "miss" ? "x" : "")] || [];
+    return '<svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-linejoin="round">' + l.map(function (e) { var c = e[1] === "w" ? "#fff" : e[1]; return '<path d="' + e[0] + '" ' + (e[2] ? 'stroke="' + c + '" stroke-width="' + e[2] + '"' : 'fill="' + c + '"') + "/>"; }).join("") + "</svg>";
+  }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
@@ -64,11 +70,12 @@
       if (m.k === "t") { row.classList.add("typ"); row.dataset.sec = m.sec || 1.5; }
       var line = el("div", "line"), bb = el("div", "b" + (m.k === "t" ? " tb" : m.img ? " img" : ""), m.img || m.k === "t" ? null : String(m.t == null ? "" : m.t).replace(/^\s+|\s+$/g, ""));
       if (m.k === "t") bb.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+      if (m.k === "c") { bb.className = "b cl"; bb.innerHTML = callI(m) + "<span>" + esc(callT(m)) + "</span>"; }
       if (m.img) { var im = document.createElement("img"); im.src = m.img; bb.append(im); sizeImg(im, m); }
       line.append(bb);
       if (m.tm || m.rd) { var tm = el("div", "tm"); if (m.rd) tm.append(el("span", "rd", "1")); tm.append(m.tm || ""); line.append(tm); }
       col.append(line); row.append(col); chat.append(row);
-      if (first && !m.img && window.KBubble) KBubble.attach(bb);
+      if (first && !m.img && m.k !== "c" && window.KBubble) KBubble.attach(bb);
     });
     layoutBubbles();
     fit(); // 말풍선이 모두 그려진 뒤에 높이를 맞춰야 긴 대화에서도 배경이 끝까지 이어짐
@@ -94,6 +101,7 @@
   function layoutBubbles() {
     Array.prototype.forEach.call($("chat").querySelectorAll(".b"), function (b) {
       if (b.querySelector("img")) return;
+      if (b.classList.contains("cl")) return;
       b.style.width = "fit-content";
       b.style.whiteSpace = "pre-wrap";
     });
@@ -104,7 +112,9 @@
     $("list").innerHTML = S.items.map(function (m, i) {
       var who = function () { return '<label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>'; };
       var ops = '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
-      if (m.k === "t") return '<div class="pe" data-i="' + i + '"><div class="r2">' + who() + '<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="' + esc(m.sec || 1.5) + '"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">💬 입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>' + ops + "</div>";
+      if (m.k === "t") return '<div class="pe" data-i="' + i + '"><div class="r2">' + who() + '<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="' + esc(m.sec || 1.5) + '"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">💬 입력중… 효과 · 영상에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>' + ops + "</div>";
+      var op = function (v, l, cur) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + ">" + l + "</option>"; };
+      if (m.k === "c") return '<div class="pe" data-i="' + i + '"><div class="r2">' + who() + '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><div class="r2"><label>통화 종류<select data-f="v">' + op("v", "보이스톡", m.v || "v") + op("f", "페이스톡", m.v) + '</select></label><label>내용<select data-f="st">' + op("on", "통화 시작", m.st || "on") + op("end", "통화 시간", m.st) + op("no", "취소", m.st) + op("miss", "부재중", m.st) + "</select></label></div>" + (m.st === "end" ? '<label>통화 시간<input data-f="d" value="' + esc(m.d || "03:27") + '"></label>' : "") + '<label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + ">안읽음</label>" + ops + "</div>";
       if (m.k === "d") return '<div class="pe" data-i="' + i + '"><label>날짜 구분선<input data-f="t" value="' + esc(m.t) + '"></label>' + ops + "</div>";
       return '<div class="pe" data-i="' + i + '"><div class="r2"><label>보낸 사람<select data-f="who">' + [S.room || "상대"].concat(S.mem.map(function (p, j) { return p.name || "프로필 " + (j + 2); })).map(function (n, j) { return '<option value="' + j + '"' + (!m.me && (S.mem[m.who - 1] ? m.who : 0) === j ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '<option value="me"' + (m.me ? " selected" : "") + '>나</option></select></label>' +
         '<label>시간<input data-f="tm" value="' + esc(m.tm) + '"></label></div><label class="chk"><input type="checkbox" data-f="rd"' + (m.rd ? " checked" : "") + '>안읽음</label>' +
@@ -168,7 +178,8 @@
     }
     if (f === "who") { m.me = e.target.value === "me" ? 1 : 0; m.who = +e.target.value || 0; }
     else m[f] = f === "rd" ? (e.target.checked ? 1 : 0) : f === "sec" ? Math.max(0.5, Math.min(10, +e.target.value || 1.5)) : e.target.value;
-    persist(); render();
+    if (f === "st" && m.st === "end" && !m.d) m.d = "03:27";
+    persist(); if (f === "st") list(); render();
   });
   $("list").addEventListener("click", function (e) {
     var b = e.target.closest("[data-a]"), pe = e.target.closest(".pe"); if (!b || !pe) return;
@@ -204,7 +215,7 @@
   document.querySelectorAll("[data-add]").forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.add;
-      S.items.push(k === "d" ? { k: "d", t: "2026년 1월 1일 목요일" } : k === "t" ? { k: "t", me: 0, who: 0, sec: 1.5 } : { k: "m", me: 0, t: "", tm: "" });
+      S.items.push(k === "d" ? { k: "d", t: "2026년 1월 1일 목요일" } : k === "t" ? { k: "t", me: 0, who: 0, sec: 1.5 } : k === "c" ? { k: "c", me: 1, who: 0, v: "v", st: "on", tm: "" } : { k: "m", me: 0, t: "", tm: "" });
       persist(); list(); render(); window.scrollTo(0, document.body.scrollHeight);
     };
   });
@@ -237,16 +248,7 @@
     }).catch(function () { alert("PNG 저장에 실패했습니다."); })
       .then(function () { btn.disabled = false; btn.textContent = t; });
   }
-  var MODE = "full";
-  function setMode(m) {
-    MODE = MODE === m ? "full" : m;
-    var cap = $("cap");
-    cap.classList.toggle("tp", MODE === "tp"); cap.classList.toggle("bgonly", MODE === "bg");
-    $("modeT").classList.toggle("on", MODE === "tp"); $("modeBg").classList.toggle("on", MODE === "bg");
-  }
-  $("modeT").onclick = function () { setMode("tp"); };
-  $("modeBg").onclick = function () { setMode("bg"); };
-  $("save").onclick = function () { savePng(this, MODE); };
+  $("save").onclick = function () { savePng(this); };
 
   load(false);
   if (document.fonts) document.fonts.ready.then(function () { render(); });
