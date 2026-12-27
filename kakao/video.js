@@ -28,7 +28,7 @@ window.VIDEO=function(get){
     if(!N){note.textContent='통화 시간을 00:12 처럼 적어 주세요.';return}
     if(N>600){note.textContent='10:00까지 저장할 수 있어요.';return}
     busy=true;stop=false;note.textContent='만드는 동안 단추를 다시 누르면 멈춰요.';
-    try{var out=await make(N,function(p){b.textContent=Math.round(p*100)+'%'});down(out,(q.key?'kakao-facetalk':'kakao-voicetalk')+'-'+N+'s.mp4');note.textContent=N+'초 영상을 저장했어요.'}
+    try{var out=await make(N,function(p){b.textContent=Math.round(p*100)+'%'});down(out,(q.key?'kakao-facetalk':'kakao-voicetalk')+'-'+N+'s.mp4');note.textContent=N+'초 영상을 만들었어요.'}
     catch(x){note.textContent=x.message==='stop'?'멈췄어요.':x.message==='mp4'?'이 브라우저는 MP4 저장이 안 돼요.':'저장하지 못했어요. ('+x.message+')'}
     KV.anim=null;busy=false;b.textContent=label;KV.redraw()}};
 })();

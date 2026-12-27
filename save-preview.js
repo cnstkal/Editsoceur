@@ -7,10 +7,11 @@ var mobile=window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').ma
 if(!mobile)return;
 
 var P=HTMLAnchorElement.prototype,origClick=P.click,bypass=false,items=[],ov=null,held={};
+function isVid(n){return /\.mp4$/i.test(n||'')}
 function isImg(a){
   var h=a.getAttribute('href')||'',n=(a.getAttribute('download')||'').toLowerCase();
   if(/^data:image\//i.test(h))return true;
-  return /^(blob|data):/i.test(h)&&/\.(png|jpe?g|webp|gif)$/.test(n);
+  return /^(blob|data):/i.test(h)&&/\.(png|jpe?g|webp|gif|mp4)$/.test(n);
 }
 /* 미리보기가 떠 있는 동안 페이지가 blob 주소를 지워도 쓸 수 있게 미룸 */
 var revoke=URL.revokeObjectURL;
@@ -29,6 +30,7 @@ function css(){
   +'.spv-hd b{font-size:17px;font-weight:700;color:#111}'
   +'.spv-hd button{width:32px;height:32px;border:0;border-radius:50%;background:#f2f3f5;color:#555;font-size:18px;line-height:32px;padding:0;cursor:pointer}'
   +'.spv-sc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;background:#f2f3f5;border-radius:14px;padding:12px}'
+  +'.spv-sc video{flex:0 0 100%;scroll-snap-align:center;display:block;width:100%;height:56vh;object-fit:contain}'
   +'.spv-sc img{flex:0 0 100%;scroll-snap-align:center;display:block;width:100%;height:56vh;object-fit:contain;-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important;pointer-events:auto!important}'
   +'.spv-tip{color:#8a8f98;font-size:13px;text-align:center;margin:12px 0}'
   +'.spv-bar{display:flex;gap:10px}'
@@ -54,11 +56,15 @@ function add(a){
   var it={href:a.getAttribute('href'),name:a.getAttribute('download')||'image.png'};
   if(/^blob:/i.test(it.href))held[it.href]=1;
   items.push(it);open();
-  var img=document.createElement('img');img.alt='';img.src=it.href;
+  var vid=isVid(it.name),img=document.createElement(vid?'video':'img');
+  if(vid){img.muted=img.autoplay=img.loop=img.controls=img.playsInline=true;img.setAttribute('playsinline','');ov.querySelector('.spv-tip').textContent='영상을 확인하고 저장을 눌러 주세요'}
+  else img.alt='';
+  img.src=it.href;
   ov.querySelector('.spv-sc').appendChild(img);
+  if(vid&&img.play){var pr=img.play();if(pr)pr.catch(function(){})}
   ov.querySelector('.spv-s').textContent=items.length>1?'저장 ('+items.length+'장)':'저장';
   /* blob 이미지는 길게 누르기 저장이 되도록 data 주소로 바꿔 둠 */
-  if(/^blob:/i.test(it.href))fetch(it.href).then(function(r){return r.blob()}).then(function(b){
+  if(!vid&&/^blob:/i.test(it.href))fetch(it.href).then(function(r){return r.blob()}).then(function(b){
     var fr=new FileReader();fr.onload=function(){img.src=fr.result};fr.readAsDataURL(b);
   }).catch(function(){});
 }
