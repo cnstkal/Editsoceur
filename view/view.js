@@ -1,0 +1,88 @@
+/* 미리보기 틀. VW.page({el 원래 미리보기, name 저장 이름, draw(d)→맨 아래 y, …}). 원래 미리보기는 화면 밖에 그대로 살아 있고(값을 읽는 곳),
+   바뀔 때마다 캔버스를 다시 그린다. d 는 값 읽기·사진·글 흘리기 도구. 좌표는 폭 393, 위 44(상단바 자리)는 잘라 냄. */
+(function(){
+var K=window.K,O=K.O;O.opt=O.opt||{};O.edit=O.edit||{};O.nobar=true;O.lang='ko';O.touch=false;
+var cv=document.createElement('canvas'),cx=cv.getContext('2d'),P=null,host=null,wait=0,pics={},H=808,q=function(s,r){return typeof s==='string'?(r||document).querySelector(s):s};
+function pic(u){if(!u)return null;var o=pics[u];if(!o){o=pics[u]=new Image();if(!/^(data|blob):/.test(u))o.crossOrigin='anonymous';o.onload=function(){redraw()};o.src=u}return o.complete&&o.naturalWidth?o:null}
+/* 글 흘리기. l=[[글,{w 굵기,c 색}]…] → 줄 목록 [[조각…]…]. 빈칸에서 끊고, 긴 낱말은 글자에서 끊음 */
+function flow(l,mx,z){var out=[[]],x=0;function push(t,o){var a=out[out.length-1],e=a[a.length-1];if(e&&e.o===o)e.t+=t;else a.push({t:t,o:o})}
+  l.forEach(function(p){var o=p[1]||{};String(p[0]==null?'':p[0]).split('\n').forEach(function(s,i){if(i){out.push([]);x=0}
+    (s.match(/\s+|[^\s]+/g)||[]).forEach(function(w){var W=K.tw(w,z,o.w||400);if(/^\s/.test(w)){if(x===0&&out[out.length-1].length===0&&out.length>1)return;push(w,o);x+=W;return}
+      if(x+W<=mx){push(w,o);x+=W;return}
+      if(x>0&&W<=mx){out.push([]);x=W;push(w,o);return}
+      Array.from(w).forEach(function(c){var C=K.tw(c,z,o.w||400);if(x+C>mx&&x>0){out.push([]);x=0}push(c,o);x+=C})})})});return out}
+function put(lines,x,y,z,lh,c){lines.forEach(function(a,j){var X=x;a.forEach(function(e){var t=e.t;K.txt(t,X,y+j*lh,z,e.o.w||400,e.o.c||c);X+=K.tw(t,z,e.o.w||400)})});return y+lines.length*lh}
+var d={K:K,pic:pic,flow:flow,put:put,
+ /* 글 여러 줄 한 번에 → 다음 줄 y */
+ para:function(l,x,y,mx,z,lh,c,max){if(typeof l==='string')l=[[l]];var f=flow(l,mx,z);if(max&&f.length>max){f=f.slice(0,max);var a=f[max-1],e=a[a.length-1];if(e)e.t=e.t.replace(/\s+$/,'').slice(0,-1)+'…'}return put(f,x,y,z,lh,c)},
+ lines:function(l,mx,z){return flow(typeof l==='string'?[[l]]:l,mx,z).length},
+ /* #태그·@이름 색 */
+ tags:function(s,c,o){return String(s||'').split(/([#@][^\s#@]+)/).filter(Boolean).map(function(t){return[t,/^[#@]./.test(t)?{c:c}:o||{}]})},
+ q:function(s){return q(s,host)||q(s)},all:function(s){return[].slice.call(host.querySelectorAll(s))},
+ t:function(s){var e=d.q(s);return e?String(e.textContent).trim():''},
+ v:function(i){var e=document.getElementById(i);return e?e.value:''},c:function(i){var e=document.getElementById(i);return !!(e&&e.checked)},
+ shown:function(s){var e=d.q(s);if(!e)return false;for(;e&&e!==host.parentNode;e=e.parentNode)if(e.hidden||(e.style&&e.style.display==='none'))return false;return true},
+ /* 사진 주소: 배경이나 img */
+ u:function(s){var e=d.q(s);if(!e)return'';if(e.tagName==='IMG')return e.getAttribute('src')?e.src:'';var b=e.style.backgroundImage||'';if(!/url\(/.test(b))b=getComputedStyle(e).backgroundImage||'';var m=/url\(["']?(.*?)["']?\)/.exec(b);if(m)return m[1];e=e.querySelector&&e.querySelector('img[src]');return e?e.src:''},
+ ph:function(){return O.dark?'#2a2d31':'#e3e5e9'},
+ img:function(u,x,y,w,h,r,o){o=o||{};var im=pic(u);K.clip(x,y,w,h,r||0,function(){if(im){if(o.z||o.x||o.y){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*(o.z||1),W=im.naturalWidth*s,H=im.naturalHeight*s;K.c().drawImage(im,x+(w-W)*(o.x==null?.5:o.x),y+(h-H)*(o.y==null?.5:o.y),W,H)}else K.cover(im,x,y,w,h)}else if(o.no)o.no();else K.rr(x,y,w,h,0,o.bg||d.ph())})},
+ /* 동그란 사진. 없으면 회색 사람 */
+ av:function(u,x,y,r,o){d.img(u,x-r,y-r,2*r,2*r,o&&o.r!=null?o.r:r,{no:function(){if(o&&o.no)return o.no();K.rr(x-r,y-r,2*r,2*r,0,O.dark?'#3a3e44':'#dbdfe4');var w=O.dark?'#8d939b':'#fff';K.cir(x,y-r*.16,r*.34,w);var g=K.c();g.fillStyle=w;g.beginPath();g.ellipse(x,y+r*.84,r*.64,r*.52,0,0,7);g.fill()}})},
+ right:function(s,x,y,z,w,c){K.txt(s,x-K.tw(s,z,w||400),y,z,w||400,c)},
+ mid:function(s,x,y,z,w,c){K.txt(s,x-K.tw(s,z,w||400)/2,y,z,w||400,c)},
+ cut:function(s,mx,z,w){s=String(s);if(K.tw(s,z,w||400)<=mx)return s;var a=Array.from(s);while(a.length&&K.tw(a.join('')+'…',z,w||400)>mx)a.pop();return a.join('')+'…'},
+ path:function(p,x,y,s,o){var g=K.c(),v=o.vb||24;g.save();g.translate(x-s/2,y-s/2);g.scale(s/v,s/v);g.lineCap=g.lineJoin='round';var a=new Path2D(p);if(o.f){g.fillStyle=o.f;g.fill(a,o.eo?'evenodd':'nonzero')}if(o.c){g.strokeStyle=o.c;g.lineWidth=o.w||2;g.stroke(a)}g.restore()},
+ redraw:redraw,anim:null};
+/* 대화방(인스타 DM·X·틴더…): items=[{h 높이, g 위 간격, len 글자 수, draw(y)}]. 대화는 입력칸 바로 위에서 시작하고, 길면 그림이 아래로 길어짐.
+   o: top 머리 아래 자리, bot 입력칸 높이, head(), foot(Y 입력칸 위쪽), bg(B) → 맨 아래 y. 영상이면 d.anim={n,k} 만큼만 보임 */
+d.chat=function(o){var l=o.items,A=d.anim,n=A&&A.n!=null?A.n:l.length,T=0,i;for(i=0;i<n;i++)T+=(l[i].h+(i?l[i].g||0:0))*(A&&i===n-1?Math.min(1,A.k*1.6):1);
+  var gap=o.pad==null?10:o.pad,B=A?852:Math.max(852,o.top+gap*2+T+o.bot),Y=B-o.bot,y=Y-gap-T;o.bg&&o.bg(B);K.clip(0,o.top,o.w||393,Y-o.top,0,function(){for(i=0;i<n;i++){if(i)y+=l[i].g||0;var k=A&&i===n-1?A.k:1;if(y<Y+400&&y+l[i].h>-50)K.G({a:Math.min(1,k*2),s:.9+.1*k,x:l[i].me?380:14,y:y+l[i].h},function(){l[i].draw(y)});y+=l[i].h}});o.head(B);o.foot(Y,B);return B};
+/* 말풍선 크기 재기 → {l,w,h,put(x,y,색)} */
+d.bub=function(s,mx,z,lh,px,py,w){var l=flow([[s,{w:w||400}]],mx-2*px,z),W=0;l.forEach(function(a){W=Math.max(W,a.reduce(function(q,e){return q+K.tw(e.t.replace(/\s+$/,''),z,w||400)},0))});var h=l.length*lh+2*py;return{l:l,w:W+2*px,h:h,n:l.length,put:function(x,y,c){put(l,x+px,y+py+lh/2+z*.355,z,lh,c)}}};
+/* 대화 줄마다 하나씩 나오는 영상 시간표 */
+d.steps=function(lens){var at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.4,.9+n*.045)});return{sec:t+.9,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,k:n?K.S?Math.max(.01,Math.min(1,1-Math.pow(1-Math.min(1,(u-at[n-1])/.32),3))):1:1,u:u}}}};
+var TOP=0;
+function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;
+  K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;ctx.restore()}},0,{exit:false,bg:bg});return bot}
+var probe=document.createElement('canvas').getContext('2d');
+function now(){wait=0;if(!P)return;if(oldBox&&P.off)flip(!!P.off(d));if(OFF)return;try{
+  var W=P.w||393,px=W>500?2:3;d.anim=null;
+  probe.canvas.width=W>500?300:393;probe.canvas.height=probe.canvas.width;var b=one(probe,20000);H=Math.max(P.min==null?808:P.min,Math.ceil(b-TOP));
+  var w=Math.round(W*px),h=Math.min(16000,Math.round(H*px));if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;one(cx,H,P.bg===null?undefined:P.bg)}catch(e){console.error('view',e)}}
+function redraw(){if(!wait)wait=requestAnimationFrame(now)}
+function save(b){var t=b.textContent;b.disabled=true;b.textContent='저장 중...';(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){now();cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=P.name+'.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t;setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)},'image/png')})}
+/* 지금 모습을 폭 w 의 캔버스로 */
+function shot(w){now();var c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(w*H/(P.w||393));one(c.getContext('2d'),H,P.bg===null?undefined:P.bg);return c}
+/* 원래 코드가 미리보기 전체를 찍을 때(릴스·스토리 영상 등)는 새 그림을 줌 */
+function mine(el){return P&&!OFF&&el&&(el===host||el.contains(host)||P.cap&&el.matches&&el.matches(P.cap)||host.contains(el)&&el.offsetWidth>host.offsetWidth*.97&&el.offsetHeight>host.offsetHeight*.97)}
+function hook(o,k,sc){var f=o&&o[k];if(!f||f.vw)return;o[k]=function(el,q){if(!mine(el))return f.apply(this,arguments);q=q||{};var c=shot(Math.min(4320,(q[sc]||2)*el.offsetWidth));return Promise.resolve(k==='toPng'?c.toDataURL('image/png'):k==='toBlob'?new Promise(function(r){c.toBlob(r)}):c)};o[k].vw=1}
+function hooks(){hook(window.IGImg,'capture','scale');hook(window,'html2canvas','scale');['toCanvas','toPng','toBlob'].forEach(function(k){hook(window.htmlToImage,k,'pixelRatio')})}
+/* 영상: P.video(d) → {sec, at(초) → d.anim}. 단추는 P.vbtn(기본 #anim) */
+async function movie(b){var t=b.textContent,q=P.video(d),W=P.vw||886,Hh=P.vh||808,c=document.createElement('canvas'),x=c.getContext('2d'),i,bad;if(!q||q.err){alert(q&&q.err||'넣은 대화가 없어요.');return}
+  c.width=W;c.height=Math.round(W*Hh/(P.w||393)/2)*2;b.disabled=true;try{if(!window.Mp4Muxer)await new Promise(function(r,n){var s=document.createElement('script');s.src=window.VIEW_ROOT+'lib/ios/mp4-muxer.min.js';s.onload=r;s.onerror=n;document.head.appendChild(s)});
+  if(!window.VideoEncoder)throw new Error('이 브라우저는 MP4 저장이 안 돼요.');var cfg={codec:'avc1.640033',width:c.width,height:c.height,bitrate:12e6,framerate:30,latencyMode:'quality'};
+  var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:c.width,height:c.height,frameRate:30},fastStart:'in-memory'}),en=new VideoEncoder({output:function(a,m){mux.addVideoChunk(a,m)},error:function(e){bad=e}});en.configure(cfg);
+  var N=Math.round(q.sec*30);for(i=0;i<N;i++){if(bad)throw bad;d.anim=q.at(i/30);one(x,Hh,P.bg||'#fff');var f=new VideoFrame(c,{timestamp:Math.round(i*1e6/30),duration:33333});en.encode(f,{keyFrame:i%30===0});f.close();d.anim=null;if(i%4===0)b.textContent='만드는 중 '+Math.round(i/N*100)+'%';do{await new Promise(function(r){var m=new MessageChannel();m.port1.onmessage=r;m.port2.postMessage(0)})}while(en.encodeQueueSize>6&&!bad)}
+  await en.flush();en.close();mux.finalize();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download=P.name+'.mp4';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
+  catch(e){console.error('view',e);alert('저장하지 못했어요. '+(e.message||''))}d.anim=null;b.disabled=false;b.textContent=t;redraw()}
+/* 화면 위 끌기·두 손가락을 원래 미리보기로 넘김 */
+function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;Element.prototype.setPointerCapture=function(i){try{return sp.call(this,i)}catch(e){}}}catch(e){}
+  cv.style.touchAction='none';['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(e){var t=q(sel);if(!t||OFF)return;if(n==='pointerdown'){try{cv.setPointerCapture(e.pointerId)}catch(x){}ids[e.pointerId]=1}if(!ids[e.pointerId])return;if(n!=='pointerdown'&&n!=='pointermove')delete ids[e.pointerId];
+    var a=cv.getBoundingClientRect(),b=t.getBoundingClientRect(),k=b.width/a.width;t.dispatchEvent(new PointerEvent(n,{bubbles:false,pointerId:e.pointerId,pointerType:e.pointerType,clientX:b.left+(e.clientX-a.left)*k,clientY:b.top+(e.clientY-a.top)*k}));redraw()})});
+  cv.addEventListener('wheel',function(e){var t=q(sel);if(!t||OFF)return;e.preventDefault();t.dispatchEvent(new WheelEvent('wheel',{deltaY:e.deltaY,cancelable:true}));redraw()},{passive:false})}
+/* P.off(d) 가 참이면(예: 16:9 스토리) 원래 미리보기를 그대로 보여 줌 */
+var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';oldBox.style.position=v?'static':'absolute';oldBox.style.width=v?'':oldBox.dataset.w+'px';oldBox.style.pointerEvents=v?'':'none'}
+window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
+window.VW={d:d,redraw:redraw,save:save,cv:cv,
+ page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
+  try{O.dark=p.dark?!!p.dark(d):false;P.draw&&one(probe,808)}catch(e){console.error('view',e);return} /* 못 그리면 원래 미리보기 */
+  cv.id='vwCv';cv.style.cssText='display:block;width:100%;max-width:'+(p.max||(p.w>500?'none':'390px'))+';height:auto;margin:0 auto;border-radius:0;'+(p.bg===null?'background:repeating-conic-gradient(#8c8c8c 0 25%,#7d7d7d 0 50%) 0 0/20px 20px;':'')+'touch-action:pan-y';
+  var box=document.createElement('div');box.className='vw-old';box.setAttribute('aria-hidden','true');box.style.cssText='position:absolute;left:-12000px;top:0;width:'+Math.max(320,host.offsetWidth||390)+'px;pointer-events:none';
+  host.parentNode.insertBefore(cv,host);host.parentNode.insertBefore(box,host);box.appendChild(host);box.dataset.w=parseInt(box.style.width);oldBox=box;if(p.css){var st=document.createElement('style');st.textContent=p.css;document.head.appendChild(st)}if(p.touch)touch(p.touch);hooks();setTimeout(hooks,1500);
+  new MutationObserver(redraw).observe(host,{subtree:true,childList:true,characterData:true,attributes:true});
+  ['input','change','click'].forEach(function(n){document.addEventListener(n,function(){redraw();setTimeout(redraw,120)})});
+  /* PNG 저장은 캔버스로 */
+  document.addEventListener('click',function(e){if(OFF)return;var b=e.target.closest&&e.target.closest('button');if(!b||b.id==='saveMp4')return;if(P.video&&b.matches(P.vbtn||'#anim')){e.preventDefault();e.stopImmediatePropagation();movie(b);return}hooks();if(p.png?b.matches(p.png):/PNG|이미지 저장|^저장$/.test(b.textContent)&&b.closest('.ps-acts,.ps-side,.ps-savers')){e.preventDefault();e.stopImmediatePropagation();save(b)}},true);
+  if(document.fonts){[400,500,600,700,800].forEach(function(w){document.fonts.load(w+' 17px Pretendard','가A').then(redraw,function(){})});document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',redraw)}
+  now();window.VIEW_OK=1}};
+})();

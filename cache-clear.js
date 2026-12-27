@@ -1,6 +1,6 @@
 /* 전 페이지 공통: 새 버전 자동 감지 → 이전 캐시 삭제 → 새 버전으로 다시 불러오기.
    이 페이지의 HTML·스크립트·스타일 파일 지문(ETag/Last-Modified)을 저장해 두고, 다르면 한 번만 새로고침.
-   localStorage 의 편집 내용은 건드리지 않음. 오른쪽 상단 "캐시삭제" 버튼은 수동으로 같은 일을 함. */
+   localStorage 의 편집 내용은 건드리지 않음. "캐시삭제" 버튼은 사용자 요청으로 없앰(다시 넣지 않는다). */
 (function () {
   if (window.__ccLoaded) return; window.__ccLoaded = true;
   // 모바일 저장 미리보기(save-preview.js)와 새로고침 내용 유지(persist.js)를 같은 폴더에서 함께 불러옴
@@ -45,14 +45,5 @@
     }).catch(function () {});
   }
 
-  function add() {
-    var b = document.createElement("button");
-    b.type = "button"; b.textContent = "캐시삭제"; b.setAttribute("data-html2canvas-ignore", "true");
-    b.className = "cc-btn";
-    b.style.cssText = "position:fixed;top:10px;right:10px;z-index:2147483647;height:32px;padding:0 12px;border:0;border-radius:10px;background:#e8457a;color:#fff;font:600 13px/1 -apple-system,'Pretendard',sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)";
-    b.onclick = function () { b.disabled = true; b.textContent = "삭제 중…"; localStorage.removeItem(KEY); clearAll().then(function () { location.reload(); }); };
-    document.documentElement.appendChild(b);
-  }
-  if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
   if (document.readyState === "complete") check(); else window.addEventListener("load", check);
 })();

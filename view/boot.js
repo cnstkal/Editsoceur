@@ -1,0 +1,41 @@
+/* 미리보기를 Edit_video 그림으로 바꿔 끼움(사용자 요청: 편집칸은 에딧소스 그대로, 미리보기만).
+   페이지 맨 끝에 <script src="../view/boot.js?v=1" data-v="insta-post"></script> 한 줄.
+   아래 표의 그리기 파일을 차례로 받은 뒤 view/p/insta-post.js 를 불러온다. 하나라도 실패하면 원래 미리보기가 그대로 보인다. */
+(function(){
+var me=document.currentScript,V=me.getAttribute('data-v'),R=me.src.replace(/boot\.js.*$/,''),VER='1';
+/*LIB*/
+var BASE='ios/kit.js faceid/base.js home/base.js island/base.js island/acts.js control/base.js calls/base.js keys/base.js maps/base.js safari/base.js safari/parts.js popup/base.js insta/base.js youtube/art.js naver/art.js fromm/art.js fromm/base.js';
+var APP={
+ insta:'insta/screens.js insta/dmparts.js',
+ x:'x/base.js x/screens.js',
+ fb:'facebook/base.js facebook/screens.js',
+ tinder:'tinder/base.js tinder/screens.js',
+ tiktok:'tiktok/icons.js tiktok/base.js tiktok/screens.js',
+ fromm:'fromm/screens.js',
+ bubble:'bubble/art.js fromm/screens.js bubble/base.js bubble/screens.js',
+ weverse:'weverse/art.js weverse/base.js',
+ every:'everytime/art.js everytime/base.js everytime/screens.js',
+ blog:'live/icons.js live/icons2.js live/mm.js',
+ google:'google/art.js google/m/base.js',
+ naver:'naver/base.js naver/screens.js',
+ gpt:'chatgpt/art.js chatgpt/m/base.js chatgpt/m/screens.js',
+ youtube:'youtube/base.js',
+ netflix:'netflix/art.js netflix/live/data.js netflix/m/base.js',
+ sc:'soundcloud/art.js soundcloud/a/peaks.js soundcloud/m/base.js soundcloud/m/screens.js',
+ spotify:'spotify/art.js spotify/live/data.js spotify/m/base.js',
+ webtoon:'live/icons.js live/mm.js webtoon/data.js webtoon/icons.js',
+ setlog:'live/icons.js live/icons2.js live/mm.js setlog/scene.js setlog/card.js',
+ pin:'pinterest/art.js pinterest/live/data.js pinterest/m/base.js pinterest/m/screens.js',
+ daangn:'daangn/art.js daangn/live/data.js daangn/m/base.js',
+ bereal:'bereal/base.js bereal/screens.js',
+ notes:'notes/base.js',
+ calls:'',
+ discord:'discord/art.js discord/m/base.js',
+ zoom:'zoom/art.js zoom/m/base.js zoom/m/people.js'
+};
+/*END*/
+var app=V.split('-')[0],list=BASE.split(' ').concat((APP[app]||'').split(' ').filter(Boolean)).map(function(p){return 'lib/'+p}).concat(['view.js','p/'+V+'.js']);
+window.VIEW_ROOT=R;
+/* 순서를 지켜 실행(async=false). 먼저 받아 두므로 빠르다 */
+list.forEach(function(p){var s=document.createElement('script');s.async=false;s.src=R+p+'?v='+VER;s.onerror=function(){console.error('view',p)};document.head.appendChild(s)});
+})();

@@ -35,7 +35,7 @@ function css(){
   +'.spv-tip{color:#8a8f98;font-size:13px;text-align:center;margin:12px 0}'
   +'.spv-bar{display:flex;gap:10px}'
   +'.spv-bar button{flex:1;height:52px;border:0;border-radius:14px;font:700 16px -apple-system,"Apple SD Gothic Neo",sans-serif;cursor:pointer}'
-  +'.spv-open .cc-btn{display:none!important}.spv-x{background:#f2f3f5;color:#333}.spv-s{background:#e8457a;color:#fff}';
+  +'.spv-open .try-btn{display:none!important}.spv-x{background:#f2f3f5;color:#333}.spv-s{background:#e8457a;color:#fff}';
   document.head.appendChild(s);
 }
 function open(){
