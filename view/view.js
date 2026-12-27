@@ -15,7 +15,7 @@ function put(lines,x,y,z,lh,c){lines.forEach(function(a,j){var X=x;a.forEach(fun
 var d={K:K,pic:pic,flow:flow,put:put,
  /* 글 여러 줄 한 번에 → 다음 줄 y */
  para:function(l,x,y,mx,z,lh,c,max){if(typeof l==='string')l=[[l]];var f=flow(l,mx,z);if(max&&f.length>max){f=f.slice(0,max);var a=f[max-1],e=a[a.length-1];if(e)e.t=e.t.replace(/\s+$/,'').slice(0,-1)+'…'}return put(f,x,y,z,lh,c)},
- lines:function(l,mx,z){return flow(typeof l==='string'?[[l]]:l,mx,z).length},
+ lines:function(l,mx,z,w){return flow(typeof l==='string'?[[l,{w:w||400}]]:l,mx,z).length},
  /* #태그·@이름 색 */
  tags:function(s,c,o){return String(s||'').split(/([#@][^\s#@]+)/).filter(Boolean).map(function(t){return[t,/^[#@]./.test(t)?{c:c}:o||{}]})},
  q:function(s){return q(s,host)||q(s)},all:function(s){return[].slice.call(host.querySelectorAll(s))},
@@ -23,7 +23,7 @@ var d={K:K,pic:pic,flow:flow,put:put,
  v:function(i){var e=document.getElementById(i);return e?e.value:''},c:function(i){var e=document.getElementById(i);return !!(e&&e.checked)},
  /* 캔버스로 그리던 옛 화면은 사진을 파일 칸에서 읽음 */
  file:function(i){var e=document.getElementById(i),f=e&&e.files&&e.files[0];if(!f)return'';if(!f.vwU)f.vwU=URL.createObjectURL(f);return f.vwU},
- g:function(e,s){var a=e&&e.querySelector(s);return a?a.textContent.trim():''},src:function(e,s){var a=e&&(s?e.querySelector(s):e);if(!a)return'';if(a.tagName==='IMG')return a.getAttribute('src')?a.src:'';return d.u(a)},
+ g:function(e,s){var a=e&&e.querySelector(s);return a?a.textContent.trim():''},src:function(e,s){if(typeof e==='string')e=d.q(e);var a=e&&(s?e.querySelector(s):e);if(!a)return'';if(a.tagName==='IMG')return a.getAttribute('src')?a.src:'';return d.u(a)},
  shown:function(s){var e=d.q(s);if(!e)return false;for(;e&&e!==host.parentNode;e=e.parentNode)if(e.hidden||(e.style&&e.style.display==='none'))return false;return true},
  /* 사진 주소: 배경이나 img */
  u:function(s){var e=d.q(s);if(!e)return'';if(e.tagName==='IMG')return e.getAttribute('src')?e.src:'';var b=e.style.backgroundImage||'';if(!/url\(/.test(b))b=getComputedStyle(e).backgroundImage||'';var m=/url\(["']?(.*?)["']?\)/.exec(b);if(m)return m[1];e=e.querySelector&&e.querySelector('img[src]');return e?e.src:''},
@@ -61,7 +61,7 @@ function shot(w){now();var c=document.createElement('canvas');c.width=Math.round
 /* 댓글·글처럼 하나씩 등장시키는 줄: y=d.it(y,function(){…;return 아래 y}). VW.parts() 가 줄을 뺀 바탕과 줄마다의 그림을 돌려줌(에타·위버스 애니메이션) */
 d.it=function(y,f){if(d.its)d.its.push({y:y});if(d.hid){var b;K.G({dy:1e5},function(){b=f()});if(d.its)d.its[d.its.length-1].e=b;return b}var e=f();if(d.its)d.its[d.its.length-1].e=e;return e};
 function parts(){if(!P||OFF)return null;now();var W=P.w||393,full;d.its=[];full=shot(W*3);var its=d.its;d.its=null;d.hid=1;var base=shot(W*3);d.hid=0;now();
-  return{base:base,full:full,W:W,H:H,items:its.map(function(i,n){var c=document.createElement('canvas'),y=i.y-TOP,h=i.e-i.y;c.width=W*3;c.height=Math.max(1,Math.round(h*3));c.getContext('2d').drawImage(full,0,-y*3);return{idx:n,x:0,y:y,w:W,h:h,cx:0,cw:W,arrow:null,img:c}})}}
+  return{hdr:P.hdr==null?68:P.hdr,bar:P.bar||0,base:base,full:full,W:W,H:H,items:its.map(function(i,n){var c=document.createElement('canvas'),y=i.y-TOP,h=i.e-i.y;c.width=W*3;c.height=Math.max(1,Math.round(h*3));c.getContext('2d').drawImage(full,0,-y*3);return{idx:n,x:0,y:y,w:W,h:h,cx:0,cw:W,arrow:null,img:c}})}}
 /* 원래 코드가 미리보기 전체를 찍을 때(릴스·스토리 영상 등)는 새 그림을 줌 */
 function mine(el){return P&&!OFF&&el&&(el===host||el.contains(host)||P.cap&&el.matches&&el.matches(P.cap)||host.contains(el)&&el.offsetWidth>host.offsetWidth*.97&&el.offsetHeight>host.offsetHeight*.97)}
 function hook(o,k,sc){var f=o&&o[k];if(!f||f.vw)return;o[k]=function(el,q){if(!mine(el))return f.apply(this,arguments);q=q||{};var c=shot(Math.min(4320,(q[sc]||2)*el.offsetWidth));return Promise.resolve(k==='toPng'?c.toDataURL('image/png'):k==='toBlob'?new Promise(function(r){c.toBlob(r)}):c)};o[k].vw=1}

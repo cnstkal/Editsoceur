@@ -1,7 +1,7 @@
 /* 에브리타임 글 */
 (function(){var d=VW.d,E=EV,K=d.K,q=d.fq,INK='#292929',SB='#a6a6a6',GI='#bdbdbd';
 function face(u,x,y,z){d.img(u,x,y,z,z,z*.22,{no:function(){E.face(x,y,z)}})}
-VW.page({el:'#pf',name:'everytime-post',draw:function(){K.rr(0,0,393,20000,0,'#fff');q('ebk',28,80,22,INK);d.mid(d.t('#eBd'),196.5,78,16.5,700,INK);d.mid(d.t('#eSc'),196.5,97,12.5,400,SB);q('bell',320,80,22,INK);d.kebab(364,80,INK);var y=112;
+VW.page({el:'#pf',bar:78,name:'everytime-post',draw:function(){K.rr(0,0,393,20000,0,'#fff');q('ebk',28,80,22,INK);d.mid(d.t('#eBd'),196.5,78,16.5,700,INK);d.mid(d.t('#eSc'),196.5,97,12.5,400,SB);q('bell',320,80,22,INK);d.kebab(364,80,INK);var y=112;
  face(/has/.test(d.q('#pAv').className)?d.u('#pAv'):'',24,y+10,42);K.txt(d.t('#pNm'),76,y+28,16,700,INK);K.txt(d.t('#pTm'),76,y+47,13.5,400,SB);y=d.para([[d.t('#pTi'),{w:700}]],24,y+82,345,19,26,INK);y=d.para(d.q('#pBd').textContent,24,y+3,345,16,23,'#333')-8;
  if(d.shown('#pPh')){var p=d.pic(d.u('#pPh')),h=p?Math.min(560,345*p.naturalHeight/p.naturalWidth):240;d.img(d.u('#pPh'),24,y+4,345,h,12);y+=h+12}y+=4;K.rr(0,y,393,.8,0,'#ededed');
  [['eupg','공감 '+d.t('#pLk'),66],['ecmg','댓글 '+d.t('#pCn'),190],['esvg','스크랩',316]].forEach(function(e){var w=K.tw(e[1],14);q(e[0],e[2]-w/2-2,y+24,16,GI);K.txt(e[1],e[2]-w/2+12,y+29,14,400,SB)});y+=48;K.rr(0,y,393,.8,0,'#ededed');

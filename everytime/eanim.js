@@ -11,7 +11,7 @@
   // ----- 캡처: 본문(항목 숨김) 한 장 + 항목 한 개씩 -----
   function snapshot() {
     var v = window.VW && VW.parts && VW.parts();          // 새 미리보기(view/)가 켜져 있으면 그 그림을 나눠 씀
-    if (v) { LW = v.W; HDR = 68; BAR = CFG.bar ? 78 : 0; var bt = v.items.reduce(function (a, i) { return Math.max(a, i.y + i.h); }, 0);
+    if (v) { LW = v.W; HDR = v.hdr; BAR = v.bar; var bt = v.items.reduce(function (a, i) { return Math.max(a, i.y + i.h); }, 0);
       return Promise.resolve({ base: v.base, bar: v.full, vw: 1, ppl: 3, RH: v.H, VIEW: Math.min(v.H, v.W * 2556 / 1179), LW: v.W, items: v.items, bottom: bt }); }
     var restore = EWide.unzoom(root);                     // 미리보기 zoom을 풀고 실제 크기로 캡처
     var rr = root.getBoundingClientRect(), wide = root.classList.contains("wide");

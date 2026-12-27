@@ -1,0 +1,2 @@
+/* 구글 결과 화면 공용 머리. at: 전체 탭 중 고른 것 */
+VW.d.ghead=function(s,tabs,at,av){var d=VW.d,K=d.K,SB='#5f6368',TX='#1f1f1f';K.rr(0,0,393,152,0,'#fff');GX.gg(28,82,26);GX.pill(48,60,294,44,{s:d.cut(s,140,16),si:0,z:16});if(av)d.av(av,366,82,16);else d.img('',350,66,32,32,16);K.rr(0,150,393,1,0,'#dadce0');K.clip(0,106,393,46,0,function(){var x=6;tabs.forEach(function(t,i){var w=K.tw(t,15,500)+26+(i?0:22);if(!i)GX.ai(x+20,129,16,SB);K.txt(t,x+13+(i?0:22),134,15,i===at?600:400,i===at?TX:SB);if(i===at)K.rr(x+13,147,w-26,3,1.5,TX);x+=w})})};

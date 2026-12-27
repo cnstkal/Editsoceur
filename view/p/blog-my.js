@@ -1,0 +1,7 @@
+/* 내 블로그 */
+(function(){var d=VW.d,K=d.K,ico=MM.ico,TX='#1e1e23',SB='#8b8f98',W='#fff';
+VW.page({el:'#screen',name:'naver-blog',hdr:0,get bar(){return d.shown('#tabsBar')?84:0},draw:function(){K.rr(0,0,393,20000,0,W);var u=d.src('#coverImg');K.rr(0,0,393,452,0,K.grad(0,44,0,452,['#8d99a8','#39434f']));if(u)d.img(u,0,44,393,408);K.rr(0,200,393,252,0,K.grad(0,200,0,452,['rgba(0,0,0,0)','rgba(0,0,0,.6)']));ico('magnifying-glass',318,80,24,W);ico('list',362,80,24,W);
+ K.txt(d.t('#mbStat'),18,276,13,400,'rgba(255,255,255,.88)');K.txt(d.cut(d.t('#mbTitle'),350,25,800),18,309,25,800,W);d.av(d.src('#pavImg'),43,354,25);K.txt(d.t('#mbNick'),80,350,15.5,700,W);K.txt(d.t('#mbNei'),80,370,13,400,'rgba(255,255,255,.85)');ico('share',360,354,23,W);
+ K.rr(18,394,150,42,8,'#03c75a');ico('pencil-simple',58,415,17,W);K.txt('홈편집',72,420,14.5,700,W);['list','chat-circle','users','chart-line'].forEach(function(n,i){var x=175+i*52;K.rr(x,394,46,42,8,'rgba(255,255,255,.2)');n==='chart-line'?d.path('M4 5v14h16M7.500 14.500l4-4 3 3 5-6',x+23,415,20,{c:W,w:1.7}):ico(n,x+23,415,20,W)});
+ K.txt('전체글',18,488,16.5,700,TX);ico('caret-down',76,482,14,TX);['image','list','square'].forEach(function(n,i){ico(n,308+i*30,482,20,i===2?TX:'#b7bbc2')});K.rr(0,504,393,.7,0,'#ebecef');K.txt(d.t('#mbDate'),18,532,13.5,400,SB);d.right(d.t('#mbRead'),375,532,13.5,400,SB);
+ d.img(d.src('#thumbImg'),18,546,357,226,10);var on=d.shown('#tabsBar'),B=on?872:852;if(on&&!d.hid)d.dock(B-84,4,d.src('#meImg'));return B}})})();

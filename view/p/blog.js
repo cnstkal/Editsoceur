@@ -1,0 +1,2 @@
+/* 네이버 블로그 공용: 아래 탭 줄 */
+VW.d.dock=function(Y,s,me){var K=VW.d.K,ico=MM.ico;K.rr(0,Y,393,84,0,'#fff');K.rr(0,Y,393,.7,0,'#ebecef');[['house','홈'],['film-strip','클립'],0,['bell','내소식'],['user-circle','내 블로그']].forEach(function(q,i){var x=39+i*78.7,c=i===s?'#03c75a':'#1e1e23';if(!q){K.cir(x,Y+30,20,'#03c75a');return ico('plus',x,Y+30,23,'#fff')}if(i===4&&me)VW.d.av(me,x,Y+22,13);else ico(q[0],x,Y+22,25,c,i===s);VW.d.mid(q[1],x,Y+47,10.5,i===s?700:500,c)})};
