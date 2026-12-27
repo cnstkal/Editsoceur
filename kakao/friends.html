@@ -10,7 +10,21 @@
 <link rel="stylesheet" href="chats.css?v=2">
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=4">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><link rel="stylesheet" href="../ios26/emoji.css?v=1"></head>
+<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><link rel="stylesheet" href="../ios26/emoji.css?v=1"><style>
+/* 켜기·끄기: 글자 왼쪽, 단추 오른쪽 */
+body.studio .ps-side .ps-edwrap .editor label.tg{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:44px;margin:0 0 8px!important}
+/* 친구 칸: 이름 · 상태 메시지 · 분류 · 이미지 네 줄 */
+body.studio .ps-side .ps-edwrap .editor .pe .fl{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px;margin:0 0 8px!important}
+body.studio .ps-side .ps-edwrap .editor .pe .fl>span{flex:0 0 76px;font-size:14px;color:#6b717b}
+body.studio .ps-side .ps-edwrap .editor .pe body.studio .ps-side .ps-edwrap .editor .pe label.fl>:is(input,select):not([type=file]):not([type=checkbox]){flex:1 1 0!important;width:0!important;min-width:0!important}.fl>:is(input,select){flex:1!important;width:auto!important;min-width:0;height:44px;margin:0!important}
+body.studio .ps-side .ps-edwrap .editor .pe .fl .upl{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+body.studio .ps-side .ps-edwrap .editor .pe .fl .upl-th{width:44px;height:44px;flex:none}
+body.studio .ps-side .ps-edwrap .editor .pe .fl .upl-label,body.studio .ps-side .ps-edwrap .editor .pe .fl .upl-name{display:none}
+body.studio .ps-side .ps-edwrap .editor .pe .fl .upl-acts{display:flex;align-items:center;gap:10px;margin:0}
+body.studio .ps-side .ps-edwrap .editor .pe .fl .upl-btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px!important;margin:0!important;line-height:1!important}
+body.studio .ps-side .ps-edwrap .editor .pe .row{display:flex;gap:8px;margin:8px 0 0!important}
+body.studio .ps-side .ps-edwrap .editor .pe .row>button{flex:1;margin:0!important;height:40px}
+</style></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -19,20 +33,23 @@
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>카카오톡 친구 목록 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본"></div>
 <div class="ps-pn" data-t="내 정보" hidden>
-  <h2>내 프로필·묶음</h2>
+  <h2>내 프로필</h2>
   <label>내 이름<input id="iMe"></label>
+  <label>전체 친구 수<input id="iCnt" inputmode="numeric"></label>
+  <label>안읽음 메시지<input id="iUnread" inputmode="numeric"></label>
   <label>내 프로필 사진<input type="file" accept="image/*" id="iMeP"></label>
-  <label>전체 친구 수<input id="iCnt"></label>
-  <label style="display:flex;align-items:center;gap:8px"><input id="iUp" type="checkbox" style="width:auto;margin:0">업데이트 프로필 줄 보이기</label>
-  </div>
+  <label class="tg">업데이트 프로필 줄 보이기<input id="iUp" type="checkbox"></label>
+  <label class="tg">생일인 친구 보이기<input id="iBd" type="checkbox"></label>
+  <label class="tg">즐겨찾는 친구 보이기<input id="iFav" type="checkbox"></label>
+</div>
 <div class="ps-pn" data-t="친구" hidden><h2 style="margin-top:14px">친구</h2><div id="el"></div>
   <button class="ghost" id="addR" type="button">+ 친구 추가</button>
 </div>
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
-<script src="lib/ios/kit.js?v=2"></script><script src="lib/kakao/fixed.js?v=2"></script><script src="lib/faceid/base.js?v=2"></script><script src="lib/home/base.js?v=2"></script><script src="lib/island/base.js?v=2"></script><script src="lib/island/acts.js?v=2"></script><script src="lib/control/base.js?v=2"></script><script src="lib/calls/base.js?v=2"></script><script src="lib/keys/base.js?v=2"></script><script src="lib/maps/base.js?v=2"></script><script src="lib/safari/base.js?v=2"></script><script src="lib/safari/parts.js?v=2"></script><script src="lib/popup/base.js?v=2"></script><script src="lib/insta/base.js?v=2"></script><script src="lib/kakao/base.js?v=2"></script><script src="lib/kakao/color-icons.js?v=2"></script><script src="lib/kakao/screens.js?v=2"></script><script src="lib/kakao/sheets.js?v=4"></script><script src="lib/ios/talk.js?v=2"></script><script src="lib/kakao/01-friends.js?v=2"></script><script src="lib/kakao/02-list.js?v=2"></script><script src="lib/kakao/03-room.js?v=2"></script><script src="lib/kakao/03-scene.js?v=2"></script><script src="lib/kakao/03-act.js?v=2"></script><script src="lib/kakao/03-talk.js?v=2"></script><script src="lib/kakao/03-talk-ui.js?v=2"></script><script src="lib/kakao/03-media.js?v=2"></script><script src="lib/kakao/04-actions.js?v=2"></script><script src="lib/kakao/05-menu.js?v=2"></script><script src="lib/kakao/06-open.js?v=2"></script><script src="lib/kakao/07-profile.js?v=3"></script><script src="lib/kakao/08-call.js?v=2"></script><script src="lib/kakao/09-search.js?v=2"></script><script src="lib/kakao/10-notify.js?v=2"></script><script src="lib/kakao/11-parts.js?v=2"></script><script src="lib/kakao/12-old.js?v=2"></script><script src="view.js?v=8"></script>
+<script src="lib/ios/kit.js?v=2"></script><script src="lib/kakao/fixed.js?v=2"></script><script src="lib/faceid/base.js?v=2"></script><script src="lib/home/base.js?v=2"></script><script src="lib/island/base.js?v=2"></script><script src="lib/island/acts.js?v=2"></script><script src="lib/control/base.js?v=2"></script><script src="lib/calls/base.js?v=2"></script><script src="lib/keys/base.js?v=2"></script><script src="lib/maps/base.js?v=2"></script><script src="lib/safari/base.js?v=2"></script><script src="lib/safari/parts.js?v=2"></script><script src="lib/popup/base.js?v=2"></script><script src="lib/insta/base.js?v=2"></script><script src="lib/kakao/base.js?v=3"></script><script src="lib/kakao/color-icons.js?v=2"></script><script src="lib/kakao/screens.js?v=2"></script><script src="lib/kakao/sheets.js?v=4"></script><script src="lib/ios/talk.js?v=2"></script><script src="lib/kakao/01-friends.js?v=2"></script><script src="lib/kakao/02-list.js?v=2"></script><script src="lib/kakao/03-room.js?v=2"></script><script src="lib/kakao/03-scene.js?v=2"></script><script src="lib/kakao/03-act.js?v=2"></script><script src="lib/kakao/03-talk.js?v=2"></script><script src="lib/kakao/03-talk-ui.js?v=2"></script><script src="lib/kakao/03-media.js?v=2"></script><script src="lib/kakao/04-actions.js?v=2"></script><script src="lib/kakao/05-menu.js?v=2"></script><script src="lib/kakao/06-open.js?v=2"></script><script src="lib/kakao/07-profile.js?v=3"></script><script src="lib/kakao/08-call.js?v=2"></script><script src="lib/kakao/09-search.js?v=2"></script><script src="lib/kakao/10-notify.js?v=2"></script><script src="lib/kakao/11-parts.js?v=2"></script><script src="lib/kakao/12-old.js?v=2"></script><script src="view.js?v=8"></script>
 <script src="lib/ios/mp4-muxer.min.js?v=1"></script><script src="video.js?v=11"></script>
-<script src="friends.js?v=4"></script>
+<script src="friends.js?v=6"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=6" defer></script>

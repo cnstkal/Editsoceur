@@ -22,7 +22,7 @@
 
   // ===== 미리보기 렌더링 =====
   /* 영상 시간표: 위에서부터 하나씩. 키보드를 켜면 내 글은 입력칸에 치고 보내기를 누른 뒤 올라감 */
-  function rate(x) { return Math.min(15, Math.max(9, KY.strokes(x).length / 3.2)); }
+  function rate(x) { return Math.min(15, Math.max(9, KY.strokes(x).length / 3.2)) * ({ slow: .55, fast: 1.8 }[S.sp] || 1); }   // 치는 속도
   function plan() {
     var t = .6, L = S.items.map(function (m) {
       var e = { m: m };
@@ -67,7 +67,7 @@
   }
   function render() {
     if (S.comp === undefined) S.comp = true;
-    if ($("iComp")) $("iComp").checked = !!S.comp; if ($("iKb")) $("iKb").checked = !!S.kb; $("ctxtBox").hidden = !S.comp;
+    if ($("iComp")) $("iComp").checked = !!S.comp; if ($("iKb")) $("iKb").checked = !!S.kb; if ($("iSp")) { $("iSp").value = S.sp || "mid"; $("spBox").hidden = !S.kb; } $("ctxtBox").hidden = !S.comp;
     if (paint.on) KV.redraw(); else { paint.on = 1; KV.draw(paint); }
   }
 
@@ -91,7 +91,8 @@
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
   $("iComp").onchange = function () { S.comp = this.checked; persist(); render(); };
-  $("iKb").onchange = function () { S.kb = this.checked; persist(); render(); };
+  $("iKb").onchange = function () { S.kb = this.checked; $("spBox").hidden = !S.kb; persist(); render(); };
+  $("iSp").onchange = function () { S.sp = this.value; persist(); render(); };
   $("iCtxt").oninput = function () { S.ctxt = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { S.av = r.result; persist(); render(); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
