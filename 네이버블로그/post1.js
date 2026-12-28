@@ -1,4 +1,4 @@
-/* 블로그 게시글 (하나): 기본 탭(블로그·카테고리·제목·작성자/날짜/공개·프로필) / 내용 탭(문단·사진 블록, 위아래 이동, 사진은 옆 사진과 나란히 가능) */
+/* 블로그 게시글 (하나): 기본 탭(블로그·카테고리·제목·작성자/날짜/공개·프로필) / 내용 탭(문단·사진 블록, 위아래 이동, 사진은 한 줄에 한 장씩) */
 (function(){
   var $ = function(s){ return document.querySelector(s) };
   var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') };
@@ -7,7 +7,7 @@
   var DEF = {
     blog: '파워블로거 연습생', cat: '[블챌] 주간일기 챌린지', title: '아무것도한게없음',
     name: '삼', date: '2026. 12. 4. 18:31', open: '전체공개', av: '',
-    blocks: [ { t: 'p', v: '동생생일기념..' }, { t: 'img', src: '', pair: false } ]
+    blocks: [ { t: 'p', v: '동생생일기념..' }, { t: 'img', src: '' } ]
   };
   var cfg = clone(DEF);
 
@@ -50,11 +50,9 @@
       var ta = d.querySelector('textarea'); ta.value = b.v;
       ta.addEventListener('input', function(){ b.v = ta.value; renderContent() });
     } else {
-      d.innerHTML = '<b></b><label>사진<input type="file" accept="image/*"></label><label class="chk">옆 사진과 나란히<input type="checkbox"></label>';
-      var inp = d.querySelector('input[type=file]'), cb = d.querySelector('input[type=checkbox]');
-      cb.checked = !!b.pair;
+      d.innerHTML = '<b></b><label>사진<input type="file" accept="image/*"></label>';
+      var inp = d.querySelector('input[type=file]');
       inp.addEventListener('change', function(){ readFile(inp, function(u){ b.src = u; renderContent() }, function(){ b.src = ''; renderContent() }) });
-      cb.addEventListener('change', function(){ b.pair = cb.checked; renderContent() });
     }
     var row = document.createElement('div'); row.className = 'row';
     row.innerHTML = '<button type="button" class="ps-ghost" data-mv="-1">↑ 위로</button><button type="button" class="ps-ghost" data-mv="1">↓ 아래로</button><button type="button" class="xb" data-del="1">삭제</button>';
@@ -82,15 +80,13 @@
   }
   function addBlock(b){ cfg.blocks.push(b); box.appendChild(makeBlock(b)); renumber(); renderContent() }
   $('#addText').addEventListener('click', function(){ addBlock({ t: 'p', v: '' }) });
-  $('#addPhoto').addEventListener('click', function(){ addBlock({ t: 'img', src: '', pair: false }) });
+  $('#addPhoto').addEventListener('click', function(){ addBlock({ t: 'img', src: '' }) });
 
   function renderContent(){
     var out = '', i = 0, bl = cfg.blocks;
-    function ph(b){ return '<div class="p1-ph">' + (b.src ? '<img src="' + esc(b.src) + '" alt="">' : '') + '</div>' }
     while(i < bl.length){
       var b = bl[i];
       if(b.t === 'p'){ out += '<p class="p1-body">' + esc(b.v) + '</p>'; i++ }
-      else if(b.pair && i + 1 < bl.length && bl[i + 1].t === 'img'){ out += '<div class="p1-pair">' + ph(b) + ph(bl[i + 1]) + '</div>'; i += 2 }
       else { out += '<div class="p1-ph p1-one">' + (b.src ? '<img src="' + esc(b.src) + '" alt="">' : '') + '</div>'; i++ }
     }
     $('#content').innerHTML = out;

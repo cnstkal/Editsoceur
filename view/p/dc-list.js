@@ -7,7 +7,7 @@ function row(e,y,w){var g=function(k){return e.getAttribute('data-'+k)||''},nt=g
  pt(g('img')==='1'?'img':'txt',12,y+8);T(d.cut(g('t'),w-75,14),31,y+20.5,14,400,T0);var x=12;function q(t,last){if(!t)return;T(t,x,y+41,12,400,MU);x+=K.tw(t,12,400)+7;if(!last){K.line([[x,y+32],[x,y+41]],BL,1);x+=7}}
  q(g('h'));if(g('ip'))q(g('n')+'('+g('ip')+')');else{T(g('n'),x,y+41,12,400,MU);x+=K.tw(g('n'),12,400)+3;C.gk(x,y+41);x+=21;K.line([[x,y+32],[x,y+41]],BL,1);x+=7}q(g('d'));q('조회 '+n0(g('v')));q('추천 '+g('r'),1);return y+h}
 function body(y,w){var x=w-393;['전체','개념글','공지'].forEach(function(n,i){var s=w/4;d.mid(n,s*i+s/2,y+25,15,700,i?T0:NB);if(i)K.line([[s*i,y+15],[s*i,y+24]],BL,1)});K.rr(0,y+38,w,1,0,BL);K.rr(0,y+36,w/4,2,0,NB);T('30개',322+x,y+24.5,14,400,TX);ico('caret-down',374+x,y+19.5,15,'#9e9fab');K.rr(0,y+39,w,36,0,CT);K.rr(0,y+74,w,1,0,BL);
- ['전체','일반','사진','질문','하소연'].reduce(function(X,n,i){T(n,X,y+61.5,13,i?400:700,i?TX:CR);return X+K.tw(n,13,400)+16},12);T('최신순',306+x,y+61.5,12.5,400,TX);ico('caret-down',350+x,y+57,12,MU);ico('arrow-clockwise',376+x,y+57,15,MU);y+=75;
+ ['전체'].concat((d.q('.gh').getAttribute('data-hs')||'').split(/[,，]/).map(function(v){return v.trim()}).filter(Boolean)).reduce(function(X,n,i){if(X+K.tw(n,13,i?400:700)>292+x)return 1e4;T(n,X,y+61.5,13,i?400:700,i?TX:CR);return X+K.tw(n,13,400)+16},12);T('최신순',306+x,y+61.5,12.5,400,TX);ico('caret-down',350+x,y+57,12,MU);ico('arrow-clockwise',376+x,y+57,15,MU);y+=75;
  d.all('#dlist li').forEach(function(e){y=d.it(y,function(){return row(e,y,w)})});return y}
 function H(){return C.wide()?405:393*16/9}
 C.page({el:'#cap',name:'dcinside-list',scroll:true,dir:true,get vw(){return C.wide()?1920:1080},get vh(){return H()},
