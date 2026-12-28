@@ -87,7 +87,7 @@ if($('saveMp4')){var encode=async function(){if(busy)return;halt();var me=cur,c=
   if(enc&&enc.state!=='closed')enc.close();me.vid=0;c.dur=keepDur;busy=false;$('saveMp4').disabled=false;show()}
   /* 투명 배경 MOV(ProRes 4444). 브라우저가 틀 수 없어서 저장 전 미리보기는 우리 창에서 */
   async function mov(){if(busy)return;var me=cur,c=me.c,px=Math.min(4,1080/Math.min(393,box(c)[0])),k=el('canvas'),fps=30,i,n=Math.round((c.dur+.6)*fps);busy=true;await fonts;await emo();
-    if(!window.ProResMov)await new Promise(function(r){var q=el('script');q.src='../keyboard/ios/prores.js?v=1';q.onload=q.onerror=r;document.body.append(q)});
+    if(!window.ProResMov)await new Promise(function(r){var q=el('script');q.src='../motion/ios/prores.js?v=1';q.onload=q.onerror=r;document.body.append(q)});
     try{me.vid=1;draw(k,me,0,px);var m=new ProResMov(k.width,k.height,fps),x=k.getContext('2d');for(i=0;i<n;i++){draw(k,me,Math.min(c.dur,i/fps),px);m.add(x.getImageData(0,0,k.width,k.height).data);if(i%3===0){msg('영상 저장 중 '+Math.round(i/n*100)+'%');await new Promise(function(r){setTimeout(r,0)})}}down(m.finish(),A.key+'-'+c.id+'.mov',1);msg('MOV로 저장했어요. 배경은 투명해요.')}
     catch(e){msg('저장하지 못했어요. 다시 눌러 주세요.')}me.vid=0;busy=false;show()}
   function movPreview(){var me=cur,c=me.c,raf=0,t0=0,box=el('div','bd-pv'),card=el('div','bd-pv-card'),cv2=el('canvas'),info=el('p','bd-pv-info','투명 배경 MOV'),bar=el('div','bd-pv-bar'),x=el('button','','닫기'),ok=el('button','on','저장');halt();

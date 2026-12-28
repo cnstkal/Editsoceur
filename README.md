@@ -52,8 +52,6 @@
 | `buddy/` | 버디버디 | `buddybuddy` |
 | `위챗/` | WeChat | `chats`(목록), `chat`(대화방), `contacts`, `profile`, `shots`(이미지 4장) |
 | `call/` | 전화 | `call`(통화 화면), `studio` |
-| `Old/Phone/` | 구형 전화 | `phone` |
-| `featurephone/` | 피처폰 | `oldphone` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |
 | `notifications/` | 알림 화면 | `notify`(알림 목록), `images/`(앱 아이콘) |
 
@@ -76,7 +74,6 @@
 | `네이버블로그/` | 네이버 블로그 | `main`, `myblog`, `post1`(사진형 글), `post2`(글) |
 | `tinder/` | 틴더 | `tinder`, `tinder-swipe.js`(스와이프 동작) |
 | `bubble/` | Bubble | `bubble` |
-| `macbook/` | Mac 사진 부스 | `photo-booth` |
 
 ### 동영상 · 음악 · 콘텐츠
 | 폴더 | 앱 | 주요 파일 |
@@ -102,7 +99,6 @@
 | `news-table/` | 뉴스 표 | `news-table` |
 | `map/` | 지도 | `map` |
 | `translate/` | 번역 | `index` |
-| `darkweb/` | Dark Web | `darkweb`, `darkweb-detail` |
 | `bunjang/` | 번개장터 | `main`, `detail`(상단), `detail-mid`(혜택·정보), `detail-bot`(하단·판매자), `chat` |
 | `daangn/` | 당근 | `main`, `detail`, `chat` |
 | `appstore/` | 앱스토어 | `index`, `index.js` |
@@ -110,20 +106,14 @@
 ### 기기 · 기본 앱
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
-| `apple/` | Apple 기기 | `lockscreen`(아이폰 잠금화면), `calendar`(캘린더 16:9), `airdrop` |
 | `ipad/` | 아이패드 | `index`(홈 화면) |
-| `homescreen/` | 홈 화면 | `index` |
-| `pc/` | 윈도우 | `windows-login`(로그인 화면) |
 | `mail/` | Gmail | `gmail`, `gmail.js`, `gmail.css` |
 | `calc/` | 계산기 | `index` |
 | `시계/` | 시계 | `clock.js`(시계 동작), `editor.js`(편집) |
 | `memo/` | 메모 | `index` |
-| `letter/` | 편지지 | `letter` |
-| `camera/` | 카메라 | `camera` |
 | `logo/` | 로고 | `index` |
-| `meme/` | MEME | `index` |
 | `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |
-| `chatgpt/` | ChatGPT | `gpt-pc`(PC), `gpt-anim.js`, `back.js` · 메인은 `keyboard/chatgpt/`(Edit_video 모션 앱) |
+| `chatgpt/` | ChatGPT | `gpt-pc`(PC), `gpt-anim.js`, `back.js` · 메인은 `motion/chatgpt/`(Edit_video 모션 앱) |
 | `animalcrossing/` | 동물의 숲 말풍선 | `animal-crossing` |
 | `etc/` | 기타 | `bereal`, `guideline_ko`(증명사진 가이드), `shomei_shashin`(일본 증명사진), `스냅챗`(자막바) |
 

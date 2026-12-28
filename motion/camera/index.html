@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><script src="../../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>카메라·사진 모션 · Edit Video</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../emoji/emoji.css?v=1"><link rel="stylesheet" href="../style.css?v=35"><script src="../ios/nozoom.js?v=2"></script>
+</head>
+<body class="studio">
+<header class="top"><a class="back" href="../../index.html">‹ 뒤로</a><h1>카메라·사진 모션</h1></header>
+<div class="grid">
+<section class="view">
+  <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+  <div class="now"><div><b id="nm"></b><span id="fn"></span></div><button id="again" type="button" class="ghost">다시 재생</button></div>
+  <div class="acts"><button id="mov" type="button" class="main">MOV <small>투명</small></button><button id="mp4" type="button" class="main two">MP4 <small>그린스크린</small></button></div>
+  <label class="ln fade" id="fade">끝에 페이드아웃으로 사라지기<input type="checkbox" id="oExit"></label>
+  <div class="f" id="part" hidden><span>저장할 구간</span><div class="seg" data-k="part"><button data-v="">전체</button><button data-v="1">등장</button><button data-v="2">유지</button><button data-v="3">퇴장</button></div></div>
+  <div class="prog" id="prog" hidden><div class="bar"><i id="pb"></i></div><p id="pt" role="status"></p><button id="stop" type="button" class="ghost">멈추기</button></div>
+  <p class="msg" id="note" role="status" hidden></p>
+</section>
+<section class="side">
+  <details class="opt ed" open><summary>문구·사진 바꾸기</summary><div id="edit"></div></details>
+  <nav class="chips" id="chips" aria-label="종류"></nav>
+  <div class="list" id="list"></div>
+  <details class="opt"><summary>영상 설정</summary>
+    <div class="f"><span>화면 크기</span><div class="seg" data-k="size"><button data-v="1080x1920">세로 9:16</button><button data-v="1920x1080">가로 16:9</button><button data-v="1080x1080">정사각형</button></div></div>
+    <div class="f"><span>프레임</span><div class="seg" data-k="fps"><button data-v="60">60fps</button><button data-v="30">30fps</button></div></div>
+    <div class="f"><span>화면 모드</span><div class="seg" data-k="dark"><button data-v="">라이트</button><button data-v="1">다크</button></div></div>
+    <div class="f"><span>기본 문구 언어</span><div class="seg" data-k="lang"><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
+    <label class="ln">손가락 터치 표시<input type="checkbox" id="oTouch"></label>
+  </details>
+  <details class="opt"><summary>제작 정리</summary><dl id="spec"></dl></details>
+</section>
+</div>
+<script src="../ios/kit.js?v=36"></script><script src="fixed.js?v=2"></script><script src="../faceid/base.js?v=5"></script><script src="../home/base.js?v=2"></script><script src="../island/base.js?v=2"></script><script src="../island/acts.js?v=2"></script><script src="../control/base.js?v=4"></script><script src="../calls/base.js?v=4"></script><script src="../keys/base.js?v=4"></script><script src="base.js?v=1"></script><script src="a.js?v=3"></script><script src="b.js?v=2"></script>
+<script>(function(){var G='https://support.apple.com/ko-kr/guide/iphone/',R={'1':'실제 동작: Apple 설명서의 글이나 그림에서 확인. 속도와 튕김은 새로 만듦','2':'실제 기능: 세부 모양이나 속도는 문서에 없어 알려진 모습대로 새로 그림','3':'설명용 연출: 실제 화면에는 없는 강조가 들어감','4':'iOS 공통 디자인이 정해져 있지 않음: 앱마다 다른 부분이라 예시로 그림'},l=[['카메라 기본 설명서',G+'iph263472f78/ios'],['카메라 도구 설명서',G+'iph3dc593597/ios'],['사진 보기 설명서',G+'iph3d267610/ios'],['사진 편집 설명서',G+'iphb08064d57/ios'],['자르기·회전 설명서',G+'iph0f3ebb1dd/ios'],['Live Photo 편집 설명서',G+'iphd8dbb3291/ios'],['사진 공유 설명서',G+'iphf28f17237/ios'],['대상체 분리 설명서',G+'iphfe4809658/ios'],['시각 정보 찾아보기 설명서',G+'iph21c29a1cf/ios'],['유튜브: 접근할 수 없어 확인하지 못함','']];
+window.APP={key:'editsource-kb-camera',root:'Camera_Photos_Motion',fn:['카메라 실행·종료','촬영','줌·초점','촬영 모드','카메라 옵션','동영상 촬영','사진 앱','사진 편집','공유·관리','피사체·시각 검색','Live Photo·동영상'],ref:function(c){return[['실제·연출 구분',R[c.rl]],['참고 자료','',l]]}}})()</script>
+<script src="zz-old.js?v=1"></script>
+<script src="../ios/prores.js?v=4"></script><script src="../ios/mp4-muxer.min.js"></script><script src="../ios/sound-map.js?v=23"></script><script src="../ios/sound.js?v=12"></script><script src="../ios/seq.js?v=10"></script><script src="../ios/edit.js?v=24"></script><script src="../ios/seq-ui.js?v=7"></script><script src="../ios/app.js?v=52"></script>
+<script src="../../save-preview.js?v=4"></script>
+</body></html>
