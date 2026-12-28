@@ -16,17 +16,20 @@ function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.la
       var x=el('button','xb','✕ 상대 '+(i+2)+' 빼기');x.type='button';x.onclick=function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()};box.append(x)});
     if(D.members.length<4){var am=el('button','addc','+ 상대 추가');am.type='button';am.onclick=function(){D.members.push('새 친구');again()};box.append(am)}}
   var me=api.S.edit['☆버디짱☆'];
-  box.append(input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),input('광고 문구',D.ad,set(D,'ad')),input('도착 시간',D.tm,set(D,'tm')),
+  box.append(input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()}),
     api.file('bd-tk-p0','상대 프로필 사진'));
   if(D.group)D.members.forEach(function(n,i){box.append(api.file('bd-tk-p'+(i+1),'상대 '+(i+2)+' 프로필 사진'))});
   box.append(api.file('bd-av-me','내 프로필 사진'));
   /* 채팅 탭 */
   var who=[['0','나']].concat([D.name].concat(D.group?D.members:[]).map(function(n,i){return[String(i+1),n||'상대']}));
-  D.msgs.forEach(function(m,i){var c=el('div','xc'),l=el('label','','내용'),ta=el('textarea');ta.rows=2;ta.value=m.x;ta.setAttribute('data-nokeep','');ta.oninput=function(){m.x=ta.value;redraw()};l.append(ta);
+  var times=[];function hints(){var t=BD.talkTimes(Object.assign({},D,{msgs:D.msgs.map(function(m){return m})}));times.forEach(function(q,i){q.placeholder=t[i]})}
+  D.msgs.forEach(function(m,i){var c=el('div','xc'),l=el('label','','내용'),ta=el('textarea');ta.rows=2;ta.value=m.x;ta.setAttribute('data-nokeep','');ta.oninput=function(){m.x=ta.value;redraw();hints()};l.append(ta);
+    var tl=input('도착 시간',m.tm,function(v){m.tm=v;redraw();hints()});times.push(tl.querySelector('input'));
     var f=api.file('bd-tk-m'+m.id,'사진 첨부',function(has){m.img=has;redraw()});
-    c.append(select('보낸 사람',who,m.w?Math.min(m.w,who.length-1):0,function(v){m.w=+v;redraw()}),l,f);
+    c.append(select('보낸 사람',who,m.w?Math.min(m.w,who.length-1):0,function(v){m.w=+v;again()}),l,f,tl);
+    if(!m.w)c.append(check('직접 치기 (영상)',m.type,set(m,'type')));
     var x=el('button','xb','✕ 삭제');x.type='button';x.onclick=function(){api.drop('bd-tk-m'+m.id);D.msgs.splice(i,1);again()};c.append(x);chat.append(c)});
-  var add=el('button','addc','+ 말풍선 추가');add.type='button';add.onclick=function(){var last=D.msgs[D.msgs.length-1];D.msgs.push({id:++D.seq,w:last&&!last.w?1:0,x:'',img:false});again()};chat.append(add)}
+  var add=el('button','addc','+ 말풍선 추가');add.type='button';add.onclick=function(){var last=D.msgs[D.msgs.length-1];D.msgs.push({id:++D.seq,w:last&&!last.w?1:0,x:'',img:false});again()};chat.append(add);hints()}
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
   var on=cur.c.id==='bd-main-open',chat=document.getElementById('chat');chat.innerHTML='';
   /* 화면에 따라 탭을 보이거나 숨김: 친구(친구 목록) · 채팅(대화, 사진 탭 대신) */

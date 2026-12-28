@@ -5,8 +5,16 @@ M('open','대화창 열기',3,'대화창|창 틀 → 대화 칸 → 입력 칸|�
 /* 대화(사용자 요청): 한 화면. 상대 이름·개인/그룹·광고 문구·도착 시각·글·사진은 수정창(O.talk)에서 */
 BD.talkDef=()=>({name:'솜사탕ㅎㅎ',group:false,members:['★은하별★','Orㄱi공쥬'],tm:'12-25 18:23:06',ad:'버디빈 새 이모티콘 24종 등장!!',seq:6,
  msgs:['안녕~ (방긋)','어 하이하이!!','숙제 다 했어?','아니 ㅠㅠ 보여줘 (엉엉)','ㅋㅋㅋ 떡볶이 사주면','콜!!! (최고)'].map((x,i)=>({id:i+1,w:i%2?0:1,x,img:false}))});
-M('chat','대화',7,'대화 글|그대로|바로 나타남|이모티콘이 움직임|그대로',t=>{const D=Object.assign(BD.talkDef(),BD.O.talk),names=D.group?[D.name].concat(D.members):[D.name];
- talk({ids:names.map((n,i)=>i),who:names.map(n=>[n,'','on']),ak:i=>['tk-p'+i,names[i]+' 프로필 사진'],L:D.msgs.map(m=>({w:m.w?Math.min(m.w,names.length):0,x:m.x,img:m.img?'tk-m'+m.id:''})),ad:D.ad,tm:D.tm,f:1},t)});
+/* 도착 시간: 적은 게 없으면 앞 글보다 몇 초 뒤로 알아서 */
+BD.talkTimes=D=>{let cur=D.tm;return D.msgs.map((m,i)=>{if(m.tm)return cur=m.tm;if(i)cur=String(cur).replace(/(\d{1,2}):(\d\d):(\d\d)\s*$/,(a,h,n,s)=>{const v=(+h*3600+ +n*60+ +s+4+Array.from(m.x||'').length%17)%86400,z=x=>String(x).padStart(2,'0');return z(v/3600|0)+':'+z(v/60%60|0)+':'+z(v%60)});return cur})};
+const data=()=>Object.assign(BD.talkDef(),BD.O.talk),
+/* 영상: 글이 하나씩 딱딱 올라옴. 내 글에 '직접 치기'를 켰으면 입력칸에 치고 보내기를 누름 */
+plan=()=>{const D=data(),f={slow:1.5,mid:1,fast:.65}[(BD.O.opt||{}).spd||'mid'],P=[[0,215,8],[.35,215,8]];let c=.6;
+ const L=D.msgs.map(m=>{const n=Array.from(m.x||'').length;if(!m.w&&m.type&&n){const k=c+.6*f,a=k+.2*f,d=Math.max(.3,n*.13)*f,go=a+d+.55*f;P.push([k,...TP.inp,1],[go,...TP.send,1]);c=go+.1;return{a,d,go,at:c}}c+=1.2*f;return{at:c}});return{D,L,P,dur:c+2}};
+M('chat','대화',7,'대화 글|하나씩 올라옴|바로 나타남|이모티콘이 움직임|그대로',t=>{const play=!!(BD.O.opt||{}).play,q=play?plan():null,D=play?q.D:data(),names=D.group?[D.name].concat(D.members):[D.name],tms=BD.talkTimes(D);
+ let tm=D.tm,inp='',send=0;const L=[];D.msgs.forEach((m,i)=>{const x=q&&q.L[i];if(x&&x.go!=null){if(t>=x.a&&t<x.at)inp=ty(t,x.a,x.d,m.x);send=Math.max(send,pr(t,x.go))}if(!x||t>=x.at){tm=tms[i];L.push({w:m.w?Math.min(m.w,names.length):0,x:m.x,img:m.img?'tk-m'+m.id:''})}});
+ talk({ids:names.map((n,i)=>i),who:names.map(n=>[n,'','on']),ak:i=>['tk-p'+i,names[i]+' 프로필 사진'],L,ad:D.ad,tm,in:inp,f:1,p:{send}},t);if(q)mouse(t,q.P)},{mc:1});
+K.clips.find(c=>c.id==='bd-talk-chat').plan=()=>plan().dur;
 M('send','글 치고 보내기',4.6,'입력 칸 → 대화 칸|글자 → 보내기 → 올라감|자음부터 하나씩|커서가 깜빡임|입력 칸이 비워짐',t=>{const s=T('지금 뭐해? 버디챗 들어와~ (윙크)'),on=t>3.1;talk({L:A().concat({w:0,x:s,k:k(t,3.1)}),in:on?'':ty(t,.5,2,s),f:1,p:{send:pr(t,3)}},t);mouse(t,[[0,150,360],[3,...TP.send,1]])},{mc:1,opts:[WHO]});
 M('receive','답장 오고 창 깜빡이기',4.4,'제목 줄 → 새 글|새 글 → 주황색 깜빡임|바로 나타남|세 번 깜빡임|누르면 파랗게',t=>{const b=t>.9&&t<3.3&&Math.floor((t-.9)/.35)%2===0,f=t>3.3;talk({L:A().concat({w:1,x:T('야 대답좀 (화남)'),k:k(t,.9)}),f},t,{blink:b,off:!f&&!b});if(t>2.6)mouse(t,[[2.6,390,420],[3.3,...TP.inp,1]])},{mc:1,opts:[WHO]});
 M('emoticon','이모티콘 고르기',5,'이모티콘 단추 → 창 → 대화 칸|누름 → 창 → 고름 → 보냄|창이 톡 나타남|버디빈이 움직임|창이 닫힘',t=>{const n=+(opt('en')||2),e='('+BA.BN[n]+')',P=EP(n),x=78,y=26;talk({L:A().concat({w:0,x:e,k:k(t,4)}),in:t>2.6&&t<4?e:'',f:1,p:{cool:pr(t,.8),send:pr(t,3.9)}},t);G({dx:x,dy:y},()=>show(t,.9,EW,EH,()=>emo(t,t>1.7?n:-1),2.6));mouse(t,[[0,190,360],[.8,...TP.emo,1],[1.9,x+P[0],y+P[1]],[2.5,x+P[0],y+P[1],1],[3.9,...TP.send,1]])},{mc:1,own:1,opts:[seg('en','고를 이모티콘',[['','방긋'],['0','0번'],['5','5번'],['8','8번'],['13','13번'],['20','20번']].map(q=>q[0]===''?q:[q[0],BA.BN[+q[0]]]))]});
