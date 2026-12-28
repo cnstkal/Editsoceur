@@ -107,3 +107,4 @@
 
 ## notifications 폴더 (사용자 요청)
 - `notify.html`+`sim.js`+`sim.css`: 직접 눌러 쓰는 아이폰 푸시 알림 시뮬레이터(잠금화면·배너·알림 센터·길게 누르기·빠른 답장·밀기·설정·집중 모드·예약 요약·직접 만들기). 상태는 `editsoceur-notify-v1`에 저장. `images/`는 `homescreen`·`ipad`가 쓰므로 지우지 않는다.
+- 편집칸 '알림만' 탭(`alert.js`): 배경 없이 알림만. 투명 MOV(ProRes 4444)·그린스크린 MP4·투명 PNG. 유리 느낌(사용자 요청: 중요)은 캔버스는 `alert.js`의 `glass`, 화면은 `sim.css`의 `.glass`.

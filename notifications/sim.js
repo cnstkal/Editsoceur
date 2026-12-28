@@ -145,11 +145,16 @@ function ncHTML(){const all=listFor('center'),now=Date.now(),sum=all.filter(n=>n
 
 /* ── 그리기 ── */
 function wall(){return S.ui.photo?'url('+S.ui.photo+')':(WALLS.find(w=>w[0]===S.ui.wall)||WALLS[0])[2]}
+/* 배경이 어두운지(맑은 유리에 흰 글자를 쓸지). 올린 사진은 밝기를 재서 정함 */
+let bright={};
+function darkBack(){if(!V.nc&&!V.locked&&(V.app||V.set.length))return false;const u=S.ui.photo;if(!u)return S.ui.wall!=='light';
+ if(bright.u!==u){bright={u,v:0};const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let t=0;for(let i=0;i<256;i+=4)t+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;bright.v=t/64;render()};im.src=u}
+ return bright.v<165}
 function mount(){scr.innerHTML='<div class="wall"></div><div id="base"></div><div class="nc" id="nc"></div><div class="banners" id="banners"></div><div id="sheetBox"></div><div class="sbar"><span id="sbt"></span><span class="r">'+bars+'</span></div><div class="island"></div>'}
 function keepScroll(box,html){const pos={};box.querySelectorAll('[data-scroll]').forEach(e=>pos[e.dataset.scroll]=e.scrollTop);box.innerHTML=html;box.querySelectorAll('[data-scroll]').forEach(e=>{const k=e.dataset.scroll;if(e.hasAttribute('data-bottom'))e.scrollTop=e.scrollHeight;else if(k in pos)e.scrollTop=pos[k]})}
 let held=false;
 function render(){if(held){held='again';return}
- scr.classList.toggle('dark',S.ui.dark);scr.querySelector('.wall').style.background=wall();scr.querySelector('.wall').style.backgroundSize='cover';scr.querySelector('.wall').style.backgroundPosition='center';
+ scr.classList.toggle('dark',S.ui.dark);scr.classList.toggle('clear',!S.ui.dark&&darkBack());scr.querySelector('.wall').style.background=wall();scr.querySelector('.wall').style.backgroundSize='cover';scr.querySelector('.wall').style.backgroundPosition='center';
  const view=V.locked?'lock':V.set.length?'set':V.app?'app':'home';
  const draft=$('chatIn'),text=draft&&draft.value,focus=draft&&document.activeElement===draft;
  const html=view==='lock'?lockHTML():view==='set'?setHTML():view==='app'?appHTML():homeHTML();
@@ -362,22 +367,13 @@ $('sSet').onclick=()=>{reset();openSettings()};
 $('dRandom').onclick=()=>{const keys=Object.keys(APPS),k=keys[Math.random()*keys.length|0],p=T[k][Math.random()*T[k].length|0];blocked(arrive(build(k,p[0],p[1],p[2])))};
 $('dSum').onclick=()=>{if(!deliver())alert('요약에 대기 중인 알림이 없어요. 설정 > 알림 > 예약 요약을 켜고 알림을 보내 보세요.')};
 $('dReset').onclick=()=>{try{localStorage.removeItem(STORE)}catch(e){}S=fresh();S.later=[];reset();V.app=null;V.thread=null;V.set=[];V.open={};V.locked=true;$('sDark').checked=false;$('sWall').value='blue';save();render()};
-/* 알림 카드만 PNG(투명 배경) */
-$('mPng').onclick=()=>{const n=fromForm(),W=374,c=document.createElement('canvas'),x=c.getContext('2d'),font=(w,s)=>w+' '+s+'px -apple-system,BlinkMacSystemFont,Pretendard,sans-serif';
- const ic=new Image();ic.onload=()=>{x.font=font(400,15);const lines=[];String(n.body).split('\n').forEach(p=>{let l='';for(const ch of p){if(x.measureText(l+ch).width>W-76){lines.push(l);l=''}l+=ch}lines.push(l)});
-  const H=Math.max(66,46+lines.length*20);c.width=W*4;c.height=H*4;x.scale(4,4);const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)};
-  rr(0,0,W,H,24);x.fillStyle=S.ui.dark?'rgba(44,44,48,.94)':'rgba(245,245,247,.94)';x.fill();
-  x.save();rr(14,(H-38)/2,38,38,9);x.clip();x.drawImage(ic,14,(H-38)/2,38,38);x.restore();
-  x.fillStyle=S.ui.dark?'#fff':'#000';x.textBaseline='middle';x.font=font(600,15);x.fillText(n.title,62,23,W-120);lines.forEach((l,i)=>x.fillText(l,62,43+i*20),x.font=font(400,15));
-  x.font=font(400,13);x.globalAlpha=.55;x.textAlign='right';x.fillText('지금',W-14,23);
-  c.toBlob(f=>{if(!f){alert('PNG 저장에 실패했습니다.');return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='notification.png';document.body.appendChild(a);a.click();a.remove()},'image/png')};
- ic.src=APPS[n.app][1]};
 /* 탭 */
 (function(){const ed=document.querySelector('.ps-side .editor'),p=[...ed.querySelectorAll('.ps-pn')],bar=document.createElement('div');bar.className='ps-seg';
- p.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.dataset.t;if(!i)b.className='on';b.onclick=()=>{p.forEach((y,j)=>y.hidden=j!==i);[...bar.children].forEach((c,j)=>c.classList.toggle('on',j===i))};bar.appendChild(b)});
+ p.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.dataset.t;if(!i)b.className='on';b.onclick=()=>{document.body.dataset.ntab=x.dataset.t;p.forEach((y,j)=>y.hidden=j!==i);[...bar.children].forEach((c,j)=>c.classList.toggle('on',j===i))};bar.appendChild(b)});
  ed.parentNode.insertBefore(bar,ed)})();
 /* 휴대폰을 칸 폭에 맞춰 줄임 */
-function fit(){const w=$('phwrap'),k=Math.min(1,(w.clientWidth-28)/402);$('ph').style.transform='translateX(-50%) scale('+k+')';w.style.height=(874+26)*k+'px'}
+function fit(){const w=$('phwrap');if(w.hidden)return;const k=Math.min(1,(w.clientWidth-28)/402);$('ph').style.transform='translateX(-50%) scale('+k+')';w.style.height=(874+26)*k+'px'}
 addEventListener('resize',fit);
+window.NSIM={APPS,readImage,wall};
 mount();fit();render();setInterval(tick,3000);
 })();
