@@ -111,3 +111,6 @@
 ## notifications 폴더 (사용자 요청)
 - `notify.html`+`sim.js`+`sim.css`: 직접 눌러 쓰는 아이폰 푸시 알림 시뮬레이터(잠금화면·배너·알림 센터·길게 누르기·빠른 답장·밀기·설정·집중 모드·예약 요약·직접 만들기). 상태는 `editsoceur-notify-v1`에 저장. `images/`는 `homescreen`·`ipad`가 쓰므로 지우지 않는다.
 - 편집칸 '알림만' 탭(`alert.js`): 배경 없이 알림만. 투명 MOV(ProRes 4444)·그린스크린 MP4·투명 PNG. 유리 느낌(사용자 요청: 중요)은 캔버스는 `alert.js`의 `glass`, 화면은 `sim.css`의 `.glass`.
+
+## telegram 폴더 (사용자 요청)
+- Edit_video 텔레그램의 중요한 화면(채팅 목록·대화방·길게 누르기·비밀대화·채널·스토리·통화·PC)을 그대로 그린다. 예전 대화방 편집기는 지움. `telegram/lib/`는 복사본(손으로 고치지 않음, `python3 -I telegram/tools/port.py <Edit_video>`), 화면 고르기·저장은 `ios26/shell.js`(`SCR.pc=1`), 화면 목록은 `telegram/index.html`의 `window.SCR`. 선물 화면은 넣지 않음.

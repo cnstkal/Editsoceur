@@ -1,0 +1,20 @@
+/* 04 PC 창(Telegram Desktop, Windows) 1200×750. m/base.js 다음에 불러옴 */
+(function(){
+const {O,lerp,E,S,T,G,clip,rr,cir,line,tw,press,wrap}=K,I=IG,{c01,opt,seg,lb,lp,lu,tl,tm}=I,{ico,av,emo,cnt,BL,W,TX,GY}=TGMO;
+const CH=()=>[['tg1',T('민지'),T('늦지 마라~'),'오후 1:40',2],['tg6',T('루미너스 팬 수다방'),T('하린: 라이브 잊지 마 🔔'),'오후 2:08',58],['tg3',T('앱 리뉴얼 프로젝트'),T('서연: B안 좋아요 👏'),'오후 2:03',2],['tg2',T('하린 정'),T('😍 스티커'),'오후 2:00',3],['tg4',T('루미너스 공식 팬페이지'),T('⭐ 비하인드 사진 공개'),'오후 1:43',3],['tg5',T('엄마'),T('밥 꼭 챙겨 먹고 🍚'),'오후 1:28',1]];
+const arrow=(x,y,k)=>lu(()=>K.quiet(()=>G({s:1-.14*(k||0),x,y},()=>{const g=K.c();g.save();g.translate(x,y);g.scale(1.25,1.25);g.beginPath();[[0,0],[0,17],[4,13.3],[6.8,19.6],[9.6,18.4],[6.9,12.3],[12.3,12.2]].forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.closePath();g.fillStyle='#111';g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke();g.restore()})));
+K.WIN=[20,20,1200,750,12];K.ptr=arrow;
+I.F(4,'tg-pc','PC: 대화 열고 보내기',[1240,790],6,'왼쪽 폴더 띠, 대화 목록, 대화 영역|마우스로 대화를 열고 답을 쳐서 보냄|목록만|보낸 말과 답장',2,t=>G({dx:20,dy:20},()=>{const a=1,b=2,msg=T('좋아! 두 시에 성수역에서 봐'),open=t>a,typed=msg.slice(0,Math.floor(msg.length*c01((t-b-.2)/1.400))),send=b+2,sent=t>send,back=send+1.100;
+  lb(()=>{rr(0,0,1200,750,12,W);rr(0,0,1200,32,0,'#f1f1f3');rr(0,32,72,718,0,'#293a4c');rr(72,32,340,718,0,W);rr(411,32,1,718,0,'#e3e3e8');rr(412,32,788,718,0,'#b9d3a6')});
+  lu(()=>{tl('Telegram',14,21,12.500,400,'#444');tm('—',1108,21,12,400,'#444');tm('▢',1142,21,13,400,'#444');tm('✕',1178,21,13,400,'#444');
+    [[0,62],[1,100],[2,138]].forEach(q=>rr(24,54+q[0]*7,24,2,1,'#8a9aac'));[['chats-circle','전체'],['user','개인'],['users','그룹'],['megaphone','채널'],['sliders-horizontal','편집']].forEach(([n,s],i)=>{const y=82+i*62,on=i===0;if(on)rr(0,y,72,62,0,'rgba(127,160,200,.22)');ico(n,36,y+23,27,on?'#5eb5f7':'#8a9aac',1);tm(s,36,y+50,11,500,on?'#5eb5f7':'#8a9aac')});
+    rr(86,44,278,36,18,'rgba(127,127,127,.13)');ico('magnifying-glass',104,62,17,GY);tl('검색 (Ctrl+K)',120,67,14,400,GY);ico('note-pencil',388,62,21,'#555')});
+  CH().forEach((c,i)=>{const y=94+i*66,on=i===0&&open,k=K.en(S,t,0,i*.05,.35,1);G({a:k},()=>{if(on)lu(()=>rr(72,y,339,66,0,BL));av(c[0],112,y+33,25,i);lu(()=>{tl(c[1],148,y+27,14.500,600,on?W:TX,'left',190);const last=i===0&&sent?(t>back?T('좋아 👍 이따 봐'):msg):c[2];tl(last,148,y+49,13.500,400,on?W:GY,'left',210);tl(c[3],402,y+27,12,400,on?W:GY,'right')});if(c[4]&&!(i===0&&open))cnt(c[4],402,y+45)})});
+  if(!open)lu(()=>{rr(700,374,212,28,14,'rgba(40,60,40,.34)');tm('대화를 골라 메시지를 시작하세요',806,393,13,600,W)});
+  else{lu(()=>{rr(412,32,788,54,0,W);tl(T('민지'),476,56,15,700,TX);tl(t>send+.4&&t<back?'입력 중…':'온라인',476,75,12.500,400,BL);['phone','video-camera','magnifying-glass','layout','dots-three-vertical'].forEach((n,i)=>ico(n,1010+i*40,59,21,'#555'))});av('tg1',446,59,19,0);
+    const L=[[0,T('주말에 성수 갈래?'),'오후 7:08'],[1,T('좋아! 몇 시에 볼까?'),'오후 7:10'],[0,T('두 시 어때 ☕'),'오후 7:12']];if(sent)L.push([1,msg,'오후 7:14',send]);if(t>back)L.push([0,T('좋아 👍 이따 봐'),'오후 7:14',back]);
+    let y=690;const pos=[];for(let i=L.length-1;i>=0;i--){const q=L[i],k=q[3]?S(t,q[3],.4,.75):1;y-=(46+6)*Math.min(1,k);pos[i]=y}
+    L.forEach((q,i)=>{const me=q[0],w=tw(q[1],14.500,400)+(me?84:66),x=me?1170-w:446,k=q[3]?S(t,q[3],.4,.75):1;if(pos[i]>90)G({a:c01(k*2),s:.8+.2*k,x:me?1170:446,y:pos[i]+46},()=>lu(()=>{rr(x,pos[i],w,42,14,me?'#e1ffc7':W);tl(q[1],x+12,pos[i]+26,14.500,400,TX);tl(q[2],x+w-(me?28:10),pos[i]+34,10.500,400,me?'#4fae4e':GY,'right');if(me){line([[x+w-22,pos[i]+29],[x+w-19,pos[i]+32],[x+w-13,pos[i]+25]],'#4fae4e',1.300);if(t>back)line([[x+w-17,pos[i]+31],[x+w-16,pos[i]+32],[x+w-9,pos[i]+25]],'#4fae4e',1.300)}}))});
+    lu(()=>{rr(412,698,788,52,0,W);ico('paperclip',440,724,21,GY);const s=sent?'':typed;tl(s||'메시지',472,729,14.500,400,s?TX:GY);if(t>b&&!sent&&t%1<.55)rr(473+(s?tw(s,14.500,400):-2),715,1.500,19,0,BL);ico('smiley',1130,724,22,GY);if(s){ico('paper-plane-tilt',1170,724,23,BL,1)}else ico('microphone',1170,724,22,GY)})}
+  K.mouse(t,[[0,700,520],[a,220,127,1],[b,900,724,1],[send,1170,724,1]],arrow,.7,(t,a)=>press(t,a-.13))}),{});
+})();
