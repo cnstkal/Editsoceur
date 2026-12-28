@@ -3,6 +3,9 @@ window.SCRP=(function(){
 var FACE=[['on','온라인'],['away','자리비움'],['busy','다른용무중'],['call','통화중'],['study','공부중'],['eat','식사중'],['lack','애정결핍'],['boy','남친구함'],['girl','여친구함']],
 ACT=[['talk','대화하기'],['note','쪽지 보내기'],['info','친구 정보 보기'],['lock','친구 차단'],['trash','친구 삭제']];
 function init(S){if(!S.talk)S.talk=BD.talkDef();if(!S.note)S.note=BD.noteDef();
+  if(!S.toast)S.toast={name:'솜사탕ㅎㅎ'};if(!S.ask)S.ask={name:'솜사탕ㅎㅎ',pick:'0'};
+  if(!S.room)S.room={kind:'음악방',title:'♬ 신청곡 받아요 ♬',ic:'talkpc',seq:8,people:[{id:1,n:'Oi달빛소년iO'},{id:2,n:'딸기우유♥'},{id:3,n:'바람의파이터'}],
+    msgs:[['sys','☆버디짱☆ 님이 들어왔습니다.'],[2,'하이하이~~ (안녕)'],[1,'신청곡 받아요 ♬'],['sys','바람의파이터 님이 들어왔습니다.'],[3,'ㅎㅇㅎㅇ 여기 뭐하는방?'],['me','노래듣는방이요 ㅋㅋ (최고)'],[2,'방장님 발라드 틀어주세요~~']].map(function(q,i){return{id:i+1,w:q[0],x:q[1],img:false}})};
   if(!S.info)S.info={id:'솜사탕ㅎㅎ',nick:'이쁜말만 하기',sex:'여자',age:'15 세',area:'서울',about:'안녕하세요~ 친하게 지내요 ^^ (안녕)'};
   if(!S.hp)S.hp={today:'6',total:'575',pt:'홈피 오픈!',pd:'12-22',gn:'★은하별★',gx:'왔다가욤~~ 내 홈피도 놀러와 (방긋)',gd:'12-24'};if(S.buddy)return;var d=BD.defaults(),old=function(v){return S.edit[v]!=null?S.edit[v]:v};
   d.groups=d.groups.map(old);d.friends.forEach(function(f){f.n=old(f.n);f.m=old(f.m)});S.buddy=d}
@@ -12,6 +15,27 @@ function select(name,list,v,fn){var l=el('label','',name),s=el('select');s.setAt
 function check(name,v,fn){var l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!v;i.setAttribute('data-nokeep','');i.onchange=function(){fn(i.checked)};l.append(i,' '+name);return l}
 /* 제목 + 회색 네모. off 가 있으면 제목 오른쪽에 빼기 */
 function card(box,title,list,off){var h=el('h4','',title),w=el('div','bd-box bd-card');if(off){var x=el('button','bd-off','✕ 빼기');x.type='button';x.onclick=off;h.append(x)}list.forEach(function(q){if(q)w.append(q)});box.append(h,w)}
+/* 알림 풍선·친구 요청 */
+function small(api,box,id){var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
+  var toast=id==='bd-toast',D=toast?api.S.toast:api.S.ask,redraw=function(){api.keep();api.later()},name=input(toast?'이름':'상대 이름',D.name,function(v){D.name=v;redraw()});
+  if(toast)card(box,'알림 풍선',[name,api.file('bd-tk-toast','프로필 사진')]);
+  else card(box,'친구 요청',[name,select('고를 단추 (영상)',[['0','수락'],['1','거절'],['2','차단']],D.pick,function(v){D.pick=v;redraw()})])}
+/* 버디챗 방: 기본=방·참여자, 채팅=글 */
+var ICONS=[['talkpc','컴퓨터'],['music','음악'],['game','게임'],['gpad','게임기'],['mapan','마판'],['mrb','미스터버디'],['hompy','홈피'],['bubble','말풍선'],['letter','편지'],['memo','메모'],['event','이벤트'],['buddy','버디']];
+function chatroom(api,box,chat){var D=api.S.room,redraw=function(){api.keep();api.later()},again=function(){api.keep();api.fields();api.later()},set=function(o,k){return function(v){o[k]=v;redraw()}};
+  var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
+  card(box,'방',[input('챗방 이름',D.kind,set(D,'kind')),input('제목',D.title,set(D,'title')),select('이름 앞 그림',ICONS,D.ic,set(D,'ic'))]);
+  var me=api.S.edit['☆버디짱☆'],rows=[input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()})];
+  D.people.forEach(function(p,i){var r=el('div','bd-row'),x=el('button','bd-off','✕');x.type='button';x.onclick=function(){D.people.splice(i,1);D.msgs.forEach(function(m){if(m.w===p.id)m.w='me'});again()};r.append(input('참여자 '+(i+1),p.n,set(p,'n')),x);rows.push(r)});
+  card(box,'참여자',rows);
+  if(D.people.length<12){var ap=el('button','addc','+ 참여자 추가');ap.type='button';ap.onclick=function(){D.people.push({id:++D.seq,n:'새 친구'});again()};box.append(ap)}
+  var who=[['me','나']].concat(D.people.map(function(p){return[String(p.id),p.n||'(이름 없음)']}),[['sys','안내 글']]);
+  D.msgs.forEach(function(m,i){var c=el('div','xc'),l=el('label','','내용'),ta=el('textarea');ta.rows=2;ta.value=m.x;ta.setAttribute('data-nokeep','');ta.oninput=function(){m.x=ta.value;redraw()};l.append(ta);
+    c.append(select('보낸 사람',who,m.w,function(v){m.w=v==='me'||v==='sys'?v:+v;again()}),l);
+    if(m.w!=='sys')c.append(api.file('bd-tk-r'+m.id,'사진 첨부',function(has){m.img=has;redraw()}));
+    if(m.w==='me')c.append(check('직접 치기 (영상)',m.type,set(m,'type')));
+    var x=el('button','xb','✕ 삭제');x.type='button';x.onclick=function(){api.drop('bd-tk-r'+m.id);D.msgs.splice(i,1);again()};c.append(x);chat.append(c)});
+  var add=el('button','addc','+ 글 추가');add.type='button';add.onclick=function(){D.msgs.push({id:++D.seq,w:'me',x:'',img:false});again()};chat.append(add)}
 /* 친구 정보·버디홈피: 고칠 수 있는 칸만, 묶음마다 한 네모 */
 function page(api,box,id){var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
   function redraw(){api.keep();api.later()}
@@ -54,11 +78,13 @@ function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.la
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
   var on=cur.c.id==='bd-main-open',chat=document.getElementById('chat');chat.innerHTML='';
   /* 화면에 따라 탭을 보이거나 숨김: 친구(친구 목록) · 채팅(대화, 사진 탭 대신) */
-  function tabs(){var id=api.now().c.id,talk=id==='bd-talk-chat',note=id==='bd-note-in',own=talk||note||id==='bd-friend-info'||id==='bd-hompy-open';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=own})}
+  function tabs(){var id=api.now().c.id,talk=id==='bd-talk-chat',note=id==='bd-note-in',room=id==='bd-chat-room',toast=id==='bd-toast',own=talk||note||room||toast||id==='bd-friend-info'||id==='bd-hompy-open'||id==='bd-friend-ask';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!(talk||room);if(b.textContent==='설정')b.hidden=toast;if(b.textContent==='사진')b.hidden=own})}
   /* 처음 열 때는 탭 단추가 늦게 생겨서 몇 번 더 맞춤 */
   [60,500,1500,4000].forEach(function(ms){setTimeout(tabs,ms)});
   if(cur.c.id==='bd-talk-chat')return talk(api,box,chat);
   if(cur.c.id==='bd-note-in')return note(api,box);
+  if(cur.c.id==='bd-chat-room')return chatroom(api,box,chat);
+  if(cur.c.id==='bd-toast'||cur.c.id==='bd-friend-ask')return small(api,box,cur.c.id);
   if(cur.c.id==='bd-friend-info'||cur.c.id==='bd-hompy-open')return page(api,box,cur.c.id);
   if(!on)return;var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
   var D=api.S.buddy,O=api.S.opt[cur.k]=api.S.opt[cur.k]||{},set=function(o,k,again){return function(v){o[k]=v;api.keep();if(again)api.fields();api.later()}};
