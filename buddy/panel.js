@@ -10,16 +10,14 @@ function select(name,list,v,fn){var l=el('label','',name),s=el('select');s.setAt
 function check(name,v,fn){var l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!v;i.setAttribute('data-nokeep','');i.onchange=function(){fn(i.checked)};l.append(i,' '+name);return l}
 function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.later()},again=function(){api.keep();api.fields();api.later()},set=function(o,k){return function(v){o[k]=v;redraw()}};
   var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
-  box.append(select('대화 방식',[['','개인 채팅'],['1','그룹 채팅']],D.group?'1':'',function(v){D.group=!!v;again()}),
-    input('상대 이름',D.name,set(D,'name')));
-  if(D.group){D.members.forEach(function(n,i){box.append(input('상대 이름 '+(i+2),n,function(v){D.members[i]=v;redraw()}));
-      var x=el('button','xb','✕ 상대 '+(i+2)+' 빼기');x.type='button';x.onclick=function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()};box.append(x)});
+  /* 대화 · 상대(한 사람씩 네모) · 나 로 나눔(사용자 요청: 붙어 있어 정신없음) */
+  function card(title,list,off){var h=el('h4','',title),w=el('div','bd-box bd-card');if(off){var x=el('button','bd-off','✕ 빼기');x.type='button';x.onclick=off;h.append(x)}list.forEach(function(q){w.append(q)});box.append(h,w)}
+  card('대화',[select('대화 방식',[['','개인 채팅'],['1','그룹 채팅']],D.group?'1':'',function(v){D.group=!!v;again()}),input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()})]);
+  card(D.group?'상대 1':'상대',[input('이름',D.name,set(D,'name')),api.file('bd-tk-p0','프로필 사진')]);
+  if(D.group){D.members.forEach(function(n,i){card('상대 '+(i+2),[input('이름',n,function(v){D.members[i]=v;redraw()}),api.file('bd-tk-p'+(i+1),'프로필 사진')],function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()})});
     if(D.members.length<4){var am=el('button','addc','+ 상대 추가');am.type='button';am.onclick=function(){D.members.push('새 친구');again()};box.append(am)}}
   var me=api.S.edit['☆버디짱☆'];
-  box.append(input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()}),
-    api.file('bd-tk-p0','상대 프로필 사진'));
-  if(D.group)D.members.forEach(function(n,i){box.append(api.file('bd-tk-p'+(i+1),'상대 '+(i+2)+' 프로필 사진'))});
-  box.append(api.file('bd-av-me','내 프로필 사진'));
+  card('나',[input('이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),api.file('bd-av-me','프로필 사진')]);
   /* 채팅 탭 */
   var who=[['0','나']].concat([D.name].concat(D.group?D.members:[]).map(function(n,i){return[String(i+1),n||'상대']}));
   var times=[];function hints(){var t=BD.talkTimes(Object.assign({},D,{msgs:D.msgs.map(function(m){return m})}));times.forEach(function(q,i){q.placeholder=t[i]})}
