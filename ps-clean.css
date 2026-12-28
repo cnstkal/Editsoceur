@@ -120,6 +120,7 @@ html body .ps-side:not(#_):not(#__) .upl>.upl-body>.upl-acts.upl-acts{margin:0!i
 /* 한 줄에 2~3칸(이름표는 위) · 댓글 카드 안 스위치 한 줄(에타 모양) */
 html body .ps-side:not(#_):not(#__) .dcr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px!important}
 html body .ps-side:not(#_):not(#__) .dcr.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .ps-side:not(#_):not(#__) .dcr.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 html body .ps-side:not(#_):not(#__):not(#___):not(#____):not(#_5) .dcr>label:not(#_6){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;margin:0!important;min-width:0}
 html body .ps-side:not(#_):not(#__) .dcr>label>input{width:100%!important;margin:0!important}
 html body .ps-side:not(#_):not(#__) .xks{display:flex!important;flex-direction:row!important;gap:28px!important;margin:0 0 8px!important;padding:0!important}

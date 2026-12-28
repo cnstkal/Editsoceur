@@ -25,10 +25,9 @@
     h+='<div class="xc" data-i="'+i+'">'+
     '<div class="dcr c2">'+inp('n',x.n,'이름')+inp('h',x.h,'아이디')+'</div>'+
     '<div class="row">'+inp('time',x.time,'시간')+'</div>'+
-    '<div class="dcr c3">'+inp('rt',x.rt,'리트윗')+inp('lk',x.lk,'마음')+inp('vw',x.vw,'조회수')+'</div>'+
+    '<div class="dcr c4">'+inp('rt',x.rt,'리트윗')+inp('lk',x.lk,'마음')+inp('vw',x.vw,'조회수')+inp('r',x.r,'멘션')+'</div>'+
     '<label>내용<textarea data-f="x" rows="2">'+esc(x.x)+'</textarea></label>'+
     '<div class="xph-list">'+(x.photos||[]).map(function(p,k){return '<div class="xph"><img src="'+p+'" alt=""><button type="button" class="xph-x" data-a="rp" data-k="'+k+'">✕</button></div>'}).join('')+'</div><label class="xadd">+ 사진 추가 (여러 장 가능)<input type="file" accept="image/*" multiple data-f="photos"></label>'+
-    '<div class="row">'+inp('r',x.r,'멘션')+'</div>'+
     '<div class="row"><label class="file">프로필 사진<input type="file" accept="image/*" data-f="av"></label></div>'+
     '<div class="row">'+sw('spinOn',spinOn(x),'스핀스핀')+(spinOn(x)?'<label>스핀스핀 내용<textarea data-f="spin" rows="2">'+esc(x.spin||'')+'</textarea></label>':'')+
     sw('lock',x.lock,'자물쇠')+sw('rtOn',x.rtOn,'재게시 표시')+(x.rtOn?inp('rtby',x.rtby||'','재게시한 사람'):'')+'</div>'+
