@@ -114,3 +114,4 @@
 
 ## telegram 폴더 (사용자 요청)
 - Edit_video 텔레그램의 중요한 화면(채팅 목록·대화방·길게 누르기·비밀대화·채널·스토리·통화·PC)을 그대로 그린다. 예전 대화방 편집기는 지움. `telegram/lib/`는 복사본(손으로 고치지 않음, `python3 -I telegram/tools/port.py <Edit_video>`), 화면 고르기·저장은 `ios26/shell.js`(`SCR.pc=1`), 화면 목록은 `telegram/index.html`의 `window.SCR`. 선물 화면은 넣지 않음.
+- 말풍선(사용자가 준 텔레그램 사진 기준)은 `telegram/tools/bubble.js`에서 고친다. `port.py`가 복사할 때 끼워 넣으니, 고친 뒤 `port.py`를 다시 돌리고 `index.html`의 `m/base.js?v=`를 올린다.
