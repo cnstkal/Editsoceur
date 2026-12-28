@@ -132,3 +132,6 @@ html body .ps-side:not(#_):not(#__):not(#___):not(#____):not(#_5) .dcr>label:not
 html body .ps-side:not(#_):not(#__) :is(.xc,.it,.ecard,.cmi,.cm-box)>.ops{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important;width:100%!important}
 html body .ps-side:not(#_):not(#__) :is(.xc,.it,.ecard,.cmi,.cm-box)>.ops>button{width:100%!important;height:42px!important;margin:0!important;border-radius:11px!important;border:1px solid #e3e5e8!important;background:#fff!important;color:#111!important;font-weight:600!important}
 html body .ps-side:not(#_):not(#__) :is(.xc,.it,.ecard,.cmi,.cm-box)>.ops>button[data-a="x"]{border-color:transparent!important;background:#fde8ee!important;color:#d6275a!important}
+
+/* 화면이 숨긴 줄은 위의 display 규칙보다 숨김이 먼저 */
+html body .ps-side:not(#_):not(#__) :is(.row,.row2,.row3,.r2,.r3,.grid2,.pr,.city-row,.alarm-row,.ps-tg,.trow)[style*="display: none"]{display:none!important}

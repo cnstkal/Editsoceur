@@ -17,12 +17,13 @@ function set(){for(var k in IDS)$(k).value=S[IDS[k]]}
 function load(reset){
 if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}
 else{try{var sv=localStorage.getItem(STORE);S=sv?JSON.parse(sv):JSON.parse(JSON.stringify(DEF));if(!S||typeof S.st!=='string')throw 0;if(S.st==='2')S.st='0';for(var k in DEF)if(S[k]==null)S[k]=DEF[k]}catch(e){S=JSON.parse(JSON.stringify(DEF))}}
-set();render()}
+set();render();if(S.bg)setTimeout(thumb,0)}
+/* 저장해 둔 배경 사진은 카드에도 보여 줌(upl.js 가 카드를 만든 뒤) */
+function thumb(){var c=$('iBg').closest('.upl');if(!c){document.addEventListener('DOMContentLoaded',function(){setTimeout(thumb,0)},{once:true});return}var i=c.querySelector('.upl-th img'),t=c.querySelector('.upl-th span');i.src=S.bg;t.hidden=true}
 function glob(){for(var k in IDS)S[IDS[k]]=$(k).value;persist();render()}
 Object.keys(IDS).forEach(function(id){$(id).addEventListener('input',glob);$(id).addEventListener('change',glob)});
 $('reset').onclick=function(){load(true)};
-$('iBg').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var m=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.bg=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);glob()};im.src=u});
-$('bgRm').onclick=function(){S.bg='';$('iBg').value='';persist();render()};
+$('iBg').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f){S.bg='';persist();render();return}var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var m=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.bg=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);glob()};im.src=u});
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
 return html2canvas($('cf'),{scale:4,useCORS:true,backgroundColor:null,logging:false})}).then(function(c){
@@ -74,7 +75,7 @@ rec.start();play(function(){rec.stop()})}
 function save(){if(saving)return;saving=true;info.textContent='저장 중...';fast().then(function(bl){download(bl,'.mp4')}).catch(function(){realtime()})}
 ov.addEventListener('click',function(e){var x=e.target.dataset&&e.target.dataset.x;if(x==='c')close();else if(x==='r'&&!saving){info.textContent='';play()}else if(x==='s')save()});
 play()
-}).catch(function(){cS.style.visibility='';b.disabled=false;b.textContent=t;alert('애니메이션 준비에 실패했습니다.')})};
+}).catch(function(){cS.style.visibility='';b.disabled=false;b.textContent=t;alert('영상 준비에 실패했습니다.')})};
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
 load(false);
