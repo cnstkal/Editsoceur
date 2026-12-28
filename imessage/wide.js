@@ -1,7 +1,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, STORE = "imessage_wide_v1", S;
   // ===== 기본 데이터 =====
-  var DEF = { room: "김민지", un: "681", av: "", mode: "ios", items: [
+  var DEF = { ratio: "wide", room: "김민지", un: "681", av: "", mode: "ios", items: [
     { k: "d", t: "(오늘) 오후 10:44" },
     { k: "m", t: "광화문이다" },
     { k: "m", t: "사람 진짜 많아" },
@@ -34,7 +34,7 @@
 
   // ===== 미리보기 렌더링 =====
   function render() {
-    var cap = $("cap"); cap.classList.toggle("green", S.mode === "android");
+    var cap = $("cap"); cap.classList.toggle("green", S.mode === "android"); cap.dataset.ratio = S.ratio || "wide";
     $("back").innerHTML = IC.back + (S.un ? "<b>" + esc(S.un) + "</b>" : "");
     var ti = $("title"); ti.innerHTML = "";
     var av = el("div", "av", S.av ? null : String(S.room).charAt(0));
@@ -79,14 +79,29 @@
         (m.img ? '<button type="button" class="xb sm" data-a="ri">사진 빼기</button>' : "") + ops + "</div>";
     }).join("");
   }
+  /* 예전 세로 화면에서 적어 둔 내용을 옮김 */
+  function old() {
+    var o; try { o = JSON.parse(localStorage.getItem("editsoceur-imessage-v1")); } catch (e) {}
+    if (!o || !Array.isArray(o.m)) return null;
+    var it = [];
+    o.m.forEach(function (x, i) {
+      var me = +x.s ? 1 : 0;
+      if (x.l) it.push({ k: "d", t: x.l });
+      [x.im, x.im2].forEach(function (u) { if (u) it.push({ k: "m", me: me, img: u }); });
+      if (x.x) it.push({ k: "m", me: me, t: x.x });
+      if (i === o.m.length - 1 && me && o.read && it.length) it[it.length - 1].rd = o.read;
+    });
+    return { ratio: "phone", room: o.nm, un: o.cnt, av: o.av || "", mode: o.mode, items: it };
+  }
   function load(reset) {
-    if (reset) { try { localStorage.removeItem(STORE); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
-    else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
-    $("iRoom").value = S.room; $("iUn").value = S.un; $("iMode").value = S.mode; list(); render();
+    if (reset) { try { localStorage.removeItem(STORE); localStorage.removeItem("editsoceur-imessage-v1"); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
+    else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : old() || JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
+    $("iRoom").value = S.room; $("iUn").value = S.un; $("iMode").value = S.mode; $("iRatio").value = S.ratio || "wide"; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
+  $("iRatio").onchange = function () { S.ratio = this.value; persist(); render(); };
   $("iMode").onchange = function () { S.mode = this.value; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cropSq(r.result, function (u) { S.av = u; S.avSq = 1; persist(); render(); }); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
