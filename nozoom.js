@@ -42,3 +42,10 @@
     B + on + '{color:#17171a!important;box-shadow:inset 0 -3px #e8457a!important}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* 메뉴 아이콘을 한 번 못 받으면(배포 직후·통신 끊김) 다시 받는다 */
+(function(){
+  function again(i){var n=+i.dataset.retry||0;if(n>=3)return;i.dataset.retry=n+1;setTimeout(function(){i.src=i.getAttribute('src').replace(/&r=\d+$/,'')+'&r='+(n+1)},800*(n+1))}
+  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.className==='i')again(t)},true);
+  addEventListener('load',function(){[].forEach.call(document.querySelectorAll('img.i'),function(i){if(i.complete&&!i.naturalWidth)again(i)})});
+})();
