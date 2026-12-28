@@ -8,8 +8,8 @@ V(1,'secret','비밀대화 · 자동 삭제',5.4,'자물쇠 이름, 안내 상�
   lu(()=>{rr(62,150,269,166,18,'rgba(30,50,35,.55)');ico('lock',196.5,178,24,W,1);tm('비밀대화',196.5,213,15,700,W);['종단간 암호화','서버에 흔적을 남기지 않음','자동 삭제 타이머','전달 불가'].forEach((s,i)=>{cir(96,234+i*20,2,W);tl(s,108,239+i*20,13.500,400,W)})});
   const L=[{me:1,x:T('이건 비밀인데 🤫'),a:.6},{x:T('응 뭔데? 말해 봐'),a:1.5},{me:1,x:T('다음 주에 깜짝 파티 🎉'),a:2.2}];const l=L.filter(m=>t>m.a).map(m=>Object.assign({},m,{k:S(t,m.a,.42,.72)}));
   l.forEach(m=>m.w0=c01((t-gone-(m.a-.6)*.2)/.5));const{Z,P}=(()=>{const Z=l.map(msz),P=[];let y=768;for(let i=l.length-1;i>=0;i--){y-=Z[i].h+10;P[i]=y}return{Z,P}})();
-  l.forEach((m,i)=>{const q=m.w0,left=Math.max(0,Math.ceil(gone-t));if(q<1)G({a:1-q,s:1+.08*q,x:m.me?300:80,y:P[i]},()=>{one(m,Z[i],P[i],t,true,true);if(t>m.a+.5)lu(()=>{const x=m.me?383-Z[i].w-20:10+Z[i].w+20;cir(x,P[i]+Z[i].h-14,13,'rgba(0,0,0,.3)');tm(String(left),x,P[i]+Z[i].h-9.500,12,700,W)})});
-    if(q>0&&q<1)lu(()=>{for(let k=0;k<26;k++){const x=(m.me?383-Z[i].w:10)+((k*47)%Z[i].w),y=P[i]+((k*29)%Z[i].h);cir(x+Math.sin(k)*40*q,y-30*q-(k%5)*6*q,2.5*(1-q),m.me?'#7fc56a':'#fff')}})});
+  l.forEach((m,i)=>{const q=m.w0,left=Math.max(0,Math.ceil(gone-t));if(q<1)G({a:1-q,s:1+.08*q,x:m.me?300:80,y:P[i]},()=>{one(m,Z[i],P[i],t,true,true);if(t>m.a+.5)lu(()=>{const x=m.me?377-Z[i].w-20:16+Z[i].w+20;cir(x,P[i]+Z[i].h-14,13,'rgba(0,0,0,.3)');tm(String(left),x,P[i]+Z[i].h-9.500,12,700,W)})});
+    if(q>0&&q<1)lu(()=>{for(let k=0;k<26;k++){const x=(m.me?377-Z[i].w:16)+((k*47)%Z[i].w),y=P[i]+((k*29)%Z[i].h);cir(x+Math.sin(k)*40*q,y-30*q-(k%5)*6*q,2.5*(1-q),m.me?'#7fc56a':'#fff')}})});
   head(T('민지'),'온라인',{lock:1,blue:1});inbar(768,{ph:'비밀 메시지',sec:1})},{opts:[seg('tgt','타이머',[['3','3초'],['5','5초']])]});
 /* ── 채널 게시물 ── */
 V(2,'channel','채널 게시물·반응',5,'채널 머리, 사진 게시물, 조회수, 반응, 댓글|새 게시물이 올라온 뒤 반응을 누르고 숫자가 늘어남|지난 게시물|반응한 게시물',2,t=>{wall();const a=.6,tap=2.3,k=S(t,a,.5,.8),on=t>tap,up=(1-k)*430;

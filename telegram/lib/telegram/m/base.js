@@ -27,7 +27,7 @@ V(1,'list','채팅 목록과 폴더',4.6,'스토리, 폴더 탭, 채팅 목록|�
 /* ── 대화방 ── */
 const head=(n,sub,o)=>{o=o||{};gbtn(33,76,'caret-left');glass(64,53,265,46);lu(()=>{if(o.lock)ico('lock',196.5-tw(n,16,600)/2-11,69,14,'#2f9e44',1);tm(n,196.5,73,16,600,o.lock?'#2f9e44':TX);tm(sub,196.5,91,12,400,o.blue?BL:GY)});av(o.av||'tg1',360,76,21)};
 /* 말풍선(사용자가 준 텔레그램 사진을 잼: 1pt=2.005px). port.py 가 m/base.js 의 msz~one 자리에 끼워 넣음.
-   모서리 16, 글 17/22, 안쪽 여백 10, 꼬리는 바깥 5.8 · 안쪽 7 자리에 3.1 높이 홈, 시간 11(바닥에서 8), 인용 상자 39 */
+   화면 끝과의 여백 16(사용자 요청), 모서리 16, 글 17/22, 안쪽 여백 10, 꼬리는 바깥 5.8 · 안쪽 7 자리에 3.1 높이 홈, 시간 11(바닥에서 8), 인용 상자 39 */
 const BO='#edfbd7',BT='#6b9a68',BI='#a0a0a5';
 const btm=m=>m.tm||(m.me?'오후 7:14':'오후 7:12'),bmw=m=>tw(btm(m),11,400)+(m.me?21:0);
 const bqn=m=>m.me?T('민지'):T('나');
@@ -39,11 +39,11 @@ const tail=(x,y,w,h,me,c)=>{const g=K.c(),r=16,X=x+w,B=y+h;g.save();if(!me){g.tr
   g.arcTo(x,B,x,y,r);g.arcTo(x,y,X,y,r);g.closePath();g.fill();g.restore()};
 /* 체크 두 개: 오른쪽 끝 x, 바닥 y */
 const checks=(x,y,rd,c)=>{const g=K.c();g.save();g.strokeStyle=c||BT;g.lineWidth=1.25;g.lineCap='round';g.lineJoin='round';g.beginPath();const o=rd?0:4.2;g.moveTo(x-15.4+o,y-3.6);g.lineTo(x-11.9+o,y-.4);g.lineTo(x-4.4+o,y-8.4);if(rd){g.moveTo(x-7.8,y-.4);g.lineTo(x-.2,y-8.4)}g.stroke();g.restore()};
-const one=(m,z,y,t,rd,end)=>{if(m.day){lu(()=>{const w=tw(m.day,12,600)+20;rr(196.5-w/2,y+6,w,22,11,'rgba(40,60,40,.34)');tm(m.day,196.5,y+21.5,12,600,W)});return}const me=m.me,k=m.k==null?1:m.k,x=me?383-z.w:10,c=me?BO:W,B=y+z.h,R=x+z.w;
+const one=(m,z,y,t,rd,end)=>{if(m.day){lu(()=>{const w=tw(m.day,12,600)+20;rr(196.5-w/2,y+6,w,22,11,'rgba(40,60,40,.34)');tm(m.day,196.5,y+21.5,12,600,W)});return}const me=m.me,k=m.k==null?1:m.k,x=me?377-z.w:16,c=me?BO:W,B=y+z.h,R=x+z.w;
   const meta=(X,Y,col)=>{tl(btm(m),X-(me?21:0),Y,11,400,col||(me?BT:BI),'right');if(me)checks(X,Y,rd,col)};
   /* 사진·스티커 위의 시간 알약 */
   const chip=(X,Y,a)=>{const w=bmw(m)+14;rr(X-w,Y-18,w,18,9,'rgba(0,0,0,'+a+')');meta(X-7,Y-5,W)};
-  G({a:c01(k*2),s:.75+.25*k,x:me?383:10,y:B},()=>{
+  G({a:c01(k*2),s:.75+.25*k,x:me?377:16,y:B},()=>{
   if(m.e!=null){lp(()=>emo(m.e&&m.e.length>1?m.e:'🐱',x+59,y+52,88));lu(()=>chip(R,B,.32))}
   else if(m.dr){lu(()=>rr(x,y,z.w,z.h,17,c));m.dr(x+2,y+2,z.w-4,m.h,t);lu(()=>{chip(R-8,B-8,.42);if(m.v){cir(x+z.w/2,y+z.h/2,24,'rgba(0,0,0,.45)');ico('play',x+z.w/2+1,y+z.h/2,24,W,1)}})}
   else lu(()=>{if(end)tail(x,y,z.w,z.h,me,c);else rr(x,y,z.w,z.h,16,c);if(m.dots){[0,1,2].forEach(i=>cir(x+18+i*12,y+18-Math.max(0,Math.sin(t*8-i))*5,3.5,'#999'));return}
@@ -63,12 +63,12 @@ K.talk((f,id,n,d,sp,rl,fn,o)=>V(f,id,n,d,sp,rl,t=>{now=t;fn(t)},o),1,'chat','대
 /* ── 길게 누르기: 공감 · 메뉴 ── */
 const MN=[['arrow-bend-up-left','답장'],['share-fat','전달'],['copy','복사'],['push-pin','고정'],['check-circle','선택'],['trash','삭제']],RX=['❤️','👍','🔥','🎉','😂','😮','😢'];
 V(1,'menu','길게 누르기 메뉴·공감',4.4,'말풍선, 공감 줄, 메뉴|말풍선을 길게 누르면 뒤가 흐려지고 공감 줄과 메뉴가 뜸|대화방|공감·삭제 결과',2,t=>{const a=.8,b=2.7,act=opt('tgm'),m=DM(),j=m.length-1,h=eo(c01((t-a)/.3))*(1-c01((t-b-.1)/.3)),del=act==='d'?c01((t-b-.3)/.4):0;
-  wall();const l=del>=1?m.slice(0,j):m;const{Z,P}=layout(l,BB);l.forEach((q,i)=>{if(i===j&&del<1){const sh=.04*press(t,a-.25)+0;if(h<.01)G({s:(1-sh)*(1-del),a:1-del,x:10+Z[i].w/2,y:P[i]+Z[i].h/2},()=>one(q,Z[i],P[i],t,false,true))}else one(q,Z[i],P[i],t,true,i===l.length-1)});
+  wall();const l=del>=1?m.slice(0,j):m;const{Z,P}=layout(l,BB);l.forEach((q,i)=>{if(i===j&&del<1){const sh=.04*press(t,a-.25)+0;if(h<.01)G({s:(1-sh)*(1-del),a:1-del,x:16+Z[i].w/2,y:P[i]+Z[i].h/2},()=>one(q,Z[i],P[i],t,false,true))}else one(q,Z[i],P[i],t,true,i===l.length-1)});
   head(T('민지'),'온라인',{blue:1});inbar(BB,{});
   if(h>.01){lb(()=>rr(-2,-2,397,860,0,'rgba(60,80,55,'+.55*h+')'));const y=lerp(P[j]||600,300,h),z=Z[j];if(z)one(m[j],z,y,t,false,true);
-    G({a:h,s:.8+.2*h,x:30,y:y},()=>{glass(10,y-58,300,46);RX.forEach((e,i)=>emo(e,34+i*42,y-35,27*(!act&&i===0?1+.4*press(t,b-.1):1)))});
-    const my=y+(z?z.h:0)+10;G({a:h,s:.8+.2*h,x:30,y:my},()=>{glass(10,my,220,MN.length*44+10,24);MN.forEach(([n,s],i)=>{const Y=my+5+i*44,d=i===5,p=d&&act==='d'?press(t,b-.1):i===0&&act==='r'?press(t,b-.1):0;if(p)lu(()=>rr(14,Y,212,44,14,'rgba(0,0,0,'+.08*p+')'));lu(()=>tl(s,30,Y+27.500,16,400,d?RD:TX));ico(n,204,Y+22,20,d?RD:TX)})})}
-  else if(!act&&t>b){const z=Z[j],k=S(t,b+.35,.45,1);G({s:k,x:44,y:P[j]+z.h+4},()=>{lu(()=>rr(14,P[j]+z.h-6,52,26,13,BL));emo('❤️',30,P[j]+z.h+7,15);av('tgme',52,P[j]+z.h+7,9)})}
+    G({a:h,s:.8+.2*h,x:30,y:y},()=>{glass(16,y-58,300,46);RX.forEach((e,i)=>emo(e,40+i*42,y-35,27*(!act&&i===0?1+.4*press(t,b-.1):1)))});
+    const my=y+(z?z.h:0)+10;G({a:h,s:.8+.2*h,x:30,y:my},()=>{K.c().translate(6,0);glass(10,my,220,MN.length*44+10,24);MN.forEach(([n,s],i)=>{const Y=my+5+i*44,d=i===5,p=d&&act==='d'?press(t,b-.1):i===0&&act==='r'?press(t,b-.1):0;if(p)lu(()=>rr(14,Y,212,44,14,'rgba(0,0,0,'+.08*p+')'));lu(()=>tl(s,30,Y+27.500,16,400,d?RD:TX));ico(n,204,Y+22,20,d?RD:TX)})})}
+  else if(!act&&t>b){const z=Z[j],k=S(t,b+.35,.45,1);G({s:k,x:44,y:P[j]+z.h+4},()=>{K.c().translate(6,0);lu(()=>rr(14,P[j]+z.h-6,52,26,13,BL));emo('❤️',30,P[j]+z.h+7,15);av('tgme',52,P[j]+z.h+7,9)})}
   if(act==='r'&&t>b+.4){const k=S(t,b+.4,.35,1);G({dy:(1-k)*40,a:k},()=>{lu(()=>{rr(0,726,393,48,0,'rgba(255,255,255,.96)');tl('민지 님에게 답장',52,746,13,600,BL);tl(m[j].x,52,765,13.500,400,TX,'left',300)});ico('arrow-bend-up-left',28,750,22,BL);ico('x',368,750,18,GY)})}
   I.tp(90,(P[j]||690)+24,t,a-.1);I.tp(act==='d'?110:act==='r'?110:34,act==='d'?300+(Z[j]?Z[j].h:0)+10+5*44+27:act==='r'?300+(Z[j]?Z[j].h:0)+37:265,t,b)},{opts:[seg('tgm','하는 일',[['','공감'],['r','답장'],['d','삭제']])]});
 window.TGMO={V,ico,av,emo,bg,glass,gbtn,head,wall,one,msz,bubbles,layout,inbar,room,list,tabbar,DM,cnt,BL,W,TX,GY,LN};

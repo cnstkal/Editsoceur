@@ -31,4 +31,15 @@ swap("n.day?10:3)", "n.day?6:3)")                      # 말풍선 사이
 swap("R('t3','a','x',", "R('t3','a','q',")             # 기본 대화에 답장(인용) 하나
 swap("'좋아, 역 앞에서 보자!')", "T('좋아, 역 앞에서 보자!'))")   # 입력칸이 생기게
 swap("'여기 분위기 좋더라')", "T('여기 분위기 좋더라'))")
+# 말풍선 여백 16 에 맞춰 길게 누르기 메뉴·공감도 같이 옮김
+swap("x:10+Z[i].w/2,", "x:16+Z[i].w/2,")
+swap("{glass(10,y-58,300,46);RX.forEach((e,i)=>emo(e,34+i*42,", "{glass(16,y-58,300,46);RX.forEach((e,i)=>emo(e,40+i*42,")
+swap("x:30,y:my},()=>{glass(10,my,", "x:30,y:my},()=>{K.c().translate(6,0);glass(10,my,")
+swap("G({s:k,x:44,y:P[j]+z.h+4},()=>{", "G({s:k,x:44,y:P[j]+z.h+4},()=>{K.c().translate(6,0);")
+p.write_text(t, encoding='utf-8')
+# 비밀대화 숫자·사라지는 효과
+p = lib / 'telegram/m/m1.js'
+t = p.read_text(encoding='utf-8')
+swap("m.me?383-Z[i].w-20:10+Z[i].w+20", "m.me?377-Z[i].w-20:16+Z[i].w+20")
+swap("(m.me?383-Z[i].w:10)", "(m.me?377-Z[i].w:16)")
 p.write_text(t, encoding='utf-8')
