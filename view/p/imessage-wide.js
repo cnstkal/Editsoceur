@@ -17,13 +17,15 @@ function head(){var nm=d.t('#title .name'),n=d.t('#back b');
   d.av(d.src('#title .av','img'),W/2,36,24,{no:function(){K.cir(W/2,36,24,K.grad(0,12,0,60,['#a5b1d8','#7b86b8']));d.mid(nm.charAt(0),W/2,44,22,600,'#fff')}});
   var tw=K.tw(nm,12,500)+12;d.mid(nm,W/2-5,82,12,500,'#000');K.ic('chev',W/2+tw/2-5,78,9,'#8e8e93',3);
   d.path('M3 6h11a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM16 10.5 22 7v10l-6-3.5',W-32,42,26,{c:'#007aff',w:1.8})}
-VW.page({el:'#capWrap',name:'imessage-wide',w:W,max:'none',top:0,min:220,cap:'#cap',vbtn:'#anim',vw:1000,vh:640,
+VW.page({el:'#capWrap',name:'imessage-wide',w:W,max:'none',top:0,min:220,cap:'#cap',vbtn:'#anim',scroll:'채팅 속도',vw:1000,vh:640,
   get bg(){return cls('tp')?null:'#fff'},
-  video:function(){var l=items();if(!l.length)return{err:'넣은 대화가 없어요.'};var st=d.steps(l.map(function(){return 14}));return{sec:st.sec,at:st.at}},
+  video:function(){var l=items();if(!l.length)return{err:'넣은 대화가 없어요.'};return d.steps(l.map(function(){return 14}))},
   draw:function(){var l=items(),A=d.anim,n=A&&A.n!=null?A.n:l.length,tp=cls('tp'),y=108,i;
     var T=108;l.forEach(function(e,i){T+=e.h+(i?e.g:0)});var B=Math.max(220,T+20);if(A)B=Math.max(B,640);
     if(!tp)K.rr(-2,-2,W+4,B+4,0,'#fff');
-    if(!cls('bgonly'))for(i=0;i<n;i++){var e=l[i];if(i)y+=e.g;var k=A&&i===n-1?A.k:1;K.G({a:Math.min(1,k*2),s:.9+.1*k,x:e.me?W-20:20,y:y+e.h},function(){e.draw(y)});y+=e.h}
+    /* 영상: 아래에 붙어서 쌓이며 부드럽게 밀려 올라감 */
+    if(A){B=640;y=B-20-d.push(A,l.map(function(e,i){return e.h+(i?e.g:0)}))}
+    if(!cls('bgonly'))for(i=0;i<n;i++){var e=l[i];if(i)y+=e.g;var a=A?d.fade(A,i):1;if(a>0)K.G({a:a},function(){e.draw(y)});y+=e.h}
     if(!tp)head();
     return B}});
 })();

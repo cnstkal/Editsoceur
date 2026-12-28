@@ -1,8 +1,8 @@
 /* SNET 메신저 애니메이션(카카오톡 16:9와 같은 미리보기 창): 메시지가 정해진 간격마다 하나씩 '띡띡' 쌓임 + 영상 저장 */
 (function(){
 var $=function(i){return document.getElementById(i)};
-var SPEEDS=[['느리게',1.5],['보통',0.9],['빠르게',0.45]]; // 메시지 사이 간격(초)
-var LEAD=0.7,TAIL=2.2,FPS=15;                 // 첫 메시지 전 / 마지막 뒤 멈춤(초), 영상 프레임
+var SPEEDS=[['느리게',1.5],['보통',0.9],['빠르게',0.6]]; // 메시지 사이 간격(초)
+var LEAD=0.7,TAIL=2.2,FPS=30;                 // 첫 메시지 전 / 마지막 뒤 멈춤(초), 영상 프레임
 var MUXER='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';
 function rows(){return [].slice.call(document.querySelectorAll('#vMsgs .sn-row'))}
 function show(k){ // 앞에서 k개 메시지만 보이기 (이름·프로필 묶음은 안에 보이는 메시지가 있을 때만)
@@ -34,11 +34,21 @@ function shots(n,set){
  return new Promise(function(ok,no){
   (function next(){
    if(k>n){done();ok(out);return}
-   show(k);set(k,n);
+   show(k);set(k,n);meta[k]=measure();
    html2canvas(sn,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:1672,height:941,logging:false}).then(function(c){out.push(c);k++;next()}).catch(function(e){done();no(e)});
   })();
  });
 }
+/* 새 말이 나올 때 대화가 부드럽게 밀려 올라감(프롬 16:9 와 같은 모션) */
+var meta=[],mix=null;
+function measure(){var sn=$('sn').getBoundingClientRect(),m=$('vMsgs'),r=m.getBoundingClientRect(),all=[].filter.call(m.children,function(e){return e.offsetHeight});
+ return{x:(r.left-sn.left)*2,y:(r.top-sn.top)*2,w:r.width*2,h:r.height*2,c:all.length?(all[all.length-1].getBoundingClientRect().bottom-all[0].getBoundingClientRect().top)*2:0}}
+function frame(caps,n,d,t){var k=frameAt(t,n,d),x=k?(t-LEAD-(k-1)*d)/0.5:1;if(x>=1)return caps[k];
+ var e=1-Math.pow(1-Math.max(0,x),3),a=meta[k-1],b=meta[k],dl=Math.max(0,b.c-a.c),pad=40,nh=Math.min(b.h,dl+pad);
+ if(!mix){mix=document.createElement('canvas')}if(mix.width!==caps[k].width){mix.width=caps[k].width;mix.height=caps[k].height}
+ var g=mix.getContext('2d');g.drawImage(caps[k],0,0);g.save();g.beginPath();g.rect(b.x,b.y,b.w,b.h);g.clip();g.fillStyle='#fff';g.fillRect(b.x,b.y,b.w,b.h);
+ g.drawImage(caps[k-1],b.x,b.y,b.w,b.h,b.x,b.y-dl*e,b.w,b.h);
+ g.globalAlpha=e;g.drawImage(caps[k],b.x,b.y+b.h-nh,b.w,nh-pad,b.x,b.y+b.h-nh+dl*(1-e),b.w,nh-pad);g.restore();return mix}
 function frameAt(t,n,d){if(t<LEAD)return 0;return Math.min(n,1+Math.floor((t-LEAD)/d))}
 function total(n,d){return LEAD+(n-1)*d+TAIL}
 function loadMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var s=document.createElement('script');s.src=MUXER;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -55,7 +65,7 @@ function toMp4(caps,n,d,prog,live){
   var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:p.w,height:p.h,frameRate:FPS},fastStart:'in-memory'});
   var err=null,enc=new VideoEncoder({output:function(c,m){mux.addVideoChunk(c,m)},error:function(e){err=e}});
   enc.configure(p.cfg);
-  var all=Math.ceil(total(n,d)*FPS),i=0,last=-1;
+  var all=Math.ceil(total(n,d)*FPS),i=0;
   return new Promise(function(ok,no){
    (function loop(){
     if(err){no(err);return}
@@ -63,7 +73,7 @@ function toMp4(caps,n,d,prog,live){
     if(enc.encodeQueueSize>8){setTimeout(loop,10);return}
     if(i>=all){enc.flush().then(function(){if(err)throw err;enc.close();mux.finalize();ok(new Blob([mux.target.buffer],{type:'video/mp4'}))}).catch(no);return}
     var k=frameAt(i/FPS,n,d);
-    if(k!==last){g.drawImage(caps[k],0,0,p.w,p.h);last=k}
+    g.drawImage(frame(caps,n,d,i/FPS),0,0,p.w,p.h);
     var f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
     enc.encode(f,{keyFrame:i%(FPS*2)===0||(i>0&&k!==frameAt((i-1)/FPS,n,d))});f.close();i++;
     if(i%FPS===0)prog(i/all);
@@ -81,7 +91,7 @@ function toWebm(caps,n,d,prog,live){ // 영상 인코더가 없는 브라우저:
  return new Promise(function(ok,no){
   rec.onstop=function(){live()?ok(new Blob(parts,{type:type.split(';')[0]})):no(new Error('closed'))};
   g.drawImage(caps[0],0,0,1920,1080);rec.start();t0=performance.now();
-  (function tick(){var t=(performance.now()-t0)/1000;g.drawImage(caps[frameAt(t,n,d)],0,0,1920,1080);prog(Math.min(1,t/T));if(t<T&&live())requestAnimationFrame(tick);else rec.stop()})();
+  (function tick(){var t=(performance.now()-t0)/1000;g.drawImage(frame(caps,n,d,t),0,0,1920,1080);prog(Math.min(1,t/T));if(t<T&&live())requestAnimationFrame(tick);else rec.stop()})();
  });
 }
 function download(blob){
@@ -99,12 +109,11 @@ function open(caps,n){
   '<div class="an-info" aria-live="polite"></div><div class="an-acts"><button type="button" class="an-close">닫기</button><button type="button" class="an-replay">다시 보기</button><button type="button" class="an-save">영상 저장</button></div></div>';
  document.body.appendChild(box);
  var q=function(c){return box.querySelector(c)},cv=q('canvas'),g=cv.getContext('2d');cv.style.background='#ffffff';
- var d=SPEEDS[1][1],raf=0,alive=true,busy=false,last=-1;
+ var d=SPEEDS[1][1],raf=0,alive=true,busy=false;
  function info(){q('.an-info').textContent='영상 길이 약 '+Math.round(total(n,d))+'초 · '+cv.width+'×'+cv.height}
- function draw(k){if(k!==last){g.drawImage(caps[k],0,0);last=k}}
  function play(){
-  cancelAnimationFrame(raf);info();last=-1;var t0=null,T=total(n,d);
-  raf=requestAnimationFrame(function step(now){if(t0===null)t0=now;var t=(now-t0)/1000;draw(frameAt(Math.min(t,T),n,d));if(t<T)raf=requestAnimationFrame(step)});
+  cancelAnimationFrame(raf);info();var t0=null,T=total(n,d);
+  raf=requestAnimationFrame(function step(now){if(t0===null)t0=now;var t=(now-t0)/1000;g.drawImage(frame(caps,n,d,Math.min(t,T)),0,0);if(t<T)raf=requestAnimationFrame(step)});
  }
  function lock(on){busy=on;[].forEach.call(box.querySelectorAll('button:not(.an-close)'),function(b){b.disabled=on})}
  function close(){alive=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',key);box.remove()}

@@ -11,8 +11,8 @@ function items(){var w=who(),P=K.O&&{sub:'#8e8e93',ink:'#000'},out=[],prev=null;
     var ims=[].slice.call(e.querySelectorAll('img'));if(!ims.length)return;
     ims.forEach(function(i,n){var u=i.src,im=d.pic(u),W=200,H=Math.min(300,W*ratio(im));out.push({h:H,g:n?4:g,me:me,draw:function(y){d.img(u,me?377-W:16,y,W,H,18)}})});prev=me});
   return out}
-VW.page({el:'.ps-frame',name:'imessage',off:function(){return d.v('iRatio')!=='phone'},vbtn:'#anim',
-  video:function(){var l=items();if(!l.length)return{err:'넣은 대화가 없어요.'};var st=d.steps(l.map(function(){return 14}));return{sec:st.sec,at:st.at}},
+VW.page({el:'.ps-frame',name:'imessage',off:function(){return d.v('iRatio')!=='phone'},vbtn:'#anim',scroll:'채팅 속도',
+  video:function(){var l=items();if(!l.length)return{err:'넣은 대화가 없어요.'};return d.steps(l.map(function(){return 14}))},
   draw:function(){var w=who(),P=K.O;
     return d.chat({items:items(),top:136,bot:62,pad:12,
       bg:function(b){K.rr(-2,-2,397,b+4,0,'#fff')},

@@ -41,8 +41,12 @@ var d={K:K,pic:pic,flow:flow,put:put,
 d.fq=function(n,x,y,s,c,o){if(typeof o==='number')o={w:o};o=o||{};if(n!=='heart'&&n!=='more'&&!o.f&&window.FA&&FA.I[n])FO.q(n,x,y,s,c,o.w);else IG.q(n,x,y,s,c,o)};d.fib=function(n,x,y,s,o){d.fq(n,x,y,s,o&&o.c,o)};
 /* 대화방(인스타 DM·X·틴더…): items=[{h 높이, g 위 간격, len 글자 수, draw(y)}]. 대화는 입력칸 바로 위에서 시작하고, 길면 그림이 아래로 길어짐.
    o: top 머리 아래 자리, bot 입력칸 높이, head(), foot(Y 입력칸 위쪽), bg(B) → 맨 아래 y. 영상이면 d.anim={n,k} 만큼만 보임 */
-d.chat=function(o){var l=o.items,A=d.anim,n=A&&A.n!=null?A.n:l.length,T=0,i;for(i=0;i<n;i++)T+=(l[i].h+(i?l[i].g||0:0))*(A&&i===n-1?Math.min(1,A.k*1.6):1);
-  var gap=o.pad==null?10:o.pad,B=A?852:Math.max(852,o.top+gap*2+T+o.bot),Y=B-o.bot,y=Y-gap-T;o.bg&&o.bg(B);K.clip(0,o.top,o.w||393,Y-o.top,0,function(){for(i=0;i<n;i++){if(i)y+=l[i].g||0;var k=A&&i===n-1?A.k:1;if(y<Y+400&&y+l[i].h>-50)K.G({a:Math.min(1,k*2),s:.9+.1*k,x:l[i].me?380:14,y:y+l[i].h},function(){l[i].draw(y)});y+=l[i].h}});o.head(B);o.foot(Y,B);return B};
+/* 새 말이 나올 때 대화 전체가 부드럽게 밀려 올라감(프롬 16:9 와 같은 모션, 사용자 요청). adv[i]=줄 i 가 차지하는 높이 */
+d.ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+d.fade=function(A,i){return d.ease((A.u-A.at[i])/.5)};
+d.push=function(A,adv){var cum=0,T=0,i;for(i=0;i<A.n;i++){cum+=adv[i];T+=(cum-T)*d.fade(A,i)}return T};
+d.chat=function(o){var l=o.items,A=d.anim,n=A&&A.n!=null?A.n:l.length,adv=l.map(function(it,i){return it.h+(i?it.g||0:0)}),T=A?d.push(A,adv):adv.reduce(function(a,b){return a+b},0),i;
+  var gap=o.pad==null?10:o.pad,B=A?852:Math.max(852,o.top+gap*2+T+o.bot),Y=B-o.bot,y=Y-gap-T;o.bg&&o.bg(B);K.clip(0,o.top,o.w||393,Y-o.top,0,function(){for(i=0;i<n;i++){if(i)y+=l[i].g||0;var a=A?d.fade(A,i):1;if(a>0&&y<Y+400&&y+l[i].h>-50)K.G({a:a},function(){l[i].draw(y)});y+=l[i].h}});o.head(B);o.foot(Y,B);return B};
 /* 말풍선 크기 재기 → {l,w,h,put(x,y,색)} */
 d.bub=function(s,mx,z,lh,px,py,w){var l=flow([[s,{w:w||400}]],mx-2*px,z),W=0;l.forEach(function(a){W=Math.max(W,a.reduce(function(q,e){return q+K.tw(e.t.replace(/\s+$/,''),z,w||400)},0))});var h=l.length*lh+2*py;return{l:l,w:W+2*px,h:h,n:l.length,put:function(x,y,c){put(l,x+px,y+py+lh/2+z*.355,z,lh,c)}}};
 /* 9:16·16:9 가 같은 디자인인 대화방(프롬·버블). 올라오는 모습은 kakao/anim.js(16:9 애니메이션)처럼 대화 전체가 부드럽게 밀려 올라감.
@@ -71,7 +75,7 @@ d.talk=function(o){var RISE=.5;
 /* 입력중 점 세 개 */
 d.dots=function(x,y,t,c){[0,1,2].forEach(function(i){var ph=(((t||0)*1.5-i*.16)%1+1)%1,v=Math.sin(ph*Math.PI);K.G({a:.35+.65*v},function(){K.cir(x+20+i*13,y+20.5-v*2.2,3.6*(.85+.25*v),c)})})};
 /* 대화 줄마다 하나씩 나오는 영상 시간표 */
-d.steps=function(lens){var at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.4,.9+n*.045)});return{sec:t+.9,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,k:n?K.S?Math.max(.01,Math.min(1,1-Math.pow(1-Math.min(1,(u-at[n-1])/.32),3))):1:1,u:u}}}};
+d.steps=function(lens){var f={slow:1.35,mid:1,fast:.75}[d.spd()],at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.2,.95+n*.035)*f});return{sec:t+2.2,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,u:u,at:at}}}};
 var TOP=0;
 function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;if(d.its)d.its=[];
   K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;ctx.restore()}},0,{exit:false,bg:bg});return bot}
