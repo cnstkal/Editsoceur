@@ -20,6 +20,7 @@ function kind(b){
   if(b.matches('.ps-tg,.ek,.sw')||(b.querySelector('input[type=checkbox]')&&!b.querySelector('input:not([type=checkbox]),textarea,select')))return 'op';
   if(!b.querySelector('input,textarea,select'))return null; /* 버튼·안내문 등: 앞 블록을 따라감 */
   var lab=b.querySelector('label');var t=lab?txt(lab):txt(b);
+  if(b.querySelector('input[type=range]')&&/사진|이미지/.test(t))return 'ph'; /* 사진 위치·확대는 사진 묶음 */
   for(var i=0;i<4;i++)if(G[i].rx.test(t))return G[i].k;
   return 'et';
 }

@@ -1,13 +1,22 @@
-/* 틴더 카드. '스와이프 체험'을 켜면 지금 그림을 원래 카드에 입혀 그대로 밀어 볼 수 있음 */
+/* 틴더 카드: Edit_video 틴더(tinder/base.js 의 card·deck)와 같은 배치에 편집칸 값을 넣어 그림.
+   위 탭·'내가 찾는 관계'는 고정. 관계 목표에 맞춰 이모지가 바뀜 */
 (function(){var d=VW.d,T=TD,K=d.K,W='#fff';
-var post=document.getElementById('post');
-VW.page({el:document.getElementById('fit')?'#fit':'#post',name:'tinder',touch:'#vPhoto',css:'.vw-flat{background-size:100% 100%!important}.vw-flat>*{opacity:0!important}',off:function(){return !!document.querySelector('.sw-on,.tsw-on,[data-swipe-on]')||window.__tdSwipe},draw:function(){
- var p=d.q('#vPhoto'),u=/url\(/.test(p.style.backgroundImage)?d.u('#vPhoto'):'',im=d.pic(u);K.rr(0,44,393,808,0,K.grad(0,44,0,852,['#a99e8c','#8d8372']));
- if(im){var z=(parseFloat(d.v('iZoom'))||100)/100,k=393*z/im.naturalWidth,w=393*z,h=im.naturalHeight*k,H=808;if(h<H*.6||h<H&&z<=1){k=H/im.naturalHeight*z;w=im.naturalWidth*k;h=H*z}K.clip(0,44,393,808,0,function(){K.c().drawImage(im,(393-w)*(parseFloat(d.v('iPosX'))||0)/100,44+(H-h)*(parseFloat(d.v('iPos'))||0)/100,w,h)})}
- K.rr(0,44,393,110,0,K.grad(0,44,0,154,['rgba(0,0,0,.42)','rgba(0,0,0,0)']));K.rr(0,360,393,492,0,K.grad(0,360,0,852,['rgba(0,0,0,0)','rgba(0,0,0,.55)','rgba(0,0,0,.94)','rgba(0,0,0,.97)']));
- T.rb(32,84,'sli',{d:1,r:17,z:18,c:W,io:{f:W,w:1}});var X=60;for(var i=0;i<4;i++){var s=d.t('#vT'+i);if(!s)continue;var w2=K.tw(s,i?15.5:15,700);if(!i){K.rr(X,67,w2+24,34,17,'rgba(20,18,20,.78)');K.txt(s,X+12,89.500,15,700,W);X+=w2+38}else{if(X+w2>345)s=d.cut(s,345-X,15.5,700);K.txt(s,X,89.5,15.5,700,i===3?'rgba(255,255,255,.45)':W);X+=w2+15}}T.rb(366,84,'bolt',{d:1,r:17,z:18,c:W,io:{f:W,w:1}});
- var y=560;if(d.shown('#vRecent')){var r=d.t('#vRecent'),rw=K.tw(r,14,700)+40;K.rr(18,y-20,rw,30,15,'#f5b921');K.txt(r,30,y,14,700,'#201400');T.q('chev',18+rw-16,y-5,13,'#201400',{w:3})}
- var n=d.cut(d.t('#vName'),250,32,800);K.txt(n,18,606,32,800,W);K.txt(d.t('#vAge'),26+K.tw(n,32,800),606,30,500,W);T.q('find',28,629,16,W,{w:2.4});K.txt(d.cut(d.t('#vLook'),270,16,500),44,634.5,16,500,W);KY.emj(d.t('#vGoalEmoji')||'💗',29,659,22);K.txt(d.cut(d.t('#vGoal'),270,17,600),48,665,17,600,W);T.rb(360,640,'up',{d:1,r:17,z:18,c:W});
- T.acts({y:750});return 852}});
-/* 스와이프: 원래 카드(#post)에 지금 그림을 입힘 */
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!/스와이프/.test(b.textContent))return;if(/스와이프 체험/.test(b.textContent)&&!window.__tdSwipe){try{post.style.setProperty('background-image','url('+VW.cv.toDataURL('image/jpeg',.92)+')','important')}catch(x){return}post.classList.add('vw-flat');window.__tdSwipe=1}else{window.__tdSwipe=0;setTimeout(function(){post.classList.remove('vw-flat');post.style.backgroundImage='';VW.redraw()},50)}},true)})();
+var EM={'진지한 연애':'💘','장기적인 관계':'💞','진지한 관계를 원하지만 가벼운 만남도 괜찮음':'😍','가벼운 만남을 원하지만 진지한 관계도 괜찮음':'🙌','가벼운 만남':'🎉','새로운 친구':'👋','아직 잘 모르겠음':'🤔'};
+function v(i){return document.getElementById(i).value}
+VW.page({el:'#fit',name:'tinder',draw:function(){
+ var im=window.TDIMG?d.pic(window.TDIMG):null;K.rr(0,44,393,808,0,K.grad(0,44,0,852,['#a99e8c','#8d8372']));
+ if(im){var z=(parseFloat(v('iZoom'))||100)/100,k=Math.max(393/im.naturalWidth,808/im.naturalHeight)*z,w=im.naturalWidth*k,h=im.naturalHeight*k;K.clip(0,44,393,808,0,function(){K.c().drawImage(im,(393-w)*v('iPosX')/100,44+(808-h)*v('iPos')/100,w,h)})}
+ K.rr(0,44,393,110,0,K.grad(0,44,0,154,['rgba(0,0,0,.45)','rgba(0,0,0,0)']));K.rr(0,420,393,432,0,K.grad(0,420,0,852,['rgba(0,0,0,0)','rgba(0,0,0,.72)']));K.rr(0,540,393,312,0,K.grad(0,540,0,852,['rgba(0,0,0,0)','rgba(0,0,0,.3)']));
+ for(var j=0;j<4;j++)K.rr(20+j*89.5,114,84.5,3.5,1.75,j?'rgba(255,255,255,.38)':W);
+ var Y=574;if(document.getElementById('iRecent').checked){var s='내가 받은 LIKE',sw=K.tw(s,13,700)+24;K.rr(20,Y-40,sw,26,13,'#f5b921');K.txt(s,32,Y-22.5,13,700,'#201400')}
+ var n=d.cut(v('iName'),280,34,800);K.txt(n,20,Y+24,34,800,W);var x=28+K.tw(n,34,800),a=v('iAge');K.txt(a,x,Y+24,33,400,W);T.vb(x+K.tw(a,33,400)+20,Y+13,23);
+ T.q('find',28,Y+46,17,W,{w:2.4});K.txt('내가 찾는 관계',42,Y+51.5,16,500,W);
+ var goal=v('iGoal');KY.emj(EM[goal],30,Y+77,22);K.txt(d.cut(goal,325,17,700),48,Y+83,17,700,W);
+ T.rb(357,Y+12,'up',{d:1,r:18,z:18});
+ T.topb({});T.acts({});T.nav(0,{d:1,bd:{2:12}});return 852}});
+/* 사진을 끌어 위치 맞추기 */
+var cv=VW.cv,drag=null;cv.addEventListener('pointerdown',function(e){if(!window.TDIMG)return;drag={x:e.clientX,y:e.clientY,px:+v('iPosX'),py:+v('iPos')};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointermove',function(e){if(!drag)return;var r=cv.getBoundingClientRect(),c=function(n){return Math.max(0,Math.min(100,n))};document.getElementById('iPosX').value=c(drag.px-(e.clientX-drag.x)*100/r.width);document.getElementById('iPos').value=c(drag.py-(e.clientY-drag.y)*100/r.height);VW.redraw()});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=null})});
+new MutationObserver(function(){cv.style.touchAction=window.TDIMG?'none':'pan-y'}).observe(cv,{attributes:true,attributeFilter:['width','height']});
+document.getElementById('iPhoto').addEventListener('change',function(){setTimeout(function(){cv.style.touchAction=window.TDIMG?'none':'pan-y'},300)})})();
