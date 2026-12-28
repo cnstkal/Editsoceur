@@ -43,7 +43,7 @@
   function build(m, d) {
     var anchor = HDR + MIDH * 0.78, cmax = Math.max(0, d.bottom + 26 - (HDR + MIDH));
     var T = { mode: m, cmax: cmax, items: [], dur: 0 };
-    if (m === "scroll" || !d.items.length) {
+    if (m === "scroll") {
       var sweep = cmax > 0 ? Math.min(9, Math.max(3, cmax / 70)) : 0;
       T.keys = [{ t: 0, c: 0 }, { t: 0.9, c: 0 }, { t: 0.9 + sweep, c: cmax }];
       T.items = d.items.map(function (it) { return { it: it, s: 0, len: 0 }; });
@@ -56,7 +56,7 @@
       T.items.forEach(function (o) {
         bottomSoFar = Math.max(bottomSoFar, o.it.y + o.it.h);
         var target = Math.max(0, Math.min(cmax, bottomSoFar - anchor + 26));
-        T.keys.push({ t: o.s + 0.15, c: target });
+        if (m === "scroll") T.keys.push({ t: o.s + 0.15, c: target });
       });
       T.dur = (T.items.length ? T.items[T.items.length - 1].s + len : start) + 1.8;
     }
@@ -74,6 +74,19 @@
   // ----- 한 프레임 그리기 (9:16 캔버스) -----
   function draw(t) {
     if (!L || !tl) return;
+    var full = tl.mode === "appear";   // 자연스럽게 등장: 자르지 않고 전체 화면, 스크롤 없음
+    var k = full ? Math.min(S, 3840 / L.H) : S, cw = full ? 2 * Math.round(LW * k / 2) : W, ch = full ? 2 * Math.round(L.H * k / 2) : H;
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    if (full) {
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cw, ch);
+      cx.drawImage(L.base, 0, 0, cw, L.H * k);
+      if (L.bar) cx.drawImage(L.bar, 0, (L.H - BAR) * 3, L.base.width, BAR * 3, 0, (L.H - BAR) * k, cw, BAR * k);
+      tl.items.forEach(function (o) {
+        var e = ease((t - o.s) / o.len); if (e <= 0) return;
+        cx.globalAlpha = e; cx.drawImage(o.it.img, o.it.x * k, (o.it.y + (1 - e) * 18) * k, o.it.w * k, o.it.h * k); cx.globalAlpha = 1;
+      });
+      return;
+    }
     var cam = camAt(tl, t);
     cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
     cx.save(); cx.beginPath(); cx.rect(0, HDR * S, W, MIDH * S); cx.clip();

@@ -115,6 +115,4 @@ html body .ps-side:not(#_) #chatList .it label>input[type=file]:not(#_){width:10
 html body .ps-side:not(#_) .frList .it label>input[type=file]:not(#_){width:100%!important;min-width:0!important}
 /* 위버스 댓글: 좋아요·답댓글은 한 줄에, 칸 이름은 다른 칸과 같은 자리에서 시작 */
 html body .ps-side:not(#_) #cmList .it .pr label{justify-items:start!important;text-align:left!important;padding-left:0!important}
-html body .ps-side:not(#_) #cmList .it .pr.lr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:0 0 8px!important}
-html body .ps-side:not(#_) #cmList .it .pr.lr>label{grid-template-columns:var(--lw) minmax(0,1fr)!important;margin:0!important}
-html body .ps-side:not(#_) #cmList .it .pr.lr>label:last-child{grid-template-columns:48px minmax(0,1fr)!important}
+html body .ps-side:not(#_):not(#__) .upl>.upl-body>.upl-acts.upl-acts{margin:0!important}

@@ -170,3 +170,5 @@ body.studio{background:#fff;overflow-x:hidden}.ps-wrap{padding:0}
 .ps-acts #anim{order:0!important;flex:0 0 100%!important}
 .ps-acts #reset{order:1!important;flex:1!important}
 .ps-acts #savePng{order:2!important;flex:1!important}
+
+.wd .g.me{justify-content:flex-end}.wd .g.me .gb{align-items:flex-end}.wd .g.me .r{flex-direction:row-reverse}

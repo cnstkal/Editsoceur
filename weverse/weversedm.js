@@ -2,63 +2,49 @@
 var $=function(id){return document.getElementById(id)};
 var avatar='';
 var initial=[
-{name:'wasianboiiiii😛😛',start:true,text:'그게 전부예요 ㅋㅋ',translation:'それだけです笑',trOn:false,time:'',img:''},
-{name:'',start:false,text:'가끔 그림을 그리기도 하는데',translation:'たまに絵描いたりするんだけど',trOn:false,time:'',img:''},
-{name:'',start:false,text:'보여주고 싶어서',translation:'見せたくて',trOn:false,time:'22:01',img:''},
-{name:'명재현',start:true,text:'나 공연 끝나자마자',translation:'',trOn:false,time:'',img:''},
-{name:'',start:false,text:'허겁지겁 밥두공기에 김치찌개에 불닭하나 먹고왔어',translation:'',trOn:false,time:'16:57',img:''},
-{name:'명재현',start:true,text:'메이크업도 안지우고',translation:'',trOn:false,time:'',img:''},
-{name:'',start:false,text:'왕창먹었다',translation:'',trOn:false,time:'',img:''},
-{name:'',start:false,text:'배불렁 움직이지도 못하게써',translation:'',trOn:false,time:'16:58',img:''}
+{me:false,text:'그게 전부예요 ㅋㅋ',translation:'それだけです笑',trOn:false,time:'',img:''},
+{me:false,text:'가끔 그림을 그리기도 하는데',translation:'',trOn:false,time:'',img:''},
+{me:false,text:'보여주고 싶어서',translation:'',trOn:false,time:'16:57',img:''},
+{me:true,text:'완전 궁금해!!',translation:'',trOn:false,time:'16:57',img:''},
+{me:false,text:'메이크업도 안지우고',translation:'',trOn:false,time:'',img:''},
+{me:false,text:'왕창먹었다',translation:'',trOn:false,time:'16:58',img:''}
 ];
 var messages=initial.map(function(m){return Object.assign({},m)});
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bgAv(){return avatar?' style="background-image:url(&quot;'+avatar+'&quot;)"':''}
 
-/* 편집 카드 */
+/* 편집 카드. 보낸 사람은 상대 아니면 나. 사진은 상대만 */
 function renderEditor(){
- var root=$('messageList'),n=messages.length;
- root.innerHTML=messages.map(function(m,i){
-  return '<div class="dm-edit-item" data-index="'+i+'">'+
-   '<label class="chk"><input type="checkbox" data-field="start" data-kind="check"'+(m.start?' checked':'')+'>새 대화 그룹으로 시작 (보낸 사람 바뀜)</label>'+
-   '<div class="r2"><label>보낸 사람 이름<input data-field="name" value="'+esc(m.name)+'" placeholder="이어쓰기면 비워두기"></label>'+
-   '<label>시간<input data-field="time" value="'+esc(m.time)+'" placeholder="예: 22:01"></label></div>'+
-   '<label>내용<textarea data-field="text" rows="3" placeholder="메시지를 입력하세요">'+esc(m.text)+'</textarea></label>'+
-   '<label class="chk"><input type="checkbox" data-field="trOn" data-kind="check"'+(m.trOn?' checked':'')+'>번역 줄 표시</label>'+
+ var n=messages.length,who=esc($('iName').value||'상대');
+ $('messageList').innerHTML=messages.map(function(m,i){
+  return '<div class="pe" data-index="'+i+'">'+
+   '<label>보낸 사람<select data-field="me"><option value="0"'+(m.me?'':' selected')+'>'+who+'</option><option value="1"'+(m.me?' selected':'')+'>나</option></select></label>'+
+   '<label>시간<input data-field="time" value="'+esc(m.time)+'" placeholder="예: 22:01"></label>'+
+   '<label>내용<textarea data-field="text" rows="2" placeholder="메시지를 입력하세요">'+esc(m.text)+'</textarea></label>'+
+   '<div class="ps-tg"><span>번역 줄 표시</span><label class="sw"><input type="checkbox" data-field="trOn"'+(m.trOn?' checked':'')+'><i></i></label></div>'+
    (m.trOn?'<label>번역<textarea data-field="translation" rows="2" placeholder="번역문을 입력하세요">'+esc(m.translation)+'</textarea></label>':'')+
-   '<div class="photo-row">'+(m.img?'<span class="ph-ok">사진 첨부됨</span><button type="button" class="xb" data-a="imgdel" data-index="'+i+'">사진 빼기</button>':'<label class="ph-add">+ 사진 첨부<input type="file" accept="image/*" data-field="img" data-kind="file"></label>')+'</div>'+
-   '<div class="ops"><button type="button" class="xb" data-move="-1" data-index="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
-   '<button type="button" class="xb" data-move="1" data-index="'+i+'"'+(i===n-1?' disabled':'')+'>↓</button>'+
-   '<button type="button" class="xb del" data-delete="'+i+'">✕ 삭제</button></div>'+
-   '</div>';
+   (m.me?'':'<label class="file">사진 첨부<input type="file" accept="image/*" data-field="img"></label>')+
+   '<div class="ops"><button type="button" class="xb" data-move="-1"'+(i===0?' disabled':'')+'>↑</button>'+
+   '<button type="button" class="xb" data-move="1"'+(i===n-1?' disabled':'')+'>↓</button>'+
+   '<button type="button" class="xb del" data-delete="1">✕ 삭제</button></div></div>';
  }).join('');
+ /* 다시 그려도 첨부한 사진 그림은 남김 */
+ setTimeout(function(){[].forEach.call($('messageList').children,function(c){var m=messages[c.dataset.index],im=c.querySelector('.upl-th img'),t=c.querySelector('.upl-th span');if(m&&m.img&&!m.me&&im){im.src=m.img;t.hidden=true}})},60);
 }
 
-/* 미리보기: 같은 보낸 사람 + 같은 시간이면 한 묶음, 시간이 1분이라도 바뀌면 이름·프로필을 다시 표시 */
+/* 미리보기: 같은 보낸 사람 + 같은 시간이면 한 묶음 */
 function renderPreview(){
- var html='',open=false,showColor=$('iColor').value;
- /* 1차: 말풍선마다 새 그룹인지 먼저 정함 (같은 그룹이면 같이 올라옴) */
- var fr=[],pn='',pt='';
- messages.forEach(function(m,i){var nm=m.name||pn;fr.push(i===0||!!m.start||!!(m.name&&m.name!==pn)||!!(m.time&&pt&&m.time!==pt));pn=nm||pn;if(m.time)pt=m.time;});
- /* 같은 그룹 안에서 시간은 마지막 말풍선에만 표시 (같은 시간에 보낸 메시지는 한 덩어리) */
+ var html='',color=$('iColor').value,name=$('iName').value;
+ var fr=[],pt='';
+ messages.forEach(function(m,i){fr.push(i===0||m.me!==messages[i-1].me||!!(m.time&&pt&&m.time!==pt));if(m.time)pt=m.time});
  function tmShown(i){if(!messages[i].time)return false;for(var j=i+1;j<messages.length&&!fr[j];j++)if(messages[j].time)return false;return true}
- var pName='';
  messages.forEach(function(m,i){
-  var nm=m.name||pName;
-  var fresh=fr[i];
-  if(fresh){
-   if(open) html+='</div></div>';
-   html+='<div class="g"><div class="av"'+bgAv()+'></div><div class="gb">'+(nm?'<div class="nm">'+esc(nm)+'</div>':'');
-   open=true;
-  }
-  var tr=m.trOn&&m.translation;
-  var inner=m.img
-    ? '<div class="b im"><img src="'+m.img+'" alt=""></div>'
-    : '<div class="b'+(tr?' t':'')+'" style="--c:'+showColor+';--bd:'+showColor+'">'+esc(m.text)+(tr?'<div class="tr">'+esc(m.translation)+'</div>':'')+'</div>';
+  if(fr[i])html+=(i?'</div></div>':'')+'<div class="g'+(m.me?' me':'')+'">'+(m.me?'':'<div class="av"'+bgAv()+'></div>')+'<div class="gb">'+(m.me?'':'<div class="nm">'+esc(name)+'</div>');
+  var tr=m.trOn&&m.translation,c=m.me?'#f3f4f7':color;
+  var inner=m.img&&!m.me?'<div class="b im"><img src="'+m.img+'" alt=""></div>':'<div class="b'+(tr?' t':'')+'" style="--c:'+c+';--bd:'+c+'">'+esc(m.text)+(tr?'<div class="tr">'+esc(m.translation)+'</div>':'')+'</div>';
   html+='<div class="r">'+inner+(tmShown(i)?'<span class="tm">'+esc(m.time)+'</span>':'')+'</div>';
-  pName=nm||pName;
  });
- if(open) html+='</div></div>';
+ if(messages.length)html+='</div></div>';
  $('top').innerHTML=topHtml();
  $('ch').innerHTML=html;
  fitWide();
@@ -82,27 +68,24 @@ function topHtml(){
 }
 
 /* 편집 이벤트 */
+function at(t){var c=t.closest('.pe');return c?+c.dataset.index:-1}
 $('messageList').addEventListener('input',function(e){
- var t=e.target,card=t.closest('.dm-edit-item');if(!card)return;
- var m=messages[Number(card.dataset.index)];if(!m)return;
- var field=t.dataset.field;if(!field||t.dataset.kind)return;
- m[field]=t.value;renderPreview();
+ var t=e.target,m=messages[at(t)],f=t.dataset.field;if(!m||!f||t.type==='checkbox'||t.type==='file'||f==='me')return;
+ m[f]=t.value;renderPreview();
 });
 $('messageList').addEventListener('change',function(e){
- var t=e.target,card=t.closest('.dm-edit-item');if(!card)return;
- var m=messages[Number(card.dataset.index)];if(!m)return;
- var field=t.dataset.field;
- if(t.dataset.kind==='check'){m[field]=t.checked;render();return}
- if(t.dataset.kind==='file'&&t.files[0]){var r=new FileReader();r.onload=function(ev){m.img=ev.target.result;render()};r.readAsDataURL(t.files[0]);}
+ var t=e.target,m=messages[at(t)],f=t.dataset.field;if(!m||!f)return;
+ if(f==='me'){m.me=t.value==='1';render()}
+ else if(f==='trOn'){m.trOn=t.checked;if(m.trOn&&!m.translation)m.translation='번역 내용';render()}
+ else if(f==='img'){var file=t.files[0];if(!file){m.img='';renderPreview();return}var r=new FileReader();r.onload=function(ev){m.img=ev.target.result;renderPreview()};r.readAsDataURL(file)}
 });
 $('messageList').addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.dataset.a==='imgdel'){messages[Number(b.dataset.index)].img='';render();return}
- if(b.dataset.delete!==undefined){messages.splice(Number(b.dataset.delete),1);render();return;}
- if(b.dataset.move!==undefined){var i=Number(b.dataset.index),t=i+Number(b.dataset.move);if(t<0||t>=messages.length)return;var x=messages[i];messages[i]=messages[t];messages[t]=x;render();}
+ var b=e.target.closest('button[data-move],button[data-delete]');if(!b||b.disabled)return;var i=at(b);
+ if(b.dataset.delete){messages.splice(i,1)}else{var j=i+Number(b.dataset.move);if(j<0||j>=messages.length)return;var x=messages[i];messages[i]=messages[j];messages[j]=x}
+ render();
 });
-$('addMessage').onclick=function(){messages.push({name:'',start:false,text:'',translation:'',trOn:false,time:'',img:''});render();var items=$('messageList').querySelectorAll('.dm-edit-item');items[items.length-1].scrollIntoView({behavior:'smooth',block:'center'});items[items.length-1].querySelector('[data-field="text"]').focus()};
-$('addGroup').onclick=function(){messages.push({name:'새 이름',start:true,text:'',translation:'',trOn:false,time:'',img:''});render();var items=$('messageList').querySelectorAll('.dm-edit-item');items[items.length-1].scrollIntoView({behavior:'smooth',block:'center'})};
+$('addMessage').onclick=function(){messages.push({me:false,text:'',translation:'',trOn:false,time:'',img:''});render();var c=$('messageList').lastElementChild;c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('[data-field="text"]').focus()};
+$('iName').addEventListener('change',renderEditor);
 $('iR').addEventListener('change',renderPreview);
 $('iColor').addEventListener('input',renderPreview);
 ['iInput','iName','iDate','iInputTxt'].forEach(function(i){$(i).addEventListener($(i).type==='checkbox'?'change':'input',function(){renderPreview()})});

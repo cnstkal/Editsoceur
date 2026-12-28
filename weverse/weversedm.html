@@ -29,7 +29,7 @@
 <div class="ps-edwrap"><div class="editor">
 <div class="ps-pn" data-t="기본">
 <label>비율<select id="iR"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>
-<label>비율/테마색 (말풍선 색)<input id="iColor" type="color" value="#c6eff5"></label>
+<label>말풍선 색<input id="iColor" type="color" value="#c6eff5"></label>
 <label>이름<input id="iName" value="WooSeok"></label>
 <label>날짜<input id="iDate" value="2024.05.09. 목요일"></label>
 <label class="ps-addp">+ 프로필 사진<input class="ps-sr" id="iAvatar" type="file" accept="image/*"></label>
@@ -38,17 +38,15 @@
 </div>
 <div class="ps-pn" data-t="채팅" hidden>
 <div id="messageList" class="dm-message-list"></div>
-<div class="dm-add-actions"><button id="addMessage" type="button">+ 말풍선</button><button id="addGroup" type="button">+ 새 대화 그룹</button></div>
-<p class="hint">새 대화 그룹은 보낸 사람이 바뀌거나 시간이 달라질 때 자동으로 나뉘어요. 같은 사람이 같은 시간에 보내면 한 묶음으로 이어집니다.</p>
+<div class="dm-add-actions"><button id="addMessage" type="button">+ 말풍선</button></div>
 </div>
 </div>
-<div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
+<div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button><button id="anim" type="button">영상 저장</button></div>
 </section>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="../chat-capture.js"></script>
-<script src="weversedm.js?v=11"></script>
-<script src="../upl.js?v=7" defer></script><script>window.CHAT_ANIM={root:"#wd",list:"#ch",over:"#top",under:"#ib",file:"weverse-chat"};</script>
-<script src="../kakao/anim.js?v=4"></script><script src="../cache-clear.js?v=5"></script><script src="../try.js?v=2" data-a="weverse/live.html"></script><script src="../view/boot.js?v=35" data-v="weverse-dm"></script><link rel="stylesheet" href="../ps-clean.css?v=7">
+<script src="weversedm.js?v=12"></script>
+<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=7"></script><script src="../try.js?v=2" data-a="weverse/live.html"></script><script src="../view/boot.js?v=37" data-v="weverse-dm"></script><link rel="stylesheet" href="../ps-clean.css?v=8">
 </body>
 </html>
