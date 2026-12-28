@@ -6,7 +6,7 @@ var ALL=[];A.groups.forEach(function(g){g[1].forEach(function(s){var c=K.clips.f
 var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note}if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(K.mark)K.mark()}
+function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp}if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(K.mark)K.mark()}
 function phone(c){return typeof c.box[0]!=='function'&&c.box[0]===393&&c.box[1]===852}
 function pos(s){return S.pos[s.k]==null?s.t:S.pos[s.k]}
 /* 여백 없이 딱 맞게 그림. px = 가로 1pt 를 몇 픽셀로 */
