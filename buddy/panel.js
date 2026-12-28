@@ -21,7 +21,7 @@ function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('fr
   if(O.st)box.append(select('바꿀 상태',FACE.slice(1).concat([['off','비접속']]),O.sv||'away',set(O,'sv')));
   box.append(el('h4','','친구 오른쪽 클릭'),check('오른쪽 클릭',O.cx,set(O,'cx',1)));
   if(O.cx)box.append(select('친구',names,O.cf||0,set(O,'cf')),select('고를 메뉴',ACT,O.ca||'talk',set(O,'ca')));
-  box.append(el('h4','','영상'),check('영상에 마우스 커서',O.cur!==false,set(O,'cur')),select('스크롤 빠르기',[['slow','느리게'],['mid','보통'],['fast','빠르게']],O.spd||'mid',set(O,'spd')));
+  box.append(el('h4','','영상'),check('마우스 커서',O.cur!==false,set(O,'cur')),select('스크롤 빠르기',[['slow','느리게'],['mid','보통'],['fast','빠르게']],O.spd||'mid',set(O,'spd')));
   /* 친구 탭 */
   D.groups.forEach(function(g,n){fr.append(input('그룹 '+(n+1),g,function(v){D.groups[n]=v;api.keep();api.later()}))});
   D.friends.forEach(function(f,i){var c=el('div','xc');
