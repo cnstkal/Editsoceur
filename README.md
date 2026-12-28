@@ -60,7 +60,7 @@
 ### SNS · 커뮤니티
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
-| `instagram/` | 인스타그램 | `post`, `story`, `reels`, `dm`, `profile`, `comments`, `live`, `videocall`, `askmeanything`, `instagram-story-list`; `studio.*`는 편집 패널 공통 스타일/스크립트, `*-anim.js`는 애니메이션 |
+| `instagram/` | 인스타그램 | `post`, `story`, `reels`, `dm`, `profile`, `comments`, `live`, `videocall`, `askmeanything`; `studio.*`는 편집 패널 공통 스타일/스크립트, `*-anim.js`는 애니메이션 |
 | `old-instagram/` | 고전 인스타그램 | `old-instagram`, `old-post` |
 | `twitter/` | X(트위터) | `timeline`(모바일), `timeline-pc`, `tweet`, `dm`, `notify`, `profile`, `search`, `back`, `common.js` |
 | `facebook/` | 페이스북 | `facebook`(게시물), `facebook-new`(신버전), `fb2` |

@@ -33,13 +33,13 @@ VW.page({el:'#rl',name:'instagram-reels',cap:'#rl',scroll:'넘기는 속도',vw:
  if(!cap)chrome(0);return 852}});
 /* 담기 목록 */
 function render(){$('rlList').innerHTML=list.map(function(c,i){return'<div class="rl-item" data-i="'+i+'"><img src="'+c.img+'" alt=""><div class="rl-f"><b>'+(i+1)+'번째 화면</b>'+
-  '<label>머무는 시간<input type="number" data-f="hold" min="0.5" max="30" step="0.5" value="'+c.hold+'">초</label><div><button type="button" data-a="h" aria-pressed="'+!!c.heart+'" class="'+(c.heart?'on':'')+'">'+(c.heart?'♥ 하트 누르기 켬':'♡ 하트 누르기 끔')+'</button></div>'+
+  '<label>머무는 시간<input type="number" data-f="hold" min="0.5" max="30" step="0.5" value="'+c.hold+'">초</label><div class="rl-h"><span>하트 누르기</span><label class="sw"><input type="checkbox" data-f="heart"'+(c.heart?' checked':'')+'><i></i></label></div>'+
   '<div><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div></div>'}).join('')||'<p class="hint">아직 담은 화면이 없어요.</p>'}
 function add(){var c=document.createElement('canvas');c.width=1080;c.height=1920;KV.anim={cap:true};KV.frame(c.getContext('2d'),'#000');KV.anim=null;
   try{list.push(prep({img:c.toDataURL('image/jpeg',.92),n:d.t('#c0'),hold:3,heart:false}))}catch(e){return say('담지 못했어요. 사진을 다시 넣어 주세요.')}persist();render();say(list.length+'번째 화면으로 담았어요. 내용을 바꾸고 또 담으면 이어져요.')}
 if($('rlAdd')){$('rlAdd').onclick=add;
-  $('rlList').addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;var i=+e.target.closest('.rl-item').dataset.i,j=a==='u'?i-1:i+1;if(a==='h')list[i].heart=!list[i].heart;else if(a==='x')list.splice(i,1);else if(j>=0&&j<list.length)list.splice(j,0,list.splice(i,1)[0]);persist();render()});
-  $('rlList').addEventListener('input',function(e){var f=e.target.getAttribute('data-f');if(!f)return;list[+e.target.closest('.rl-item').dataset.i][f]=e.target.value;persist()});
+  $('rlList').addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;var i=+e.target.closest('.rl-item').dataset.i,j=a==='u'?i-1:i+1;if(a==='x')list.splice(i,1);else if(j>=0&&j<list.length)list.splice(j,0,list.splice(i,1)[0]);persist();render()});
+  $('rlList').addEventListener('input',function(e){var f=e.target.getAttribute('data-f');if(!f)return;list[+e.target.closest('.rl-item').dataset.i][f]=f==='heart'?e.target.checked:e.target.value;persist()});
   $('reset').addEventListener('click',function(){list=[];persist();render();say('')});
   render();db('readonly',function(s){return s.get('list')}).then(function(v){if(v){list=v.map(prep).concat(list);render()}}).catch(function(){})}
 })();
