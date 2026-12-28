@@ -11,4 +11,12 @@ d.xpost=function(e,y){if(e.rb){d.xrt(56,y+14,15,A.sb());K.txt(e.rb,68,y+19,13,70
  y=d.para(d.xrich(e.s),68,Y+20.5,309,z,20.5,A.ik());y-=14;var h=d.photos(e.ph||[],68,y+4,309);if(h)y+=h+10;d.xacts(e.c,y+14,{lk:e.lk});y+=34;if(e.ln)K.rr(35,t+58,2,y-t-46,1,A.LN());else K.rr(0,y,393,.8,0,A.LN());return y};
 d.tabrow=function(l,at,y){var w=393/l.length;l.forEach(function(s,i){var on=i===at;d.mid(s,(i+.5)*w,y+28,15.5,on?700:500,on?A.ik():A.sb());if(on){var u=K.tw(s,15.5,700);K.rr((i+.5)*w-u/2,y+41,u,4,2,A.BL)}});K.rr(0,y+45,393,.8,0,A.LN());return y+46};
 d.xfab=function(b){A.fab?0:0;K.shade(14,4,'rgba(0,0,0,.2)',function(){K.cir(346,b,28,A.BL)});A.q('pls',346,b,25,'#fff',{w:2.4})};
+/* X 화면 공용: 영상(9:16)은 머리를 그대로 두고 끝까지 스크롤(방향·속도는 미리보기 창에서).
+   o={el,name, head()→본문 시작 y, body(y)→끝 y, pad 아래 빈 곳, over(off) 스크롤 중 위에 덮는 것, fab()→파란 쓰기 단추} */
+d.xpage=function(o){var VH=393*16/9,end=0,pad=o.pad==null?20:o.pad;
+ VW.page({el:o.el,name:o.name,scroll:true,dir:true,vw:1080,vh:VH,
+  video:function(){var dist=Math.max(0,end-(44+VH)),q=d.scroll(dist);return d.dir()==='up'?{sec:q.sec,at:function(u){return{off:dist-q.at(u).off}}}:q},
+  draw:function(){var an=d.anim,y,B;K.rr(0,0,393,20000,0,A.bgc());var top=o.head?o.head():44;
+   if(an){B=44+VH;K.clip(0,top,393,B-top,0,function(){K.G({dy:-an.off},function(){o.body(top)})});if(o.over)o.over(an.off)}else{y=o.body(top);end=y+pad;B=Math.max(852,y+pad)}
+   if(o.fab&&o.fab())d.xfab(B-60);return an?B:y+pad}})};
 })();
