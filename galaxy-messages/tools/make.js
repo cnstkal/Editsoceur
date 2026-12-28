@@ -20,11 +20,9 @@ const I = {
   compose: S(`<path d="M5 4h14a2.500 2.500 0 0 1 2.500 2.500v9A2.500 2.500 0 0 1 19 18h-8l-5.500 3.500V18H5a2.500 2.500 0 0 1-2.500-2.500v-9A2.500 2.500 0 0 1 5 4z" fill="#fff"/>${line('M8 9.500h8M8 13h5', '#3478f6', 1.8)}`, '0 0 24 24', 28, 28),
 };
 
-const status = `<div class="st"><span>6:12</span><span class="sr">
-${S(`<path d="M2 9.500a14.500 14.500 0 0 1 20 0L12 20z" fill="#222"/>`, '0 0 24 24', 14, 14)}
-${S(`<g fill="#222"><rect x="2" y="15" width="3.500" height="6" rx="1"/><rect x="7.500" y="11.500" width="3.500" height="9.500" rx="1"/><rect x="13" y="7.500" width="3.500" height="13.500" rx="1"/><rect x="18.500" y="3" width="3.500" height="18" rx="1"/></g>`, '0 0 24 24', 13, 13)}
-<em>78%</em>${S(`<rect x="1" y="0" width="7" height="2" rx=".8" fill="#222"/><rect y="1.500" width="9" height="14" rx="2" fill="#c9cacd"/><path d="M0 4.600h9V13.500a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" fill="#222"/>`, '0 0 9 16', 8, 14)}</span></div>`;
-const nav = `<div class="nv">${S(line('M6 5v14M12 5v14M18 5v14', '#555', 1.8), '0 0 24 24', 20, 20)}${S(`<rect x="4.500" y="4.500" width="15" height="15" rx="4.500" stroke="#555" stroke-width="1.8"/>`, '0 0 24 24', 20, 20)}${S(line('M15 4.500 7.500 12l7.500 7.500', '#555', 1.8), '0 0 24 24', 20, 20)}</div>`;
+// 상태 표시줄(위)과 내비게이션(아래)은 자리만 비워 둔다(사용자 요청)
+const status = `<div class="st"></div>`;
+const nav = `<div class="nv"></div>`;
 
 // 프로필: 그림(사진 대신) 또는 기본 아바타
 const pic = b => `<svg class="av" viewBox="0 0 48 48">${b}</svg>`;
@@ -82,9 +80,8 @@ const css = `@font-face{font-family:P;src:url(data:font/woff2;base64,${font}) fo
 *{margin:0;padding:0;box-sizing:border-box;font-style:normal}
 body{width:360px;height:780px;overflow:hidden;background:#fff;color:#111;font-family:P;display:flex;flex-direction:column;position:relative;-webkit-font-smoothing:antialiased;letter-spacing:-.2px}
 svg{flex:none;display:block}
-.st{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:2px 20px 0 24px;font-size:13px;font-weight:600;color:#222}
-.sr{display:flex;align-items:center;gap:4px}.sr em{font-size:12px;margin-left:1px}
-.nv{height:48px;flex:none;display:flex;justify-content:space-around;align-items:center;padding:0 24px;margin-top:auto}
+.st{height:34px;flex:none}
+.nv{height:48px;flex:none;margin-top:auto}
 .av{width:44px;height:44px;border-radius:17px}
 .title{height:108px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:400;padding-top:8px}
 .tools{height:48px;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:22px;padding-right:18px}
