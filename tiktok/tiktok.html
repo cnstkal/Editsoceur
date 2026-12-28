@@ -1,21 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8"><script src="../save-name.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
-<title>틱톡</title>
+<html lang="ko"><head><meta charset="UTF-8"><script src="../save-name.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script src="../nozoom.js?v=3"></script><title>틱톡</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
-<body class="studio">
-<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header><div class="ps-grid">
-<section class="card main ps-card ps-main">
-<div class="lbl ps-lbl">라이브 미리보기</div>
-<h2>틱톡 피드</h2>
-<div class="stage ps-stage"><div id="snap" style="width:100%"></div></div>
-</section>
-<section class="card side ps-card ps-side">
-<div class="lbl ps-lbl">Edit Panel</div>
-<h2>틱톡 수정</h2><div class="ps-edwrap"><div class="editor"><div class="ps-pn" data-t="기본">
+<link rel="stylesheet" href="../tinder/tinder.css?v=13"><link rel="stylesheet" href="../ps-editor.css?v=15"><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>틱톡 피드</h2><p class="ps-sub">실제 앱 비율로 확인하고, 오른쪽에서 바로 수정해요</p>
+<div class="ps-stage"><div id="snap" style="width:100%"></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>틱톡 수정</h2>
+<div class="editor">
+<div class="ps-pn" data-t="기본">
 <label>이름<input id="iN"></label>
 <label>캡션<input id="iCp"></label>
 <label>음악<input id="iM"></label>
@@ -24,16 +18,24 @@
 <label>저장<input id="iB"></label>
 <label>공유<input id="iS"></label>
 <label>받은 편지함 배지<input id="iIb"></label>
+<label>재생바 시작(%)<input id="iPg" type="number" min="0" max="100"></label>
 </div>
 <div class="ps-pn" data-t="이미지" hidden>
-<label class="f">메인 사진<input id="fVid" type="file" accept="image/*"></label>
-<label class="f">프로필 사진<input id="fAv" type="file" accept="image/*"></label>
-<label class="f">음악 원판 사진<input id="fD" type="file" accept="image/*"></label>
+<label class="file">메인 사진·영상<input id="fVid" type="file" accept="image/*,video/*"></label>
+<label class="file">프로필 사진<input id="fAv" type="file" accept="image/*"></label>
+<label class="file">음악 원판 사진<input id="fD" type="file" accept="image/*"></label>
 </div>
-</div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div></section>
+<div class="ps-pn" data-t="댓글" hidden>
+<div id="cmList"></div>
+<button type="button" id="cmAdd">댓글 추가</button>
+<p class="panel-note">담을 때 이 댓글도 같이 담겨요. 영상 탭에서 「댓글 열기」를 켠 화면에서만 열려요.</p>
+</div>
+<div class="ps-pn" data-t="영상" hidden>
+<button type="button" id="ttAdd">지금 화면 담기</button>
+<div id="ttList"></div>
+<p class="panel-note" id="ttMsg">담은 순서대로 아래로 넘기는 영상이 돼요. 안 담으면 지금 화면 하나로 만들어요.</p>
+</div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="anim" type="button">영상 저장</button></div></section>
 </div></div>
-<script>window.PS_ORGANIZE=false</script><script src="tiktok.js?v=2"></script>
-
-<script src="../ps-tabs.js?v=2"></script><script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tiktok/live.html"></script><script src="../view/boot.js?v=28" data-v="tiktok-main"></script><link rel="stylesheet" href="../ps-clean.css?v=2">
-</body>
-</html>
+<script>window.PS_ORGANIZE=false</script><script src="tiktok.js?v=5"></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tiktok/live.html"></script><script src="../view/boot.js?v=29" data-v="tiktok-main"></script><link rel="stylesheet" href="../ps-clean.css?v=4">
+</body></html>

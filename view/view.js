@@ -72,7 +72,7 @@ async function movie(b){var t=b.textContent,q=P.video(d),W=P.vw||886,Hh=P.vh||80
   c.width=W;c.height=Math.round(W*Hh/(P.w||393)/2)*2;b.disabled=true;try{if(!window.Mp4Muxer)await new Promise(function(r,n){var s=document.createElement('script');s.src=window.VIEW_ROOT+'lib/ios/mp4-muxer.min.js';s.onload=r;s.onerror=n;document.head.appendChild(s)});
   if(!window.VideoEncoder)throw new Error('이 브라우저는 MP4 저장이 안 돼요.');var cfg={codec:'avc1.640033',width:c.width,height:c.height,bitrate:12e6,framerate:30,latencyMode:'quality'};
   var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:c.width,height:c.height,frameRate:30},fastStart:'in-memory'}),en=new VideoEncoder({output:function(a,m){mux.addVideoChunk(a,m)},error:function(e){bad=e}});en.configure(cfg);
-  var N=Math.round(q.sec*30);for(i=0;i<N;i++){if(bad)throw bad;d.anim=q.at(i/30);one(x,Hh,P.bg||'#fff');var f=new VideoFrame(c,{timestamp:Math.round(i*1e6/30),duration:33333});en.encode(f,{keyFrame:i%30===0});f.close();d.anim=null;if(i%4===0)b.textContent='만드는 중 '+Math.round(i/N*100)+'%';do{await new Promise(function(r){var m=new MessageChannel();m.port1.onmessage=r;m.port2.postMessage(0)})}while(en.encodeQueueSize>6&&!bad)}
+  var N=Math.round(q.sec*30);for(i=0;i<N;i++){if(bad)throw bad;if(q.prep)await q.prep(i/30);/* 올린 영상은 그 순간으로 옮긴 뒤 그림 */d.anim=q.at(i/30);one(x,Hh,P.bg||'#fff');var f=new VideoFrame(c,{timestamp:Math.round(i*1e6/30),duration:33333});en.encode(f,{keyFrame:i%30===0});f.close();d.anim=null;if(i%4===0)b.textContent='만드는 중 '+Math.round(i/N*100)+'%';do{await new Promise(function(r){var m=new MessageChannel();m.port1.onmessage=r;m.port2.postMessage(0)})}while(en.encodeQueueSize>6&&!bad)}
   await en.flush();en.close();mux.finalize();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download=P.name+'.mp4';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4);var done=true}
   catch(e){console.error('view',e);alert('저장하지 못했어요. '+(e.message||''))}d.anim=null;b.disabled=false;b.textContent=t;redraw();return !!done}
 /* 스크롤 영상: 잠깐 멈춤 → dist 만큼 일정한 빠르기로(처음·끝은 부드럽게) → 잠깐 멈춤. 빠르기는 아래 '스크롤 속도' 칸 */
@@ -96,7 +96,7 @@ function preview(){var q0=P.video(d);if(!q0||q0.err){alert(q0&&q0.err||'넣은 �
   document.body.appendChild(box);
   var c=box.querySelector('canvas'),x=c.getContext('2d'),info=box.querySelector('.vw-info'),sv=box.querySelector('.vw-save'),raf=0,q=q0,t0=0;
   c.width=540;c.height=Math.round(540*Hh/W);
-  function step(now){t0=t0||now;var t=((now-t0)/1000)%(q.sec+.6);d.anim=q.at(Math.min(t,q.sec));try{one(x,Hh,P.bg||'#fff')}finally{d.anim=null}raf=requestAnimationFrame(step)}
+  function step(now){t0=t0||now;var t=((now-t0)/1000)%(q.sec+.6);if(q.live)q.live(Math.min(t,q.sec));d.anim=q.at(Math.min(t,q.sec));try{one(x,Hh,P.bg||'#fff')}finally{d.anim=null}raf=requestAnimationFrame(step)}
   function play(){cancelAnimationFrame(raf);q=P.video(d);t0=0;info.textContent='영상 길이 약 '+q.sec.toFixed(1)+'초';raf=requestAnimationFrame(step)}
   function close(){cancelAnimationFrame(raf);box.remove()}
   box.addEventListener('click',function(e){var b=e.target.closest('button'),s=b&&b.getAttribute('data-s');if(!b)return;
