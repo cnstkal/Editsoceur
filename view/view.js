@@ -45,6 +45,31 @@ d.chat=function(o){var l=o.items,A=d.anim,n=A&&A.n!=null?A.n:l.length,T=0,i;for(
   var gap=o.pad==null?10:o.pad,B=A?852:Math.max(852,o.top+gap*2+T+o.bot),Y=B-o.bot,y=Y-gap-T;o.bg&&o.bg(B);K.clip(0,o.top,o.w||393,Y-o.top,0,function(){for(i=0;i<n;i++){if(i)y+=l[i].g||0;var k=A&&i===n-1?A.k:1;if(y<Y+400&&y+l[i].h>-50)K.G({a:Math.min(1,k*2),s:.9+.1*k,x:l[i].me?380:14,y:y+l[i].h},function(){l[i].draw(y)});y+=l[i].h}});o.head(B);o.foot(Y,B);return B};
 /* 말풍선 크기 재기 → {l,w,h,put(x,y,색)} */
 d.bub=function(s,mx,z,lh,px,py,w){var l=flow([[s,{w:w||400}]],mx-2*px,z),W=0;l.forEach(function(a){W=Math.max(W,a.reduce(function(q,e){return q+K.tw(e.t.replace(/\s+$/,''),z,w||400)},0))});var h=l.length*lh+2*py;return{l:l,w:W+2*px,h:h,n:l.length,put:function(x,y,c){put(l,x+px,y+py+lh/2+z*.355,z,lh,c)}}};
+/* 9:16·16:9 가 같은 디자인인 대화방(프롬·버블). 올라오는 모습은 kakao/anim.js(16:9 애니메이션)처럼 대화 전체가 부드럽게 밀려 올라감.
+   o={el,name, items(w)→[{date,typ,sec,h,g,len,draw(y,지난 초)}], bg(w,B), head(w,B), foot(Y,w), top(), bot(), pad} */
+d.talk=function(o){var RISE=.5;
+  function wide(){return d.v('iR')==='16:9'}function W(){return wide()?720:393}function H(){return wide()?405:808}
+  function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
+  function plan(speed){var t=.5,cum=0,ev=[],rows=[],l=o.items(W());
+    l.forEach(function(it){var off=cum+(rows.length?it.g:0);
+      if(it.typ){var r={it:it,off:off,a:t,b:t+it.sec*speed};rows.push(r);ev.push({t:t,h:off+it.h});t=r.b;return}
+      rows.push({it:it,off:off,a:t});cum=off+it.h;ev.push({t:t,h:cum});t+=(it.date?.8:Math.min(2.2,.95+it.len*.035))*speed});
+    if(l.length&&l[l.length-1].typ)ev.push({t:t,h:cum});
+    return{rows:rows,ev:ev,sec:t+2.2}}
+  function scene(A){var w=W(),top=o.top(),bot=o.bot(),pad=o.pad||14,rows,total=0,B;
+    if(A){rows=A.q.rows;A.q.ev.forEach(function(e){if(A.u>=e.t)total+=(e.h-total)*ease((A.u-e.t)/RISE)});B=TOP+H()}
+    else{rows=[];o.items(w).forEach(function(it){if(it.typ)return;var off=total+(rows.length?it.g:0);rows.push({it:it,off:off});total=off+it.h});B=Math.max(TOP+H(),top+pad*2+total+bot)}
+    var Y=B-bot,y0=Y-pad-total;o.bg(w,B);
+    K.clip(0,top,w,Math.max(1,Y-top),0,function(){rows.forEach(function(r){var y=y0+r.off;if(y>Y||y+r.it.h<top-50)return;var a=1;
+      if(A){if(A.u<r.a)return;a=ease((A.u-r.a)/RISE);if(r.it.typ)a*=1-ease((A.u-r.b)/.2)}if(a<=0)return;
+      K.G({a:a},function(){r.it.draw(y,A?A.u-r.a:0)})})});
+    o.head(w,B);o.foot(Y,w);return B}
+  VW.page({el:o.el,name:o.name,wide:true,scroll:'채팅 속도',
+    get w(){return W()},get min(){return H()},get vh(){return H()},get vw(){return wide()?1920:886},
+    video:function(){var q=plan({slow:1.35,mid:1,fast:.75}[d.spd()]);return q.rows.length?{sec:q.sec,at:function(u){return{u:u,q:q}}}:{err:'넣은 대화가 없어요.'}},
+    draw:function(){var c=document.getElementById('vwCv');if(c)c.style.maxWidth=wide()?'720px':'390px';var a=d.anim;return scene(a&&a.q?a:null)}})};
+/* 입력중 점 세 개 */
+d.dots=function(x,y,t,c){[0,1,2].forEach(function(i){var ph=(((t||0)*1.5-i*.16)%1+1)%1,v=Math.sin(ph*Math.PI);K.G({a:.35+.65*v},function(){K.cir(x+20+i*13,y+20.5-v*2.2,3.6*(.85+.25*v),c)})})};
 /* 대화 줄마다 하나씩 나오는 영상 시간표 */
 d.steps=function(lens){var at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.4,.9+n*.045)});return{sec:t+.9,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,k:n?K.S?Math.max(.01,Math.min(1,1-Math.pow(1-Math.min(1,(u-at[n-1])/.32),3))):1:1,u:u}}}};
 var TOP=0;

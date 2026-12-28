@@ -27,7 +27,7 @@ function render(){
   if(it.type==='date'){h+='<div class="dt"><span>'+esc(it.text)+'</span></div>';return}
   if(it.type==='typ'){h+='<div class="m typ'+(it.me?' me':'')+'" data-sec="'+(it.sec||1.5)+'"><div class="row"><div class="bb tb"><span class="dots"><i></i><i></i><i></i></span></div></div></div>';return}
   var tm=it.time?'<span class="tm">'+esc(it.time)+'</span>':'';
-  var b=it.img?'<div class="bb ph" style="'+photoStyle(it)+'"></div>':
+  var b=it.img&&!it.me?'<div class="bb ph" style="'+photoStyle(it)+'"></div>':
         it.type==='emoji'?'<div class="bb em">'+esc(it.text)+'</div>':'<div class="bb">'+esc(it.text)+'</div>';
   if(it.me)h+='<div class="m me"><div class="row">'+b+tm+'</div></div>';
   else h+='<div class="m'+(S.art?' art':'')+'"><div class="av"'+(S.avatar?' style="background-image:url('+S.avatar+')"':'')+'></div><div class="bd"><div class="nm"><span class="bg">ARTIST</span>'+esc(S.name)+'</div><div class="row">'+b+tm+'</div></div></div>';
@@ -42,8 +42,8 @@ function edRows(){
   if(it.type==='typ')return '<div class="pe" data-i="'+i+'"><div class="r2">'+who(it)+'<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="'+esc(it.sec||1.5)+'"></label></div><p class="note">💬 입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요.</p>'+ops+'</div>';
   return '<div class="pe" data-i="'+i+'"><div class="r2">'+who(it)+'<label>시간<input data-f="time" value="'+esc(it.time||'')+'"></label></div>'+
    '<label>내용<textarea rows="2" data-f="text">'+esc(it.text||'')+'</textarea></label>'+
-   '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>'+
-   (it.img?'<div class="imgc">'+
+   (it.me?'':'<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>')+
+   (it.img&&!it.me?'<div class="imgc">'+
      '<label>사진 크기 <b>'+(+it.isz||100)+'%</b><input type="range" data-f="isz" min="20" max="160" step="5" value="'+(+it.isz||100)+'"></label>'+
      '<label>가로 위치 <b>'+(+it.ix||0)+'</b><input type="range" data-f="ix" min="-60" max="60" step="0.5" value="'+(+it.ix||0)+'"></label>'+
      '<label>세로 위치 <b>'+(+it.iy||0)+'</b><input type="range" data-f="iy" min="-40" max="40" step="0.5" value="'+(+it.iy||0)+'"></label>'+
@@ -54,12 +54,13 @@ function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.
 function shrink(f,cb){if(!f)return;rd(f,function(d){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(/png|webp|gif/.test(f.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.95),c.width,c.height)};im.src=d})}
 function init(){
  S=JSON.parse(JSON.stringify(D));
- $('iR').value=S.ratio;$('iName').value=S.name;$('iTitle').value=S.title;$('iDdayNum').value=S.ddayNum;
+ $('iR').value=S.ratio;$('iBgPic').value='';$('iBgPic').dispatchEvent(new Event('change',{bubbles:true}));$('iName').value=S.name;$('iTitle').value=S.title;$('iDdayNum').value=S.ddayNum;
  $('iBnOn').checked=S.bnOn;$('iArt').checked=S.art;$('iAvatar').value='';
  $('iBg').value=S.bg;$('iMe').value=S.me;$('iOther').value=S.other;$('iRing').value=S.ring;
  edRows();render();
 }
 window.addEventListener('resize',fit);
+window.BUBG='';$('iBgPic').addEventListener('change',function(){var f=this.files[0];if(!f){window.BUBG='';render();return}shrink(f,function(u){window.BUBG=u;render()})});
 $('iR').addEventListener('change',function(){S.ratio=this.value;render()});
 $('iName').addEventListener('input',function(){S.name=this.value;edRows();render()});
 $('iTitle').addEventListener('input',function(){S.title=this.value;render()});

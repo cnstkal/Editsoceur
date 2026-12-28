@@ -45,7 +45,7 @@ function css(){
   document.head.appendChild(s);
 }
 function organize(pn){
-  if(pn.__pso)return;
+  if(pn.__pso||pn.getAttribute('data-t')==='테마')return;
   if(pn.querySelector('h2,h3,.ec,.pso'))return;            /* 이미 나뉜 탭 */
   var blocks=[];
   [].slice.call(pn.children).forEach(function(b){

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../chat-editor.css?v=1"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio">
 <div class="ps-wrap">
-<header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
+<header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
 <section class="ps-card ps-main">
 <div class="ps-lbl">Live Preview</div>
@@ -55,19 +55,19 @@
 <p class="hint">보낸 사람은 상대 또는 나 · 사진은 말풍선 안에서 크기·위치 조절</p>
 </div>
 <div class="ps-pn" data-t="테마" hidden>
+<label class="file">배경 사진<input id="iBgPic" type="file" accept="image/*"></label>
 <label>배경색<input id="iBg" type="color" value="#ededed"></label>
 <label>내 말풍선 색<input id="iMe" type="color" value="#a186ee"></label>
 <label>상대 말풍선 색<input id="iOther" type="color" value="#ffffff"></label>
 <label>링·배지 색<input id="iRing" type="color" value="#6c8cf0"></label>
 </div>
 </div></div>
-<div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button></div>
+<div class="ps-acts"><button id="savePng" type="button">PNG 저장</button><button id="reset" type="button">초기화</button><button id="anim" type="button">영상 저장</button></div>
 </section>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="bubble.js?v=5"></script>
-<script src="../upl.js?v=7" defer></script><script>window.CHAT_ANIM={root:"#bu",list:"#msgs",file:"bubble-chat"};</script>
-<script src="../kakao/anim.js?v=5"></script><script src="../cache-clear.js?v=4"></script><script src="../try.js?v=2" data-a="bubble/live.html"></script><script src="../view/boot.js?v=35" data-v="bubble-chat"></script><link rel="stylesheet" href="../ps-clean.css?v=6">
+<script src="bubble.js?v=6"></script>
+<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=5"></script><script src="../try.js?v=2" data-a="bubble/live.html"></script><script src="../view/boot.js?v=35" data-v="bubble-chat"></script><link rel="stylesheet" href="../ps-clean.css?v=7">
 </body>
 </html>
