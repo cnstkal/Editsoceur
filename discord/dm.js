@@ -1,7 +1,7 @@
 (function(){
 function M(who,t,x,o){var m={ty:'msg',who:who,t:t,x:x,rp:'',rx:'',ed:0,img:''};for(var k in o)m[k]=o[k];return m}
 DCED({store:'editsoceur-discord-dm-v1',
-def:{th:'',other:'소라',st:'on',os:'오늘은 카페에서 작업',me:'나',typing:'0',
+def:{th:'l',lt:1,other:'소라',st:'on',os:'오늘은 카페에서 작업',me:'나',
  msg:[M('other','오늘 오후 4:48','안녕! 어제 고마웠어'),M('me','오늘 오후 4:54','에이 뭘 ㅋㅋ'),M('other','오늘 오후 6:36','이따 시간 되면 이것 좀 봐 줄래?'),M('me','오늘 오후 6:40','지금 볼게!',{rx:'❤️ 1'})],
  fr:[{n:'도윤',st:'on',s:'',av:''},{n:'민트',st:'idle',s:'🍦 민초단',av:''},{n:'하루',st:'dnd',s:'집중 모드',av:''}],
  face:[{who:'other',av:''},{who:'me',av:''}]},

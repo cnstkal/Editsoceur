@@ -39,7 +39,7 @@
     if(side&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,30)}).observe(side,{childList:true,subtree:true})}
     document.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('#reset,.ps-ghost,[data-reset]');
-      if(b)setTimeout(function(){[].forEach.call(document.querySelectorAll('.upl'),function(c){var i=c.querySelector('input[type=file]');if(i&&!i.value&&c._clear)c._clear()})},60)});
+      if(b)setTimeout(function(){[].forEach.call(document.querySelectorAll('.upl'),function(c){var i=c.querySelector('input[type=file]');if(i&&!i.value&&c._clear&&!c.hasAttribute('data-keep'))c._clear()})},60)});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

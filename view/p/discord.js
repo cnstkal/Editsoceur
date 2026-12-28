@@ -38,6 +38,7 @@ V.log=function(rows,r,bottom){var A=d.anim,L=V.msgs(rows,r),n=A?A.n:L.length,adv
    var x=X+72;o.rx.forEach(function(p){var cw=K.tw(p[0],15,400)+K.tw(p[1],13,600)+26;K.rr(x,b+4,cw,26,8,c('b3'),c('ln'),1);T(p[0],x+9,b+22,15,400,c('tx'));T(p[1],x+17+K.tw(p[0],15,400),b+22,13,600,c('tx'));x+=cw+6})});y+=o.h}})};
 V.comp=function(r,ph,typing){D.comp({r:r,ph:d.cut(ph,r-X-200,16)});if(typing)T(d.cut(typing+'님이 입력하고 있어요…',r-X-60,12.5),X+16,H-1.5,12.5,400,c('mu'))};
 /* 쓰는 쪽 */
-V.page=function(name,draw,msgs){var p={el:'#cap',name:'discord-'+name,css:'#fit{aspect-ratio:auto!important;height:auto!important}',w:W,vw:1920,vh:H,top:0,min:H,draw:function(){var cv=document.getElementById('vwCv');if(cv)cv.style.maxWidth='100%';V.theme();draw();return H}};
- if(msgs){p.scroll='채팅 속도';p.video=function(){return d.steps(V.li('msg').map(function(m){return (m.x||'').length||8}))}}VW.page(p)};
+/* 맨 위 창 제목 줄(32)은 잘라 냄(사용자 요청) */
+V.page=function(name,draw,msgs){var p={el:'#cap',name:'discord-'+name,css:'#fit{aspect-ratio:auto!important;height:auto!important}',w:W,vw:1920,vh:H-32,top:32,min:H-32,draw:function(){var cv=document.getElementById('vwCv');if(cv)cv.style.maxWidth='100%';V.theme();draw();return H}};
+ if(arguments[3])Object.assign(p,arguments[3]);if(msgs){p.scroll='채팅 속도';p.video=function(){return d.steps(V.li('msg').map(function(m){return (m.x||'').length||8}))}}VW.page(p)};
 })();
