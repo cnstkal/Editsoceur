@@ -1,11 +1,23 @@
-/* 틱톡 피드 */
-(function(){var d=VW.d,T=TO,K=d.K,W='#fff',S='rgba(0,0,0,.35)';
-VW.page({el:'#snap',name:'tiktok',draw:function(){K.rr(0,0,393,860,0,'#000');d.sky(d.u('#vVid'),0,0,393,774);K.rr(0,44,393,100,0,K.grad(0,44,0,144,['rgba(0,0,0,.3)','rgba(0,0,0,0)']));K.rr(0,470,393,304,0,K.grad(0,470,0,774,['rgba(0,0,0,0)','rgba(0,0,0,.5)']));
- d.thead(d.all('.tabs span').map(function(e){return e.textContent.trim()}),2);
- var X=360;K.shade(8,1,S,function(){K.cir(X,368,24,W)});d.av(d.u('#vAv'),X,368,22.5);K.cir(X,391,11,T.PK);T.q('plus',X,391,13,W,{w:3.2});
- K.shade(6,1,S,function(){[['heart','#vL',430],['cmt','#vC',494],['save','#vB',558],['share','#vS',622]].forEach(function(e){T.q(e[0],X,e[2],33,W,{f:W,w:e[0]==='share'?1:1.4});var t=d.t(e[1]);d.mid(t,X,e[2]+31,12.5,600,W)})});
- K.cir(X,690,23,'#1b1b1d');d.av(d.u('#vD'),X,690,15);
- var y=738;if(d.t('#vSr')||d.q('.sbar')){K.rr(0,740,393,34,0,'rgba(20,20,22,.62)');T.q('find',22,757,15,'#ddd',{w:2.2});K.txt(d.cut('검색 · '+d.t('#vSr'),320,14,500),36,762,14,500,'#e8e8e8');T.q('chev',374,757,13,'#ddd',{w:2.4});y=724}
- T.q('mus',23,y-5,14,W,{w:2.4});K.txt(d.cut(d.t('#vM'),260,14,500),35,y,14,500,W);y-=24;var c=d.t('#vCp');if(c){var n=Math.min(3,d.lines(c,290,15));d.para(d.tags(c,W,{}),16,y-(n-1)*20,290,15,20,W,3);y-=n*20+2}if(d.t('#vT')){K.txt(d.cut(d.t('#vT'),290,16,700),16,y,16,700,W);y-=23}K.txt(d.cut(d.t('#vN'),290,16.5,700),16,y,16.5,700,W);y-=22;
- if(d.shown('#vRpW')){var r=d.t('#vRp'),w=K.tw(r,12.5,600);d.av(d.u('#vSa'),27,y-8,12);K.rr(44,y-21,w+40,26,13,'rgba(30,30,32,.62)');T.q('rep',60,y-8,14,'#ffd43b',{w:2.6});K.txt(r,72,y-3.5,12.5,600,W)}
- d.tnav(0,d.shown('#vIb')?d.t('#vIb'):'');return 852}})})();
+/* 틱톡 메인 화면: Edit_video 틱톡(tiktok/base.js 의 scene·head·nav)과 같은 배치에 편집칸 값을 넣어 그림 */
+(function(){var d=VW.d,T=TO,K=d.K,W='#fff',RX=T.RX,RY=T.RY,H=T.NH;
+function v(i){return document.getElementById(i).value}
+function pic(k){return window.TTIMG&&TTIMG[k]?d.pic(TTIMG[k]):null}
+function cover(im,x,y,w,h){var k=Math.max(w/im.naturalWidth,h/im.naturalHeight),a=im.naturalWidth*k,b=im.naturalHeight*k;K.c().drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b)}
+VW.page({el:'#snap',name:'tiktok',bg:'#000',draw:function(){
+ K.rr(0,0,393,860,0,'#000');var m=pic('fVid');K.clip(0,0,393,H,0,function(){if(m)cover(m,0,0,393,H);else YA.draw(0,0,0,393,H,0)});
+ K.rr(0,0,393,130,0,K.grad(0,0,0,130,['rgba(0,0,0,.3)','rgba(0,0,0,0)']));K.rr(0,480,393,H-480,0,K.grad(0,480,0,H,['rgba(0,0,0,0)','rgba(0,0,0,.5)']));
+ /* 오른쪽 줄 */
+ var a=pic('fAv');K.cir(RX,RY[0],25,W);if(a)K.clip(RX-23.5,RY[0]-23.5,47,47,23.5,function(){cover(a,RX-23.5,RY[0]-23.5,47,47)});else IG.face(0,RX,RY[0],23.5);
+ K.cir(RX,RY[0]+25,11.5,T.PK);T.q('plus',RX,RY[0]+25,14,W,{w:3.4});
+ T.q('heart',RX,RY[1],36,W);d.mid(v('iL'),RX,RY[1]+31,12.5,600,W);
+ T.ib('cmt',RX,RY[2],35,{});d.mid(v('iC'),RX,RY[2]+30,12.5,600,W);
+ T.q('save',RX,RY[3],34,W);d.mid(v('iB'),RX,RY[3]+30,12.5,600,W);
+ T.ib('share',RX,RY[4],35,{});d.mid(v('iS'),RX,RY[4]+30,12.5,600,W);
+ T.disc(RX,RY[5],24,0,0,0,{});var di=pic('fD');if(di)K.clip(RX-15,RY[5]-15,30,30,15,function(){cover(di,RX-15,RY[5]-15,30,30)});
+ /* 글 */
+ var ls=K.wrap(v('iCp'),286,14.5,400).slice(0,2),y0=H-24;
+ K.txt(d.cut(v('iN'),286,16,700),12,y0-ls.length*20-10,16,700,W);
+ ls.forEach(function(l,j){var x=12;l.split(/(\s)/).forEach(function(w){var h=w.charAt(0)==='#';K.txt(w,x,y0-(ls.length-j)*20+12,14.5,h?700:400,W);x+=K.tw(w,14.5,h?700:400)})});
+ T.q('note',18,y0+9,12,W);K.txt(d.cut(v('iM'),260,14,500),30,y0+14,14,500,W);
+ K.rr(0,H-2,393,2,0,'rgba(255,255,255,.28)');K.rr(0,H-2,393*.3,2,0,'rgba(255,255,255,.75)');
+ T.head(1);var bd=v('iIb');T.nav(0,{bd:bd||0});return 852}})})();
