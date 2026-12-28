@@ -24,7 +24,7 @@
       return '<div class="ecard" data-i="'+i+'"><h3>댓글 '+(i+1)+'<button data-del="'+i+'" type="button">삭제</button></h3>'+
       '<div class="row"><label>아이디<input data-k="id" value="'+esc(c.id).replace(/"/g,'&quot;')+'"></label><label>시간<input data-k="time" value="'+esc(c.time)+'"></label></div>'+
       '<label>본문<textarea data-k="text" rows="2">'+esc(c.text)+'</textarea></label>'+
-      '<div class="row"><label>좋아요 수<input data-k="likes" value="'+esc(c.likes)+'"></label><label>답글 수 (0=숨김)<input data-k="rep" type="number" min="0" value="'+c.rep+'"></label></div>'+
+      '<div class="row"><label>좋아요<input data-k="likes" value="'+esc(c.likes)+'"></label><label>답글 (0=숨김)<input data-k="rep" type="number" min="0" value="'+c.rep+'"></label></div>'+
       '<div class="chk"><label><input type="checkbox" data-k="ver"'+(c.ver?' checked':'')+'>파란딱지</label><label><input type="checkbox" data-k="ring"'+(c.ring?' checked':'')+'>스토리 링</label></div>'+
       '<label class="file">프로필 사진<input type="file" accept="image/*" data-av="'+i+'"></label></div>'}).join('')}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}

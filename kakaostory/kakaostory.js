@@ -30,7 +30,7 @@ h+='<div class="pcard"><div class="pch"><b>게시글 '+(i+1)+'</b>'+(S.posts.len
 +'<label>본문 첨부 사진<input type="file" accept="image/*" data-i="'+i+'" data-f="im"></label>'
 +(p.im?'<button type="button" class="ghost" data-clear="im" data-i="'+i+'">첨부 사진 삭제</button>':'')
 +'<label>프로필 사진<input type="file" accept="image/*" data-i="'+i+'" data-f="av"></label>'
-+'<div class="row2"><label>좋아요 수<input data-i="'+i+'" data-k="lk"></label><label>댓글 수<input data-i="'+i+'" data-k="cm"></label></div>'
++'<div class="row2"><label>좋아요<input data-i="'+i+'" data-k="lk"></label><label>댓글<input data-i="'+i+'" data-k="cm"></label></div>'
 +'</div>';
 });
 $('posts').innerHTML=h;
