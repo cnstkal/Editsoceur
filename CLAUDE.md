@@ -37,7 +37,7 @@
 
 ## buddy 폴더 (버디버디 PC 화면)
 - `buddy/lib/`는 Edit_video 저장소의 `ios/kit.js`, `buddy/art.js`, `buddy/m/*.js`를 그대로 복사한 것. 모양은 Edit_video에서 고친 뒤 다시 복사한다. `lib/one.js`(지금 장면의 문구·사진 찾기)만 여기에 있다.
-- 로그인 창(사용자 요청): 고칠 수 있는 것은 아이디와 비밀번호 두 칸뿐이고 나머지 문구·그림은 고정, 문구는 '아이디/비밀번호 찾기'. `lib/screens.js`·`lib/01-login.js`를 여기서 고쳤으므로 다시 복사하면 Edit_video 에도 같은 수정이 있는지 먼저 확인한다.
+- 로그인 창(사용자 요청): 화면은 하나(비밀번호 틀림은 켜고 끄는 칸). '기본' 탭에서 고칠 수 있는 글은 아이디와 비밀번호 두 칸뿐이고 나머지 문구·그림은 고정, 문구는 '아이디/비밀번호 찾기'. `lib/screens.js`·`lib/01-login.js`를 여기서 고쳤으므로 다시 복사하면 Edit_video 에도 같은 수정이 있는지 먼저 확인한다.
 - 화면 고르기·저장은 `ios26/shell.js`를 같이 쓰고(`SCR.pc=1`), 화면 목록은 `buddy/index.html`의 `window.SCR`에 있다.
 
 ## kakao 폴더
