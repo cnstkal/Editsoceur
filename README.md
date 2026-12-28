@@ -51,7 +51,7 @@
 | `discord/` | Discord | `discord` |
 | `buddy/` | 버디버디 | `buddybuddy` |
 | `위챗/` | WeChat | `chats`(목록), `chat`(대화방), `contacts`, `profile` |
-| `call/` | 전화 | `call`(통화 화면), `sushin`(수신 화면), `studio` |
+| `call/` | 전화 | `call`(통화 화면), `studio` |
 | `Old/Phone/` | 구형 전화 | `phone` |
 | `featurephone/` | 피처폰 | `oldphone` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |

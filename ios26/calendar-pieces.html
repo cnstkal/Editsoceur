@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
+<title>Editsoceur · 캘린더 조각</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../calendar/index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>캘린더 조각</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div><div class="sc-acts2"><button id="saveMp4" type="button">영상 저장 (MP4)</button><button id="saveMov" type="button" hidden>MOV로 저장 (투명 배경)</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=2"></script>
+<script src="pre.js?v=2"></script>
+<script src="lib/faceid/base.js?v=2"></script>
+<script src="lib/home/base.js?v=2"></script>
+<script src="lib/island/base.js?v=2"></script>
+<script src="lib/island/acts.js?v=2"></script>
+<script src="lib/control/base.js?v=2"></script>
+<script src="lib/calls/base.js?v=2"></script>
+<script src="lib/keys/base.js?v=2"></script>
+<script src="lib/maps/base.js?v=2"></script>
+<script src="lib/safari/base.js?v=2"></script>
+<script src="lib/safari/parts.js?v=2"></script>
+<script src="lib/calendar/base.js?v=2"></script>
+<script src="lib/calendar/form.js?v=2"></script>
+<script src="lib/calendar/01-basic.js?v=2"></script>
+<script src="lib/calendar/02-monthly.js?v=2"></script>
+<script src="lib/calendar/03-weekly.js?v=2"></script>
+<script src="lib/calendar/04-daily.js?v=2"></script>
+<script src="lib/calendar/05-date-picker.js?v=2"></script>
+<script src="lib/calendar/06-events.js?v=2"></script>
+<script src="lib/calendar/07-create.js?v=2"></script>
+<script src="lib/calendar/08-edit.js?v=2"></script>
+<script src="lib/calendar/09-alerts.js?v=2"></script>
+<script src="lib/calendar/10-list.js?v=2"></script>
+<script src="lib/calendar/11-search.js?v=2"></script>
+<script src="lib/calendar/12-settings.js?v=2"></script>
+<script src="lib/calendar/13-widgets.js?v=2"></script>
+<script src="lib/calendar/14-assets.js?v=2"></script>
+<script>window.SCR={"key":"calendar-pieces","name":"캘린더 조각","anim":1,"groups":[["조각",[["calendar-widget",2.2,"위젯 중간",{"mov":1}],["calendar-widget",2.2,"위젯 작게",{"wz":"s","mov":1}],["calendar-widget",2.2,"위젯 크게",{"wz":"l","mov":1}],["calendar-asset-event",2,"일정 블록",{"mov":1}],["calendar-asset-event-card",2.2,"일정 카드",{"mov":1}],["calendar-asset-month",2.4,"작은 달력",{"mov":1}],["calendar-notification-banner",2,"알림 배너만",{"mov":1}]]]]}</script>
+<script src="shell.js?v=18"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+</body>
+</html>

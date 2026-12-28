@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
+<title>Editsoceur · 지도 조각</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../map/index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>지도 조각</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div><div class="sc-acts2"><button id="saveMp4" type="button">영상 저장 (MP4)</button><button id="saveMov" type="button" hidden>MOV로 저장 (투명 배경)</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=2"></script>
+<script src="pre.js?v=2"></script>
+<script src="lib/faceid/base.js?v=2"></script>
+<script src="lib/home/base.js?v=2"></script>
+<script src="lib/island/base.js?v=2"></script>
+<script src="lib/island/acts.js?v=2"></script>
+<script src="lib/control/base.js?v=2"></script>
+<script src="lib/calls/base.js?v=2"></script>
+<script src="lib/keys/base.js?v=2"></script>
+<script src="lib/maps/base.js?v=2"></script>
+<script src="lib/maps/a.js?v=2"></script>
+<script src="lib/maps/b.js?v=2"></script>
+<script>window.SCR={"key":"map-pieces","name":"지도 조각","anim":1,"groups":[["조각",[["maps-pin-drop",1.8,"장소 핀",{"mov":1}],["maps-asset-marker",2,"지도 표시",{"mov":1}],["maps-asset-place-card",2.2,"장소 이름표",{"mov":1}],["maps-asset-chip",2,"경로 말풍선",{"mov":1}],["maps-navigation-card",2,"방향 안내 카드",{"mov":1}],["maps-navigation-eta",2,"도착 정보 카드",{"mov":1}],["maps-transit-card",2.4,"대중교통 카드",{"mov":1}],["maps-category-chips",2,"카테고리 줄",{"mov":1}],["maps-asset-route",2.6,"경로 선",{"mov":1}],["maps-asset-ground",1,"지도 배경",{"mov":1}]]]]}</script>
+<script src="shell.js?v=18"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+</body>
+</html>
