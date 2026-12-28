@@ -100,3 +100,7 @@
 - Edit_video 의 '교체용 부품'을 앱마다 `pieces/<앱>.html` 로 보여 준다. 목록은 `pieces/index.html`(첫 화면 '조각 모음')과 각 앱 목록의 카드. 전화·음악·지도·캘린더 조각은 `ios26` 쪽.
 - `pieces/lib/`·`pieces/<앱>.html` 은 손으로 고치지 않고 `python3 -I pieces/tools/port.py <Edit_video>`로 다시 만든다(목록 `tools/list.json`, 그림 `tools/assets.txt`). 카드는 `tools/menu.py`.
 - 조각의 문구 칸은 고른 화면에서 실제로 보이는 것만(`ios26/shell.js`의 `seen`, 사용자 요청).
+
+## zoom (사용자 요청)
+- `zoom/zoom.html`+`zoom.js`: 탭은 기본·참가자·채팅. 그림은 `view/lib/zoom` 회의 창을 캔버스에. 참가자 수만큼 칸(이름·비디오·음소거·영상에서·사진을 한 네모로). 내 오디오/비디오 꺼짐·배경색·영상 빠르기는 기본 탭. 상단 '로그인'은 고정. 모서리는 각지게.
+- 채팅은 처음엔 꺼짐, 켜면 오른쪽 채팅 칸이 생기고 '채팅만 PNG 저장'. 영상은 참가자가 순서대로 들어오고 나감.
