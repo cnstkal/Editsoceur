@@ -70,7 +70,7 @@
 - 애플 모음·MEME·편지·PC(윈도우)·다크웹·Old Phone·예전 피처폰은 지웠다(사용자 요청). 다시 만들지 않는다. 아이패드(`ipad/`)는 Edit_video 에 없어 이 저장소 화면을 그대로 둔다.
 
 ## 메뉴·탭 모양 (사용자 요청, Edit_video 첫 화면과 같게)
-- 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 메일은 Gmail. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.
+- 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.
 - 편집칸의 탭(`.ps-seg`·`.sub-seg`·`.edit-tabs`·`.sc-seg`)은 `nozoom.js` 끝의 스타일이 모두 밑줄 모양으로 만든다. 화면마다 알약·상자 모양 탭을 새로 만들지 않는다.
 
 ## 수정창 모양 (사용자 요청)
@@ -103,3 +103,10 @@
 - Edit_video 의 '교체용 부품'을 앱마다 `pieces/<앱>.html` 로 보여 준다. 목록은 `pieces/index.html`(첫 화면 '조각 모음')과 각 앱 목록의 카드. 전화·음악·지도·캘린더 조각은 `ios26` 쪽.
 - `pieces/lib/`·`pieces/<앱>.html` 은 손으로 고치지 않고 `python3 -I pieces/tools/port.py <Edit_video>`로 다시 만든다(목록 `tools/list.json`, 그림 `tools/assets.txt`). 카드는 `tools/menu.py`.
 - 조각의 문구 칸은 고른 화면에서 실제로 보이는 것만(`ios26/shell.js`의 `seen`, 사용자 요청).
+
+## zoom (사용자 요청)
+- `zoom/zoom.html`+`zoom.js`: 탭은 기본·참가자·채팅. 그림은 `view/lib/zoom` 회의 창을 캔버스에. 참가자 수만큼 칸(이름·비디오·음소거·영상에서·사진을 한 네모로). 내 오디오/비디오 꺼짐·배경색·영상 빠르기는 기본 탭. 상단 '로그인'은 고정. 모서리는 각지게.
+- 채팅은 처음엔 꺼짐, 켜면 오른쪽 채팅 칸이 생기고 '채팅만 PNG 저장'. 영상은 참가자가 순서대로 들어오고 나감.
+
+## notifications 폴더 (사용자 요청)
+- `notify.html`+`sim.js`+`sim.css`: 직접 눌러 쓰는 아이폰 푸시 알림 시뮬레이터(잠금화면·배너·알림 센터·길게 누르기·빠른 답장·밀기·설정·집중 모드·예약 요약·직접 만들기). 상태는 `editsoceur-notify-v1`에 저장. `images/`는 `homescreen`·`ipad`가 쓰므로 지우지 않는다.

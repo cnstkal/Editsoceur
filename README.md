@@ -53,7 +53,7 @@
 | `위챗/` | WeChat | `chats`(목록), `chat`(대화방), `contacts`, `profile`, `shots`(이미지 4장) |
 | `call/` | 전화 | `call`(통화 화면), `studio` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |
-| `notifications/` | 알림 화면 | `notify`(알림 목록), `images/`(앱 아이콘) |
+| `notifications/` | 아이폰 푸시 알림 | `notify`, `sim.js`, `sim.css`, `icons/`(`images/`는 홈화면·iPad가 씀) |
 
 ### SNS · 커뮤니티
 | 폴더 | 앱 | 주요 파일 |
@@ -107,7 +107,6 @@
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
 | `ipad/` | 아이패드 | `index`(홈 화면) |
-| `mail/` | Gmail | `gmail`, `gmail.js`, `gmail.css` |
 | `calc/` | 계산기 | `index` |
 | `시계/` | 시계 | `clock.js`(시계 동작), `editor.js`(편집) |
 | `memo/` | 메모 | `index` |
