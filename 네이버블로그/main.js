@@ -3,21 +3,19 @@
   var $ = function(s){ return document.querySelector(s) };
   var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') };
 
-  var POST = { label: '당신을 위한 추천 글', author: '죠이모먼트', title: '유튜브 프리미엄 가족 요금제 일본 우회 방법 | 인도 우회 UPI 막힘 | 기존 가족 그룹 삭제 방법', desc: '유튜브 프리미엄을 거의 5년간 우회하면서 아르헨티나, 터키, 브라질, 인도… 정말 많은 나라에 디지털 이민을 많이 다녔는데요.', count: '20', av: '', th: '' };
-  var DEF = { all: '전체', nei: '이웃새글', more: '더보기 ⌄', bar: true, me: '', posts: [POST] };
+  var POST = { nb: 'add', author: '죠이모먼트', title: '유튜브 프리미엄 가족 요금제 일본 우회 방법 | 인도 우회 UPI 막힘 | 기존 가족 그룹 삭제 방법', desc: '유튜브 프리미엄을 거의 5년간 우회하면서 아르헨티나, 터키, 브라질, 인도… 정말 많은 나라에 디지털 이민을 많이 다녔는데요.', count: '20', av: '', th: '' };
+  var DEF = { tab: 'all', bar: true, me: '', posts: [POST] };
   var cfg = JSON.parse(JSON.stringify(DEF));
-  var FIELDS = [['label','추천 라벨',20],['author','작성자',12],['title','글 제목',0],['desc','요약',0],['count','사진 수',4]];
+  var FIELDS = [['author','작성자',12],['title','글 제목',0],['desc','요약',0],['count','사진 수',4]];
 
   /* 기본 탭 */
   function renderBasic(){
-    $('#chA').textContent = cfg.all; $('#chN').textContent = cfg.nei; $('#chM').textContent = cfg.more;
+    $('#chA').classList.toggle('on', cfg.tab === 'all'); $('#chN').classList.toggle('on', cfg.tab === 'nei');
     $('#tabsBar').style.display = cfg.bar ? '' : 'none';
     $('#meProf').hidden = !cfg.bar;
     $('#meImg').src = cfg.me || ''; if(!cfg.me) $('#meImg').removeAttribute('src');
   }
-  $('#inAll').addEventListener('input', function(){ cfg.all = this.value; renderBasic() });
-  $('#inNei').addEventListener('input', function(){ cfg.nei = this.value; renderBasic() });
-  $('#inMore').addEventListener('input', function(){ cfg.more = this.value; renderBasic() });
+  $('#inTab').addEventListener('change', function(){ cfg.tab = this.value; renderBasic() });
   $('#barOn').addEventListener('change', function(){ cfg.bar = this.checked; renderBasic(); fit() });
   $('#iMe').addEventListener('change', function(){ readFile(this, function(url){ cfg.me = url; renderBasic() }) });
 
@@ -26,10 +24,10 @@
     return cfg.posts.map(function(p){
       return '<article class="mn-feed"><div class="mn-who">'
         + (p.av ? '<img class="mn-av" src="' + esc(p.av) + '" alt="">' : '<span class="mn-av"></span>')
-        + '<div><small>' + esc(p.label) + '</small><b>' + esc(p.author) + '</b></div>'
-        + '<button class="mn-follow" type="button">이웃추가</button></div>'
+        + '<div><b>' + esc(p.author) + '</b></div>'
+        + '<button class="mn-follow' + (p.nb === 'on' ? ' is' : '') + '" type="button">' + (p.nb === 'on' ? '이웃' : '이웃추가') + '</button></div>'
         + '<h2 class="mn-title">' + esc(p.title) + '</h2>'
-        + '<p class="mn-desc">' + esc(p.desc) + '</p>'
+        + (p.desc.trim() ? '<p class="mn-desc">' + esc(p.desc) + '</p>' : '')
         + '<div class="mn-thumb">' + (p.th ? '<img src="' + esc(p.th) + '" alt="">' : '') + '<span class="mn-count">' + esc(p.count) + '</span></div>'
         + '</article>';
     }).join('');
@@ -39,6 +37,7 @@
   function postsEditor(){
     $('#posts').innerHTML = cfg.posts.map(function(p, i){
       return '<div class="pe" data-i="' + i + '"><b>게시글 ' + (i + 1) + '</b>'
+        + '<label>이웃 상태<select data-k="nb"><option value="add">이웃추가</option><option value="on"' + (p.nb === 'on' ? ' selected' : '') + '>이웃</option></select></label>'
         + FIELDS.map(function(f){
             return f[0] === 'title' || f[0] === 'desc'
               ? '<label>' + f[1] + '<textarea rows="2" data-k="' + f[0] + '">' + esc(p[f[0]]) + '</textarea></label>'
@@ -82,7 +81,7 @@
 
   $('#reset').addEventListener('click', function(){
     cfg = JSON.parse(JSON.stringify(DEF));
-    $('#inAll').value = cfg.all; $('#inNei').value = cfg.nei; $('#inMore').value = cfg.more; $('#barOn').checked = true;
+    $('#inTab').value = cfg.tab; $('#barOn').checked = true;
     postsEditor(); renderBasic(); renderFeed();
   });
 
@@ -96,6 +95,6 @@
   }
   window.addEventListener('resize', fit);
 
-  $('#inAll').value = cfg.all; $('#inNei').value = cfg.nei; $('#inMore').value = cfg.more;
+  $('#inTab').value = cfg.tab;
   postsEditor(); renderBasic(); renderFeed();
 })();

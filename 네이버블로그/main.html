@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <link rel="stylesheet" href="../everytime/anim.css?v=2">
 <link rel="stylesheet" href="../chat-editor.css?v=1">
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="main.css?v=2">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -53,11 +53,7 @@
       <div class="ps-seg"><button class="on" type="button">기본</button><button type="button">게시글</button></div>
       <div class="ps-edwrap"><section class="editor">
         <div class="ps-pn" id="pn0">
-          <div class="row">
-            <label>전체 탭<input id="inAll" maxlength="10"></label>
-            <label>이웃새글 탭<input id="inNei" maxlength="10"></label>
-          </div>
-          <label>더보기 탭<input id="inMore" maxlength="10"></label>
+          <label>선택된 탭<select id="inTab"><option value="all">전체</option><option value="nei">이웃새글</option></select></label>
           <div class="pe"><label class="chk">하단바<input type="checkbox" id="barOn" checked></label></div>
           <div id="meProf"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label></div>
         </div>
@@ -84,11 +80,11 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="../upl.js?v=7" defer></script>
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 <script src="nv-save.js?v=1"></script>
 <script>window.EA_CFG={root:"#screen",items:"#screen .none",hdr:116,bar:84,hide:".mn-tabs",file:"naver-main"};</script>
 <script src="../everytime/eanim.js?v=22"></script>
 <script src="../cache-clear.js?v=9"></script>
-<script src="../try.js?v=2" data-a="blog/live.html"></script><script src="../view/boot.js?v=40" data-v="blog-main"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
+<script src="../try.js?v=2" data-a="blog/live.html"></script><script src="../view/boot.js?v=41" data-v="blog-main"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
 </body>
 </html>

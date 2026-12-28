@@ -30,3 +30,4 @@
 .mn-tabs svg{width:28px;height:28px;stroke:#111;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mn-me{width:30px;height:30px;border-radius:50%;background:#dfe2e7;overflow:hidden;display:block}
 .mn-me img{width:100%;height:100%;object-fit:cover;display:block}
+.mn-follow.is{border-color:#f1f2f4;background:#f1f2f4;color:#8b8f98}
