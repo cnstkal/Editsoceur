@@ -16,3 +16,16 @@ for u in re.findall(r'<script src="([^"]+)"', html):
     (lib / rel).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(src / rel, lib / rel)
     print('<script src="lib/%s?v=1"></script>' % rel)
+
+# 말풍선 꼬리(사용자 요청): 원본은 꼬리를 따로 그려 둥근 모서리와 사이가 벌어짐. 꼬리 쪽 말풍선을 한 모양으로 그림
+p = lib / 'telegram/m/base.js'
+t = p.read_text(encoding='utf-8')
+a = t.index('const tail=')
+b = t.index('const checks=', a)
+tail = ('''const tail=(x,y,w,h,me,c)=>{const g=K.c(),r=17,B=y+h;g.save();if(!me){g.translate(2*x+w,0);g.scale(-1,1)}g.fillStyle=c;g.beginPath();'''
+        '''g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,B,r);g.lineTo(x+w,B-11);g.bezierCurveTo(x+w,B-5,x+w+3,B-2,x+w+7,B-1);g.quadraticCurveTo(x+w+8,B,x+w+6,B);'''
+        '''g.arcTo(x,B,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill();g.restore()};\n''')
+t = t[:a] + tail + t[b:]
+old = 'if(end)tail(me?x+z.w:x,y+z.h,me);rr(x,y,z.w,z.h,17,c);'
+assert old in t, '말풍선 그리는 코드가 바뀜: port.py 를 맞춰야 함'
+p.write_text(t.replace(old, 'if(end)tail(x,y,z.w,z.h,me,c);else rr(x,y,z.w,z.h,17,c);'), encoding='utf-8')
