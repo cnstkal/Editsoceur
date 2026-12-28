@@ -2,22 +2,31 @@
 window.SCRP=(function(){
 var FACE=[['on','온라인'],['away','자리비움'],['busy','다른용무중'],['call','통화중'],['study','공부중'],['eat','식사중'],['lack','애정결핍'],['boy','남친구함'],['girl','여친구함']],
 ACT=[['talk','대화하기'],['note','쪽지 보내기'],['info','친구 정보 보기'],['lock','친구 차단'],['trash','친구 삭제']];
-function init(S){if(!S.talk)S.talk=BD.talkDef();if(S.buddy)return;var d=BD.defaults(),old=function(v){return S.edit[v]!=null?S.edit[v]:v};
+function init(S){if(!S.talk)S.talk=BD.talkDef();if(!S.note)S.note=BD.noteDef();if(S.buddy)return;var d=BD.defaults(),old=function(v){return S.edit[v]!=null?S.edit[v]:v};
   d.groups=d.groups.map(old);d.friends.forEach(function(f){f.n=old(f.n);f.m=old(f.m)});S.buddy=d}
 function el(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
 function input(name,v,fn,num){var l=el('label','',name),i=el('input');i.value=v==null?'':v;i.setAttribute('data-nokeep','');if(num)i.inputMode='numeric';i.oninput=function(){if(num)i.value=i.value.replace(/\D/g,'').slice(0,4);fn(i.value)};l.append(i);return l}
 function select(name,list,v,fn){var l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(function(p){var o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=String(v);s.onchange=function(){fn(s.value)};l.append(s);return l}
 function check(name,v,fn){var l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!v;i.setAttribute('data-nokeep','');i.onchange=function(){fn(i.checked)};l.append(i,' '+name);return l}
+/* 제목 + 회색 네모. off 가 있으면 제목 오른쪽에 빼기 */
+function card(box,title,list,off){var h=el('h4','',title),w=el('div','bd-box bd-card');if(off){var x=el('button','bd-off','✕ 빼기');x.type='button';x.onclick=off;h.append(x)}list.forEach(function(q){if(q)w.append(q)});box.append(h,w)}
+function note(api,box){var D=api.S.note,out=D.mode==='out',redraw=function(){api.keep();api.later()},again=function(){api.keep();api.fields();api.later()},set=function(o,k){return function(v){o[k]=v;redraw()}};
+  var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
+  /* 영상 저장은 쪽지 쓰기에만 */
+  var mp4=document.getElementById('saveMp4');if(mp4)mp4.hidden=!out;
+  var l=el('label','','내용'),ta=el('textarea');ta.rows=3;ta.value=out?D.out:D.in;ta.setAttribute('data-nokeep','');ta.oninput=function(){D[out?'out':'in']=ta.value;redraw()};l.append(ta);
+  card(box,'쪽지',[select('종류',[['in','받은 쪽지'],['out','쪽지 쓰기']],D.mode,function(v){D.mode=v;again()})]);
+  card(box,'친구',[input('친구 이름',D.name,set(D,'name')),api.file('bd-tk-note','친구 사진')]);
+  card(box,'내용',[!out&&input('발신 시간',D.tm,set(D,'tm')),l,out&&check('직접 치기 (영상)',D.type,set(D,'type')),input('광고 문구',D.ad,set(D,'ad'))])}
 function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.later()},again=function(){api.keep();api.fields();api.later()},set=function(o,k){return function(v){o[k]=v;redraw()}};
   var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
-  /* 대화 · 상대(한 사람씩 네모) · 나 로 나눔(사용자 요청: 붙어 있어 정신없음) */
-  function card(title,list,off){var h=el('h4','',title),w=el('div','bd-box bd-card');if(off){var x=el('button','bd-off','✕ 빼기');x.type='button';x.onclick=off;h.append(x)}list.forEach(function(q){w.append(q)});box.append(h,w)}
-  card('대화',[select('대화 방식',[['','개인 채팅'],['1','그룹 채팅']],D.group?'1':'',function(v){D.group=!!v;again()}),input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()})]);
-  card(D.group?'상대 1':'상대',[input('이름',D.name,set(D,'name')),api.file('bd-tk-p0','프로필 사진')]);
-  if(D.group){D.members.forEach(function(n,i){card('상대 '+(i+2),[input('이름',n,function(v){D.members[i]=v;redraw()}),api.file('bd-tk-p'+(i+1),'프로필 사진')],function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()})});
-    if(D.members.length<4){var am=el('button','addc','+ 상대 추가');am.type='button';am.onclick=function(){D.members.push('새 친구');again()};box.append(am)}}
+  /* 대화(방식 · 내 이름) · 상대(이름과 사진이 한 네모) · 광고와 시간 순(사용자 요청) */
   var me=api.S.edit['☆버디짱☆'];
-  card('나',[input('이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),api.file('bd-av-me','프로필 사진')]);
+  card(box,'대화',[select('대화 방식',[['','개인 채팅'],['1','그룹 채팅']],D.group?'1':'',function(v){D.group=!!v;again()}),input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),api.file('bd-av-me','내 프로필 사진')]);
+  card(box,D.group?'상대 1':'상대',[input(D.group?'상대 이름 1':'상대 이름',D.name,set(D,'name')),api.file('bd-tk-p0','프로필 사진')]);
+  if(D.group){D.members.forEach(function(n,i){card(box,'상대 '+(i+2),[input('상대 이름 '+(i+2),n,function(v){D.members[i]=v;redraw()}),api.file('bd-tk-p'+(i+1),'프로필 사진')],function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()})});
+    if(D.members.length<4){var am=el('button','addc','+ 상대 추가');am.type='button';am.onclick=function(){D.members.push('새 친구');again()};box.append(am)}}
+  card(box,'광고 · 시간',[input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()})]);
   /* 채팅 탭 */
   var who=[['0','나']].concat([D.name].concat(D.group?D.members:[]).map(function(n,i){return[String(i+1),n||'상대']}));
   var times=[];function hints(){var t=BD.talkTimes(Object.assign({},D,{msgs:D.msgs.map(function(m){return m})}));times.forEach(function(q,i){q.placeholder=t[i]})}
@@ -31,10 +40,11 @@ function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.la
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
   var on=cur.c.id==='bd-main-open',chat=document.getElementById('chat');chat.innerHTML='';
   /* 화면에 따라 탭을 보이거나 숨김: 친구(친구 목록) · 채팅(대화, 사진 탭 대신) */
-  function tabs(){var id=api.now().c.id,talk=id==='bd-talk-chat';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=talk})}
+  function tabs(){var id=api.now().c.id,talk=id==='bd-talk-chat',note=id==='bd-note-in';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=talk||note})}
   /* 처음 열 때는 탭 단추가 늦게 생겨서 몇 번 더 맞춤 */
   [60,500,1500,4000].forEach(function(ms){setTimeout(tabs,ms)});
   if(cur.c.id==='bd-talk-chat')return talk(api,box,chat);
+  if(cur.c.id==='bd-note-in')return note(api,box);
   if(!on)return;var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
   var D=api.S.buddy,O=api.S.opt[cur.k]=api.S.opt[cur.k]||{},set=function(o,k,again){return function(v){o[k]=v;api.keep();if(again)api.fields();api.later()}};
   var names=D.friends.map(function(f,i){return[String(i),f.n||'(이름 없음)']});

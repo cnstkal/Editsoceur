@@ -1,6 +1,17 @@
 /* 버디버디 모션 4: 쪽지, 애니쪽지, 메시지함 */
 (function(){const {V,E,S,T,G,c01,lerp,NW,NH,NP,note,AW,AH,AP,ani,BW,BH,boxw,stage,box,show,pr,ty,mouse,seg,opt,WHO,who,nm}=BD;
-V(4,'note-in','쪽지 도착',NW,NH,3.2,'쪽지 창|창 틀 → 글 → 이미지|톡 커지며 나타남|머무름|살짝 작아지며 사라짐',2,t=>show(t,.3,NW,NH,()=>note({x:T('오늘 학교 끝나고 떡볶이 먹으러 갈래??\n대답 안하면 삐짐 (메롱)')},t),2.8),{op:1,opts:[WHO],parts:[.8,2.75]});
+/* 쪽지(사용자 요청): 한 화면. 받은 쪽지/쪽지 쓰기는 수정창(O.note)에서. 고정 문구는 바꾸지 않음 */
+BD.noteDef=()=>({mode:'in',name:'솜사탕ㅎㅎ',tm:'12-25 18:23:06',in:'오늘 학교 끝나고 떡볶이 먹으러 갈래??\n대답 안하면 삐짐 (메롱)',out:'콜!! 정문에서 만나~ 늦으면 니가 쏘는거 ㅋㅋ (사랑)',ad:'버디빈 새 이모티콘 24종 등장!!',type:true});
+const data=()=>Object.assign(BD.noteDef(),BD.O.note),
+/* 영상(쪽지 쓰기): 글칸 누름 → 치기 → 보내기 → 창 닫힘 */
+plan=()=>{const D=data(),f={slow:1.5,mid:1,fast:.65}[(BD.O.opt||{}).spd||'mid'],n=Array.from(D.out||'').length,P=[[0,215,8],[.35,215,8]];
+ if(D.type&&n){const k=.4+.6*f,a=k+.2*f,d=Math.max(.3,n*.13)*f,go=a+d+.55*f;P.push([k,...NP.txt,1],[go,...NP.send,1]);return{P,a,d,go,dur:go+1.3}}
+ const go=.4+1.4*f;P.push([go,...NP.send,1]);return{P,go,dur:go+1.3}};
+V(4,'note-in','쪽지',NW,NH,3.2,'쪽지 창|그대로|바로 나타남|머무름|그대로',2,t=>{const D=data(),out=D.mode==='out',play=out&&!!(BD.O.opt||{}).play,base={name:D.name,ad:D.ad,tm:D.tm,ak:()=>['tk-note',D.name+' 사진']};
+ if(!play){note(Object.assign(base,out?{out:1,x:D.out,f:1}:{x:D.in}),t);return}
+ const q=plan(),x=q.a==null?D.out:t<q.a?'':ty(t,q.a,q.d,D.out);
+ show(t,-1,NW,NH,()=>note(Object.assign(base,{out:1,x,f:1,p:{send:pr(t,q.go)}}),t),q.go+.25);if(t<q.go+.3)mouse(t,q.P)},{mc:1,op:1});
+K.clips.find(c=>c.id==='bd-note-in').plan=()=>plan().dur;
 V(4,'note-write','쪽지 쓰고 보내기',NW,NH,5,'쪽지 쓰는 창|글자 → 보내기 → 닫힘|자음부터 하나씩|글자 수가 올라감|작아지며 사라짐',2,t=>{const s=T('콜!! 정문에서 만나~ 늦으면 니가 쏘는거 ㅋㅋ (사랑)');show(t,-1,NW,NH,()=>note({out:1,x:ty(t,.5,2.6,s),f:1,p:{send:pr(t,3.8)}},t),3.95);if(t<4.1)mouse(t,[[0,150,150],[3.8,...NP.send,1]])},{mc:1,opts:[WHO]});
 V(4,'note-reply','쪽지 읽고 답장 누르기',NW,NH,5.4,'받은 쪽지 → 쓰는 창|답장 누름 → 창 바뀜 → 글자|바로 바뀜|커서가 깜빡임|그대로',2,t=>{if(t<1.7)note({x:T('나 폰 바꿨어 번호 저장해줘~ (방긋)'),p:{reply:pr(t,1.5)}},t);else show(t,1.6,NW,NH,()=>note({out:1,x:ty(t,2.2,2.2,T('ㅇㅋ 저장했당 (윙크)')),f:1},t));if(t<2.4)mouse(t,[[0,220,140],[1.5,...NP.reply,1]])},{mc:1,opts:[WHO]});
 const TH=[[6,1,'생일축하',1],[1,2,'좋은 아침',2],[3,3,'대박나세요',3],[4,4,'메리 크리스마스',1],[2,5,'사랑해',2],[5,2,'잘자',2]],AO=seg('ah','애니쪽지 종류',TH.map((q,i)=>[i?String(i):'',q[2]]));
