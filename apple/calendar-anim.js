@@ -59,7 +59,7 @@ function open(s){
  function done(blob){
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='calendar-'+(s.tall?'iphone':'16x9')+'-anim-'+Date.now()+(blob.type.indexOf('mp4')>=0?'.mp4':'.webm');
-  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+  document.body.appendChild(a);a.spvDone=1;a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
   lock(false);q('.an-info').textContent='저장했어요. ('+saved+')';
  }
  /* 1순위: WebCodecs MP4 (프레임을 하나씩 인코딩해서 끊김 없음, 4K 우선) */

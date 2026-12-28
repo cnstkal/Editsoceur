@@ -159,7 +159,7 @@ function drw(){frame(cx,tt,null)}
 function tick(n){if(!pl)return;tt+=n-lt0;lt0=n;var e=tl().end;if(tt>=e)tt-=e;drw();requestAnimationFrame(tick)}
 function play(){if(pl||xb)return;pl=1;lt0=performance.now();requestAnimationFrame(tick)}
 function seg(d){var S=tl(),i=0;S.forEach(function(r,j){if(tt>=r.s)i=j});i=(i+d+S.length)%S.length;tt=S[i].s;play()}
-function dl(b,ext){var a=document.createElement('a'),n=new Date(),p=function(x){return String(x).padStart(2,'0')};a.href=URL.createObjectURL(b);a.download='showmethemoney_final_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'_'+p(n.getHours())+p(n.getMinutes())+p(n.getSeconds())+'.'+ext;a.click()}
+function dl(b,ext,seen){var a=document.createElement('a'),n=new Date(),p=function(x){return String(x).padStart(2,'0')};a.href=URL.createObjectURL(b);a.download='showmethemoney_final_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'_'+p(n.getHours())+p(n.getMinutes())+p(n.getSeconds())+'.'+ext;a.spvDone=seen;a.click()}
 function msg(t){$('aMsg').textContent=t;if($('amI')&&$('amd'))$('amI').textContent=t}
 function savePngA(){var ec=document.createElement('canvas');ec.width=CW;ec.height=CH;frame(ec.getContext('2d'),tt,null);drw();ec.toBlob(function(b){dl(b,'png')})}
 function recG(){if(xb)return;if(!window.MediaRecorder){msg('이 브라우저는 영상 녹화를 지원하지 않아요');return}
@@ -245,7 +245,7 @@ q('.pv-close').onclick=close;q('.pv-re').onclick=play;
 q('[data-k=bg]').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;AD.bg=b.dataset.v;sync();play()};
 q('.pv-save').onclick=function(){cancelAnimationFrame(raf);lock(true);var kind=AD.bg;
 (kind==='t'?recAlpha:encMp4)(cv,fr,total,function(p){info.textContent=(kind==='t'?'투명 영상 녹화 중... ':'영상 만드는 중... ')+Math.floor(p*100)+'% (이 탭을 닫거나 숨기지 마세요)'},function(){return alive})
-.then(function(bl){dl(bl,kind==='t'?'webm':'mp4');info.textContent='저장 완료!'})
+.then(function(bl){dl(bl,kind==='t'?'webm':'mp4',1);info.textContent='저장 완료!'})
 .catch(function(e){console.error(e);info.textContent=kind==='t'?'이 브라우저는 투명 영상을 못 만들어요. 최신 크롬에서 시도하거나 그린스크린을 선택하세요.':'저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요.'})
 .then(function(){lock(false)})};
 sync();play()}

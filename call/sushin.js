@@ -51,7 +51,7 @@ function draw(n){drawTo(g,n)}
 function play(done){cancelAnimationFrame(raf);var t0=performance.now();(function step(){var e=(performance.now()-t0)/1000;draw(Math.min(N,Math.floor(e)+1));if(e<N+1.5)raf=requestAnimationFrame(step);else if(done)done()})()}
 function close(){if(!saving)cancelAnimationFrame(raf);ov.remove()}
 function stamp(ext){var n=new Date(),z2=function(x,l){return String(x).padStart(l||2,'0')};return 'sushin-anim-'+n.getFullYear()+z2(n.getMonth()+1)+z2(n.getDate())+'-'+z2(n.getHours())+z2(n.getMinutes())+z2(n.getSeconds())+z2(n.getMilliseconds(),3)+ext}
-function download(blob,ext){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=stamp(ext);document.body.appendChild(a);a.click();a.remove();saving=false;info.textContent='저장했어요'}
+function download(blob,ext){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=stamp(ext);document.body.appendChild(a);a.spvDone=1;a.click();a.remove();saving=false;info.textContent='저장했어요'}
 function loadMuxer(){return window.Mp4Muxer?Promise.resolve():new Promise(function(ok,no){var sc2=document.createElement('script');sc2.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';sc2.onload=ok;sc2.onerror=no;document.head.appendChild(sc2)})}
 /* 빠른 저장: 프리뷰를 어디까지 봤는지와 상관없이 정한 초 전체를 바로 인코딩 */
 function fast(){if(!window.VideoEncoder||!window.VideoFrame)return Promise.reject();

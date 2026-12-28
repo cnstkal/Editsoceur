@@ -76,7 +76,7 @@ q('.an-save').onclick=function(){
  lock(true);q('.an-info').textContent='영상 녹화 중... (창을 닫지 마세요)';
  var rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:8e6}),ch=[];
  rec.ondataavailable=function(e){e.data.size&&ch.push(e.data)};
- rec.onstop=function(){if(!alive)return;var ext=mime.indexOf('mp4')>-1?'mp4':'webm',a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='windows-login.'+ext;document.body.appendChild(a);a.click();a.remove();q('.an-info').textContent='저장 완료!';lock(false)};
+ rec.onstop=function(){if(!alive)return;var ext=mime.indexOf('mp4')>-1?'mp4':'webm',a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='windows-login.'+ext;document.body.appendChild(a);a.spvDone=1;a.click();a.remove();q('.an-info').textContent='저장 완료!';lock(false)};
  rec.start();run(function(){setTimeout(function(){rec.stop()},120)})};
 play()}
 $('mkAnim').onclick=function(){

@@ -139,7 +139,7 @@
       save(a,function(p){info.textContent='영상 만드는 중... '+p+' (창을 닫지 마세요)'}).then(function(blob){
         var l=document.createElement('a'),d=new Date(),z=function(n){return String(n).padStart(2,'0')};
         l.href=URL.createObjectURL(blob);l.download='animation-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.mp4';
-        document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href)},60000);info.textContent='저장 완료!'},
+        document.body.appendChild(l);l.spvDone=1;l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href)},60000);info.textContent='저장 완료!'},
         function(){info.textContent='이 브라우저에서는 영상 저장을 지원하지 않아요'}).then(function(){lock(false)});
     };
     document.body.appendChild(box);play();

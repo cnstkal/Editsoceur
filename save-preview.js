@@ -1,15 +1,16 @@
-/* 모바일 전용: 이미지 저장 전에 미리보기 화면을 띄움.
+/* 영상은 PC 에서도, 이미지는 모바일에서만: 저장 전에 미리보기 화면을 띄움.
    [저장]을 누르면 파일로 내려받고, 미리보기 이미지를 꾹 눌러 사진에 바로 저장할 수도 있음.
    페이지 코드의 a.click() / <a download> 를 가로채므로 페이지마다 따로 고칠 필요 없음. */
 (function(){
 if(window.__savePreview)return;window.__savePreview=true;
 var mobile=window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-if(!mobile)return;
 
 var P=HTMLAnchorElement.prototype,origClick=P.click,bypass=false,items=[],ov=null,held={};
-function isVid(n){return /\.mp4$/i.test(n||'')}
+function isVid(n){return /\.(mp4|webm)$/i.test(n||'')}
 function isImg(a){
   var h=a.getAttribute('href')||'',n=(a.getAttribute('download')||'').toLowerCase();
+  /* PC 는 영상만. 페이지가 이미 자기 미리보기를 보여 준 영상(a.spvDone)은 바로 저장 */
+  if(!mobile)return !a.spvDone&&/^(blob|data):/i.test(h)&&/\.(mp4|webm)$/.test(n);
   if(/^data:image\//i.test(h))return true;
   return /^(blob|data):/i.test(h)&&/\.(png|jpe?g|webp|gif|mp4)$/.test(n);
 }

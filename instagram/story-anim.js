@@ -211,7 +211,7 @@
     q(".st-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
       encode(cv, frame, total, function (p) { q(".st-info").textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
-        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-anim-" + Date.now() + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); q(".st-info").textContent = "저장 완료!"; })
+        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-anim-" + Date.now() + ".mp4"; document.body.appendChild(a); a.spvDone=1;a.click(); a.remove(); q(".st-info").textContent = "저장 완료!"; })
         .catch(function (e) { console.error(e); q(".st-info").textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
         .then(function () { lock(false); });
     };
@@ -250,7 +250,7 @@
     q(".st-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
       encode(cv, frame, total, function (p) { info.textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
-        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); info.textContent = "저장 완료!"; })
+        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4"; document.body.appendChild(a); a.spvDone=1;a.click(); a.remove(); info.textContent = "저장 완료!"; })
         .catch(function (e) { console.error(e); info.textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
         .then(function () { lock(false); });
     };

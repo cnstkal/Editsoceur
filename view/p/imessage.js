@@ -1,16 +1,17 @@
 /* 아이메시지: Edit_video 말풍선, 입력칸 없이. 가로·세로가 같은 디자인이고 너비만 다름(가로 500, 세로 393) */
 (function(){
-var d=VW.d,K=d.K,W=500,GR='#34c759',Z=.76;/* Z: 상단바·말풍선 크기 */
+var d=VW.d,K=d.K,W=500,GR='#34c759',Z=.76;/* Z: 가로 화면의 상단바·말풍선 크기. 세로는 1(실제 아이폰 크기) */
 function tall(){var e=d.q('#cap');return !!e&&e.dataset.ratio==='phone'}
 function cls(n){var e=d.q('#cap');return !!e&&e.classList.contains(n)}
-function items(){W=(tall()?393:500)/Z;var green=cls('green'),out=[];
+function zoom(){return tall()?1:Z}
+function items(){W=(tall()?393:500)/zoom();var green=cls('green'),out=[];
   d.all('#chat > *').forEach(function(e){var c=e.classList,me=c.contains('me');
     if(c.contains('date')){var b=d.g(e,'b'),t=e.textContent.replace(b,'').trim();out.push({h:26,g:8,draw:function(y){var w=K.tw(b,11.5,700)+(b?4:0)+K.tw(t,11.5,500),x=W/2-w/2;if(b){K.txt(b,x,y+17,11.5,700,'#8e8e93');x+=K.tw(b,11.5,700)+4}K.txt(t,x,y+17,11.5,500,'#8e8e93')}});return}
     if(c.contains('read')){out.push({h:14,g:4,me:1,draw:function(y){if(me)d.right(e.textContent,W-22,y+11,11.5,600,'#8e8e93');else K.txt(e.textContent,22,y+11,11.5,600,'#8e8e93')}});return}
     var g=c.contains('first')?10:3,tail=c.contains('tail'),bb=e.querySelector('.b'),img=bb&&bb.querySelector('img');
     if(c.contains('typ')){out.push({h:36,g:g,me:me,draw:function(y){var x=me?W-86:16;K.msg('',me?1:0,me?W-12:12,y,{w:62,h:36,tail:1,f:me?(green?GR:null):null,notext:1});for(var i=0;i<3;i++)K.cir(x+18+i*13,y+18,4,me?'rgba(255,255,255,.8)':'rgba(60,60,67,'+(.3+i*.15)+')')}});return}
     if(img){var u=img.src,im=d.pic(u),w=tall()?200:220,h=Math.min(320,im&&im.naturalWidth?w*im.naturalHeight/im.naturalWidth:260);out.push({h:h,g:g,me:me,draw:function(y){d.img(u,me?W-16-w:16,y,w,h,18)}});return}
-    if(!bb)return;var s=bb.textContent,mx=tall()?360:440,z=K.bub(s,mx);out.push({h:z.h,g:g,me:me,draw:function(y){K.msg(s,me?1:0,me?W-12:12,y,{max:mx,tail:tail?1:0,f:me&&green?GR:null})}})});
+    if(!bb)return;var s=bb.textContent,mx=tall()?280:440,z=K.bub(s,mx);out.push({h:z.h,g:g,me:me,draw:function(y){K.msg(s,me?1:0,me?W-12:12,y,{max:mx,tail:tail?1:0,f:me&&green?GR:null})}})});
   return out}
 function head(){var nm=d.t('#title .name'),n=d.t('#back b');
   K.rr(-2,-2,W+4,102,0,'#f9f9f9');K.line([[0,100],[W,100]],'rgba(60,60,67,.18)',1);
@@ -22,12 +23,12 @@ VW.page({el:'#capWrap',name:'imessage',get w(){return tall()?393:500},max:'none'
   get bg(){return cls('tp')?null:'#fff'},
   video:function(){var l=items();if(!l.length)return{err:'넣은 대화가 없어요.'};return d.steps(l.map(function(){return 14}))},
   draw:function(){var l=items(),g=K.c(),A=d.anim,n=A&&A.n!=null?A.n:l.length,tp=cls('tp'),y=108,i;
-    g.save();g.scale(Z,Z);var min=(tall()?699:220)/Z,full=(tall()?699:640)/Z;
+    var z=zoom();g.save();g.scale(z,z);var min=(tall()?699:220)/z,full=(tall()?699:640)/z;
     var T=108;l.forEach(function(e,i){T+=e.h+(i?e.g:0)});var B=Math.max(min,T+20);var cv=document.getElementById('vwCv');if(cv){var m=tall()?'390px':'100%';if(cv.style.maxWidth!==m)cv.style.maxWidth=m}
     if(!tp)K.rr(-2,-2,W+4,B+4,0,'#fff');
     /* 영상: 아래에 붙어서 쌓이며 부드럽게 밀려 올라감 */
     if(A){B=full;y=B-20-d.push(A,l.map(function(e,i){return e.h+(i?e.g:0)}))}
     if(!cls('bgonly'))for(i=0;i<n;i++){var e=l[i];if(i)y+=e.g;var a=A?d.fade(A,i):1;if(a>0)K.G({a:a},function(){e.draw(y)});y+=e.h}
     if(!tp)head();
-    g.restore();return B*Z}});
+    g.restore();return B*z}});
 })();

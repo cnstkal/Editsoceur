@@ -97,7 +97,7 @@ function toWebm(caps,n,d,prog,live){ // 영상 인코더가 없는 브라우저:
 function download(blob){
  var a=document.createElement('a'),d=new Date(),p2=function(x){return(x<10?'0':'')+x};
  a.download='snet-chat-16x9-anim-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())+(/mp4/.test(blob.type)?'.mp4':'.webm');
- a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();
+ a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.spvDone=1;a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
 }
 

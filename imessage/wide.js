@@ -151,7 +151,7 @@
     }).then(function(){return htmlToImage.toCanvas(cap,{pixelRatio:EXPORT_W/960,cacheBust:true})})
       .finally(function(){cap.style.transform=prev});
   }
-  function savePng(btn, mode) {
+  function savePng(btn) {
     var t = btn.textContent, cap = $("cap"); btn.disabled = true; btn.textContent = "저장 중...";
     fit();
     capture(cap).then(function (c) {
@@ -160,23 +160,13 @@
         var d = new Date(), p2 = function (n) { return String(n).padStart(2, "0"); };
         var stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
         var rand = Math.random().toString(36).slice(2, 8).padEnd(6, "0");
-        var kind = mode === "tp" ? "-transparent" : mode === "bg" ? "-background" : "";
-        a.download = "imessage-16x9" + kind + "-" + stamp + "-" + rand + ".png";
+        a.download = "imessage-16x9-" + stamp + "-" + rand + ".png";
         document.body.appendChild(a); a.click(); a.remove();
       });
     }).catch(function () { alert("PNG 저장에 실패했습니다."); })
       .then(function () { btn.disabled = false; btn.textContent = t; });
   }
-  var MODE = "full";
-  function setMode(m) {
-    MODE = MODE === m ? "full" : m;
-    var cap = $("cap");
-    cap.classList.toggle("tp", MODE === "tp"); cap.classList.toggle("bgonly", MODE === "bg");
-    $("modeT").classList.toggle("on", MODE === "tp"); $("modeBg").classList.toggle("on", MODE === "bg");
-  }
-  $("modeT").onclick = function () { setMode("tp"); };
-  $("modeBg").onclick = function () { setMode("bg"); };
-  $("save").onclick = function () { savePng(this, MODE); };
+  $("save").onclick = function () { savePng(this); };
 
   load(false);
   if (document.fonts) document.fonts.ready.then(function () { render(); });

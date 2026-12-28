@@ -423,7 +423,7 @@
     var d = new Date(), p2 = function (n) { return String(n).padStart(2, "0"); };
     var stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
     a.download = OPT.file + (OPT.root ? "" : long ? "-long" : "-16x9") + "-anim-" + stamp + (blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm");
-    document.body.appendChild(a); a.click(); a.remove();
+    document.body.appendChild(a); a.spvDone=1;a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
 

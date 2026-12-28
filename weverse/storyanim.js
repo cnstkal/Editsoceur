@@ -70,7 +70,7 @@
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = function () {
       var blob = new Blob(chunks, { type: type.split(";")[0] }), a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "weverse-story-anim." + ext; document.body.appendChild(a); a.click(); a.remove();
+      a.href = URL.createObjectURL(blob); a.download = "weverse-story-anim." + ext; document.body.appendChild(a); a.spvDone=1;a.click(); a.remove();
       $("anInfo").textContent = "저장했어요. 미리보기를 계속 재생합니다."; $("anSave").disabled = false;
       loop(null);
     };
