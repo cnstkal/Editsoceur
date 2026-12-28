@@ -2,7 +2,7 @@
    이미 제목(h2/h3)이나 카드(.ec)로 나뉜 탭은 건드리지 않음. 입력칸은 옮기기만 하므로 동작은 그대로. */
 (function(){
 if(window.__psOrganize)return;window.__psOrganize=true;
-var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|kakaostory|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
+var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
 /* 비율 정하는 칸은 어느 화면이든 첫 탭 맨 위(사용자 요청) */
 function ratio(){var side=document.querySelector('.ps-side');if(!side)return;
   var sel=side.querySelector('select#iR,select#iRatio,select#iAr,select#iRa,select#ratio,select#ratioSel');if(!sel)return;

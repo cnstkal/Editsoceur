@@ -69,7 +69,6 @@
 | `community/` | 커뮤니티 | `instiz`, `theqoo`(게시판), `post`(게시글), `edit.js` |
 | `weverse/` | 위버스 | `weversepost`, `weversestory`, `weversedm` |
 | `fromm/` | 프롬 | `fromm`, `list`(목록), `artist`(아티스트 프로필) |
-| `kakaostory/` | 카카오스토리 | `kakaostory` |
 | `sumone/` | 썸원 | `sumone` |
 | `spinspin/` | 스핀스핀 | `main`, `notify` |
 | `setlog/` | 셋로그 | `setlog` |

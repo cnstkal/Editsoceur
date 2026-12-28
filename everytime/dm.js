@@ -27,10 +27,9 @@ function list(){var h='';S.m.forEach(function(x,i){
 var ops='<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
 if(x.d!==undefined){h+='<div class="xc" data-i="'+i+'"><label>날짜선<input data-f="d" value="'+esc(x.d)+'"></label>'+ops+'</div>';return}
 h+='<div class="xc" data-i="'+i+'"><div class="r2"><label>보낸 사람<select data-f="me"><option value="0"'+(x.me?'':' selected')+'>상대</option><option value="1"'+(x.me?' selected':'')+'>나</option></select></label><label>시간<input data-f="tm" value="'+esc(x.tm)+'"></label></div>'+
-'<label class="chk"><input type="checkbox" data-f="rd"'+(x.rd?' checked':'')+'>안읽음</label>'+
 '<label>내용<textarea rows="2" data-f="t">'+esc(x.t)+'</textarea></label>'+
 '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>'+
-(x.img?'<button type="button" class="xb sm" data-a="ri">사진 빼기</button>':'')+ops+'</div>'});
+(x.img?'<button type="button" class="xb sm" data-a="ri">사진 빼기</button>':'')+'<label class="chk"><input type="checkbox" data-f="rd"'+(x.rd?' checked':'')+'>안읽음</label>'+ops+'</div>'});
 $('mlist').innerHTML=h}
 function set(){G.forEach(function(p){$(p[0]).value=S[p[1]]})}
 function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var s=localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.m))throw 0;if(S.av===undefined)S.av=''}catch(e){S=JSON.parse(JSON.stringify(DEF))}}if(!S.r)S.r='9:16';set();list();render()}
