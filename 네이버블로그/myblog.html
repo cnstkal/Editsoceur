@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <link rel="stylesheet" href="../everytime/anim.css?v=2">
 <link rel="stylesheet" href="../chat-editor.css?v=1">
-<link rel="stylesheet" href="myblog.css">
+<link rel="stylesheet" href="myblog.css?v=2">
 </head>
 <body class="studio">
 <div class="ps-wrap">
@@ -55,10 +55,7 @@
               </div>
             </div>
 
-            <article class="mb-post">
-              <div class="mb-meta"><span id="mbDate">2026. 12. 4. · 비공개</span><span id="mbRead">0 읽음</span></div>
-              <div class="mb-thumb"><img id="thumbImg" alt=""></div>
-            </article>
+            <div id="feed"></div>
           </div>
           <nav class="mb-tabs" id="tabsBar">
             <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>
@@ -78,11 +75,9 @@
       <div class="ps-edwrap"><section class="editor">
         <div class="ps-pn" id="pn0">
           <label>블로그 이름<input id="inTitle" maxlength="20"></label>
-          <div class="row">
-            <label>별명<input id="inNick" maxlength="12"></label>
-            <label>이웃 수 문구<input id="inNei" maxlength="20"></label>
-          </div>
-          <div class="row">
+          <label>별명<input id="inNick" maxlength="12"></label>
+          <label>이웃 수 문구<input id="inNei" maxlength="20"></label>
+          <div class="dcr c2">
             <label>오늘 방문 수<input id="inToday" maxlength="6"></label>
             <label>전체 방문 수<input id="inTotal" maxlength="8"></label>
           </div>
@@ -92,9 +87,8 @@
           <div id="meProf"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label></div>
         </div>
         <div class="ps-pn" id="pn1" hidden>
-          <label>글 날짜<input id="inDate" maxlength="30"></label>
-          <label>읽음 수<input id="inRead" maxlength="10"></label>
-          <label>글 사진<input type="file" accept="image/*" id="iThumb"></label>
+          <div id="posts"></div>
+          <button type="button" class="ps-ghost" id="addPost">+ 게시글 추가</button>
         </div>
       </section></div>
       <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="animBtn" type="button">애니메이션으로 저장</button></div>
@@ -115,11 +109,12 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="../upl.js?v=7" defer></script>
-<script src="myblog.js?v=2"></script>
+<script>window.PS_ORGANIZE=false;</script>
+<script src="myblog.js?v=3"></script>
 <script src="nv-save.js?v=1"></script>
 <script>window.EA_CFG={root:"#screen",items:"#screen .none",hdr:0,bar:100,hide:".mb-tabs",file:"naver-myblog"};</script>
 <script src="../everytime/eanim.js?v=22"></script>
 <script src="../cache-clear.js?v=9"></script>
-<script src="../try.js?v=2" data-a="blog/live.html"></script><script src="../view/boot.js?v=40" data-v="blog-my"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
+<script src="../try.js?v=2" data-a="blog/live.html"></script><script src="../view/boot.js?v=41" data-v="blog-my"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
 </body>
 </html>
