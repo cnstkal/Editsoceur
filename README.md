@@ -50,7 +50,7 @@
 | `telegram/` | 텔레그램 | `telegram`(채팅) |
 | `discord/` | Discord | `discord` |
 | `buddy/` | 버디버디 | `buddybuddy` |
-| `위챗/` | WeChat | `chats`(목록), `chat`(대화방), `contacts`, `profile` |
+| `위챗/` | WeChat | `chats`(목록), `chat`(대화방), `contacts`, `profile`, `shots`(이미지 4장) |
 | `call/` | 전화 | `call`(통화 화면), `studio` |
 | `Old/Phone/` | 구형 전화 | `phone` |
 | `featurephone/` | 피처폰 | `oldphone` |
