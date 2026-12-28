@@ -78,6 +78,8 @@ async function movie(b){var t=b.textContent,q=P.video(d),W=P.vw||886,Hh=P.vh||80
 /* 스크롤 영상: 잠깐 멈춤 → dist 만큼 일정한 빠르기로(처음·끝은 부드럽게) → 잠깐 멈춤. 빠르기는 아래 '스크롤 속도' 칸 */
 var SPD={slow:60,mid:120,fast:240},spd='mid';try{spd=SPD[localStorage.getItem('es-scroll-speed')]?localStorage.getItem('es-scroll-speed'):'mid'}catch(e){}
 d.spd=function(){return spd};
+/* 스크롤 방향(P.dir 인 화면): 'down' 위에서 아래로, 'up' 아래에서 위로 */
+var dir='down';d.dir=function(){return dir};
 d.scroll=function(dist){if(!(dist>0))return{sec:3,at:function(){return{off:0}}};var v=SPD[spd],r=Math.min(.4,dist/v),T=dist/v+r,a=.8;
   return{sec:a+T+1.2,at:function(u){var t=Math.max(0,Math.min(T,u-a)),x=t<r?v*t*t/(2*r):t>T-r?dist-v*(T-t)*(T-t)/(2*r):v*(t-r/2);return{off:x}}}};
 /* 영상 저장을 누르면 뜨는 미리보기: 되풀이해 보여 주고, 빠르기를 여기서 고른 뒤 저장 */
@@ -88,6 +90,8 @@ function preview(){var q0=P.video(d);if(!q0||q0.err){alert(q0&&q0.err||'넣은 �
     '<p class="vw-info" style="margin:8px 0 0;text-align:center;font-size:13px;color:#6f6f76"></p>'+
     (P.scroll?'<span style="display:block;margin:10px 0 2px;font-size:13px;font-weight:700;color:#6f6f76">'+(typeof P.scroll==='string'?P.scroll:'영상 스크롤 속도')+'</span><div class="sc-seg" style="display:flex">'+
       [['slow','느리게'],['mid','보통'],['fast','빠르게']].map(function(o){return'<button type="button" data-s="'+o[0]+'"'+(o[0]===spd?' class="on"':'')+' style="flex:1;height:40px;border:0;background:none;font:inherit;font-weight:700">'+o[1]+'</button>'}).join('')+'</div>':'')+
+    (P.dir?'<span style="display:block;margin:10px 0 2px;font-size:13px;font-weight:700;color:#6f6f76">스크롤 방향</span><div class="sc-seg" style="display:flex">'+
+      [['down','위에서 아래로'],['up','아래에서 위로']].map(function(o){return'<button type="button" data-d="'+o[0]+'"'+(o[0]===dir?' class="on"':'')+' style="flex:1;height:40px;border:0;background:none;font:inherit;font-weight:700">'+o[1]+'</button>'}).join('')+'</div>':'')+
     '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="vw-close" style="'+btn+'background:#f2f3f5;color:#222">닫기</button><button type="button" class="vw-save" style="'+btn+'background:#e8457a;color:#fff">영상 저장</button></div></div>';
   document.body.appendChild(box);
   var c=box.querySelector('canvas'),x=c.getContext('2d'),info=box.querySelector('.vw-info'),sv=box.querySelector('.vw-save'),raf=0,q=q0,t0=0;
@@ -97,6 +101,7 @@ function preview(){var q0=P.video(d);if(!q0||q0.err){alert(q0&&q0.err||'넣은 �
   function close(){cancelAnimationFrame(raf);box.remove()}
   box.addEventListener('click',function(e){var b=e.target.closest('button'),s=b&&b.getAttribute('data-s');if(!b)return;
     if(s){spd=s;try{localStorage.setItem('es-scroll-speed',s)}catch(x){}[].forEach.call(box.querySelectorAll('[data-s]'),function(o){o.classList.toggle('on',o===b)});play();return}
+    var w=b.getAttribute('data-d');if(w){dir=w;[].forEach.call(box.querySelectorAll('[data-d]'),function(o){o.classList.toggle('on',o===b)});play();return}
     if(b.classList.contains('vw-close'))close();
     else{cancelAnimationFrame(raf);var all=box.querySelectorAll('button');[].forEach.call(all,function(o){o.disabled=true});
       movie(b).then(function(ok){[].forEach.call(all,function(o){o.disabled=false});if(ok)close();else play()})}});
