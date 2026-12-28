@@ -86,3 +86,7 @@
 
 ## 영상 저장 (사용자 요청)
 - **모든 영상 저장은 미리보기를 먼저 띄우고, 거기서 '저장'을 눌러야 저장된다.** 화면에 자체 미리보기 창이 없으면 `save-preview.js`가 PC·폰 모두에서 띄운다. 자체 미리보기 창에서 저장하는 `<a>`에는 `a.spvDone=1`을 달아 창이 두 번 뜨지 않게 한다.
+
+## cyworld · yahoo · chollian 폴더 (고전 화면)
+- Edit_video 의 모션 화면을 그대로 그린다(사용자 요청). 그리기 파일은 `oldweb/lib/`(복사본, 손으로 고치지 않음), 그림은 `commu/`·`blind/`·`fruits/`·`pinterest/`. 다시 가져올 때는 `python3 -I oldweb/tools/port.py <Edit_video>`, 새 그림이 생기면 `oldweb/tools/assets.txt`에 경로를 더한다.
+- 화면 고르기·저장은 `ios26/shell.js`를 같이 쓴다(`SCR.pc=1`). 화면 목록은 각 `index.html`의 `window.SCR`: 둘째 값이 음수면 길이에 대한 비율(대표 장면), `mp4:1`은 영상 저장.
