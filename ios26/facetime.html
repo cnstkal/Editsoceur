@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><script src="../save-name.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
-<title>Editsoceur · 페이스톡</title>
+<title>Editsoceur · 페이스타임</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="emoji.css?v=1">
 <style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
@@ -14,13 +14,11 @@
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="../call/index.html">‹ 뒤로</a></header>
 <div class="ps-grid">
-<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>페이스톡</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG나 영상으로 저장해요</p>
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>페이스타임</h2><p class="ps-sub">이름과 사진을 바꾼 뒤 PNG나 영상으로 저장해요</p>
 <div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
 <div class="sc-now"><b id="nm"></b><button type="button" id="replay">다시 움직이기</button></div></div></section>
-<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
-<div class="ps-pn sc-list" data-t="화면" id="list"></div>
-<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
-<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>페이스타임 수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn" data-t="기본"><div id="pick"></div><div id="texts"></div><div id="pics"></div></div>
 <div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
 </section></div>
 <div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div><div class="sc-acts2"><button id="saveMp4" type="button">영상 저장 (MP4)</button></div>
@@ -38,8 +36,8 @@
 <script src="lib/calls/b.js?v=2"></script>
 <script src="lib/calls/c.js?v=2"></script>
 <script src="lib/ios/mp4-muxer.min.js"></script>
-<script>window.SCR={"key":"facetime","name":"페이스톡","anim":1,"groups":[["페이스톡",[["facetime-incoming",2,"영상 통화 수신"],["facetime-outgoing",2,"영상 통화 거는 중"],["facetime-connecting",1.6,"연결 중"],["facetime-video",3,"영상 통화 중"],["facetime-camera",2.4,"카메라 끔"],["facetime-mute",2.4,"마이크 끔"],["facetime-audio",2,"음성 통화"],["facetime-end",1.2,"영상 통화 종료"]]]]}</script>
-<script src="shell.js?v=18"></script>
+<script>window.SCR={"key":"facetime","name":"페이스타임","anim":1,"select":"화면","only":["민지","00:46"],"labels":{"민지":"이름","00:46":"연결 시간"},"groups":[["",[["facetime-incoming",2,"수신"],["facetime-connecting",1.6,"연결 중"],["facetime-video",0.8,"통화 중"]]]]}</script>
+<script src="shell.js?v=19"></script>
 <script src="../kakao/studio.js"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
 <script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
