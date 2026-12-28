@@ -81,7 +81,7 @@ d.spd=function(){return spd};
 d.scroll=function(dist){if(!(dist>0))return{sec:3,at:function(){return{off:0}}};var v=SPD[spd],r=Math.min(.4,dist/v),T=dist/v+r,a=.8;
   return{sec:a+T+1.2,at:function(u){var t=Math.max(0,Math.min(T,u-a)),x=t<r?v*t*t/(2*r):t>T-r?dist-v*(T-t)*(T-t)/(2*r):v*(t-r/2);return{off:x}}}};
 function speedUI(){var b=q(P.vbtn||'#anim'),row=b&&b.closest('.ps-acts');if(!row)return;var w=document.createElement('div');w.className='vw-spd';
-  w.innerHTML='<span style="display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#6f6f76">영상 스크롤 속도</span><div class="sc-seg" style="display:flex">'+
+  w.innerHTML='<span style="display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#6f6f76">'+(typeof P.scroll==='string'?P.scroll:'영상 스크롤 속도')+'</span><div class="sc-seg" style="display:flex">'+
     [['slow','느리게'],['mid','보통'],['fast','빠르게']].map(function(o){return'<button type="button" data-s="'+o[0]+'"'+(o[0]===spd?' class="on"':'')+' style="flex:1;height:40px;border:0;background:none;font:inherit;font-weight:700">'+o[1]+'</button>'}).join('')+'</div>';
   w.onclick=function(e){var s=e.target.getAttribute('data-s');if(!s)return;spd=s;try{localStorage.setItem('es-scroll-speed',s)}catch(x){}[].forEach.call(w.querySelectorAll('button'),function(x){x.classList.toggle('on',x===e.target)})};
   row.parentNode.insertBefore(w,row)}

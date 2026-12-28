@@ -9,7 +9,7 @@ function video(){var cm=d.c('lvVidCm')&&rows().length,vw=d.c('lvVidVw');if(!cm&&
   var from=num(d.t('#lvVw')),to=num(d.v('lvEnd'));if(vw&&isNaN(from))return{err:'시청자 수를 숫자로 적어 주세요.'};if(isNaN(to))to=Math.round(from*1.3)+20;
   return{sec:sec,at:function(u){var a={};if(cm){var i=Math.floor((u-.6)/gap)+1;a.n=Math.max(0,Math.min(n,i));a.k=a.n&&i<=n?Math.min(1,(u-.6-(a.n-1)*gap)/.28):1}
     if(vw){/* 0.4초마다 들쭉날쭉 바뀌다가 끝 숫자에 닿음 */var st=Math.max(1,Math.floor((sec-.8)/.4)),j=Math.max(0,Math.min(st,Math.floor(u/.4))),p=j/st;if(j&&j<st)p+=Math.sin(j*12.9898)*.35/st;a.v=fmt(Math.round(from+(to-from)*p),d.t('#lvVw'))}return a}}}
-VW.page({el:'#live',name:'instagram-live',touch:'#live',scroll:true,vw:1080,vh:VH,video:video,draw:function(){var an=d.anim,H=an?VH:808,B=44+H,cut=(808-H)/2,im=d.q('#lvBg'),e=d.q('#live'),k=393/(e.offsetWidth||390);
+VW.page({el:'#live',name:'instagram-live',touch:'#live',scroll:'댓글 올라오는 속도',vw:1080,vh:VH,video:video,draw:function(){var an=d.anim,H=an?VH:808,B=44+H,cut=(808-H)/2,im=d.q('#lvBg'),e=d.q('#live'),k=393/(e.offsetWidth||390);
  K.rr(0,0,393,860,0,getComputedStyle(e).backgroundColor);
  if(d.shown('#lvBg')&&im.src){var p=d.pic(im.src);if(p){var a=im.getBoundingClientRect(),b=e.getBoundingClientRect();K.c().drawImage(p,(a.left-b.left)*k,44+(a.top-b.top)*k-(an?cut:0),a.width*k,a.height*k)}}
  if(d.shown('#lvBg')&&im.src){K.rr(0,44,393,110,0,K.grad(0,44,0,154,['rgba(0,0,0,.28)','rgba(0,0,0,0)']));K.rr(0,B-252,393,260,0,K.grad(0,B-252,0,B,['rgba(0,0,0,0)','rgba(0,0,0,.34)']))}
