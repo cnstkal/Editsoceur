@@ -71,7 +71,6 @@
 | `weverse/` | 위버스 | `weversepost`, `weversestory`, `weversedm` |
 | `fromm/` | 프롬 | `fromm`, `list`(목록), `artist`(아티스트 프로필) |
 | `sumone/` | 썸원 | `sumone` |
-| `spinspin/` | 스핀스핀 | `main`, `notify` |
 | `setlog/` | 셋로그 | `setlog` |
 | `postype/` | 포스타입 | `main`, `detail`, `comments`, `search` |
 | `네이버블로그/` | 네이버 블로그 | `main`, `myblog`, `post1`(사진형 글), `post2`(글) |
