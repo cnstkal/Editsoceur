@@ -3,7 +3,7 @@ function cat(bg,fg){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg x
 function fish(){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8cc4e8"/><ellipse cx="50" cy="58" rx="36" ry="34" fill="#7fd6d0"/><circle cx="38" cy="50" r="6" fill="#222"/><circle cx="62" cy="50" r="6" fill="#222"/><ellipse cx="50" cy="68" rx="14" ry="7" fill="#e88aa0"/></svg>')}
 var A1=cat('#3a3128','#d9b48a'),A2=fish();
 function defaults(){return{
- title:'게시',name:'예시 사용자',handle:'example_user',text:'예시 게시글입니다!',
+ title:'게시',spin:'',name:'예시 사용자',handle:'example_user',text:'예시 게시글입니다!',
  time:'오전 10:52',date:'2026. 11. 12.',views:'1085',reply:'1',rt:'10',like:'11',
  avatar:A1,btn:'쪽지',showBtn:true,lockT:false,
  showQuote:true,qname:'예시 친구',qhandle:'example_friend',qtime:'3일',qtext:'인용한 게시글 예시입니다.',qavatar:A2,
@@ -38,6 +38,7 @@ function render(){
  var h='<div class="hd">'+I.back+'<b>'+esc(S.title)+'</b>'+I.dots+'</div><div class="main">';
  h+='<div class="au"><div class="av"><img src="'+esc(S.avatar)+'"></div><div class="who"><div class="nm">'+esc(S.name)+(S.lockT?I.lock:'')+'</div><div class="hn">@'+hd(S.handle)+'</div></div>'+(S.showBtn?'<div class="pill">쪽지</div>':'')+'</div>';
  h+='<div class="body'+(S.showQuote?' hasq':'')+'">'+esc(S.text)+'</div>';
+ h+=XSpin.img(S.spin);
  if(S.showQuote)h+='<div class="quote"><div class="qh"><div class="av"><img src="'+esc(S.qavatar||S.avatar)+'"></div><b>'+esc(S.qname)+'</b><span class="m">@'+hd(S.qhandle)+'</span><span class="tm">· '+esc(S.qtime)+'</span></div><div class="qt">'+esc(S.qtext)+'</div></div>';
  var info=[];
  if(S.time)info.push(esc(S.time));
@@ -50,7 +51,7 @@ function render(){
   var pre=r.chain&&i>0,nx=S.replies[i+1]&&S.replies[i+1].chain;
   var cls='rp'+(pre?' haspre':'')+(nx?' hasnext':'');
   var top=r.icon==='hidden'?I.more:'';
-  h+='<div class="'+cls+'"><div class="av"><img src="'+esc(r.avatar||S.avatar)+'"></div><div class="rb"><div class="rh"><b>'+esc(r.name)+'</b>'+(r.lock?I.lock:'')+'<span class="m">@'+hd(r.handle)+'</span><span class="m tm">· '+esc(r.time)+'</span></div><div class="rt">'+esc(r.text)+'</div>';
+  h+='<div class="'+cls+'"><div class="av"><img src="'+esc(r.avatar||S.avatar)+'"></div><div class="rb"><div class="rh"><b>'+esc(r.name)+'</b>'+(r.lock?I.lock:'')+'<span class="m">@'+hd(r.handle)+'</span><span class="m tm">· '+esc(r.time)+'</span></div><div class="rt">'+esc(r.text)+'</div>'+XSpin.img(r.spin);
   h+='<div class="ra"><span class="fade">'+I.rep+esc(r.reply)+'</span><span>'+I.rt+esc(r.rt)+'</span><span>'+I.heart+esc(r.like)+'</span><span>'+I.view+esc(r.view)+'</span><span class="s">'+I.bm+'</span><span class="s">'+I.sh+'</span></div></div>';
   if(top)h+='<div class="rtop">'+top+'</div>';
   h+='</div>';
@@ -59,7 +60,7 @@ function render(){
  document.getElementById('capture').innerHTML=h;
 }
 function readFile(f,cb){if(!f)return;if(window.IGImg)return IGImg.read(f,cb);var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
-var ids=['name','handle','text','time','date','views','reply','rt','like','qname','qhandle','qtime','qtext','notice'];
+var ids=['name','handle','text','spin','time','date','views','reply','rt','like','qname','qhandle','qtime','qtext','notice'];
 var sw=['showBtn','lockT'];
 function syncQuote(){
  var f=document.getElementById('quoteFields'),b=document.getElementById('quoteBtn');
@@ -77,6 +78,7 @@ function renderList(){
   var c=document.createElement('div');c.className='card';
   c.innerHTML='<div class="grid3"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label><label>시간<input type="text" data-k="time"></label></div>'+
   '<label>내용<textarea rows="3" data-k="text"></textarea></label>'+
+  '<label>스핀스핀 (비우면 없음)<textarea rows="2" data-k="spin"></textarea></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
   '<div class="grid2"><label>프로필 사진<input type="file" accept="image/*" data-f="1"></label><label>오른쪽 위 아이콘<select data-k="icon"><option value="none">없음</option><option value="x">X</option><option value="hidden">숨김 + 점</option></select></label></div>'+
   '<div class="switches"><label class="sw"><input type="checkbox" data-k="chain"><span class="knob"></span>앞 답글에 이어짐 (연결선)</label><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
@@ -84,7 +86,7 @@ function renderList(){
   c.querySelectorAll('[data-k]').forEach(function(el){
    var k=el.dataset.k;
    if(el.type==='checkbox'){el.checked=!!t[k];el.onchange=function(){t[k]=el.checked;render()}}
-   else{el.value=t[k];el.oninput=function(){t[k]=el.value;render()};el.onchange=el.oninput}
+   else{el.value=t[k]==null?'':t[k];el.oninput=function(){t[k]=el.value;render()};el.onchange=el.oninput}
   });
   c.querySelector('[data-f]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
   c.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){
@@ -119,4 +121,5 @@ document.getElementById('qavatarFile_del').onclick=function(){S.qavatar=''; docu
  };
 }
 sync();bind();renderList();render();
+XSpin.ready(render);
 })();

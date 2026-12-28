@@ -44,6 +44,7 @@ function render(){
  S.items.forEach(function(t){
   var body=bold(t.text)+(t.more?'… <span class="more">더 보기</span>':'');
   h+='<div class="post"><div class="av"><img src="'+esc(t.avatar)+'"></div><div class="pb"><div class="ph"><b>'+esc(t.name)+'</b>'+(t.lock?I.lk:'')+'<span class="m">@'+esc(String(t.handle).replace(/^@/,''))+'</span><span class="tm">· '+esc(t.time)+'</span></div><div class="pt">'+body+'</div>'+(t.photos&&t.photos.length?'<div style="display:grid;grid-template-columns:'+(t.photos.length>1?'1fr 1fr':'1fr')+';gap:4px;margin:8px 0;border-radius:16px;overflow:hidden">'+t.photos.slice(0,4).map(function(p){return '<img src="'+p+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">'}).join('')+'</div>':'');
+  h+=XSpin.img(t.spin);
   h+='<div class="ac"><span>'+I.rep+esc(t.reply)+'</span><span>'+I.rt+esc(t.rt)+'</span><span>'+I.heart+esc(t.like)+'</span><span>'+I.view+esc(t.view)+'</span><span class="s">'+I.bm+'</span><span class="s">'+I.sh+'</span></div></div>'+I.x+'</div>';
  });
  h+='</div>';
@@ -60,6 +61,7 @@ function renderList(){
   var c=document.createElement('div');c.className='card';
   c.innerHTML='<div class="grid3"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label><label>시간<input type="text" data-k="time"></label></div>'+
   '<label>내용 (줄바꿈 가능)<textarea data-k="text"></textarea></label>'+
+  '<label>스핀스핀 (비우면 없음)<textarea data-k="spin" rows="2"></textarea></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
   '<label>프로필 사진<input type="file" accept="image/*" data-f="1"></label><label>사진 첨부 (여러 장)<input type="file" accept="image/*" multiple data-f="photos"></label>'+
   '<div class="switches"><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
@@ -68,7 +70,7 @@ function renderList(){
   c.querySelectorAll('[data-k]').forEach(function(el){
    var k=el.dataset.k;
    if(el.type==='checkbox'){el.checked=!!t[k];el.onchange=function(){t[k]=el.checked;render()}}
-   else{el.value=t[k];el.oninput=function(){t[k]=el.value;render()}}
+   else{el.value=t[k]||'';el.oninput=function(){t[k]=el.value;render()}}
   });
   c.querySelector('[data-f="1"]').onchange=function(e){readFile(e.target.files[0],function(u){t.avatar=u;render()})};
   c.querySelector('[data-f="photos"]').onchange=function(e){var fs=[].slice.call(e.target.files||[]);if(!fs.length)return;Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)})})).then(function(ds){t.photos=(t.photos||[]).concat(ds);renderList();render()})};
@@ -94,4 +96,5 @@ document.getElementById('save').onclick=function(){
  }).catch(function(){b.textContent='PNG로 저장';alert('저장에 실패했어요')});
 };
 sync();renderList();render();
+XSpin.ready(render);
 })();

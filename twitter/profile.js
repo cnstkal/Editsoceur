@@ -52,7 +52,7 @@ function render(){
  S.tweets.forEach(function(t){
   if(t.rtOn&&t.rtby)h+='<div style="display:flex;gap:8px;align-items:center;font:700 13px/1.2 system-ui;color:#536471;padding:4px 0 0 56px">↻ '+esc(t.rtby)+' 님이 재게시함</div>';
   var me=t.who==='me',P=me?{name:S.name,handle:S.handle,avatar:S.avatar,lock:S.lock}:t;
-  h+='<div class="post"><div class="av"><img src="'+esc(P.avatar||S.avatar||CORGI)+'"></div><div class="pb"><div class="ph"><b>'+esc(P.name)+'</b>'+(P.lock?I.lock:'')+'<span class="m">@'+esc(String(P.handle||'').replace(/^@/,''))+' · '+esc(t.time)+'</span></div><div class="pt">'+esc(t.text)+'</div>'+((t.photos&&t.photos.length)?'<div style="display:grid;grid-template-columns:'+(t.photos.length>1?'1fr 1fr':'1fr')+';gap:4px;margin:8px 0;border-radius:16px;overflow:hidden">'+t.photos.slice(0,4).map(function(p){return '<img src="'+p+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">'}).join('')+'</div>':'');
+  h+='<div class="post"><div class="av"><img src="'+esc(P.avatar||S.avatar||CORGI)+'"></div><div class="pb"><div class="ph"><b>'+esc(P.name)+'</b>'+(P.lock?I.lock:'')+'<span class="m">@'+esc(String(P.handle||'').replace(/^@/,''))+' · '+esc(t.time)+'</span></div><div class="pt">'+esc(t.text)+'</div>'+((t.photos&&t.photos.length)?'<div style="display:grid;grid-template-columns:'+(t.photos.length>1?'1fr 1fr':'1fr')+';gap:4px;margin:8px 0;border-radius:16px;overflow:hidden">'+t.photos.slice(0,4).map(function(p){return '<img src="'+p+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">'}).join('')+'</div>':'')+XSpin.img(t.spin);
   h+='<div class="ac"><span>'+I.rep+cnt(t.reply)+'</span><span>'+I.rt+cnt(t.rt)+'</span><span>'+I.heart+cnt(t.like)+'</span><span>'+I.view+cnt(t.view)+'</span><span style="min-width:0">'+I.bm+'</span><span style="min-width:0">'+I.sh+'</span></div></div>'+'</div>';
  });
  if(S.fab)h+='<div class="fabbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>';
@@ -69,6 +69,7 @@ function renderList(){
   uc('프로필 사진','avatar','clra',t.avatar,t.avatar?'선택됨':'선택된 파일 없음')+'</div>'+
   '<div class="grid2" style="align-items:end"><label>시간<input type="text" data-k="time"></label><label class="sw lkw" style="margin:0"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+
   '<label>내용<input type="text" data-k="text"></label>'+
+  '<label>스핀스핀 (비우면 없음)<textarea data-k="spin" rows="2"></textarea></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
   uc('사진 첨부 (여러 장)','photos','clrp',(t.photos||[])[0],(t.photos&&t.photos.length)?t.photos.length+'장 선택됨':'선택된 파일 없음',1)+
   '<div class="switches"><label class="sw"><input type="checkbox" data-k="rtOn"><span class="knob"></span>리트윗 표시</label></div>'+
@@ -124,4 +125,5 @@ document.getElementById('bannerFile_del').onclick=function(){S.banner=''; docume
  };
 }
 sync();bind();renderList();render();
+XSpin.ready(render);
 })();
