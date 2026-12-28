@@ -33,7 +33,9 @@ function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.la
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
   var on=cur.c.id==='bd-main-open',chat=document.getElementById('chat');chat.innerHTML='';
   /* 화면에 따라 탭을 보이거나 숨김: 친구(친구 목록) · 채팅(대화, 사진 탭 대신) */
-  setTimeout(function(){var id=api.now().c.id,talk=id==='bd-talk-chat';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=talk})},60);
+  function tabs(){var id=api.now().c.id,talk=id==='bd-talk-chat';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=talk})}
+  /* 처음 열 때는 탭 단추가 늦게 생겨서 몇 번 더 맞춤 */
+  [60,500,1500,4000].forEach(function(ms){setTimeout(tabs,ms)});
   if(cur.c.id==='bd-talk-chat')return talk(api,box,chat);
   if(!on)return;var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
   var D=api.S.buddy,O=api.S.opt[cur.k]=api.S.opt[cur.k]||{},set=function(o,k,again){return function(v){o[k]=v;api.keep();if(again)api.fields();api.later()}};
