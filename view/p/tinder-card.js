@@ -3,6 +3,8 @@
 (function(){var d=VW.d,T=TD,K=d.K,O=K.O,W='#fff',VH=393*16/9,CUT=808-VH; /* 영상은 아래쪽 것들이 CUT 만큼 올라옴 */
 var EM={'진지한 연애':'love','장기적인 관계':'long','진지한 관계를 원하지만 가벼운 만남도 괜찮음':'open','가벼운 만남을 원하지만 진지한 관계도 괜찮음':'short','가벼운 만남':'fun','새로운 친구':'friend','아직 잘 모르겠음':'think'};
 /* 관계 목표 이모지는 아이폰 이모지 그림(view/img/tinder) */
+/* 이모지 뒤 빛 색 */
+var GLOW={love:'235,70,190',long:'255,80,130',open:'255,70,70',short:'255,140,40',fun:'150,90,255',friend:'50,160,255',think:'240,200,50'};
 function emoji(n){return d.pic(window.VIEW_ROOT+'img/tinder/'+n+'.png')}
 Object.keys(EM).forEach(function(k){emoji(EM[k])});
 var IDX={like:0,nope:1,super:2},BTN={like:3,nope:1,super:2},DIR={like:[1,0],nope:[-1,0],super:[0,-1]};
@@ -11,7 +13,7 @@ var BX=[44.7,120.5,196.3,272.5,348],BR=[24,31.5,23.5,31.5,23.5],BY=712.5,BG='#14
 function clamp(k){return Math.max(0,Math.min(1,k))}
 function out(k){return 1-Math.pow(1-clamp(k),3)}
 function line(p,x,y,z,c,w,v){d.path(p,x,y,z,{c:c,w:w,vb:v})}
-function glow(x,y,r,a,b){var g=K.c(),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,a);q.addColorStop(.45,b);q.addColorStop(1,'rgba(200,60,200,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function glow(x,y,r,c){var g=K.c(),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+c+',.8)');q.addColorStop(.45,'rgba('+c+',.45)');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
 /* 카드 한 장. 화면 높이 H(미리보기 808, 영상 9:16). 아래 모서리만 둥글고, 끌릴 때(all)는 네 모서리 */
 function card(p,H,all){
  var off=H-808,B=760+off,im=p.img?d.pic(p.img):null,ph=B-44;
@@ -23,8 +25,8 @@ function card(p,H,all){
  if(p.badge){var s='내가 받은 LIKE',sw=K.tw(s,13.5,500)+31;K.rr(16,Y-56.5,sw,25,12.5,'#eebd0a');K.txt(s,24,Y-39.3,13.5,500,'#191300');line('M9 5l7 7-7 7',16+sw-12,Y-44,12,'#191300',2.6)}
  var n=d.cut(p.name,270,29,500);K.txt(n,17,Y,29,500,W);K.txt(p.age,17+K.tw(n,29,500)+11,Y,29,400,W);
  K.cir(21,Y+21.5,4.8,null,W,1.9);line('M24.6 25.1l3.4 3.4',24,Y+24,48,W,3.8,48);K.txt('내가 찾는 관계',36,Y+28,15.5,400,W);
- var cy=Y+54,e=emoji(EM[p.goal]||'love');glow(32,cy,27,'rgba(235,70,190,.8)','rgba(190,55,190,.45)');if(e)K.c().drawImage(e,32-13,cy-13,26,26);
- K.txt(d.cut(p.goal,325,20,500),57,Y+61,20,500,W);
+ var cy=Y+54,e=emoji(EM[p.goal]||'love');glow(32,cy,27,GLOW[EM[p.goal]||'love']);if(e)K.c().drawImage(e,32-13,cy-13,26,26);
+ var gz=Math.min(20,20*322/K.tw(p.goal,20,500));K.txt(p.goal,57,Y+61,gz,500,W); /* 긴 목표는 글자를 줄여 다 보이게 */
  var uy=590+off;K.cir(361.5,uy,16,'rgba(16,13,13,.82)','rgba(255,255,255,.08)',1);line('M12 20V5M5.5 11.5 12 5l6.5 6.5',361.5,uy,21,W,3.6)}
 /* 더 볼 카드가 없을 때 */
 function none(){K.rr(0,44,393,808,0,BG);var y=44+VH*.46;K.cir(196.5,y,96,'rgba(255,60,90,.14)');K.cir(196.5,y,58,'rgba(255,60,90,.24)');K.cir(196.5,y,36,W);T.flame(196.5,y,44);d.mid('근처에 있는 사람을 찾는 중...',196.5,y+140,16,600,'rgba(255,255,255,.7)')}
