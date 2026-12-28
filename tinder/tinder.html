@@ -18,7 +18,17 @@
 <label class="file">메인 이미지<input type="file" id="iPhoto" accept="image/*"></label>
 <label>사진 세로 위치<input type="range" id="iPos" min="0" max="100"></label><label>사진 가로 위치<input type="range" id="iPosX" min="0" max="100"></label><label>사진 확대/축소<input type="range" id="iZoom" min="100" max="250" value="100"></label><p class="photo-help">프리뷰 사진을 끌어서 위치를 맞출 수도 있어요.</p>
 </div>
-<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div></section>
+<div class="ps-pn" data-t="대화방" hidden>
+<label class="file">내 사진<input type="file" id="iMe" accept="image/*"></label>
+<div id="chatList"></div><button type="button" id="chatAdd">+ 메시지 추가</button>
+<p class="photo-help">매치되면 새 대화방이 생기고 위 메시지가 차례로 올라와요. 프로필을 담을 때 같이 담겨요.</p>
+</div>
+<div class="ps-pn" data-t="영상" hidden>
+<button type="button" id="tdAdd">+ 지금 프로필 담기</button>
+<div id="tdList"></div>
+<p class="photo-help" id="tdMsg">담은 순서대로 넘기는 영상이 돼요. 안 담으면 지금 프로필 하나로 만들어요.</p>
+</div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="anim" type="button">영상 저장</button></div></section>
 </div></div>
-<script>window.PS_ORGANIZE=false</script><script src="tinder.js?v=6"></script><script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tinder/live.html"></script><script src="../view/boot.js?v=25" data-v="tinder-card"></script><link rel="stylesheet" href="../ps-clean.css?v=2">
+<script>window.PS_ORGANIZE=false</script><script src="tinder.js?v=7"></script><script src="../upl.js?v=6" defer></script><script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tinder/live.html"></script><script src="../view/boot.js?v=26" data-v="tinder-card"></script><link rel="stylesheet" href="../ps-clean.css?v=2">
 </body></html>
