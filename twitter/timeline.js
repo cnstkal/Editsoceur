@@ -16,12 +16,23 @@
   function bgi(u){return u?"background-image:url('"+u+"')":''}
   function render(){
     for(var i=0;i<2;i++){var e=$('xT'+i);e.innerHTML=esc(S.tabs[i])+(i===0&&S.act==='0'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>':'');e.className='xtab'+(String(i)===S.act?' on':'')}
-    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'" style="flex-wrap:wrap">'+(x.rtOn&&x.rtby?'<div style="width:100%;display:flex;gap:8px;align-items:center;font:700 13px/1.2 system-ui;color:#536471;padding:0 0 6px 0">↻ '+esc(x.rtby)+' 님이 재게시함</div>':'')+(x.av?'<img class="xa" alt="" src="'+x.av+'" style="object-fit:cover">':'<i class="xa"></i>')+'<div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span>'+MO+'</div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+XSpin.img(x.spin)+ac(x)+'</div></div>'});
+    var h='';S.t.forEach(function(x){h+='<div class="xw" data-li="'+S.t.indexOf(x)+'" style="flex-wrap:wrap">'+(x.rtOn&&x.rtby?'<div style="width:100%;display:flex;gap:8px;align-items:center;font:700 13px/1.2 system-ui;color:#536471;padding:0 0 6px 0">↻ '+esc(x.rtby)+' 님이 재게시함</div>':'')+(x.av?'<img class="xa" alt="" src="'+x.av+'" style="object-fit:cover">':'<i class="xa"></i>')+'<div class="xc2"><div class="xn"><b>'+esc(x.n)+'</b>'+(x.lock?LK:'')+'<span>'+esc(x.h)+' · '+esc(x.time)+'</span>'+MO+'</div><div class="xtx">'+esc(x.x)+'</div>'+photoGrid(x)+XSpin.img(spinOn(x)?x.spin:'')+ac(x)+'</div></div>'});
     $('xL').innerHTML=h}
+  function spinOn(x){return x.spinOn==null?!!x.spin:!!x.spinOn}
+  function sw(f,on,t){return '<label class="xk"><input type="checkbox" data-f="'+f+'"'+(on?' checked':'')+'> '+t+'</label>'}
+  function inp(f,v,t){return '<label>'+t+'<input data-f="'+f+'" value="'+esc(v)+'"></label>'}
   function list(){var h='';S.t.forEach(function(x,i){
-    h+='<div class="xc" data-i="'+i+'"><div class="row"><label>이름<input data-f="n" value="'+esc(x.n)+'"></label><label>아이디<input data-f="h" value="'+esc(x.h)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label></div>'+
-    '<label>내용<textarea data-f="x" rows="2">'+esc(x.x)+'</textarea></label><label>스핀스핀 (비우면 없음)<textarea data-f="spin" rows="2">'+esc(x.spin||'')+'</textarea></label><div class="row"><label>멘션<input data-f="r" value="'+esc(x.r)+'"></label><label class="xk"><input type="checkbox" data-f="rtOn"'+(x.rtOn?' checked':'')+'> 재게시 표시</label><label>재게시한 사람 이름<input data-f="rtby" value="'+esc(x.rtby||'')+'"></label><div class="dcr c3"><label>리트윗<input data-f="rt" value="'+esc(x.rt)+'"></label><label>마음<input data-f="lk" value="'+esc(x.lk)+'"></label><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label></div></div>'+'<div class="row" style="align-items:center"><label class="file">프로필 사진<input type="file" accept="image/*" data-f="av"></label><label class="xk"><input type="checkbox" data-f="lock"'+(x.lock?' checked':'')+'> 자물쇠</label></div>'+
-    '<div class="xph-list">'+(x.photos||[]).map(function(p,k){return '<div class="xph"><img src="'+p+'" alt=""><button type="button" class="xph-x" data-a="rp" data-k="'+k+'">✕</button></div>'}).join('')+'</div><label class="xadd">+ 사진 추가 (여러 장 가능)<input type="file" accept="image/*" multiple data-f="photos"></label>'+'<div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
+    h+='<div class="xc" data-i="'+i+'">'+
+    '<div class="dcr c2">'+inp('n',x.n,'이름')+inp('h',x.h,'아이디')+'</div>'+
+    '<div class="row">'+inp('time',x.time,'시간')+'</div>'+
+    '<div class="dcr c3">'+inp('rt',x.rt,'리트윗')+inp('lk',x.lk,'마음')+inp('vw',x.vw,'조회수')+'</div>'+
+    '<label>내용<textarea data-f="x" rows="2">'+esc(x.x)+'</textarea></label>'+
+    '<div class="xph-list">'+(x.photos||[]).map(function(p,k){return '<div class="xph"><img src="'+p+'" alt=""><button type="button" class="xph-x" data-a="rp" data-k="'+k+'">✕</button></div>'}).join('')+'</div><label class="xadd">+ 사진 추가 (여러 장 가능)<input type="file" accept="image/*" multiple data-f="photos"></label>'+
+    '<div class="row">'+inp('r',x.r,'멘션')+'</div>'+
+    '<div class="row"><label class="file">프로필 사진<input type="file" accept="image/*" data-f="av"></label></div>'+
+    '<div class="row">'+sw('spinOn',spinOn(x),'스핀스핀')+(spinOn(x)?'<label>스핀스핀 내용<textarea data-f="spin" rows="2">'+esc(x.spin||'')+'</textarea></label>':'')+
+    sw('lock',x.lock,'자물쇠')+sw('rtOn',x.rtOn,'재게시 표시')+(x.rtOn?inp('rtby',x.rtby||'','재게시한 사람'):'')+'</div>'+
+    '<div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
     $('xlist').innerHTML=h}
   function set(){$('iAct').value=S.act;$('iCompose').checked=localStorage.getItem('editsoceur-twitter-compose-enabled')!=='false'}
   function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){} S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.t)||!Array.isArray(S.tabs))throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();list();render()}
@@ -32,7 +43,7 @@
   L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f||e.target.type==='file'||e.target.type==='checkbox')return;S.t[ix(e)][f]=e.target.value;persist();render()});
   L.addEventListener('change',function(e){var t=e.target,f=t.dataset.f;if(!f)return;var o=S.t[ix(e)];
     if(f==='photos'){var fs=[].slice.call(t.files||[]);if(!fs.length)return;o.photos=o.photos||[];Promise.all(fs.map(function(fl){return new Promise(function(res){rd(fl,res)})})).then(function(ds){o.photos=o.photos.concat(ds);t.value='';persist();list();render()});return}
-    if(t.type==='checkbox'){if(f==='rtOn')o.rtOn=t.checked;else o.lock=t.checked;persist();render()}else if(t.type==='file'&&t.files[0])rd(t.files[0],function(d){o.av=d;persist();render()})});
+    if(t.type==='checkbox'){o[f]=t.checked;persist();if(f!=='lock')list();render()}else if(t.type==='file'&&t.files[0])rd(t.files[0],function(d){o.av=d;persist();render()})});
   L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.t;
     if(a==='rp'){S.t[i].photos.splice(+e.target.dataset.k,1);persist();list();render();return}
     if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
