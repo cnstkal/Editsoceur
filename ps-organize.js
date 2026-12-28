@@ -38,7 +38,7 @@ function organize(pn){
   if(pn.querySelector('h2,h3,.ec,.pso'))return;            /* 이미 나뉜 탭 */
   var blocks=[];
   [].slice.call(pn.children).forEach(function(b){
-    if(b.matches('script,style,template'))return;
+    if(b.matches('script,style,template,.ps-acts'))return;
     var kids=[].slice.call(b.children);
     /* 여러 칸이 한 줄(.row)에 섞여 있으면 칸별로 나눠서 분류 */
     if(/\brow\b/.test(b.className)&&b.attributes.length===1&&kids.length>1&&kids.every(function(k){return k.tagName==='LABEL'})){
@@ -63,7 +63,7 @@ function organize(pn){
     });
     pn.appendChild(c);
   });
-  [].slice.call(pn.children).forEach(function(b){if(b.__emptyRow&&!b.children.length)b.remove()});
+  [].slice.call(pn.children).forEach(function(b){if(b.__emptyRow&&!b.children.length)b.remove();else if(b.matches('.ps-acts'))pn.appendChild(b)});/* 저장 줄은 언제나 맨 끝 */
 }
 function run(){
   var side=document.querySelector('.ps-side');if(!side)return;

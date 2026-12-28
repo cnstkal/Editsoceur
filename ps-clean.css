@@ -1,0 +1,106 @@
+/* 모든 수정창 정리(맨 마지막에 불러옴, 화면별 studio.css 보다 뒤): 선·테두리 대신 채운 칸.
+   사용자 요청: 정렬을 맞추고 자리를 아낀다. 한 줄에 하나, 이름은 왼쪽 --lw 폭, 칸·사진·막대·색은 모두 그 오른쪽 같은 선에서 시작.
+   긴 글(textarea)만 이름 아래 폭 가득. */
+html body .ps-side:not(#_){--lw:92px;--f:#f2f3f5;--f2:#e9ebef;--t:#17181c;--l:#50555e;--m:#868c96;--p:#e8457a;--pb:#fde8ef;--d:#d61f55;font-family:Pretendard,-apple-system,sans-serif;letter-spacing:-.02em;color:var(--t)}
+html body .ps-side:not(#_) :is(input,select,textarea,button,label){font-family:inherit;letter-spacing:-.02em}
+html body .ps-side:not(#_) hr{display:none}
+@media(max-width:1099px){html body .ps-side:not(#_)>.ps-lbl,html body .ps-side:not(#_)>h2,html body .ps-side:not(#_)>.ps-sub{display:none!important}
+html body .ps-side:not(#_){padding:14px 16px 0!important;box-shadow:none!important;border-radius:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important}}
+
+/* 탭: 밑줄 없이 알약 */
+html body .ps-side:not(#_) .ps-seg:not(:has(>button:nth-child(2))){display:none!important}
+html body .ps-side:not(#_) .ps-seg{display:flex!important;gap:2px!important;margin:0 0 12px!important;padding:3px!important;border:0!important;border-radius:14px!important;background:var(--f)!important;box-shadow:none!important;overflow-x:auto}
+html body .ps-side:not(#_) .ps-seg button{flex:1 0 auto!important;height:36px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--m)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
+html body .ps-side:not(#_) .ps-seg button::after,html body .ps-side:not(#_) .ps-seg button::before{display:none!important}
+html body .ps-side:not(#_) .ps-seg button.on{background:#fff!important;color:var(--t)!important;font-weight:700!important;box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
+/* 창 안의 작은 고르기(팔로우/팔로잉, 구독중/종료 등) */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:not(.ps-seg):not(.row):not(.ops):not(.adds):has(>button.on):not(:has(>:not(button))):not(:has(img)):not(:has(canvas)){display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 16px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:not(.ps-seg):not(.row):not(.ops):not(.adds):has(>button.on):not(:has(>:not(button))):not(:has(img)):not(:has(canvas))>button{flex:1 1 auto;min-width:56px;height:40px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:11px!important;background:var(--f)!important;color:var(--l)!important;font-size:14px!important;font-weight:600!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:not(.ps-seg):not(.row):not(.ops):not(.adds):has(>button.on):not(:has(>:not(button))):not(:has(img)):not(:has(canvas))>button.on{background:var(--pb)!important;color:var(--p)!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>button.on)>button::after{display:none!important}
+
+/* 묶음 제목: 선 없이 여백으로 */
+html body .ps-side:not(#_) .pso{margin:0!important;padding:0!important;border:0!important}
+html body .ps-side:not(#_) .pso+.pso{margin-top:6px!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(h2,h3,h4){margin:10px 0 8px!important;padding:0!important;border:0!important;background:none!important;color:var(--t)!important;font-size:15px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.4}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) .ps-pn>:is(h2,h3):first-child,html body .ps-side:not(#_) :is(.ps-edwrap,.editor) .pso:first-child>h4:first-child{margin-top:0!important}
+
+/* 이름 | 칸 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) label:has(>:is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea)){display:grid!important;grid-template-columns:var(--lw) minmax(0,1fr)!important;align-items:center!important;gap:4px 10px!important;width:auto!important;min-width:0!important;min-height:42px;margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;color:var(--l)!important;font-size:13px!important;font-weight:600!important;line-height:1.3;text-align:left;word-break:keep-all}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) label:has(>textarea){grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color]),select,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:none!important;height:42px!important;margin:0!important;padding:0 12px!important;border:1.5px solid transparent!important;border-radius:12px!important;background-color:var(--f)!important;box-shadow:none!important;color:var(--t)!important;font-size:16px!important;font-weight:500!important;line-height:normal;outline:0}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) textarea{height:auto!important;min-height:84px;padding:10px 12px!important;line-height:1.5!important;resize:vertical}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) select{-webkit-appearance:none;appearance:none;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350555e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(input,select,textarea):focus{border-color:var(--p)!important;background-color:#fff!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) ::placeholder{color:#a5abb5}
+/* 입력칸 옆에 단추가 붙는 줄 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>input:not([type=checkbox],[type=file],[type=color],[type=range])):has(>button):not(:has(>label,>div)){display:flex!important;align-items:center;gap:8px}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>button)>input:not([type=checkbox],[type=file],[type=color],[type=range]){flex:1 1 0!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>input)>button{flex:none;margin:0!important}
+
+/* 이름+칸 하나 옆에 단추가 붙는 줄(칩 목록 등): 칸이 남는 자리를 모두 차지 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>label>input:not([type=checkbox])):has(>button):not(:has(>label~label)):not(:has(>div)){display:flex!important;align-items:center;gap:8px;margin:0 0 8px!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>label>input:not([type=checkbox])):has(>button):not(:has(>label~label)):not(:has(>div))>label{flex:1 1 0!important;margin:0!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>label>input:not([type=checkbox])):has(>button):not(:has(>label~label)):not(:has(>div))>button{flex:0 0 58px!important;width:58px!important;min-width:0!important}
+/* 이름 + 고르기가 한 줄(.ps-tg)인 곳도 같은 시작선 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.ps-tg,.trow):has(>select){display:grid!important;grid-template-columns:var(--lw) minmax(0,1fr)!important;gap:10px}
+
+/* 두 칸·세 칸 줄도 한 줄에 하나(시작선을 맞춤) */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.row,.row2,.grid2,.grid3,.grid4,.r2,.r3,.pr,.city-row,.alarm-row):not(:has(>button)){display:block!important;margin:0!important;padding:0!important}
+
+/* 색·미는 막대·체크 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) input[type=color]{width:56px!important;height:34px!important;flex:none!important;padding:0!important;border:0!important;border-radius:10px;background:none}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) input[type=color]::-webkit-color-swatch{border:1px solid rgba(0,0,0,.12);border-radius:10px}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) input[type=range]{accent-color:var(--p);width:100%!important;height:32px;min-width:0;margin:0!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) input[type=checkbox]{accent-color:var(--p)}
+/* 켜고 끄기 줄 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.ps-tg,.trow){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:40px;margin:0 0 4px!important;padding:0!important;border:0!important;background:none!important;color:var(--l)!important;font-size:13px!important;font-weight:600!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.switches,.musicbox,.ps-pic){margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+
+/* 항목 묶음: 테두리 대신 옅은 바탕 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.card,.ec,.xc,.pf-card,.it,.pcard,.mc,.ecard,.cm-card,.gbox,.pe,.it2){margin:0 0 10px!important;padding:12px 12px 8px!important;border:0!important;border-radius:14px!important;background:#f7f8fa!important;box-shadow:none!important;--lw:80px}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.card,.ec,.xc,.pf-card,.it,.pcard,.mc,.ecard,.cm-card,.gbox,.pe,.it2) :is(input:not([type=checkbox],[type=file],[type=range],[type=color]),select,textarea){background-color:#fff!important;border-color:#e6e8ec!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.card,.ec,.xc,.pf-card,.it,.pcard,.mc,.ecard,.cm-card,.gbox,.pe,.it2)>:last-child{margin-bottom:0!important}
+
+/* 사진 칸도 한 줄: 이름 | 작은 그림 | 변경 · 삭제 */
+html body .ps-side:not(#_) .upl{align-self:stretch;width:100%!important;box-sizing:border-box;display:grid!important;grid-template-columns:var(--lw) 42px minmax(0,1fr)!important;align-items:center;gap:0 10px!important;margin:0 0 8px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body .ps-side:not(#_) .upl-body{display:contents!important}
+html body .ps-side:not(#_) .upl-label{order:1;grid-row:1;grid-column:1;color:var(--l)!important;font-size:13px!important;font-weight:600!important;line-height:1.3;word-break:keep-all;margin:0!important}
+html body .ps-side:not(#_) .upl-th{grid-row:1;grid-column:2;width:42px!important;height:42px!important;margin:0!important;border:0!important;border-radius:10px!important;background:var(--f2)!important;overflow:hidden;font-size:11px!important}
+html body .ps-side:not(#_) .upl-name{display:none!important}
+html body .ps-side:not(#_) .upl-acts{grid-row:1;grid-column:3;display:flex!important;gap:8px!important;margin:0!important}
+html body .ps-side:not(#_) :is(label.upl-btn,button.upl-del){display:flex!important;flex:1 1 0;align-items:center;justify-content:center;width:auto!important;height:42px!important;min-height:0!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:11px!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important;cursor:pointer}
+html body .ps-side:not(#_) label.upl-btn{background:var(--f2)!important;color:var(--t)!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.card,.ec,.xc,.it,.mc,.cm-card,.ecard,.pcard,.pe,.it2) label.upl-btn{background:#fff!important;box-shadow:0 0 0 1px #dfe2e7!important}
+html body .ps-side:not(#_) button.upl-del{flex:.6 1 0;background:var(--pb)!important;color:var(--d)!important}
+
+/* 단추 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(button.ghost,button.secondary,button.add,button.mini,button.ps-ghost,.adds>button,.ps-savers>button){display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px!important;height:auto!important;margin:0 0 8px!important;padding:8px 14px!important;border:0!important;border-radius:12px!important;background:var(--f2)!important;color:var(--t)!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important;cursor:pointer}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(button.addc,.ps-addp){display:flex!important;align-items:center;justify-content:center;width:100%;min-height:42px!important;margin:0 0 8px!important;border:0!important;border-radius:12px!important;background:var(--pb)!important;color:var(--p)!important;font-size:14px!important;font-weight:700!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) .adds{display:flex!important;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) .adds>button{flex:1 1 130px;width:auto!important;margin:0!important}
+/* 순서·삭제 단추 줄: 언제나 한 줄 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.row,.row2,.row3,.ops,.acts,.cm-ops,.r2,.grid2,.grid3):has(>button){display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin:0 0 8px!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.row,.row2,.row3,.ops,.acts,.cm-ops,.r2,.grid2,.grid3)>button,html body .ps-side:not(#_) :is(.ps-edwrap,.editor) button:is(.xb,.eb){flex:1 1 0!important;width:auto!important;min-width:44px!important;height:38px!important;min-height:0!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:10px!important;background:var(--f2)!important;color:var(--t)!important;font-size:15px!important;font-weight:700!important;white-space:nowrap}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.card,.ec,.xc,.it,.mc,.cm-card,.ecard,.pcard,.pe,.it2) :is(.row,.row3,.ops,.acts,.cm-ops,.r2,.grid2)>button{background:#fff!important;box-shadow:0 0 0 1px #dfe2e7}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) :is(.row,.row2,.row3,.ops,.acts,.cm-ops,.r2,.grid2,.grid3):has(>button:nth-child(2))>button:last-child,html body .ps-side:not(#_) :is(.ps-edwrap,.editor) button:is(.del,[data-del],[data-a=del],[data-act=del]){background:var(--pb)!important;color:var(--d)!important;box-shadow:none!important}
+
+/* 안내 글 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) .hint{margin:2px 2px 12px!important;color:var(--m)!important;font-size:13px!important;line-height:1.5}
+
+/* 아래 저장 줄 */
+html body .ps-side:not(#_) .ps-acts{display:flex!important;flex-wrap:nowrap;gap:8px!important;margin:16px 0 0!important;border:0!important;background:#fff!important}
+html body .ps-side:not(#_) .ps-acts>button,html body .ps-side:not(#_) .ps-acts>a{height:48px!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:14px!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important;white-space:normal;line-height:1.25;word-break:keep-all}
+html body .ps-side:not(#_) .ps-acts>#reset{flex:.8 1 0!important;background:var(--f2)!important;color:var(--t)!important}
+html body .ps-side:not(#_) .ps-acts>:is(#savePng,#save){flex:1.3 1 0!important}
+html body .ps-side:not(#_) .ps-acts>:not(#reset):not(#savePng):not(#save){flex:1.3 1 0!important;width:auto!important;min-width:0!important}
+@media(max-width:1099px){html body .ps-side:not(#_) .ps-acts{position:sticky;bottom:0;z-index:5;margin:14px -16px 0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;box-shadow:0 -8px 16px -10px rgba(0,0,0,.14)!important}}
+/* 저장 줄 밖의 영상 단추도 같은 모양 */
+html body .ps-side:not(#_)>button#anim:only-of-type,html body .ps-side:not(#_) :not(.ps-acts)>button#anim:only-of-type{min-height:46px!important;display:block!important;width:100%!important;height:46px!important;flex:none!important;margin:8px 0!important;border:0!important;border-radius:12px!important;background:var(--pb)!important;color:var(--p)!important;font-size:14px!important;font-weight:700!important}
+/* 체크 하나 + 이름은 한 줄, 긴 이름은 줄 바꿈 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) label:has(>input[type=checkbox]:only-child):not(.sw){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-height:38px;margin:0 0 6px!important;color:var(--l)!important;font-size:13px!important;font-weight:600!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) label{white-space:normal!important;overflow-wrap:anywhere}
+/* 고르기 + 삭제 단추 줄 */
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>button)>select:not(#_){flex:1 1 0!important;width:auto!important;min-width:0!important}
+html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>select)>button:not(:only-child){flex:0 0 46px!important;width:46px!important;min-width:0!important}
