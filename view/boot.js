@@ -35,13 +35,14 @@ var APP={
  notes:'notes/base.js',
  calls:'',memo:'notes/base.js',
  discord:'discord/art.js discord/m/base.js',
+ spin:'spinspin/paths.js',
  commu:'live/icons.js live/mm.js commu/paths.js',
  dc:'live/icons.js live/icons2.js live/mm.js dcinside/art.js',
  music:'music/clips.js music/base.js music/screens.js',
  zoom:'zoom/art.js zoom/m/base.js zoom/m/people.js'
 };
 /*END*/
-var UT=['bubble','sumone','x','tiktok','every','blog','google','youtube','netflix','webtoon','pin','commu','dc','discord']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
+var UT=['bubble','sumone','x','tiktok','every','blog','google','youtube','netflix','webtoon','pin','commu','dc','discord','spin']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
 var app=V.split('-')[0],list=BASE.split(' ').concat((APP[app]||'').split(' ').filter(Boolean)).map(function(p){return 'lib/'+p}).concat(['view.js']).concat(UT.indexOf(app)>=0?['p/'+app+'.js']:[],['p/'+V+'.js']);
 window.VIEW_ROOT=R;
 /* 순서를 지켜 실행(async=false). 먼저 받아 두므로 빠르다 */

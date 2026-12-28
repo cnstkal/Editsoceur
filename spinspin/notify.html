@@ -1,63 +1,41 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script src="../nozoom.js?v=3"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script src="../nozoom.js?v=3"></script>
 <title>스핀스핀 알림</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../community/back.css?v=1">
+<link rel="stylesheet" href="../community/studio.css?v=2">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="../chat-editor.css?v=1">
-<link rel="stylesheet" href="notify.css">
-<link rel="stylesheet" href="../everytime/anim.css?v=2">
-</head>
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-imgadd .ps-ghost{display:block;text-align:center;cursor:pointer}.ps-imgrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px;border:1px solid #e5e5e5;border-radius:12px}.ps-imgrow img{width:48px;height:48px;object-fit:cover;border-radius:8px}.ps-imgrow span{flex:1;font-size:13px}</style><style>#l-img .ops{display:none!important}</style></head>
 <body class="studio">
-<div class="ps-wrap">
-  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
-  <div class="ps-grid">
-    <section class="ps-card ps-main">
-      <div class="ps-lbl">Live Preview</div>
-      <div class="ps-stage"><div class="ps-frame">
-        <div class="sp" id="screen">
-          
-          <div class="n-band"></div>
-          <div class="n-head"><b id="nTitle">받은 알림</b><span><svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span></div>
-          <div class="n-tabs"><span class="on">모두</span><span>커미션</span><span>프라이빗</span><span>멤버십</span><span>스타</span></div>
-          <div class="n-list" id="nList"></div>
-          <nav class="sp-nav"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></span></nav>
-        </div>
-      </div></div>
-    </section>
-    <section class="ps-card ps-side">
-      <div class="ps-lbl">Edit Panel</div>
-      <h2>스핀스핀 알림 수정</h2>
-      <div class="ps-edwrap"><section class="editor">
-<label>제목<input id="inTitle" value="받은 알림"></label>
-<div id="items"></div>
-<button type="button" class="ps-ghost" id="addItem">+ 알림 추가</button>
-      </section></div>
-      <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="animBtn" type="button">애니메이션으로 저장</button></div>
-    </section>
-  </div>
+<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><span></span></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>스핀스핀 알림</h2>
+<div class="ps-stage"><div class="cm-frame" style="max-width:390px;width:100%;margin:0 auto"><div id="cap" class="phone" style="width:100%"></div></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Editor</div><h2>스핀스핀 알림 수정</h2>
+<div class="ps-edwrap"><div class="ed">
+<div class="ps-pn" data-t="기본">
+    <label>화면 제목<input data-k="title"></label>
+    <label>영상<select data-k="mv"><option value="0">스크롤</option><option value="1">하나씩 등장</option></select></label>
 </div>
-<div class="an-ov" id="anOv" hidden>
- <div class="an-box">
-  <div class="an-top"><b>애니메이션 미리보기</b><button type="button" id="anX" class="an-x">✕</button></div>
-  <div class="an-stage" id="anStage"><canvas id="anCv" width="1080" height="2342"></canvas></div>
-  <div class="an-seg"><button type="button" data-m="scroll" class="on">스크롤</button><button type="button" data-m="appear">페이드 인</button></div>
-  <div class="an-seg"><button type="button" data-d="down" class="on">위에서 아래로</button><button type="button" data-d="up">아래에서 위로</button></div>
-  <div class="an-seg"><button type="button" data-s="0.5">느리게</button><button type="button" data-s="1" class="on">보통</button><button type="button" data-s="2">빠르게</button></div>
-  <p class="an-info" id="anInfo"></p>
-  <div class="an-acts"><button type="button" id="anReplay">다시 보기</button><button type="button" id="anSave" class="primary">영상 저장</button></div>
- </div>
+<div class="ps-pn" data-t="알림" hidden>
+    <div id="l-noti"></div>
+    <button type="button" class="ps-ghost" id="a-noti">+ 알림 추가</button>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="logo.js?v=1"></script>
-<script src="notify.js?v=3"></script>
-<script src="../everytime/wide.js?v=3"></script>
-<script>window.EA_CFG={root:"#screen",items:"#screen .n-item",hdr:170,bar:83,hide:".sp-nav",file:"spinspin-notify"};</script>
-<script src="../everytime/eanim.js?v=22"></script>
-<script src="../cache-clear.js?v=9"></script>
-<link rel="stylesheet" href="../ps-clean.css?v=9">
+</div></div>
+<script>(function(){var ed=document.querySelector('.ed'),g=[].slice.call(ed.querySelectorAll('.ps-pn')),bar=document.createElement('div');bar.className='ps-seg';
+g.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.getAttribute('data-t');if(!i)b.className='on';
+b.onclick=function(){g.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
+if(g.length>1)ed.parentNode.insertBefore(bar,ed)})();</script>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="anim" type="button">영상 저장</button></div></section>
+</div></div>
+<script>window.PS_ORGANIZE=false;</script>
+<script src="../discord/common.js?v=1"></script>
+<script src="noti-ed.js?v=1"></script>
+<script src="../community/back.js?v=1"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="spinspin/live.html"></script><script src="../view/boot.js?v=44" data-v="spin-noti"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
 </body>
 </html>
