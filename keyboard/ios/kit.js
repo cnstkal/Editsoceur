@@ -158,7 +158,7 @@ function grad(a,b,c,d,cs){var g=x.createLinearGradient(a,b,c,d);cs.forEach(funct
 function shade(b,dy,c,fn){var s=x.getTransform().a;x.save();x.shadowColor=c;x.shadowBlur=b*s;x.shadowOffsetY=dy*s;fn();x.restore()}
 function glass(a,b,w,h,r,k){var p=P();shade(22,6,'rgba(0,0,0,'+(k==null?.16:k)+')',function(){rr(a,b,w,h,r,p.glass)});rr(a+.5,b+.5,w-1,h-1,r,null,grad(a,b,a,b+h,[p.edge,'rgba(255,255,255,.15)',p.edge]),1)}
 /* ── 글자 ── */
-function font(s,w,it){return (it?'italic ':'')+(w||400)+' '+s+'px '+FONT}
+function font(s,w,it){return (it?'italic ':'')+(w||400)+' '+s+'px '+(K.FT?K.FT+',':'')+FONT}
 /* 글자는 전부 Pretendard, 자간 -20(글자 크기의 -2%) */
 var LS='letterSpacing' in x;
 function setf(s,w,it){x.font=font(s,w,it);if(LS)x.letterSpacing=(-.02*s)+'px'}

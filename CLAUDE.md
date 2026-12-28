@@ -66,6 +66,7 @@
 - `wide.html`과 `anim.js`·`studio.js` 등은 다른 앱도 쓰므로 지우지 않는다.
 
 ## keyboard 폴더
+- 챗GPT '메인'도 Edit_video 챗GPT 모션 앱을 그대로 쓴다(사용자 요청, `keyboard/chatgpt/`). 같은 `ios`·`emoji`·`audio` 를 쓰려고 이 폴더에 두었고 `port.py` 가 함께 가져온다. `chatgpt/`에는 메뉴와 PC 화면만 남음.
 - Edit_video 키보드 모션 앱(영상 버전, MOV·MP4)을 그대로 가져온 것(사용자 요청, 메인 '기타'). 고치지 말고 `python3 -I keyboard/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
 
 ## 메뉴·탭 모양 (사용자 요청, Edit_video 첫 화면과 같게)

@@ -123,7 +123,7 @@
 | `logo/` | 로고 | `index` |
 | `meme/` | MEME | `index` |
 | `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |
-| `chatgpt/` | ChatGPT | `gpt`(편집기), `gpt-pc`(PC), `gpt-anim.js`, `back.js` |
+| `chatgpt/` | ChatGPT | `gpt-pc`(PC), `gpt-anim.js`, `back.js` · 메인은 `keyboard/chatgpt/`(Edit_video 모션 앱) |
 | `animalcrossing/` | 동물의 숲 말풍선 | `animal-crossing` |
 | `etc/` | 기타 | `bereal`, `guideline_ko`(증명사진 가이드), `shomei_shashin`(일본 증명사진), `스냅챗`(자막바) |
 
