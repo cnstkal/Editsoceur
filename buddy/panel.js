@@ -2,15 +2,36 @@
 window.SCRP=(function(){
 var FACE=[['on','온라인'],['away','자리비움'],['busy','다른용무중'],['call','통화중'],['study','공부중'],['eat','식사중'],['lack','애정결핍'],['boy','남친구함'],['girl','여친구함']],
 ACT=[['talk','대화하기'],['note','쪽지 보내기'],['info','친구 정보 보기'],['lock','친구 차단'],['trash','친구 삭제']];
-function init(S){if(S.buddy)return;var d=BD.defaults(),old=function(v){return S.edit[v]!=null?S.edit[v]:v};
+function init(S){if(!S.talk)S.talk=BD.talkDef();if(S.buddy)return;var d=BD.defaults(),old=function(v){return S.edit[v]!=null?S.edit[v]:v};
   d.groups=d.groups.map(old);d.friends.forEach(function(f){f.n=old(f.n);f.m=old(f.m)});S.buddy=d}
 function el(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
 function input(name,v,fn,num){var l=el('label','',name),i=el('input');i.value=v==null?'':v;i.setAttribute('data-nokeep','');if(num)i.inputMode='numeric';i.oninput=function(){if(num)i.value=i.value.replace(/\D/g,'').slice(0,4);fn(i.value)};l.append(i);return l}
 function select(name,list,v,fn){var l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(function(p){var o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=String(v);s.onchange=function(){fn(s.value)};l.append(s);return l}
 function check(name,v,fn){var l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!v;i.setAttribute('data-nokeep','');i.onchange=function(){fn(i.checked)};l.append(i,' '+name);return l}
+function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.later()},again=function(){api.keep();api.fields();api.later()},set=function(o,k){return function(v){o[k]=v;redraw()}};
+  var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
+  box.append(select('대화 방식',[['','개인 채팅'],['1','그룹 채팅']],D.group?'1':'',function(v){D.group=!!v;again()}),
+    input('상대 이름',D.name,set(D,'name')));
+  if(D.group){D.members.forEach(function(n,i){box.append(input('상대 이름 '+(i+2),n,function(v){D.members[i]=v;redraw()}));
+      var x=el('button','xb','✕ 상대 '+(i+2)+' 빼기');x.type='button';x.onclick=function(){D.members.splice(i,1);D.msgs.forEach(function(m){if(m.w===i+2)m.w=1;else if(m.w>i+2)m.w--});again()};box.append(x)});
+    if(D.members.length<4){var am=el('button','addc','+ 상대 추가');am.type='button';am.onclick=function(){D.members.push('새 친구');again()};box.append(am)}}
+  var me=api.S.edit['☆버디짱☆'];
+  box.append(input('내 이름',me!=null?me:'☆버디짱☆',function(v){api.S.edit['☆버디짱☆']=v;redraw()}),input('광고 문구',D.ad,set(D,'ad')),input('도착 시간',D.tm,set(D,'tm')),
+    api.file('bd-tk-p0','상대 프로필 사진'));
+  if(D.group)D.members.forEach(function(n,i){box.append(api.file('bd-tk-p'+(i+1),'상대 '+(i+2)+' 프로필 사진'))});
+  box.append(api.file('bd-av-me','내 프로필 사진'));
+  /* 채팅 탭 */
+  var who=[['0','나']].concat([D.name].concat(D.group?D.members:[]).map(function(n,i){return[String(i+1),n||'상대']}));
+  D.msgs.forEach(function(m,i){var c=el('div','xc'),l=el('label','','내용'),ta=el('textarea');ta.rows=2;ta.value=m.x;ta.setAttribute('data-nokeep','');ta.oninput=function(){m.x=ta.value;redraw()};l.append(ta);
+    var f=api.file('bd-tk-m'+m.id,'사진 첨부',function(has){m.img=has;redraw()});
+    c.append(select('보낸 사람',who,m.w?Math.min(m.w,who.length-1):0,function(v){m.w=+v;redraw()}),l,f);
+    var x=el('button','xb','✕ 삭제');x.type='button';x.onclick=function(){api.drop('bd-tk-m'+m.id);D.msgs.splice(i,1);again()};c.append(x);chat.append(c)});
+  var add=el('button','addc','+ 말풍선 추가');add.type='button';add.onclick=function(){var last=D.msgs[D.msgs.length-1];D.msgs.push({id:++D.seq,w:last&&!last.w?1:0,x:'',img:false});again()};chat.append(add)}
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
-  var on=cur.c.id==='bd-main-open';
-  setTimeout(function(){[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=api.now().c.id!=='bd-main-open'})},60);
+  var on=cur.c.id==='bd-main-open',chat=document.getElementById('chat');chat.innerHTML='';
+  /* 화면에 따라 탭을 보이거나 숨김: 친구(친구 목록) · 채팅(대화, 사진 탭 대신) */
+  setTimeout(function(){var id=api.now().c.id,talk=id==='bd-talk-chat';[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=id!=='bd-main-open';if(b.textContent==='채팅')b.hidden=!talk;if(b.textContent==='사진')b.hidden=talk})},60);
+  if(cur.c.id==='bd-talk-chat')return talk(api,box,chat);
   if(!on)return;var hint=box.querySelector('.sc-hint');if(hint)hint.remove();
   var D=api.S.buddy,O=api.S.opt[cur.k]=api.S.opt[cur.k]||{},set=function(o,k,again){return function(v){o[k]=v;api.keep();if(again)api.fields();api.later()}};
   var names=D.friends.map(function(f,i){return[String(i),f.n||'(이름 없음)']});
@@ -20,7 +41,6 @@ function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('fr
   group('광고',[check('광고 보이기',D.ad,set(D,'ad',1)),D.ad&&input('광고 제목',D.adT,set(D,'adT')),D.ad&&input('광고 문구',D.adS,set(D,'adS'))]);
   group('상태 바꾸기',[check('상태 바꾸기',O.st,set(O,'st',1)),O.st&&select('바꿀 상태',FACE.slice(1).concat([['off','비접속']]),O.sv||'away',set(O,'sv'))]);
   group('친구 오른쪽 클릭',[check('오른쪽 클릭',O.cx,set(O,'cx',1)),O.cx&&select('친구',names,O.cf||0,set(O,'cf')),O.cx&&select('고를 메뉴',ACT,O.ca||'talk',set(O,'ca'))]);
-  group('영상',[check('마우스 커서',O.cur!==false,set(O,'cur'))]);
   /* 친구 탭 */
   D.groups.forEach(function(g,n){var row=input('그룹 '+(n+1),g,function(v){D.groups[n]=v;api.keep();api.later()});fr.append(row);
     if(D.groups.length>1){var del=el('button','xb','✕ 그룹 '+(n+1)+' 삭제');del.type='button';del.onclick=function(){D.groups.splice(n,1);D.friends.forEach(function(f){if(f.g===n)f.g=0;else if(f.g>n)f.g--});api.keep();api.fields();api.later()};if(n>2)fr.append(del)}});
