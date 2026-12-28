@@ -76,7 +76,7 @@ function renderList(){
  S.replies.forEach(function(t,i){
   var c=document.createElement('div');c.className='card';
   c.innerHTML='<div class="grid3"><label>이름<input type="text" data-k="name"></label><label>아이디<input type="text" data-k="handle"></label><label>시간<input type="text" data-k="time"></label></div>'+
-  '<label>내용<input type="text" data-k="text"></label>'+
+  '<label>내용<textarea rows="3" data-k="text"></textarea></label>'+
   '<div class="grid4"><label>멘션<input type="text" data-k="reply"></label><label>리트윗<input type="text" data-k="rt"></label><label>마음<input type="text" data-k="like"></label><label>조회수<input type="text" data-k="view"></label></div>'+
   '<div class="grid2"><label>프로필 사진<input type="file" accept="image/*" data-f="1"></label><label>오른쪽 위 아이콘<select data-k="icon"><option value="none">없음</option><option value="x">X</option><option value="hidden">숨김 + 점</option></select></label></div>'+
   '<div class="switches"><label class="sw"><input type="checkbox" data-k="chain"><span class="knob"></span>앞 답글에 이어짐 (연결선)</label><label class="sw"><input type="checkbox" data-k="lock"><span class="knob"></span>자물쇠</label></div>'+

@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)},STORE='editsoceur-community-post-v1',S;
-  var DEF={tabs:['DC','마이너갤','미니갤','인물갤'],act:1,gal:'임시게시판',nick:'ㅇㅇ',ip:'112.164',title:'임시 제목입니다',date:'2026.01.01 12:00',view:'1234',rec:'56',fixed:'3',down:'0',cmt:'8',body:'임시 내용입니다\n임시 내용입니다',note:'',imgs:[],wide:false,comments:[
+  var DEF={tabs:['DC','마이너갤','미니갤','인물갤'],act:1,gal:'임시게시판',nick:'ㅇㅇ',ip:'112.164',title:'임시 제목입니다',date:'2026.01.01 12:00',view:'1234',rec:'56',fixed:'3',down:'0',cmt:'8',body:'임시 내용입니다\n임시 내용입니다',note:'',imgs:[],wide:false,star:true,comments:[
     {name:'감귤장수',ip:'121.88',time:'01.01 12:04',text:'오 이거 나만 궁금한 거 아니었네'},
     {reply:true,name:'ㅇㅇ',ip:'39.7',time:'01.01 12:06',to:'감귤장수(121.88)',text:'나도 어제부터 계속 찾아봤음'},
     {reply:true,name:'감귤장수',ip:'121.88',time:'01.01 12:09',to:'ㅇㅇ(39.7)',text:'뭐 좀 나온 거 있음? - dc App'},
@@ -31,17 +31,18 @@
         +'<p>'+(c.reply&&c.to?'<a>@'+esc(c.to)+'</a> ':'')+esc(c.text)+'</p><time>'+esc(c.time)+'</time>'+X+'</li>'}).join('')+'</ul>';
     return h;
   }
+  /* 댓글 수정 칸: 에타와 같은 모양(사용자 요청) */
+  var OPS='<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
   function cmEditor(){
     $('cmList').innerHTML=S.comments.map(function(c,i){
       function f(k,l){return '<label>'+l+'<input data-i="'+i+'" data-f="'+k+'" value="'+esc(c[k])+'"></label>'}
-      return '<h2>'+(c.reply?'답글 ':'댓글 ')+(i+1)+'</h2><div class="row">'+f('name','닉네임')+f('ip','IP(선택)')+'</div>'+f('time','작성일시')+(c.reply?f('to','@대상(선택)'):'')
+      return '<div class="xc" data-i="'+i+'">'+f('name','닉네임')+f('ip','아이피')+f('time','시간')+(c.reply?f('to','@대상'):'')
         +'<label>내용<textarea data-i="'+i+'" data-f="text" rows="2">'+esc(c.text)+'</textarea></label>'
-        +'<div class="ps-tg"><span>답글로 표시</span><label class="sw"><input type="checkbox" data-i="'+i+'" data-f="reply"'+(c.reply?' checked':'')+'><i></i></label></div>'
-        +'<button type="button" class="ps-ghost" data-del="'+i+'">삭제</button>'}).join('');
+        +'<div class="xks"><label class="xk"><input type="checkbox" data-i="'+i+'" data-f="reply"'+(c.reply?' checked':'')+'> 답글</label></div>'+OPS+'</div>'}).join('');
   }
   function render(){
     var h='<div class="nv">'+S.tabs.map(function(t,i){return '<span'+(i===0?' class="on"':'')+'>'+esc(i?t:'갤러리')+'</span>'}).join('')+'<svg viewBox="0 0 24 24"><path d="M3 5h18L12 20z"/></svg></div>';
-    h+='<div class="gh"><div class="g">'+esc(S.gal)+'</div><div class="r"><span class="ic">i</span><i></i><span>설정<span class="n">N</span></span><i></i><span>연관</span><span class="wr">글쓰기</span></div></div>';
+    h+='<div class="gh'+(S.star?'':' nostar')+'"><div class="g">'+esc(S.gal)+'</div><div class="r"><span class="ic">i</span><i></i><span>설정<span class="n">N</span></span><i></i><span>연관</span><span class="wr">글쓰기</span></div></div>';
     h+='<div class="ti"><h1>'+esc(S.title)+'</h1><div class="au"><div class="l"><b>'+esc(S.nick)+'</b>'+(S.ip?'<span>('+esc(S.ip)+')</span>':'')+'<i></i><span>'+esc(S.date)+'</span></div><div class="r"><span class="gl">갤로그가기</span></div></div></div>';
     h+='<div class="st"><span>조회수 '+esc(S.view)+'</span><i></i><span>추천 '+esc(S.rec)+'</span><i></i><span class="cm">댓글 <b>'+esc(S.cmt)+'</b></span></div>';
     if(S.imgs.length)h+='<div class="im">'+S.imgs.map(function(s){return '<img src="'+s+'">'}).join('')+'</div>';
@@ -51,7 +52,7 @@
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   var F={t0:0,t1:1,t2:2,t3:3};
   function renderImgs(){$('imgList').innerHTML=S.imgs.map(function(s,i){return '<div class="ps-imgrow"><img src="'+s+'" alt=""><span>사진 '+(i+1)+'</span><button type="button" class="ps-ghost" data-img="'+i+'">삭제</button></div>'}).join('')}
-  function set(){$('ratio').value=S.wide?'16:9':'9:16';['gal','nick','ip','title','date','view','rec','fixed','down','cmt','body'].forEach(function(k){$(k).value=S[k]});renderImgs()}
+  function set(){$('ratio').value=S.wide?'16:9':'9:16';$('star').checked=!!S.star;['gal','nick','ip','title','date','view','rec','fixed','down','cmt','body'].forEach(function(k){$(k).value=S[k]});renderImgs()}
   function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.tabs))throw 0;
     /* 이전에 저장한 내용에는 없는 항목을 기본값으로 채움 */
     Object.keys(DEF).forEach(function(k){if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]))});if(S.img&&!S.imgs.length)S.imgs=[S.img];delete S.img;delete S.showImg}catch(e){S=JSON.parse(JSON.stringify(DEF))}set();cmEditor();render()}
@@ -59,12 +60,14 @@
   function count(d){var n=parseInt(S.cmt,10);if(!isNaN(n)){S.cmt=String(Math.max(0,n+d));$('cmt').value=S.cmt}}
   function onCm(e){var x=e.target,d=x.dataset;if(d.i==null)return;var c=S.comments[d.i];c[d.f]=x.type==='checkbox'?x.checked:x.value;persist();render();if(x.type==='checkbox')cmEditor()}
   $('cmList').addEventListener('input',onCm);
-  $('cmList').addEventListener('click',function(e){var d=e.target.dataset.del;if(d==null)return;S.comments.splice(+d,1);count(-1);persist();cmEditor();render()});
+  $('cmList').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=+e.target.closest('.xc').dataset.i,m=S.comments,j=a==='u'?i-1:i+1;
+    if(a==='x'){m.splice(i,1);count(-1)}else{if(j<0||j>=m.length)return;var t=m[i];m[i]=m[j];m[j]=t}persist();cmEditor();render()});
   $('addCm').onclick=function(){S.comments.push({name:'ㅇㅇ',ip:'123.45',time:'01.01 13:00',text:'내용',to:'',reply:false});count(1);persist();cmEditor();render()};
   ['gal','nick','ip','title','date','view','rec','fixed','down','cmt','body'].forEach(function(k){$(k).addEventListener('input',function(){S[k]=this.value;persist();render()})});
   $('img').addEventListener('change',function(){var inp=this,fs=[].slice.call(inp.files||[]);if(!fs.length)return;
     Promise.all(fs.map(function(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})})).then(function(urls){S.imgs=S.imgs.concat(urls);inp.value='';persist();renderImgs();render()})});
   $('ratio').addEventListener('change',function(){S.wide=this.value==='16:9';persist();render()});
+  $('star').addEventListener('change',function(){S.star=this.checked;persist();render()});
   $('imgList').addEventListener('click',function(e){var d=e.target.dataset.img;if(d==null)return;S.imgs.splice(+d,1);persist();renderImgs();render()});
   $('reset').onclick=function(){load(true)};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';

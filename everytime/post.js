@@ -22,7 +22,7 @@ if(x.r&&o)h+='<div class="rp">'+AR+body(x,1)+'</div>';
 else{h+='<div class="cm">'+body(x,0)+'</div>';o=1}});
 $('pL').innerHTML=h}
 function list(){var h='';S.c.forEach(function(x,i){
-h+='<div class="xc" data-i="'+i+'"><div class="row"><label>작성자<input data-f="n" value="'+esc(x.n)+'"></label><label>시간<input data-f="tm" value="'+esc(x.tm)+'"></label><label>좋아요<input data-f="lk" value="'+esc(x.lk||'')+'"></label></div><label>내용<input data-f="x" value="'+esc(x.x)+'"></label><div class="row xks"><label class="xk"><input type="checkbox" data-f="r"'+(x.r?' checked':'')+'> 대댓글</label><label class="xk"><input type="checkbox" data-f="w"'+(x.w?' checked':'')+'> 글쓴이 색</label></div>'+
+h+='<div class="xc" data-i="'+i+'"><div class="dcr c2"><label>작성자<input data-f="n" value="'+esc(x.n)+'"></label><label>시간<input data-f="tm" value="'+esc(x.tm)+'"></label></div><label>좋아요<input data-f="lk" value="'+esc(x.lk||'')+'"></label><label>내용<textarea rows="3" data-f="x">'+esc(x.x)+'</textarea></label><div class="row xks"><label class="xk"><input type="checkbox" data-f="r"'+(x.r?' checked':'')+'> 대댓글</label><label class="xk"><input type="checkbox" data-f="w"'+(x.w?' checked':'')+'> 글쓴이 색</label></div>'+
 '<div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
 $('clist').innerHTML=h}
 function set(){G.forEach(function(p){$(p[0]).value=S[p[1]]})}

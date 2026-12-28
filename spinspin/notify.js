@@ -29,7 +29,7 @@
     var d=document.createElement("div"); d.className="pe"; d.dataset.i=i;
     d.innerHTML='<b>알림 '+(i+1)+'</b>'
       +'<label>제목<input data-k="t" value="'+esc(it.t)+'"></label>'
-      +'<label>내용<input data-k="x" value="'+esc(it.x)+'"></label>'
+      +'<label>내용<textarea rows="3" data-k="x">'+esc(it.x)+'</textarea></label>'
       +'<label>시간<input data-k="tm" value="'+esc(it.tm)+'"></label>'
       +'<label class="chk">안읽음<input type="checkbox" data-k="u"'+(it.u?' checked':'')+'></label>'
       +'<div class="row"><button type="button" class="xb" data-del="1">삭제</button></div>';

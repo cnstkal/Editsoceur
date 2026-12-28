@@ -33,7 +33,8 @@
 <a class="btn" href="bubble/index.html"><img class="i" src="icons/bubble.png?v=2" alt=""><div><b>Bubble</b><span>아이돌 채팅</span></div></a>
 <a class="btn" href="weverse/index.html"><img class="i" src="icons/weverse.png?v=2" alt=""><div><b>Weverse</b><span>위버스 게시글, 위버스 스토리, 위버스 DM</span></div></a>
 <a class="btn" href="everytime/index.html"><img class="i" src="icons/everytime.png?v=2" alt=""><div><b>Everytime</b><span>게시판, 게시물, 쪽지, &#8249; 선택화면</span></div></a>
-<a class="btn" href="community/index.html"><img class="i" src="icons/community.svg?v=2" alt=""><div><b>Community</b><span>DC, 인스티즈, 더쿠</span></div></a>
+<a class="btn" href="community/index.html"><img class="i" src="icons/community.svg?v=2" alt=""><div><b>Community</b><span>인스티즈, 더쿠</span></div></a>
+<a class="btn" href="dcinside/index.html"><img class="i" src="icons/dc.png?v=2" alt=""><div><b>DCinside</b><span>목록, 게시글, 글쓰기</span></div></a>
 <a class="btn" href="%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8/index.html"><img class="i" src="icons/네이버블로그.png?v=2" alt=""><div><b>Naver Blog</b><span>메인, 내 페이지, 게시글</span></div></a>
 <a class="btn" href="spinspin/index.html"><img class="i" src="icons/spinspin.svg?v=2" alt=""><div><b>Spinspin</b><span>메인, 받은 알림</span></div></a>
 </nav></section>
@@ -132,6 +133,7 @@
     "weverse/index.html":"위버스 팬 커뮤니티",
     "everytime/index.html":"에브리타임 대학 커뮤니티",
     "community/index.html":"커뮤니티 게시판 카페",
+    "dcinside/index.html":"디시 디시인사이드 갤러리 DC 커뮤니티",
     "discord/discord.html":"디스코드 채팅 서버",
     "imessage/message.html":"아이메시지 문자 메시지 메세지",
     "galaxy-messages/galaxysms.html":"갤럭시 문자 삼성 메시지 삼성문자 문자 메시지 메세지",
@@ -260,7 +262,7 @@
   input.addEventListener("compositionend",run);
 })();
 </script>
-<script src="cache-clear.js?v=8"></script><script>
+<script src="cache-clear.js?v=9"></script><script>
 (function(){var t=document.querySelector('.tabs'),c=[].slice.call(document.querySelectorAll('.category')),q=document.getElementById('appSearch');
 function pick(g){[].forEach.call(t.children,function(b){b.setAttribute('aria-pressed',b.dataset.g===g)});c.forEach(function(s){s.hidden=!!g&&s.id!==g});var on=t.querySelector('[aria-pressed=true]');if(on)t.scrollLeft=on.offsetLeft-t.offsetWidth/2+on.offsetWidth/2}
 t.addEventListener('click',function(e){var b=e.target.closest('button');if(b){pick(b.dataset.g);try{sessionStorage.setItem('es-tab',b.dataset.g)}catch(x){}}});

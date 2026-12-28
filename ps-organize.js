@@ -2,7 +2,7 @@
    이미 제목(h2/h3)이나 카드(.ec)로 나뉜 탭은 건드리지 않음. 입력칸은 옮기기만 하므로 동작은 그대로. */
 (function(){
 if(window.__psOrganize)return;window.__psOrganize=true;
-var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
+var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|dcinside|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
 /* 비율 정하는 칸은 어느 화면이든 첫 탭 맨 위(사용자 요청) */
 function ratio(){var side=document.querySelector('.ps-side');if(!side)return;
   var sel=side.querySelector('select#iR,select#iRatio,select#iAr,select#iRa,select#ratio,select#ratioSel');if(!sel)return;
@@ -100,4 +100,17 @@ function run(){
 /* 탭 나누기(studio.js 등)가 끝난 뒤 실행 */
 function start(){setTimeout(run,0)}
 if(document.readyState==='complete')start();else window.addEventListener('load',start);
+})();
+
+/* 편집 카드 안의 이름(닉네임)과 시간은 한 줄에(사용자 요청) */
+(function(){
+  var NAME=/^\s*(이름|닉네임|작성자|아이디)\s*$/,TIME=/^\s*(시간|날짜|작성 ?시간|작성일시|올린 ?시간)\s*$/;
+  function text(l){var n=l.firstChild;while(n&&!(n.nodeType===3&&n.textContent.trim()))n=n.nextSibling;return n?n.textContent:''}
+  function run(){
+    [].forEach.call(document.querySelectorAll('.ps-side :is(.xc,.it,.ecard,.cmi,.cm-card,.card,.ec,.it2)'),function(c){
+      var ls=[].slice.call(c.querySelectorAll('label')),a=ls.filter(function(l){return NAME.test(text(l))})[0],b=ls.filter(function(l){return TIME.test(text(l))})[0];
+      if(!a||!b||a.parentNode===b.parentNode&&a.parentNode.classList.contains('dcr')||a.closest('.dcr'))return;
+      var w=document.createElement('div');w.className='dcr c2';a.parentNode.insertBefore(w,a);w.appendChild(a);w.appendChild(b)});
+  }
+  var t=0;new MutationObserver(function(){if(!t)t=setTimeout(function(){t=0;run()},0)}).observe(document.documentElement,{childList:true,subtree:true});run();
 })();

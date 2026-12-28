@@ -13,13 +13,14 @@
   function renderCmts(){$('vCmts').innerHTML=cmts.filter(function(c){return c.id.trim()||c.text.trim()}).map(function(c){
     return '<div class="cm"><div class="cm-t"><b>'+esc(c.id)+'</b> '+esc(c.text).replace(/([#@][^\s#@<]+)/g,'<span class="tag-in">$1</span>')+'</div>'+HEART+'</div>'}).join('')}
   function drawCmtEditor(){var l=$('cmtList');l.innerHTML='';cmts.forEach(function(c,i){
-    var box=document.createElement('div');box.className='cm-box';
-    var h=document.createElement('div');h.className='cm-bh';var t=document.createElement('span');t.textContent='댓글 '+(i+1);h.appendChild(t);
-    var x=document.createElement('button');x.type='button';x.textContent='삭제';x.onclick=function(){cmts.splice(i,1);drawCmtEditor();renderCmts()};h.appendChild(x);box.appendChild(h);
-    [['id','아이디'],['text','내용']].forEach(function(f){var n=document.createElement('input');n.placeholder=f[1];n.setAttribute('aria-label','댓글 '+(i+1)+' '+f[1]);n.value=c[f[0]];
-      n.addEventListener('input',function(){c[f[0]]=n.value;renderCmts()});box.appendChild(n)});
-    l.appendChild(box)})}
-  $('addCmt').onclick=function(){cmts.push({id:'',text:''});drawCmtEditor();$('cmtList').lastChild.firstChild.focus()};
+    var box=document.createElement('div');box.className='cm-box xc';
+    [['id','아이디','input'],['text','내용','textarea']].forEach(function(f){var lb=document.createElement('label'),n=document.createElement(f[2]);lb.textContent=f[1];if(f[2]==='textarea')n.rows=3;n.setAttribute('aria-label','댓글 '+(i+1)+' '+f[1]);n.value=c[f[0]];
+      n.addEventListener('input',function(){c[f[0]]=n.value;renderCmts()});lb.appendChild(n);box.appendChild(lb)});
+    var ops=document.createElement('div');ops.className='ops';
+    [['↑',-1],['↓',1],['✕ 삭제',0]].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='xb';b.textContent=o[0];b.setAttribute('data-a',o[1]<0?'u':o[1]?'d':'x');
+      b.onclick=function(){var j=i+o[1];if(!o[1])cmts.splice(i,1);else{if(j<0||j>=cmts.length)return;var t=cmts[i];cmts[i]=cmts[j];cmts[j]=t}drawCmtEditor();renderCmts()};ops.appendChild(b)});
+    box.appendChild(ops);l.appendChild(box)})}
+  $('addCmt').onclick=function(){cmts.push({id:'',text:''});drawCmtEditor();$('cmtList').lastChild.querySelector('input').focus()};
   function read(){
     S.user=$('iUser').value;S.liker=$('iLiker').value;S.like=$('iLike').value;S.cmt=$('iCmt').value;
     S.rep=$('iRep').value;S.shr=$('iShr').value;S.cap=$('iCap').value;S.date=$('iDate').value;

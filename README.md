@@ -66,7 +66,8 @@
 | `facebook/` | 페이스북 | `facebook`(게시물), `facebook-new`(신버전), `fb2` |
 | `tiktok/` | 틱톡 | `tiktok`, `tiktok-comments`, `tiktok-live`, `tiktok-livefeed` |
 | `everytime/` | 에브리타임 | `board`(게시판), `post`(게시물), `dm`(쪽지), `eanim.js`(애니메이션) |
-| `community/` | 커뮤니티 | `instiz`, `theqoo`(게시판), `post`(게시글), `edit.js` |
+| `community/` | 커뮤니티 | `instiz`, `theqoo`(게시판), `edit.js` |
+| `dcinside/` | 디시인사이드 | `list`(갤러리 목록), `post`(게시글), `write`(글쓰기) |
 | `weverse/` | 위버스 | `weversepost`, `weversestory`, `weversedm` |
 | `fromm/` | 프롬 | `fromm`, `list`(목록), `artist`(아티스트 프로필) |
 | `sumone/` | 썸원 | `sumone` |

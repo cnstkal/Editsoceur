@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script src="../nozoom.js?v=3"></script>
 <title>디시인사이드 게시글</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="post.css?v=16">
+<link rel="stylesheet" href="post.css?v=17">
 <link rel="stylesheet" href="../everytime/anim.css?v=2">
-<link rel="stylesheet" href="back.css?v=1">
-<link rel="stylesheet" href="studio.css?v=1">
+<link rel="stylesheet" href="back.css?v=2">
+<link rel="stylesheet" href="studio.css?v=2">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-imgadd .ps-ghost{display:block;text-align:center;cursor:pointer}.ps-imgrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px;border:1px solid #e5e5e5;border-radius:12px}.ps-imgrow img{width:48px;height:48px;object-fit:cover;border-radius:8px}.ps-imgrow span{flex:1;font-size:13px}</style></head>
@@ -22,15 +22,16 @@
 <div class="ps-pn" data-t="기본">
     <h2>기본</h2>
     <label>갤러리 이름<input id="gal"></label>
+    <div class="ps-tg"><span>이름 옆 별 표시</span><label class="sw"><input id="star" type="checkbox"><i></i></label></div>
     <div class="ps-tg"><span>비율</span><select id="ratio" class="ps-sel"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></div>
 </div>
 <div class="ps-pn" data-t="게시글" hidden>
     <h2>게시글</h2>
-    <div class="row"><label>닉네임<input id="nick"></label><label>IP<input id="ip"></label></div>
+    <div class="dcr c2"><label>닉네임<input id="nick"></label><label>아이피<input id="ip"></label></div>
     <label>제목<input id="title"></label>
     <label>작성일시<input id="date"></label>
-    <div class="row"><label>조회수<input id="view"></label><label>댓글<input id="cmt"></label></div>
-    <div class="row row3"><label>추천<input id="rec"></label><label>비추천<input id="down"></label><label>고정닉추천<input id="fixed"></label></div>
+    <div class="dcr c2"><label>조회수<input id="view"></label><label>댓글<input id="cmt"></label></div>
+    <div class="dcr c3"><label>추천<input id="rec"></label><label>비추천<input id="down"></label><label>고정닉추천<input id="fixed"></label></div>
     <label>본문 (줄바꿈 가능)<textarea id="body" rows="5"></textarea></label>
     <div class="ps-imgadd"><label class="ps-ghost">+ 사진 추가 (여러 장 선택 가능)<input id="img" type="file" accept="image/*" multiple hidden></label></div>
     <div id="imgList"></div>
@@ -48,7 +49,7 @@ ed.parentNode.insertBefore(bar,ed)})();</script>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="../everytime/wide.js?v=3"></script>
-<script src="post.js?v=9"></script>
+<script src="post.js?v=11"></script>
 
 <div class="an-ov" id="anOv" hidden>
  <div class="an-box">
@@ -62,8 +63,8 @@ ed.parentNode.insertBefore(bar,ed)})();</script>
  </div>
 </div>
 <script>window.EA_CFG={root:"#cap",items:"#cap .dc-cl > li",hdr:82,bar:0,file:"dcinside-post"};</script>
-<script src="../everytime/eanim.js?v=21"></script>
-<script src="back.js?v=1"></script>
-<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=8"></script><script src="../try.js?v=2" data-a="dcinside/live.html"></script><script src="../view/boot.js?v=40" data-v="dc-post"></script><link rel="stylesheet" href="../ps-clean.css?v=8">
+<script src="../everytime/eanim.js?v=23"></script>
+<script src="back.js?v=2"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="dcinside/live.html"></script><script src="../view/boot.js?v=41" data-v="dc-post"></script><link rel="stylesheet" href="../ps-clean.css?v=9">
 </body>
 </html>

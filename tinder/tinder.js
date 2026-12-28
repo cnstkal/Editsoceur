@@ -17,7 +17,7 @@ function db(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('es
   o.onsuccess=function(){var t=o.result.transaction('a',mode),r=fn(t.objectStore('a'));t.oncomplete=function(){ok(r.result)};t.onerror=function(){no(t.error)}}})}
 function keep(){db('readwrite',function(s){return s.put({list:list,me:window.TDME},'v')}).catch(function(){say('브라우저에 보관하지 못했어요. 새로고침하면 사라져요.')})}
 /* 대화방 메시지 */
-function renderChat(){$('chatList').innerHTML=chat.map(function(m,i){return'<div class="it" data-i="'+i+'"><label>보낸 사람<select data-c="me">'+opts([['0','상대'],['1','나']],m.me?'1':'0')+'</select></label><label>내용<input data-c="t" value="'+esc(m.t)+'"></label><div class="acts"><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div>'}).join('')}
+function renderChat(){$('chatList').innerHTML=chat.map(function(m,i){return'<div class="it" data-i="'+i+'"><label>보낸 사람<select data-c="me">'+opts([['0','상대'],['1','나']],m.me?'1':'0')+'</select></label><label>내용<textarea rows="3" data-c="t">'+esc(m.t)+'</textarea></label><div class="acts"><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div>'}).join('')}
 /* 담은 프로필 */
 function render(){$('tdList').innerHTML=list.map(function(c,i){return'<div class="it" data-i="'+i+'"><b>'+(i+1)+'. '+esc(c.name)+', '+esc(c.age)+'</b>'+
   '<label>머무는 시간(초)<input type="number" data-f="hold" min="0.5" max="30" step="0.5" value="'+c.hold+'"></label>'+

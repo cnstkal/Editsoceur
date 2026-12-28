@@ -21,12 +21,12 @@
   function build(){
     $('iTarget').value=S.target;
     $('eList').innerHTML=S.list.map(function(c,i){
-      return '<div class="ecard" data-i="'+i+'"><h3>댓글 '+(i+1)+'<button data-del="'+i+'" type="button">삭제</button></h3>'+
-      '<div class="row"><label>아이디<input data-k="id" value="'+esc(c.id).replace(/"/g,'&quot;')+'"></label><label>시간<input data-k="time" value="'+esc(c.time)+'"></label></div>'+
-      '<label>본문<textarea data-k="text" rows="2">'+esc(c.text)+'</textarea></label>'+
-      '<div class="row"><label>좋아요<input data-k="likes" value="'+esc(c.likes)+'"></label><label>답글 (0=숨김)<input data-k="rep" type="number" min="0" value="'+c.rep+'"></label></div>'+
-      '<div class="chk"><label><input type="checkbox" data-k="ver"'+(c.ver?' checked':'')+'>파란딱지</label><label><input type="checkbox" data-k="ring"'+(c.ring?' checked':'')+'>스토리 링</label></div>'+
-      '<label class="file">프로필 사진<input type="file" accept="image/*" data-av="'+i+'"></label></div>'}).join('')}
+      return '<div class="ecard xc" data-i="'+i+'">'+
+      '<div class="dcr c2"><label>아이디<input data-k="id" value="'+esc(c.id).replace(/"/g,'&quot;')+'"></label><label>시간<input data-k="time" value="'+esc(c.time)+'"></label></div>'+
+      '<div class="dcr c2"><label>좋아요<input data-k="likes" value="'+esc(c.likes)+'"></label><label>답글 (0=숨김)<input data-k="rep" type="number" min="0" value="'+c.rep+'"></label></div>'+
+      '<label>내용<textarea data-k="text" rows="3">'+esc(c.text)+'</textarea></label>'+
+      '<label class="file">프로필 사진<input type="file" accept="image/*" data-av="'+i+'"></label>'+
+      '<div class="xks"><label class="xk"><input type="checkbox" data-k="ver"'+(c.ver?' checked':'')+'> 파란딱지</label><label class="xk"><input type="checkbox" data-k="ring"'+(c.ring?' checked':'')+'> 스토리 링</label></div><div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'}).join('')}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
   $('iTarget').oninput=function(){S.target=this.value;render()};
   $('iMe').onchange=function(){if(this.files[0])rd(this.files[0],function(d){S.me=d;render()})};
@@ -36,8 +36,8 @@ $('iMe_del').onclick=function(){S.me=''; $('iMe').value=''; render();};
     c[k]=t.type==='checkbox'?t.checked:(k==='rep'?Math.max(0,parseInt(t.value)||0):t.value);render()});
   $('eList').addEventListener('change',function(e){var t=e.target;if(t.dataset.av===undefined||!t.files[0])return;
     IGImg.read(t.files[0],function(d){S.list[+t.dataset.av].av=d;render()})});
-  $('eList').addEventListener('click',function(e){var d=e.target.dataset.del;if(d===undefined)return;
-    S.list.splice(+d,1);build();render()});
+  $('eList').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=+e.target.closest('.ecard').dataset.i,m=S.list,j=a==='u'?i-1:i+1;
+    if(a==='x')m.splice(i,1);else{if(j<0||j>=m.length)return;var t=m[i];m[i]=m[j];m[j]=t}build();render()});
   $('add').onclick=function(){S.list.push({id:'new_user',ver:false,ring:false,time:'1일',text:'댓글 내용',likes:'0',rep:0,av:null});build();render()};
   $('reset').onclick=function(){S=DEF();$('iMe').value='';build();render()};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';

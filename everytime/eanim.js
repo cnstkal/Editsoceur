@@ -144,7 +144,7 @@
     refreshButtons();
     snapshot().then(function (d) {
       L = d;
-      S = W / d.LW;
+      W = d.LW > 500 ? 1920 : 1080; if (d.LW > 500 && d.vw) d.VIEW = d.LW * 9 / 16; S = W / d.LW;
       H = Math.round(d.VIEW * S / 2) * 2; cv.width = W; cv.height = H;
       play();
       $("anInfo").textContent = "미리보기 재생 중 (반복). 확인 후 영상 저장을 누르세요.";

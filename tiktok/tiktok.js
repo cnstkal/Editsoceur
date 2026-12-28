@@ -11,7 +11,7 @@ bar.className='ps-seg';g.forEach(function(p,i){var b=document.createElement('but
 var CM=[{n:'새벽산책',t:'여기 어디예요? 진짜 예쁘다',l:'812'},{n:'민트초코',t:'영상 색감이 너무 좋네요',l:'240'},{n:'하루',t:'저 길 매일 지나가는데 새롭다',l:'31'},{n:'도토리',t:'노래 제목 알려 주세요!',l:'12'}],cms;
 function copy(l){return l.map(function(c){return{n:c.n,t:c.t,l:c.l}})}
 cms=copy(CM);
-function renderCm(){$('cmList').innerHTML=cms.map(function(c,i){return'<div class="it" data-i="'+i+'"><label>이름<input data-c="n" value="'+esc(c.n)+'"></label><label>내용<input data-c="t" value="'+esc(c.t)+'"></label><label>좋아요<input data-c="l" value="'+esc(c.l)+'"></label><div class="acts"><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div>'}).join('')}
+function renderCm(){$('cmList').innerHTML=cms.map(function(c,i){return'<div class="it" data-i="'+i+'"><label>이름<input data-c="n" value="'+esc(c.n)+'"></label><label>내용<textarea rows="3" data-c="t">'+esc(c.t)+'</textarea></label><label>좋아요<input data-c="l" value="'+esc(c.l)+'"></label><div class="acts"><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div>'}).join('')}
 /* 댓글 탭을 보는 동안은 미리보기에도 댓글 창을 띄움 */
 window.TTCMTAB=function(){var p=$('cmList').closest('.ps-pn');return!p.hidden};
 window.TTCMS=function(){return cms};

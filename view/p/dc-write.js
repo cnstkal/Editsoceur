@@ -1,0 +1,10 @@
+/* 디시인사이드 글쓰기: dcinside/m.js 의 write */
+(function(){var d=VW.d,K=d.K,T=K.txt,ico=MM.ico,C=d.DC,W=C.W,NB=C.NB,TX=C.TX,MU=C.MU,BL=C.BL,CT=C.CT,T0=C.T0,L2=C.L2;
+C.page({el:'#cap',name:'dcinside-write',draw:function(w){var x=w-393,g=function(k){return d.t('#w'+k)},mid=w/2;K.rr(0,0,w,20000,0,W);C.top(w);
+ T(d.cut(d.t('.gh .g'),w-24,17,700),12,171,17,700,T0);K.rr(0,186,w,1,0,BL);T('글쓰기',12,213,15,700,T0);K.rr(255.5+x,194,42,28,0,W,L2,1);d.mid('임시',276.5+x,213,13,700,TX);K.rr(306.5+x,194,75,28,0,W,NB,1);d.mid('등록',344+x,213.5,14,700,NB);K.rr(0,228,w,1,0,BL);
+ T(d.cut(d.t('.gh .g'),mid-50,14),12,255,14,400,T0);K.line([[mid+40,229],[mid+40,272]],BL,1);T(g('head')||'말머리',mid+52,255,14,400,g('head')?T0:MU);ico('caret-down',w-19,250,14,MU);ico('caret-down',mid+24,250,14,MU);K.rr(0,272,w,1,0,BL);
+ var nk=g('nick'),ip=g('ip');C.nick(nk,ip?'('+ip+')':'',12,299,13);d.right('비회원으로 쓰기',w-12,299,12,400,MU);K.rr(0,316,w,1,0,BL);var t=g('title');T(d.cut(t||'제목',w-28,14),12,343,14,400,t?T0:MU);K.rr(0,360,w,1,0,BL);K.rr(0,361,w,43,0,CT);K.rr(0,404,w,1,0,BL);
+ [['14',6,46],['가',56,33],['가',93,33],['가',130,33],['',167,33],['',204,33]].forEach(function(q,i){K.rr(q[1]+.5,366.5,q[2],32,2,W,BL,1);if(q[0])d.mid(q[0],q[1]+(i?17:17),388,15,i===1?700:400,T0)});ico('caret-down',41,382,11,T0,1);ico('text-align-center',184,383,18,T0);ico('link',221,383,18,T0);K.line([[139,383],[155,383]],T0,1);K.line([[102,393],[118,393]],T0,1);
+ var b=d.q('#wbody').textContent,L=[];(b||'').split('\n').forEach(function(s){L=L.concat(s?d.flow([[s]],w-24,14):[[]])});var y=420;if(b){d.put(L,12,y+11,14,22,T0);y+=L.length*22+10}else{T('내용',12,y+11,14,400,MU);y+=30}
+ d.all('#wimg img').forEach(function(i){var p=d.pic(i.src),h=p?Math.min(520,(w-24)*p.naturalHeight/p.naturalWidth):240;d.img(i.src,12,y,w-24,h,0);y+=h+10});
+ var F=Math.max(C.wide()?y+20:776,y+20);K.rr(0,F,w,1,0,BL);['image','video-camera','gif','microphone','squares-four'].forEach(function(q,i){ico(q,26+i*38,F+23,27,'#9e9fab',1)});K.rr(0,F+45,w,1,0,BL);return F+76}})})();

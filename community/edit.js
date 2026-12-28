@@ -12,7 +12,7 @@
     var h2=document.querySelector('.board h2'),mt=$('meta').textContent.split('|');
     D={board:h2.firstChild.nodeValue.trim(),title:t.firstChild.nodeValue,time:mt[0].trim(),views:(mt[1]||'').replace(/\D/g,''),like:readNum(acts.querySelector('.pill span')),
       body:[].map.call(b.querySelectorAll('p'),function(p){return p.textContent}).join('\n'),cnt:t.querySelector('em').textContent,
-      comments:orig.map(function(c){return {name:c.querySelector('.nm').textContent,time:c.querySelector('.tm').textContent,text:c.querySelector('.tx').textContent}})};
+      comments:orig.map(function(c){return {name:c.querySelector('.nm').textContent,time:c.querySelector('.tm').textContent,text:c.querySelector('.tx').textContent,d:parseInt(c.style.getPropertyValue('--d'))||0}})};
   }else{
     var ms=$('meta').children;
     D={board:$('cat').textContent,title:t.textContent,url:$('url').textContent,author:ms[0].textContent,date:ms[2].textContent,views:ms[4].textContent.replace(/\D/g,''),
@@ -46,19 +46,25 @@
     cmBox.innerHTML='';
     S.comments.forEach(function(c,i){
       var d=(orig[i]||orig[0]).cloneNode(true);
-      if(IZ){d.querySelector('.nm').textContent=c.name;d.querySelector('.tm').textContent=c.time;d.querySelector('.tx').textContent=c.text}
+      if(IZ){if(c.d==null)c.d=orig[i]?parseInt(orig[i].style.getPropertyValue('--d'))||0:0;d.style.setProperty('--d',c.d);
+        /* 프로필 그림: 닉네임마다 셋 중 하나를 무작위로 */
+        if(!S.ics)S.ics={};if(S.ics[c.name]==null)S.ics[c.name]=Math.floor(Math.random()*3);d.setAttribute('data-ic',S.ics[c.name]);
+        d.querySelector('.nm').textContent=c.name;d.querySelector('.tm').textContent=c.time;d.querySelector('.tx').textContent=c.text}
       else{d.querySelector('b').textContent=(i+1)+'. '+c.name;d.querySelector('span').textContent=c.time;d.querySelector('.tx').textContent=c.text}
       cmBox.append(d)});
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   }
   function fld(k,label,ta){return '<label>'+label+(ta?'<textarea data-k="'+k+'" rows="5"></textarea>':'<input data-k="'+k+'">')+'</label>'}
+  /* 댓글 수정 칸: 에타와 같은 모양(사용자 요청). 닉네임·시간은 한 줄, 내용칸은 크게 */
   function cmPanel(){
-    var h='<h2>댓글</h2>'+fld('cnt','댓글 수 (제목 옆 숫자)');
-    S.comments.forEach(function(c,i){h+='<div class="card"><h3>댓글 '+(i+1)+'</h3><label>닉네임<input data-c="'+i+'" data-f="name"></label><label>'+(IZ?'시간':'날짜')+(i===0&&S.comments.length>1?' <small style="color:#8a8f98;font-weight:400">(바꾸면 모든 댓글에 적용)</small>':'')+'<input data-c="'+i+'" data-f="time"></label><label>내용<textarea data-c="'+i+'" data-f="text" rows="3"></textarea></label><button type="button" class="ghost" data-del="'+i+'">이 댓글 삭제</button></div>'});
+    var h='<h2>댓글</h2>'+fld('cnt','댓글 수 (제목 옆 숫자)')+(S.comments.length>1?'<p style="margin:0 0 8px;font-size:12px;color:#8a8f98">첫 댓글의 '+(IZ?'시간':'날짜')+'을 바꾸면 모든 댓글에 같이 적용돼요.</p>':'');
+    S.comments.forEach(function(c,i){h+='<div class="xc" data-i="'+i+'"><div class="dcr c2"><label>닉네임<input data-c="'+i+'" data-f="name"></label><label>'+(IZ?'시간':'날짜')+'<input data-c="'+i+'" data-f="time"></label></div><label>내용<textarea data-c="'+i+'" data-f="text" rows="4"></textarea></label>'+
+      (IZ?'<div class="xks"><label class="xk"><input type="checkbox" data-re="'+i+'"'+(c.d?' checked':'')+'> 답글</label></div>':'')+
+      '<div class="ops"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});
     return h+'<button type="button" class="addc" id="addCm">+ 댓글 추가</button>';
   }
   var P=[['기본','<h2>기본</h2>'+fld('board',IZ?'게시판 이름':'카테고리 이름')+'<label>비율<select data-k="ratio"><option value="9:16">9:16 (세로)</option><option value="16:9">16:9 (가로)</option></select></label>'],
-    ['게시글','<h2>게시글</h2>'+fld('title','제목')+(IZ?fld('time','작성 시간')+fld('views','조회수')+fld('like','좋아요 수'):'<div class="row">'+fld('url','주소')+'</div><div class="row">'+fld('author','작성자')+fld('date','작성일')+'</div><div class="row">'+fld('views','조회수')+fld('star','즐겨찾기 수')+'</div>')+fld('body','본문 (줄바꿈 가능)',1)],
+    ['게시글','<h2>게시글</h2>'+fld('title','제목')+(IZ?fld('time','작성 시간')+fld('views','조회수')+fld('like','좋아요 수'):'<div class="row">'+fld('url','주소')+'</div><div class="row">'+fld('author','작성자')+fld('date','작성일')+'</div><div class="row">'+fld('views','조회수')+fld('star','즐겨찾기 수')+'</div>')+fld('body','본문 (줄바꿈 가능)',1).replace('rows="5"','rows="9"')],
     ['댓글','']];
   document.body.classList.add('studio');
   var root=document.createElement('div');root.className='ps-wrap';
@@ -87,8 +93,9 @@
     Promise.all(fs.map(function(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})})).then(function(urls){S.imgs=S.imgs.concat(urls);build();apply()})});
   ed.addEventListener('click',function(e){var x=e.target;
     if(x.dataset.imgdel!=null){S.imgs.splice(+x.dataset.imgdel,1);build();apply();return}
-    if(x.dataset.del!=null){S.comments.splice(+x.dataset.del,1);build();apply()}
+    if(x.dataset.a){var i=+x.closest('.xc').dataset.i,m=S.comments,j=x.dataset.a==='u'?i-1:i+1;if(x.dataset.a==='x')m.splice(i,1);else{if(j<0||j>=m.length)return;var t=m[i];m[i]=m[j];m[j]=t}build();apply()}
     else if(x.id==='addCm'){S.comments.push({name:IZ?'익인'+(S.comments.length+1):'무명의 더쿠',time:IZ?'방금':D.comments[0]?D.comments[0].time:'',text:'내용'});build();apply()}});
+  ed.addEventListener('change',function(e){var x=e.target;if(x.dataset.re==null)return;S.comments[x.dataset.re].d=x.checked?1:0;apply()});
   $('reset').onclick=function(){try{localStorage.removeItem(KEY)}catch(x){}S=JSON.parse(JSON.stringify(D));build();apply()};
   $('savePng').onclick=function(){var bt=this,tx=bt.textContent;bt.disabled=true;bt.textContent='저장 중...';
     var rz=window.EWide?EWide.unzoom(wrap):function(){};
