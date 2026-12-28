@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ffcd00"/><text x="32" y="39" font-size="20" font-weight="800" text-anchor="middle" fill="#3b1e1e" font-family="-apple-system,Pretendard,sans-serif">story</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ffcd00"/><path fill="#3b1e1e" d="M12 17c8-3 14-2 19 2v31c-5-3-11-4-19-2zm40 0c-8-3-14-2-19 2v31c5-3 11-4 19-2z"/></svg>
