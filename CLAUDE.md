@@ -90,3 +90,8 @@
 ## cyworld · yahoo · chollian 폴더 (고전 화면)
 - Edit_video 의 모션 화면을 그대로 그린다(사용자 요청). 그리기 파일은 `oldweb/lib/`(복사본, 손으로 고치지 않음), 그림은 `commu/`·`blind/`·`fruits/`·`pinterest/`. 다시 가져올 때는 `python3 -I oldweb/tools/port.py <Edit_video>`, 새 그림이 생기면 `oldweb/tools/assets.txt`에 경로를 더한다.
 - 화면 고르기·저장은 `ios26/shell.js`를 같이 쓴다(`SCR.pc=1`). 화면 목록은 각 `index.html`의 `window.SCR`: 둘째 값이 음수면 길이에 대한 비율(대표 장면), `mp4:1`은 영상 저장.
+
+## 전화 수신 화면 · 페이스톡 · 조각 (사용자 요청)
+- 수신 화면(`call/sushin.html`)은 예전 편집기 그대로 둔다(iOS 전화 화면과 합친 새 버전은 사용자 요청으로 되돌림).
+- 페이스톡(FaceTime 화면만, 이름은 '페이스톡')은 `ios26/facetime.html`.
+- 앱의 작은 '조각'은 앱 목록의 별도 카드(`call/pieces.html`, `ios26/*-pieces.html`)에 모은다. 앱 화면 페이지에 다시 섞지 않는다. 조각은 PNG·MP4·MOV 저장.
