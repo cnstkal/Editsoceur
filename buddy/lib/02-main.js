@@ -1,11 +1,11 @@
 /* 버디버디 모션 2: 메인 창 */
 (function(){const {O,msgbox,V,E,T,G,c01,lerp,MW,MH,MN,mainw,rows,rowY,tabP,LHH,show,pr,ty,mouse,menu,toast,TW,TT,FR,ME,SN,seg,opt,AK,WHO,who,lay}=BD;
-const M=(id,n,d,sp,fn,o)=>V(2,'main-'+id,n,MW,MH,d,sp,2,fn,o),SM=()=>['on','away','busy','call','study','eat','lack','boy','girl','off'].map(k=>[T(SN[k]),'st-'+k]);
+const M=(id,n,d,sp,fn,o)=>V(2,'main-'+id,n,MW,MH,d,sp,2,fn,o),SM=()=>['on','away','busy','call','study','eat','lack','boy','girl','off'].map(k=>[SN[k],'st-'+k]);
 /* 친구 목록(사용자 요청): 한 화면. 상태 바꾸기·오른쪽 클릭은 켠 것만, 영상은 상태 → 목록 스크롤 → 오른쪽 클릭 순서 */
 const FS=['on','away','busy','call','study','eat','lack','boy','girl','off'],CI={talk:[0,15],note:[1,37],info:[5,110],lock:[8,161],trash:[9,183]},
 CM=()=>[['대화하기','talk'],['쪽지 보내기','note'],['파일 보내기','file'],['문자 보내기','sms'],'-',['친구 정보 보기','info'],['홈피 가기','home'],'-',['친구 차단','lock'],['친구 삭제','trash']],
 clamp2=(v,a,b)=>Math.max(a,Math.min(b,v)),
-plan=()=>{const o=O.opt||{},D=Object.assign(BD.defaults(),O.buddy),view=LHH+(D.ad!==false?0:48),P=[[0,190,250]],q={P};let c=.6;
+plan=()=>{const o=O.opt||{},D=Object.assign(BD.defaults(),O.buddy),view=LHH+(D.ad!==false?0:48),P=[[0,215,8],[.35,215,8]],q={P};let c=.6;
  if(o.st){q.z=Math.max(1,FS.indexOf(o.sv||'away'));P.push([c+.4,84,75,1]);q.open=c+.45;q.pick=c+1.7;P.push([c+1.15,120,101+q.z*22],[q.pick,121,101+q.z*22,1]);c=q.pick+.4}
  const me=o.st?FS[q.z]:'on',max=Math.max(0,rows({me}).H-view),v={slow:40,mid:80,fast:160}[o.spd||'mid'];q.max=max;
  if(max>0){q.s0=c+.4;q.s1=q.s0+max/v;c=q.s1+.6}

@@ -15,19 +15,21 @@ function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('fr
   var D=api.S.buddy,O=api.S.opt[cur.k]=api.S.opt[cur.k]||{},set=function(o,k,again){return function(v){o[k]=v;api.keep();if(again)api.fields();api.later()}};
   var names=D.friends.map(function(f,i){return[String(i),f.n||'(이름 없음)']});
   box.append(input('새 쪽지 개수',D.nw,set(D,'nw'),1),input('접속 인원',D.cnt,set(D,'cnt'),1));
-  box.append(el('h4','','광고'),check('광고 보이기',D.ad,set(D,'ad',1)));
-  if(D.ad)box.append(input('광고 제목',D.adT,set(D,'adT')),input('광고 문구',D.adS,set(D,'adS')));
-  box.append(el('h4','','상태 바꾸기'),check('상태 바꾸기',O.st,set(O,'st',1)));
-  if(O.st)box.append(select('바꿀 상태',FACE.slice(1).concat([['off','비접속']]),O.sv||'away',set(O,'sv')));
-  box.append(el('h4','','친구 오른쪽 클릭'),check('오른쪽 클릭',O.cx,set(O,'cx',1)));
-  if(O.cx)box.append(select('친구',names,O.cf||0,set(O,'cf')),select('고를 메뉴',ACT,O.ca||'talk',set(O,'ca')));
-  box.append(el('h4','','영상'),check('마우스 커서',O.cur!==false,set(O,'cur')),select('스크롤 빠르기',[['slow','느리게'],['mid','보통'],['fast','빠르게']],O.spd||'mid',set(O,'spd')));
+  /* 켜는 칸과 딸린 칸은 한 회색 네모에(사용자 요청) */
+  function group(title,list){var w=el('div','bd-box');list.forEach(function(x){if(x)w.append(x)});box.append(el('h4','',title),w)}
+  group('광고',[check('광고 보이기',D.ad,set(D,'ad',1)),D.ad&&input('광고 제목',D.adT,set(D,'adT')),D.ad&&input('광고 문구',D.adS,set(D,'adS'))]);
+  group('상태 바꾸기',[check('상태 바꾸기',O.st,set(O,'st',1)),O.st&&select('바꿀 상태',FACE.slice(1).concat([['off','비접속']]),O.sv||'away',set(O,'sv'))]);
+  group('친구 오른쪽 클릭',[check('오른쪽 클릭',O.cx,set(O,'cx',1)),O.cx&&select('친구',names,O.cf||0,set(O,'cf')),O.cx&&select('고를 메뉴',ACT,O.ca||'talk',set(O,'ca'))]);
+  group('영상',[check('마우스 커서',O.cur!==false,set(O,'cur'))]);
   /* 친구 탭 */
-  D.groups.forEach(function(g,n){fr.append(input('그룹 '+(n+1),g,function(v){D.groups[n]=v;api.keep();api.later()}))});
+  D.groups.forEach(function(g,n){var row=input('그룹 '+(n+1),g,function(v){D.groups[n]=v;api.keep();api.later()});fr.append(row);
+    if(D.groups.length>1){var del=el('button','xb','✕ 그룹 '+(n+1)+' 삭제');del.type='button';del.onclick=function(){D.groups.splice(n,1);D.friends.forEach(function(f){if(f.g===n)f.g=0;else if(f.g>n)f.g--});api.keep();api.fields();api.later()};if(n>2)fr.append(del)}});
+  var ag=el('button','addc','+ 그룹 추가');ag.type='button';ag.onclick=function(){D.groups.push('새 그룹');api.keep();api.fields();api.later()};fr.append(ag);
   D.friends.forEach(function(f,i){var c=el('div','xc');
-    c.append(select('그룹',D.groups.map(function(g,n){return[String(n),g]}),f.g,function(v){f.g=+v;api.keep();api.later()}),
-      input('이름',f.n,set(f,'n')),input('소개글',f.m,set(f,'m')),
-      select('얼굴',FACE,f.face,set(f,'face')),check('접속중',f.on,set(f,'on')));
+    var row=el('div','dcr c2'),on=el('label','bd-on'),ck=el('input');
+    row.append(select('그룹',D.groups.map(function(g,n){return[String(n),g]}),f.g,function(v){f.g=+v;api.keep();api.later()}),select('얼굴',FACE,f.face,set(f,'face')));
+    ck.type='checkbox';ck.checked=!!f.on;ck.setAttribute('data-nokeep','');ck.onchange=function(){f.on=ck.checked;api.keep();api.later()};on.append(el('span','','접속중'),ck);
+    c.append(row,input('이름',f.n,set(f,'n')),input('소개글',f.m,set(f,'m')),on);
     var x=el('button','xb','✕ 삭제');x.type='button';x.onclick=function(){D.friends.splice(i,1);O.cf=0;api.keep();api.fields();api.later()};c.append(x);fr.append(c)});
   var add=el('button','addc','+ 친구 추가');add.type='button';add.onclick=function(){D.friends.push({g:0,n:'새 친구',m:'',face:'on',on:true});api.keep();api.fields();api.later()};fr.append(add)}
 panel.init=init;return panel})();
