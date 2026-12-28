@@ -1,0 +1,34 @@
+/* 디스코드 모션 2: 대화 */
+(function(){
+const {S,E,G,T,O,lerp,clip,rr}=K,{W,H,X0,V,c,c01,q,tl,scene,modal,btn,mouse,typ,pic,MSG,opt,seg,BR,RD,cut,nm}=DM;
+const now=T('오후 9:41'),bar=(x,y,on)=>{K.shade(8,2,'rgba(0,0,0,.25)',()=>rr(x,y,226,34,8,c('b3'),c('ln'),1));['👍','🔥','😂'].forEach((e,i)=>tl(e,x+8+i*32,y+23.500,17,400));['emo','reply','fwd','more'].filter(k=>DA.I[k]).forEach((k,i)=>{if(on===k)rr(x+102+i*31,y+3,30,28,6,c('se'));q(k,x+117+i*31,y+17,20,on===k?c('hd'):c('mu'))})};
+/* 채팅: 한 모션. 고른 동작에 따라 이어 그림 */
+V(2,'send','채팅',4.2,'아래 입력칸|글자를 씀 → Enter → 대화에 올라감|새 줄이 아래에서 올라옴|그대로',2,t=>{switch((K.O.opt||{})['jn_dc-chat-send']){
+case 'dc-chat-receive':{K.at('recv',2.400);scene({ty:t>.5&&t<2.400?S(t,.5,.25,1):0,tt:t,tu:6},[...MSG(),{u:6,x:T('오케이!! 음성 채널 1에서 봐'),n:now,k:S(t,2.400,.32,.95)}]);break}
+case 'dc-chat-reply':{const s=T('저도 갈게요!'),n=t>3.900,L=MSG().slice(0,6);if(t>.6&&t<1.350)L[5].hv=1;scene({s:n?'':typ(s,t,2.100,1.100),cu:t,ru:6,rp:n?0:E(t,1.400,.18),ov:()=>{if(t>.6&&t<1.350)bar(W-240-246,H-172,'reply')}},n?[...L,{u:0,x:s,rp:[6,'@'+T('나')+' '+T('오늘 올 거지?')],n:now,k:S(t,3.900,.32,.95)}]:L.map((m,i)=>i===5&&t>1.400?Object.assign(m,{sl:1}):m));mouse(t,[[0,600,470],[.7,650,632],[1.300,W-240-98,H-155,1],[2.300,640,700]]);break}
+case 'dc-chat-react':{const L=[...MSG(),{u:6,x:T('오케이!! 음성 채널 1에서 봐'),n:now}];const k=S(t,1.100,.35,.55);if(t>.4&&t<1.700)L[7].hv=1;if(t>1.050)L[7].rx=[['👍',t>2.300?2:1,1,k]];scene({ov:()=>{if(t>.4&&t<1.700)bar(W-240-246,H-176)}},L);mouse(t,[[0,600,450],[1,W-240-228,H-159,1],[2,760,560]]);break}
+case 'dc-chat-edit':{const a=T('8시 50분에 들어갈게'),b=T('9시에 들어갈게'),ed=t>.9&&t<3.400,L=MSG().slice(0,6),n=t>=3.400;scene({cu:ed?null:t},[...L,n?{u:0,x:b,ed:1,n:now}:{u:0,x:ed?' ':a,n:now,ih:44}].map((m,i)=>i===6&&ed?Object.assign(m,{x:' \n ',}):m));if(ed){const x=X0+72,y=H-82-14-46,s=t<2.100?a.slice(0,Math.ceil(a.length*(1-E(t,1.400,.6)))):typ(b,t,2.200,.8);rr(x,y-2,W-240-x-16,34,8,c('fi'),c('ln'),1);tl(s,x+12,y+20.500,16,400);if(t*1.900%2<1.200)rr(x+13+K.tw(s,16,400),y+5,1.500,20,0,c('hd'));tl(T('Esc 키로 취소 · Enter 키로 저장'),x,y+48,12,400,c('mu'))}break}
+case 'dc-chat-delete':{const a=S(t,.7,.3,.85)*(1-E(t,2.500,.18)),x0=T('앗 잘못 보냈다');scene({ov:()=>modal(a,440,250,(x,y)=>{tl(T('메시지 삭제하기'),x+24,y+42,20,700,c('hd'));tl(T('정말 이 메시지를 삭제할까요?'),x+24,y+72,15,400);rr(x+24,y+92,392,68,8,c('b1'),c('ln'),1);DM.av(0,x+36,y+106,40);tl(nm(0),x+88,y+122,15,500,DM.nc(0));tl(x0,x+88,y+143,15,400);btn(T('취소'),x+212,y+188,96,{c:c('b4'),tc:c('tx')});btn(T('삭제하기'),x+318,y+188,98,{c:RD,p:DM.pr(t,2.350)})})},[...MSG(),{u:0,x:x0,g:1,k:1-E(t,2.600,.22)}]);mouse(t,[[0,560,560],[2.300,747,457,1],[3.200,800,520]]);break}
+case 'dc-chat-photo':{const n=t>3.100,d=t>.3&&t<1.300;scene({s:n?'':typ(T('오늘 산책길'),t,1.900,.8),cu:t,at:n?0:S(t,1.300,.35,.9),ov:()=>{if(d){const k=E(t,.55,.2);G({a:k},()=>{rr(0,0,W,H,9,'rgba(0,0,0,.6)');G({s:.9+.1*S(t,.55,.35,.7),x:W/2,y:H/2},()=>{rr(W/2-150,H/2-90,300,180,12,BR);q('upl',W/2,H/2-30,54,'#fff');tl(T('#일반에 올리기'),W/2,H/2+32,20,700,'#fff','center');tl(T('여기에 놓으면 파일이 올라가요'),W/2,H/2+58,14,400,'#fff','center')})});const p=lerp(1,0,E(t,.2,.7));G({a:.85,s:1-.1*E(t,1.150,.15),x:W/2+300*p,y:H/2-40-200*p},()=>pic('n7',W/2+300*p,H/2-40-200*p,150,100,6))}}},n?[...MSG(),{u:0,x:T('오늘 산책길'),im:'n7',ih:208,g:1,k:S(t,3.100,.4,.95)}]:MSG());break}
+case 'dc-chat-mention':{K.at('recv',.9);const k=S(t,.9,.32,.95);scene({},[...MSG().slice(0,5),{u:1,x:'@'+T('나')+' '+T('이것 좀 봐 줘!'),mt:'@'+T('나'),at:E(t,.95,.4)||.001,n:now,k}]);break}
+case 'dc-chat-thread':{const k=S(t,1,.38,.95),w=400*k;scene({rt:t<1?1:0,ov:()=>{if(t<1)return;const x=W-w;rr(x,81,400,H,0,c('b1'));rr(x,33,1,H,0,c('ln'));rr(x,33,400,48,0,c('b1'));q('thr',x+26,57,20);tl(T('블록 배틀 시간 정하기'),x+44,62,16,600,c('hd'));q('x',x+376,57,20);rr(x,80,400,1,0,c('ln'));cir0(x+46,150);tl(T('블록 배틀 시간 정하기'),x+16,216,22,700,c('hd'));tl(T('스레드의 시작이에요. 함께하는 사람 3명'),x+16,242,14,400,c('mu'));[[6,'시간 정하는 스레드예요'],[7,'9시 좋아'],[5,'나도 9시!']].forEach(([u,s],i)=>{const a=i<2?1:S(t,2.100,.3,.95);G({a,dy:8*(1-a)},()=>DM.msg({u,x:T(s),n:T('오후 6:4')+(i+1)},x,270+i*64,400))});rr(x+8,H-68,384,56,8,c('fi'),c('ln'),1);q('plusc',x+36,H-40,22);tl(T('스레드에 메시지 보내기'),x+60,H-34,16,400,c('mu'))}});mouse(t,[[0,560,560],[.95,470,300,1],[2,760,420]]);break}
+default:{const s=T('다들 음성 채널로 와!'),n=t>2.850;K.at('send',2.850);scene({s:n?'':typ(s,t,.7,1.700),cu:t},n?[...MSG(),{u:0,x:s,g:1,k:S(t,2.850,.32,.95)}]:MSG());}}},K.one('jn_dc-chat-send',['dc-chat-send','dc-chat-receive','dc-chat-reply','dc-chat-react','dc-chat-edit','dc-chat-delete','dc-chat-photo','dc-chat-mention','dc-chat-thread'],[null,
+ null,
+ {mc:1},
+ {mc:1,opts:[]},
+ null,
+ {mc:1},
+ null,
+ null,
+ {mc:1}]));
+K.acts('jn_dc-chat-send',[['dc-chat-send','메시지 보내기'],['dc-chat-receive','메시지 받기'],['dc-chat-reply','답장하기'],['dc-chat-react','반응 달기'],['dc-chat-edit','메시지 고치기'],['dc-chat-delete','메시지 지우기'],['dc-chat-photo','사진 보내기'],['dc-chat-mention','나를 부른 메시지'],['dc-chat-thread','스레드 열기']],{'dc-chat-send':{dur:4.2,parts:null,box:[1240,790],spec:{"el":"아래 입력칸","steps":"글자를 씀 → Enter → 대화에 올라감","enter":"새 줄이 아래에서 올라옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-chat-receive':{dur:4.4,parts:null,box:[1240,790],spec:{"el":"대화","steps":"상대가 입력 중 → 메시지가 올라옴","enter":"점 세 개가 움직인 뒤 새 줄","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-chat-reply':{dur:5,parts:null,box:[1240,790],spec:{"el":"메시지 위 단추 → 입력칸","steps":"답장을 누름 → 위에 줄이 뜸 → 써서 보냄","enter":"답장 줄이 아래에서 올라옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-chat-react':{dur:3.8,parts:null,box:[1240,790],spec:{"el":"메시지 아래 이모지","steps":"단추를 누름 → 톡 튀어나옴 → 한 명 더","enter":"작은 크기에서 튀어나옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-chat-edit':{dur:4.6,parts:null,box:[1240,790],spec:{"el":"내 메시지","steps":"위쪽 화살표 → 그 자리에서 고침 → Enter → (수정됨)","enter":"글 자리가 입력칸으로 바뀜","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-chat-delete':{dur:4.2,parts:null,box:[1240,790],spec:{"el":"확인 창 → 대화","steps":"삭제를 누름 → 줄이 사라지고 아래로 붙음","enter":"창이 커지며 나타남","hold":"","exit":"줄이 접힘"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-chat-photo':{dur:4.8,parts:null,box:[1240,790],spec:{"el":"입력칸 위 미리 보기 → 대화","steps":"사진을 끌어다 놓음 → 미리 보기 → 보냄","enter":"칸이 위로 펼쳐짐","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-chat-mention':{dur:3.4,parts:null,box:[1240,790],spec:{"el":"대화","steps":"@나가 든 메시지가 옴","enter":"노란 줄과 바탕이 켜짐","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-chat-thread':{dur:3.8,parts:null,box:[1240,790],spec:{"el":"오른쪽 스레드 칸","steps":"스레드를 누름 → 오른쪽에서 나옴 → 답글","enter":"옆에서 밀려 나옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]}});
+function cir0(x,y){K.cir(x,y,30,c('b3'));q('thr',x,y,28,c('hd'))}
+})();

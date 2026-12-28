@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
+<title>Editsoceur · 인스타그램 조각</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ios26/emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../ios26/shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>인스타그램 조각</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG나 영상으로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div><div class="sc-acts2"><button id="saveMp4" type="button">영상 저장 (MP4)</button><button id="saveMov" type="button" hidden>MOV로 저장 (투명 배경)</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=1"></script>
+<script src="lib/insta/fixed.js?v=1"></script>
+<script src="lib/faceid/base.js?v=1"></script>
+<script src="lib/home/base.js?v=1"></script>
+<script src="lib/island/base.js?v=1"></script>
+<script src="lib/island/acts.js?v=1"></script>
+<script src="lib/control/base.js?v=1"></script>
+<script src="lib/calls/base.js?v=1"></script>
+<script src="lib/keys/base.js?v=1"></script>
+<script src="lib/maps/base.js?v=1"></script>
+<script src="lib/safari/base.js?v=1"></script>
+<script src="lib/safari/parts.js?v=1"></script>
+<script src="lib/popup/base.js?v=1"></script>
+<script src="lib/insta/base.js?v=1"></script>
+<script src="lib/insta/screens.js?v=1"></script>
+<script src="lib/ios/talk.js?v=1"></script>
+<script src="lib/insta/01-feed.js?v=1"></script>
+<script src="lib/insta/01-post.js?v=1"></script>
+<script src="lib/insta/02-story.js?v=1"></script>
+<script src="lib/insta/03-reels.js?v=1"></script>
+<script src="lib/insta/04-create.js?v=1"></script>
+<script src="lib/insta/05-comments.js?v=1"></script>
+<script src="lib/insta/dmparts.js?v=1"></script>
+<script src="lib/insta/06-dm.js?v=1"></script>
+<script src="lib/insta/07-profile.js?v=1"></script>
+<script src="lib/insta/08-search.js?v=1"></script>
+<script src="lib/insta/09-settings.js?v=1"></script>
+<script src="lib/insta/10-parts.js?v=1"></script>
+<script src="lib/insta/11-old.js?v=1"></script>
+<script src="../ios26/pre.js?v=2"></script>
+<script src="../ios26/lib/ios/mp4-muxer.min.js"></script>
+<script>window.SCR={"key":"insta-pieces","name":"인스타그램 조각","anim":1,"groups":[["하트",[["ig-asset-hearts-all",1.5,"좋아요 하트",{"mov":1,"jn_ah":""}],["ig-asset-hearts-all",0.81,"큰 하트",{"mov":1,"jn_ah":"asset-big-heart"}],["ig-asset-hearts-all",1.35,"떠오르는 하트들",{"mov":1,"jn_ah":"asset-hearts"}]]],["좋아요·댓글 수 올라가기",[["ig-asset-counter",1.35,"좋아요·댓글 수 올라가기",{"mov":1}]]],["팔로우 버튼",[["ig-asset-follow",1.9,"팔로우 버튼",{"mov":1}]]],["스토리 부품",[["ig-asset-story",2.1,"스토리 링",{"mov":1,"jn_as":""}],["ig-asset-story",2.25,"진행 막대",{"mov":1,"jn_as":"asset-progress"}]]],["말풍선",[["ig-asset-bubble",2.3,"댓글",{"mov":1,"jn_ab":""}],["ig-asset-bubble",2.1,"DM",{"mov":1,"jn_ab":"asset-dm-bubble"}],["ig-asset-bubble",2.1,"활동 알림",{"mov":1,"jn_ab":"asset-notification"}]]],["아이콘 (하나씩)",[["ig-asset-icons",1.5,"아이콘 (하나씩)",{"mov":1}]]],["빈 메뉴 판",[["ig-asset-sheet",2.3,"빈 메뉴 판",{"mov":1}]]]]}</script>
+<script src="../ios26/shell.js?v=21"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+</body>
+</html>

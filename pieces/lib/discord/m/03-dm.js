@@ -1,0 +1,25 @@
+/* 디스코드 모션 3: DM·친구 */
+(function(){
+const {S,E,G,T,O,lerp,clip,rr,cir}=K,{W,H,X0,SX,SW,V,c,c01,q,tl,scene,dscene,modal,btn,mouse,typ,pic,MSG,BR,RD,GN,nm,av,DMS,MSG:M}=DM,now=T('오후 9:41');
+const DL=()=>[{u:1,x:T('안녕! 어제 고마웠어'),n:T('오후 4:48')},{u:0,x:T('에이 뭘 ㅋㅋ'),n:T('오후 4:54')},{u:1,x:T('이따 시간 되면 이것 좀 봐 줄래?'),im:'n4',ih:200,n:T('오후 6:36')}];
+const FL=[[2,'온라인','on'],[5,'노래 연습장 하는 중','on'],[3,'🍦 민초단','idle'],[6,'별빛 농장 하는 중','on'],[1,'오늘은 카페에서 작업','on'],[4,'집중 모드','dnd']],
+fh=(k,w)=>{q('frd',X0+28,56,24);tl(T('친구'),X0+48,62,16,600,c('hd'));let x=X0+100;['온라인','모두','대기 중'].forEach((s,i)=>{const a=K.tw(T(s),15.500,500)+20+(i===2&&w?24:0);if(k===i)rr(x,41,a,30,8,c('se'));tl(T(s),x+10,61.500,15.500,500,k===i?c('hd'):c('mu'));if(i===2&&w)DM.bdg(w,x+a-16,56,1,c('b1'));x+=a+10});rr(x,41,112,30,8,BR);tl(T('친구 추가하기'),x+56,61.500,14.500,500,'#fff','center');rr(X0,80,W-X0,1,0,c('ln'))},
+fr=([u,s,st],y,o)=>{o=o||{};rr(X0+24,y,W-X0-48,1,0,c('ln'));if(o.h)rr(X0+16,y+1,W-X0-32,61,8,c('ln'));av(u,X0+30,y+14,34,st,c('b1'));tl(nm(u),X0+78,y+29,16,600,c('hd'));tl(T(s),X0+78,y+47,13.500,400,c('mu'));(o.b||['chat','morev']).forEach((k,i)=>{const x=W-96+i*48;cir(x,y+31,18,o.ok===i?GN:c('b3'));q(k,x,y+31,20,o.ok===i?'#fff':c('mu'))})};
+/* DM·친구: 한 모션. 고른 동작에 따라 이어 그림 */
+V(3,'open','DM·친구',3.4,'친구 화면 → 대화|친구를 누름 → 대화가 열림|아래에서 살짝 올라오며 바뀜|그대로',2,t=>{switch((K.O.opt||{})['jn_dc-dm-open']){
+case 'dc-dm-chat':{const s=T('지금 볼게!'),a=t>1.700,b=t>3.500;K.at('send',1.700);K.at('recv',3.500);dscene({dm:0,dmu:1,cu:t,s:a?'':typ(s,t,.4,1),ty:a&&!b?S(t,2,.25,1):0,tt:t,tu:1},[...DL(),...(a?[{u:0,x:s,n:now,k:S(t,1.700,.32,.95)}]:[]),...(b?[{u:1,x:T('고마워 🥺'),n:now,k:S(t,3.500,.32,.95)}]:[])]);break}
+case 'dc-dm-request':{const n=t>1.300,k=E(t,1.500,.25);dscene({fw:n?0:1,body(){fh(2,n?0:1);tl(T('받은 요청')+' — '+(k<1?1:0),X0+30,120,13.500,500,c('mu'));if(k<1)G({a:1-k,dy:-14*k},()=>fr([3,'받은 친구 요청',''],136,{b:['check','x'],ok:t>1?0:-1}));else G({a:E(t,1.900,.3)},()=>{q('wave',X0+(W-X0)/2,H/2-40,70,c('b4'));tl(T('대기 중인 친구 요청이 없어요.'),X0+(W-X0)/2,H/2+30,16,400,c('mu'),'center')})}});DM.mouse(t,[[0,600,420],[1.200,W-96,167,1],[2.300,760,380]]);break}
+case 'dc-dm-profile':{const k=S(t,1.050,.3,.82);scene({ov:()=>{if(k<=0)return;const x=W-240-316,y=130;G({a:c01(k*1.500),s:.94+.06*k,x:x+300,y:y+60},()=>{K.shade(24,8,'rgba(0,0,0,.4)',()=>rr(x,y,300,330,8,c('b2'),c('ln'),1));clip(x,y,300,330,8,()=>rr(x,y,300,106,0,'#5b4bb0'));cir(x+56,y+106,46,c('b2'));av(1,x+16,y+66,80,'on',c('b2'));tl(nm(1),x+16,y+178,20,700,c('hd'));tl('sora.sky',x+16,y+198,14,400);tl(T('오늘은 카페에서 작업'),x+16,y+226,14,400);q('logo',x+24,y+250,15);tl(T('2025년 10월 14일'),x+38,y+255,13,400,c('mu'));rr(x+16,y+272,268,42,8,c('fi'),c('ln'),1);const s=typ(T('주말에 시간 돼?'),t,1.900,1);tl(s||'@'+nm(1)+T('에 메시지 보내기'),x+28,y+298,14.500,400,s?c('tx'):c('mu'))})}});mouse(t,[[0,600,500],[1,W-150,193,1],[1.800,W-420,425]]);break}
+case 'dc-dm-badge':{const n=t<.7?0:t<1.500?1:t<2.200?2:3,k=E(t,.7,.3),a=[.7,1.500,2.200][n-1]||9;const L=[[2,'','on'],[1,'오늘은 카페에서 작업','on'],[6,'보리차 마시는 중','on'],[4,'집중 모드','dnd'],[3,'🍦 민초단','idle']];K.at('recv',.7);dscene({dl:L,dy:i=>i===0?44*k:i===1?-44*k:0,db:n?1:null,dn:n,dk:.6+.4*S(t,a,.3,.5),body(){fh(0);rr(X0+24,98,W-X0-48,40,8,c('fi'),c('ln'),1);q('srch',X0+44,118,18);tl(T('검색하기'),X0+62,123.500,15.500,400,c('mu'));tl(T('온라인')+' — 6',X0+30,168,13.500,500,c('mu'));FL.forEach((f,i)=>fr(f,182+i*62))}});break}
+default:{const n=t>1.150;dscene(n?{dm:0,dmu:1,ca:E(t,1.150,.2),cy:6*(1-E(t,1.150,.22)),cu:t}:{fw:1,db:0,dn:2,body(){fh(0,1);rr(X0+24,98,W-X0-48,40,8,c('fi'),c('ln'),1);q('srch',X0+44,118,18);tl(T('검색하기'),X0+62,123.500,15.500,400,c('mu'));tl(T('온라인')+' — 6',X0+30,168,13.500,500,c('mu'));FL.forEach((f,i)=>fr(f,182+i*62,{h:i===4&&t>.8}))}},DL());mouse(t,[[0,620,240],[1.100,520,462,1],[2,760,520]]);}}},K.one('jn_dc-dm-open',['dc-dm-open','dc-dm-chat','dc-dm-request','dc-dm-profile','dc-dm-badge'],[{mc:1},
+ null,
+ {mc:1},
+ {mc:1},
+ null]));
+K.acts('jn_dc-dm-open',[['dc-dm-open','친구 목록에서 DM 열기'],['dc-dm-chat','DM 주고받기'],['dc-dm-request','친구 요청 받아들이기'],['dc-dm-profile','프로필 카드 열기'],['dc-dm-badge','DM 배지 늘기']],{'dc-dm-open':{dur:3.4,parts:null,box:[1240,790],spec:{"el":"친구 화면 → 대화","steps":"친구를 누름 → 대화가 열림","enter":"아래에서 살짝 올라오며 바뀜","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-dm-chat':{dur:5,parts:null,box:[1240,790],spec:{"el":"1:1 대화","steps":"써서 보냄 → 입력 중 → 답이 옴","enter":"새 줄이 올라옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]},
+'dc-dm-request':{dur:4,parts:null,box:[1240,790],spec:{"el":"친구 화면의 대기 중 탭","steps":"✓ 누름 → 줄이 사라짐 → 배지가 없어짐","enter":"초록으로 바뀜","hold":"","exit":"줄이 접힘"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-dm-profile':{dur:3.6,parts:null,box:[1240,790],spec:{"el":"작은 프로필 카드","steps":"이름을 누름 → 카드가 열림 → 메시지를 씀","enter":"옆에서 커짐","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o","mc:,n"]},
+'dc-dm-badge':{dur:3.2,parts:null,box:[1240,790],spec:{"el":"DM 목록","steps":"메시지가 올 때마다 숫자가 커지고 맨 위로 올라감","enter":"배지가 톡 튀어나옴","hold":"","exit":"그대로"},rl:null,ond:0,poster:null,k:["th:,l,a,o"]}});
+Object.assign(DM,{DL,fh,fr,FL});
+})();

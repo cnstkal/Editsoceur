@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="../save-name.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
+<title>Editsoceur · 트위터(X) 조각</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ios26/emoji.css?v=1">
+<style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style>
+<link rel="stylesheet" href="../kakao/studio.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<link rel="stylesheet" href="../ios26/shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>트위터(X) 조각</h2><p class="ps-sub">화면을 고르고 문구와 사진을 바꾼 뒤 PNG나 영상으로 저장해요</p>
+<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
+<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn sc-list" data-t="화면" id="list"></div>
+<div class="ps-pn" data-t="문구"><div id="texts"></div></div>
+<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+</section></div>
+<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="reset" class="secondary" type="button">초기화</button></div><div class="sc-acts2"><button id="saveMp4" type="button">영상 저장 (MP4)</button><button id="saveMov" type="button" hidden>MOV로 저장 (투명 배경)</button></div>
+<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+</div></div>
+<script src="lib/ios/kit.js?v=1"></script>
+<script src="lib/x/fixed.js?v=1"></script>
+<script src="lib/faceid/base.js?v=1"></script>
+<script src="lib/home/base.js?v=1"></script>
+<script src="lib/island/base.js?v=1"></script>
+<script src="lib/island/acts.js?v=1"></script>
+<script src="lib/control/base.js?v=1"></script>
+<script src="lib/calls/base.js?v=1"></script>
+<script src="lib/keys/base.js?v=1"></script>
+<script src="lib/maps/base.js?v=1"></script>
+<script src="lib/safari/base.js?v=1"></script>
+<script src="lib/safari/parts.js?v=1"></script>
+<script src="lib/popup/base.js?v=1"></script>
+<script src="lib/insta/base.js?v=1"></script>
+<script src="lib/x/base.js?v=1"></script>
+<script src="lib/x/screens.js?v=1"></script>
+<script src="lib/x/01-feed.js?v=1"></script>
+<script src="lib/x/02-compose.js?v=1"></script>
+<script src="lib/x/03-actions.js?v=1"></script>
+<script src="lib/x/04-replies.js?v=1"></script>
+<script src="lib/x/05-search.js?v=1"></script>
+<script src="lib/x/06-notifications.js?v=1"></script>
+<script src="lib/x/07-chat.js?v=1"></script>
+<script src="lib/x/08-profile.js?v=1"></script>
+<script src="lib/x/09-accounts.js?v=1"></script>
+<script src="lib/x/10-spaces.js?v=1"></script>
+<script src="lib/x/11-settings.js?v=1"></script>
+<script src="lib/x/12-push.js?v=1"></script>
+<script src="lib/x/13-parts.js?v=1"></script>
+<script src="lib/x/14-old.js?v=1"></script>
+<script src="../ios26/pre.js?v=2"></script>
+<script src="../ios26/lib/ios/mp4-muxer.min.js"></script>
+<script>window.SCR={"key":"x-pieces","name":"트위터(X) 조각","anim":1,"groups":[["게시물 부품",[["x-asset-post",2.7,"게시물 카드",{"mov":1,"jn_asset-post":""}],["x-asset-post",1.5,"하트 버튼 (퍼지는 점)",{"mov":1,"jn_asset-post":"asset-heart"}],["x-asset-post",2.9,"숫자 올라가기 (좋아요·재게시·조회)",{"mov":1,"jn_asset-post":"asset-counter"}],["x-asset-post",1.9,"팔로우 단추",{"mov":1,"jn_asset-post":"asset-follow"}],["x-asset-post",2.5,"프로필 카드",{"mov":1,"jn_asset-post":"asset-profile-card"}]]],["알림·채팅 부품",[["x-asset-notification",2.4,"알림 배너",{"mov":1,"jn_asset-notification":""}],["x-asset-notification",2,"채팅 말풍선",{"mov":1,"jn_asset-notification":"asset-bubble"}],["x-asset-notification",1.08,"입력 중 점",{"mov":1,"jn_asset-notification":"asset-typing"}],["x-asset-notification",2.05,"새 게시물 알약",{"mov":1,"jn_asset-notification":"asset-newposts"}],["x-asset-notification",1.44,"아래 탭 막대",{"mov":1,"jn_asset-notification":"asset-tabbar"}],["x-asset-notification",1.95,"X 앱 아이콘·로고",{"mov":1,"jn_asset-notification":"asset-logo"}],["x-asset-notification",2.7,"스페이스 카드",{"mov":1,"jn_asset-notification":"asset-space"}]]]]}</script>
+<script src="../ios26/shell.js?v=21"></script>
+<script src="../kakao/studio.js"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+</body>
+</html>

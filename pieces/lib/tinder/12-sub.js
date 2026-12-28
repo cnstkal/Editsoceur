@@ -1,0 +1,18 @@
+/* 12 구독 안내 */
+(function(){
+const {O,lerp,E,S,IO,T,G,clip,rr,cir,line,grad,shade,tw,wrap,press,touch}=K,{c01,opt,lb,lp,lt,lu,seg,cut,push,ty,kb,ask,DIR,KT,tl,tm}=IG,{W,RD,WN,HT,GN,BL,PU,YL,GD,FG,dk,bgc,cd,ik,sb,LN,f2,bg,gr,V,F,hit,pr,seq,AP,tr,para,pm,q,ib,flame,app,vb,por,av,PP,pp,glass,btn,rb,BX,BRR,BI,BY0,acts,NX,nav,SM,stamp,card,deck,topb,sw,chk,rows,head,sheet,toast,tst,spin,cur,chip,chipw,detail,match,spark,EM,LK,BLR,likes,EX,explore,CL,list,MT,room,TR,me,GX,GY,edit,slid,disc,FT,PRC,tier,sub}=TD,D=(p,o)=>Object.assign({dk:1,parts:p},o),mix=(k,A,B)=>{const u=c01(k);if(u<1)A();if(u>0)G({a:K.ts(u)},B)},up=(k,A,B)=>{const u=k>.997?1:c01(k);if(u<1)A();if(u>0)G(K.go(u,852,'dy'),()=>clip(0,0,393,852,0,B))};
+const TO=seg('i','등급',[['','골드'],['0','플러스'],['2','플래티넘']]),AT=()=>opt('i')===''?1:+opt('i');
+/* 구독: 한 모션. 고른 동작에 따라 이어 그림 */
+V(12,'open','구독',2.800,'등급 카드, 기간, 혜택, 계속하기|업그레이드를 누르면 화면이 올라오고 카드와 혜택이 차례로 나타남|내 프로필|구독 안내',2,t=>{switch((K.O.opt||{})['jn_td-sub-open']){
+case 'td-sub-tiers':{const at=S(t,1,.45,1)+S(t,2.800,.45,1);sub({at});[1,2.800].forEach(a=>touch(310-230*E(t,a-.12,.35),190,IO(t,a-.2,a+.2,.1)));break}
+case 'td-sub-pick':{const n=opt('m')==='w'?2:0,a=.9,k=E(t,a,.22),s=[0,1-k,0];s[n]=k;sub({at:AT(),sel:s,pp:[n,pr(t,a)]});hit(73+n*123,326,t,a);break}
+case 'td-sub-pay':{const i=AT(),g=TR()[i],a=.7,b=2.200,c=3,k=S(t,a+.1,.45,1)*(1-E(t,c,.28)),d=S(t,c+.2,.6,.8);sub({at:i,pc:pr(t,a),t});sheet(k,360,y=>{tl('App Store',20,y+48,20,800);app(50,y+104,56);tl('Tinder '+g[0],92,y+98,17,700);tl(T('6개월 구독'),92,y+120,14.500,400,sb());rows(y+148,[[0,T('가격'),{r:PRC()[1][1]}],[0,T('계정'),{r:'hello@example.com'}]],{h:48});if(t>b+.15){if(t<c-.35)spin(196.500,y+300,15,t,sb());else lu(()=>{cir(196.500,y+300,20,'#0a84ff');q('chk',196.500,y+300,24,W,{w:3})})}else btn(24,y+274,345,52,T('구독 확인'),{bg:'#0a84ff',c:W,p:pr(t,b)})});if(d>.01){lb(()=>G({a:c01(d*1.500)},()=>rr(-2,-2,397,860,0,grad(0,852,393,0,g[2]))));G({s:Math.max(.01,d),a:c01(d),x:196.500,y:360},()=>lu(()=>flame(196.500,360,120,g[3])));const ap=seq(t,c+.5,.1);AP(ap,0,()=>tm('Tinder '+g[0],196.500,480,34,800,g[3]));AP(ap,1,()=>tm(T('구독이 시작됐어요'),196.500,514,18,600,g[3]));AP(ap,2,()=>btn(28,744,337,54,T('시작하기'),{bg:g[3],c:i===1?'#f7dc94':i===2?'#17171a':'#ff4f6e'}));IG.bar(g[3]);spark(t-c-.35)}hit(196.500,771,t,a);hit(196.500,792,t,b);break}
+default:{const a=.7,k=S(t,a+.05,.5,1);up(k,()=>me({pu:pr(t,a)}),()=>sub({at:AT(),ap:seq(t,a+.2,.1)}));hit(313,399,t,a);}}},K.one('jn_td-sub-open',['td-sub-open','td-sub-tiers','td-sub-pick','td-sub-pay'],[{parts:[1.600,2.300],opts:[TO]},
+ {parts:[.9,4]},
+ {parts:[.8,2.100],opts:[seg('m','기간',[['','1개월'],['w','1주']]),TO]},
+ {parts:[1.200,4.500],opts:[TO]}]));
+K.acts('jn_td-sub-open',[['td-sub-open','구독 안내 열기'],['td-sub-tiers','등급 넘겨 보기'],['td-sub-pick','기간 고르기'],['td-sub-pay','구독하고 완료']],{'td-sub-open':{dur:2.8,parts:[1.6,2.3],box:[393,852],spec:{"el":"등급 카드, 기간, 혜택, 계속하기","steps":"업그레이드를 누르면 화면이 올라오고 카드와 혜택이 차례로 나타남","enter":"내 프로필","hold":"","exit":"구독 안내"},rl:null,ond:0,poster:null,k:["i:,0,2","ly:,bg,ph,tx,ui"]},
+'td-sub-tiers':{dur:4.6,parts:[0.9,4],box:[393,852],spec:{"el":"플러스·골드·플래티넘 카드, 혜택 비교","steps":"옆으로 밀면 등급 카드가 바뀌고 혜택 체크도 같이 바뀜","enter":"플러스","hold":"","exit":"플래티넘"},rl:null,ond:0,poster:null,k:["ly:,bg,ph,tx,ui"]},
+'td-sub-pick':{dur:2.6,parts:[0.8,2.1],box:[393,852],spec:{"el":"기간 칸, 검은 테두리","steps":"칸을 누르면 테두리가 옮겨 감","enter":"6개월","hold":"","exit":"1개월"},rl:null,ond:0,poster:null,k:["m:,w","i:,0,2","ly:,bg,ph,tx,ui"]},
+'td-sub-pay':{dur:5,parts:[1.2,4.5],box:[393,852],spec:{"el":"결제 창, 불러오기, 완료 화면","steps":"계속하기를 누르면 앱스토어 결제 창이 뜨고 확인하면 완료 화면이 나타남","enter":"구독 안내","hold":"","exit":"구독 완료"},rl:null,ond:0,poster:null,k:["i:,0,2","ly:,bg,ph,tx,ui"]}});
+})();

@@ -1,0 +1,17 @@
+/* 04 검색 화면, 검색어 입력, 결과 등장, 결과 탭 */
+(function(){
+const {O,lerp,E,S,IO,T,G,clip,rr,cir,line,grad,shade,tw,wrap,press,touch,roll}=K,{c01,opt,lb,lp,lt,lu,seg,cut,ty,kb,DIR,KT,tl,tm}=IG,{W,PK,CY,SB,F2,SH,V,F,bg,hit,pr,seq,AP,tr,up,push,q,ib,logo,vid,av,us,vd,RX,RY,NH,disc,scene,pp,LV,live,head,NX,nav,btn,top,sheet,toast,tst,cur,spin,cell,HB,CM,cm,cin,cms,shr,sbox,srch,tabs,fol,res,prof,IB,irow,inbox,DM,room,TOOL,ED,pill,cam,edit,post,SN,srow,snds,spage}=TO,D=(p,o)=>Object.assign({parts:p},o),feed=(t,o)=>{o=o||{};scene(o.i||0,t,o);head(1,{a:o.ha});nav(o.at||0,o.nav)},over=(k,A,B)=>{const u=c01(k);if(u<1)A();if(u>0)G({a:u},B)};
+/* 검색: 한 모션. 고른 동작에 따라 이어 그림 */
+V(4,'open','검색',2.600,'검색칸, 최근 검색어, 추천 검색어|돋보기를 누르면 화면이 옆에서 밀려 들어오고 검색어가 차례로 나타남|피드|검색 화면',2,t=>{switch((K.O.opt||{})['jn_tt-search-open']){
+case 'tt-search-type':{const s=T('노을 바다'),y=ty(t,.7,s,6),L=[s,T('노을 바다 영상'),T('노을 명소'),T('노을 사진 찍는 법'),T('바다 소리')];srch({s:y.s,on:y.done?t:t,sug:y.s?L:null,ap:y.s?seq(t,.95,.05):null});kb(S(t,.15,.4,1),y);break}
+case 'tt-search-result':{const a=.6,k=E(t,a,.2);if(k<1)srch({s:T('바다'),sug:[T('바다'),T('노을 바다'),T('바다 소리')],ps:pr(t,a)});if(k>0)G({a:k},()=>res({ap:seq(t,a+.08,.07),t}));hit(357,82,t,a);break}
+case 'tt-search-tabs':{const A=[.7,1.800,2.900],p=A.reduce((s,a)=>s+S(t,a,.38,1),0),i=Math.floor(p),f=p-i;bg();const pg=j=>{if(j===0)return res({t,at:p});if(j===1)for(let n=0;n<4;n++){const x=5+(n%2)*194,y=158+Math.floor(n/2)*318,v=[3,0,5,2][n];vid(v,x,y,189,252,5,t);tl(cut(vd(v)[1],178,14,400),x+5,y+274,14,400,W);av(vd(v)[0],x+14,y+294,9);tl(us(vd(v)[0])[0],x+28,y+298.500,12.500,400,SB)}else if(j===2)[7,4,1,3,6,2].forEach((u,n)=>{const y=184+n*70;av(u,44,y,26);tl(us(u)[0],82,y-3,15.500,600,W);tl(us(u)[1],82,y+17,13.500,400,SB);fol(289,y-17,n===1?1:0)});else SN().forEach((e,n)=>srow(e,190+n*74,{t}))};clip(0,148,393,704,0,()=>{G(K.bk(f,393),()=>clip(0,0,393,852,0,()=>pg(i)));if(f>0)G(K.go(f,393),()=>clip(0,0,393,852,0,()=>pg(i+1)))});lb(()=>rr(0,0,393,147,0,'#000'));sbox(T('바다'));tabs([T('인기'),T('동영상'),T('사용자'),T('사운드'),T('해시태그')],p,104);lu(()=>rr(129,839,135,5,2.500,W));A.forEach((a,j)=>hit(118+j*78.600,125,t,a));break}
+default:{const a=.6;push(S(t,a,.42,1),()=>feed(t),()=>srch({on:t,ap:seq(t,a+.12,.035)}));hit(363,78,t,a);}}},K.one('jn_tt-search-open',['tt-search-open','tt-search-type','tt-search-result','tt-search-tabs'],[D([1.300,2.200]),
+ D([.6,3.400]),
+ D([1.700,2.600]),
+ D([.6,3.700])]));
+K.acts('jn_tt-search-open',[['tt-search-open','검색 화면 열기'],['tt-search-type','검색어 입력'],['tt-search-result','검색 결과 등장'],['tt-search-tabs','결과 탭 옮기기']],{'tt-search-open':{dur:2.6,parts:[1.3,2.2],box:[393,852],spec:{"el":"검색칸, 최근 검색어, 추천 검색어","steps":"돋보기를 누르면 화면이 옆에서 밀려 들어오고 검색어가 차례로 나타남","enter":"피드","hold":"","exit":"검색 화면"},rl:null,ond:0,poster:null,k:["ly:,bg,ph,tx,ui"]},
+'tt-search-type':{dur:4.2,parts:[0.6,3.4],box:[393,852],spec:{"el":"검색칸, 키보드, 추천 줄","steps":"글을 쓰는 대로 추천 검색어가 바뀜","enter":"빈 검색칸","hold":"","exit":"추천 검색어"},rl:null,ond:0,poster:null,k:["ly:,bg,ph,tx,ui"]},
+'tt-search-result':{dur:3,parts:[1.7,2.6],box:[393,852],spec:{"el":"결과 탭, 사용자, 인기 동영상","steps":"검색을 누르면 탭이 나타나고 계정과 영상이 아래에서 차례로 올라옴","enter":"추천 검색어","hold":"","exit":"검색 결과"},rl:null,ond:0,poster:null,k:["ly:,bg,ph,tx,ui"]},
+'tt-search-tabs':{dur:4.4,parts:[0.6,3.7],box:[393,852],spec:{"el":"인기·동영상·사용자·사운드 탭","steps":"밑줄이 옮겨 가고 내용이 옆으로 넘어감","enter":"인기","hold":"","exit":"사운드"},rl:null,ond:0,poster:null,k:["ly:,bg,ph,tx,ui"]}});
+})();

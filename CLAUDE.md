@@ -95,3 +95,8 @@
 - 수신 화면(`call/sushin.html` + `sushin.js`): 세로·가로 모두 세로 단추 디자인, 배경은 초록. 화면 상태는 전화 옴(버튼)·전화 옴(밀어서 받기)·연결 중·통화 중·수신 거절. '연결 중...'은 고정(입력칸 없음). 탭은 기본·영상. 영상 탭은 타임라인(장면마다 초, 장면 추가·삭제, 예: 전화 옴→통화 중→통화 종료)이고, 영상은 만든 뒤 공통 저장 미리보기 창에서 저장. 그림은 `ios26/lib`의 전화 단추를 캔버스에 그림.
 - 페이스타임(`ios26/facetime.html`): 탭은 기본·설정만(화면 탭 없음). 기본 탭의 드롭박스로 수신·연결 중·통화 중을 고르고, 고칠 수 있는 것은 이름·연결 시간·사진뿐(`SCR.select`·`SCR.only`).
 - 앱의 작은 '조각'은 앱 목록의 별도 카드(`call/pieces.html`, `ios26/*-pieces.html`)에 모은다. 앱 화면 페이지에 다시 섞지 않는다. 조각은 PNG·MP4·MOV 저장.
+
+## pieces 폴더 (모든 앱의 조각, 사용자 요청)
+- Edit_video 의 '교체용 부품'을 앱마다 `pieces/<앱>.html` 로 보여 준다. 목록은 `pieces/index.html`(첫 화면 '조각 모음')과 각 앱 목록의 카드. 전화·음악·지도·캘린더 조각은 `ios26` 쪽.
+- `pieces/lib/`·`pieces/<앱>.html` 은 손으로 고치지 않고 `python3 -I pieces/tools/port.py <Edit_video>`로 다시 만든다(목록 `tools/list.json`, 그림 `tools/assets.txt`). 카드는 `tools/menu.py`.
+- 조각의 문구 칸은 고른 화면에서 실제로 보이는 것만(`ios26/shell.js`의 `seen`, 사용자 요청).

@@ -1,0 +1,18 @@
+/* 05 매치 */
+(function(){
+const {O,lerp,E,S,IO,T,G,clip,rr,cir,line,grad,shade,tw,wrap,press,touch}=K,{c01,opt,lb,lp,lt,lu,seg,cut,push,ty,kb,ask,DIR,KT,tl,tm}=IG,{W,RD,WN,HT,GN,BL,PU,YL,GD,FG,dk,bgc,cd,ik,sb,LN,f2,bg,gr,V,F,hit,pr,seq,AP,tr,para,pm,q,ib,flame,app,vb,por,av,PP,pp,glass,btn,rb,BX,BRR,BI,BY0,acts,NX,nav,SM,stamp,card,deck,topb,sw,chk,rows,head,sheet,toast,tst,spin,cur,chip,chipw,detail,match,spark,EM,LK,BLR,likes,EX,explore,CL,list,MT,room,TR,me,GX,GY,edit,slid,disc,FT,PRC,tier,sub}=TD,D=(p,o)=>Object.assign({dk:1,parts:p},o),mix=(k,A,B)=>{const u=c01(k);if(u<1)A();if(u>0)G({a:K.ts(u)},B)},up=(k,A,B)=>{const u=k>.997?1:c01(k);if(u<1)A();if(u>0)G(K.go(u,852,'dy'),()=>clip(0,0,393,852,0,B))};
+const MC=seg('mc','색',[['','짙은 빨강 (최신)'],['g','그라데이션']]),full=(t,a)=>({b:S(t,a,.45,1),a:S(t,a+.2,.65,.7),w:S(t,a+.6,.5,.6),ap:seq(t,a+1,.09),u:t});
+/* 매치: 한 모션. 고른 동작에 따라 이어 그림 */
+V(5,'show','매치',3.600,'바탕, 두 사진, 문구, 메시지 칸, 이모지|바탕이 번지고 두 사진이 양옆에서 날아와 겹치고 문구와 단추가 차례로 나타남|탐색 화면|매치 화면',1,t=>{switch((K.O.opt||{})['jn_td-match-show']){
+case 'td-match-out':{const m=opt('m')==='x',a=.7,k=S(t,a+.05,.45,1);deck({i:2,u:t});if(k<.997)G(K.go(1-c01(k),852,'dy'),()=>clip(0,0,393,852,0,()=>match({u:t,px:m?pr(t,a):0,pk:m?0:pr(t,a)})));hit(m?37:196.500,m?85:812,t,a);break}
+case 'td-match-message':{const a=.5,b=2.900,tx=T('안녕하세요! 반가워요'),y=ty(t,1.100,tx,10),k=S(t,a,.4,1)*(1-E(t,b+.1,.3)),g=S(t,b+.25,.5,1),sh=(852-KT)-104;push(g,()=>{lb(()=>rr(-2,-2,397,860,0,opt('mc')==='g'?'#fd4a62':WN));G({dy:-sh*c01(k)},()=>match({s:t>1.100&&t<b?y.s:'',on:k>.5?t:null,ps:pr(t,b),u:t}));kb(k,y)},()=>{room({u:1,m:[[1,tx,S(t,b+.45,.4,.8)]],st:t>b+1?T('보냄'):null});IG.bar(ik())});if(g<.5)IG.bar(W);hit(160,708,t,a);hit(347,708-sh,t,b);break}
+case 'td-match-emoji':{const n=+(opt('e')||0),a=.8;match({pe:[n,pr(t,a)],u:t});for(let i=0;i<9;i++){const u=c01((t-a-i*.06)/1.400);if(u>0&&u<1){const x=59+n*91.500+Math.sin(u*5+i*2)*30+(196-59-n*91.500)*u*.6+(i%3-1)*50*u;G({a:1-c01(u*2.400-1.400),s:.8+u*.9,x,y:760-u*560},()=>tm(EM[n],x,770-u*560,36,400))}}hit(59+n*91.500,769,t,a);break}
+default:{const a=.4;if(t<a+.5)deck({i:2,u:t});if(t>a){match(full(t,a));if(opt('sp')!=='n')spark(t-a-.65)}}}},K.one('jn_td-match-show',['td-match-show','td-match-out','td-match-message','td-match-emoji'],[D([2,3.200],{opts:[MC,seg('sp','축하 조각',[['','있음'],['n','없음']])]}),
+ D([.6,2],{opts:[seg('m','방법',[['','계속 탐색하기'],['x','X 누르기']]),MC]}),
+ {parts:[.4,4.300],opts:[MC]},
+ D([.7,2.500],{opts:[seg('e','이모지',[['','👋'],['1','😉'],['2','❤️'],['3','😍']]),MC]})]));
+K.acts('jn_td-match-show',[['td-match-show','매치 화면 등장'],['td-match-out','매치 화면 닫기'],['td-match-message','매치 화면에서 메시지 보내기'],['td-match-emoji','이모지로 인사하기']],{'td-match-show':{dur:3.6,parts:[2,3.2],box:[393,852],spec:{"el":"바탕, 두 사진, 문구, 메시지 칸, 이모지","steps":"바탕이 번지고 두 사진이 양옆에서 날아와 겹치고 문구와 단추가 차례로 나타남","enter":"탐색 화면","hold":"","exit":"매치 화면"},rl:null,ond:0,poster:null,k:["mc:,g","sp:,n","ly:,bg,ph,tx,ui"]},
+'td-match-out':{dur:2.4,parts:[0.6,2],box:[393,852],spec:{"el":"닫기, 돌아온 카드","steps":"X나 계속 탐색하기를 누르면 매치 화면이 아래로 내려가고 다음 카드가 보임","enter":"매치 화면","hold":"","exit":"탐색 화면"},rl:null,ond:0,poster:null,k:["m:,x","mc:,g","ly:,bg,ph,tx,ui"]},
+'td-match-message':{dur:4.8,parts:[0.4,4.3],box:[393,852],spec:{"el":"메시지 칸, 키보드, 대화방","steps":"글을 쓰고 보내면 바로 대화방으로 이어짐","enter":"매치 화면","hold":"","exit":"대화방"},rl:null,ond:0,poster:null,k:["mc:,g","ly:,bg,ph,tx,ui"]},
+'td-match-emoji':{dur:3,parts:[0.7,2.5],box:[393,852],spec:{"el":"이모지 단추, 떠오르는 이모지","steps":"이모지를 누르면 화면 위로 여러 개 떠오르고 보냈다는 글이 나타남","enter":"매치 화면","hold":"","exit":"보낸 뒤"},rl:null,ond:0,poster:null,k:["e:,1,2,3","mc:,g","ly:,bg,ph,tx,ui"]}});
+})();

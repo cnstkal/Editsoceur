@@ -1,0 +1,13 @@
+/* ── 11 오류 ── */
+(function(){
+const {E,Lin,L,T,G,rr}=K,{mid}=FID,{sub}=PH,{lw,V,seg,page,web,pw,BY,bar,tp,pg}=SF,PI=Math.PI,op=SF.opt;
+const ERR=()=>({'':[L('인터넷에 연결되어 있지 않음','You Are Not Connected to the Internet'),L('iPhone이 인터넷에 연결되어 있지 않아 페이지를 열 수 없습니다.','This page can’t be displayed because your iPhone is currently offline.')],h:[L('페이지를 열 수 없음','Safari Can’t Open the Page'),L('서버를 찾을 수 없어 Safari에서 페이지를 열 수 없습니다.','Safari can’t open the page because the server can’t be found.')],n:[L('404 페이지를 찾을 수 없음','404 Not Found'),L('요청한 페이지가 없거나 주소가 바뀌었습니다.','The page you requested doesn’t exist or has moved.')],s:[L('서버가 응답하지 않음','The Server Isn’t Responding'),L('서버가 응답을 멈춰 Safari에서 페이지를 열 수 없습니다.','Safari can’t open the page because the server stopped responding.')],u:[L('유효하지 않은 주소','Invalid Address'),L('주소가 유효하지 않아 Safari에서 페이지를 열 수 없습니다.','Safari can’t open the page because the address is invalid.')]});
+const errp=(n,k)=>lw(()=>{rr(-2,-2,397,860,0,pw());const e=ERR()[n]||ERR()[''];G({a:k,dy:(1-k)*8},()=>{const a=K.wrap(e[0],320,23,700),b=K.wrap(e[1],310,16.500,400);a.forEach((l,i)=>mid(l,196.500,372+i*31,23,700,sub()));b.forEach((l,i)=>mid(l,196.500,372+a.length*31+8+i*25,16.500,400,sub()))})}),ES=seg('er','오류',[['','인터넷 연결 안 됨'],['h','사이트 접속 실패'],['n','페이지 없음 (404)'],['s','서버 응답 없음'],['u','잘못된 주소']]),EU=n=>n==='u'?T('example..com'):null;
+/* 오류 화면: 한 모션. 고른 동작에 따라 이어 그림 */
+V(11,'safari-error-page','오류 화면',3.800,'주소창 파란 막대, 오류 문구|파란 막대가 가다가 멈춤 → 빈 화면에 오류 문구가 나타남|빈 페이지|오류 화면',2,t=>{switch((K.O.opt||{})['jn_safari-error-page']){
+case 'safari-error-reload':{const n=op('er'),a=.9;if(t<a+1)errp(n,1-E(t,a+.7,.25));const o={pr:t>a?pg(t,a,1.700):0,pa:1-E(t,a+1.750,.25),ld:t>a+.1&&t<a+1.700,rot:PI*E(t,a-.050,.15)};if(t>=a+1)web(0,{a:Lin(t,a+1,1)*1.100});bar(o);tp(280,BY,t,a);break}
+default:{const n=op('er'),e=1.900;errp(n,E(t,e,.3));bar({u:EU(n),pr:t<e?Math.min(.55,pg(t,.3,2.600)):.55,pa:1-E(t,e,.2),ld:t>.3&&t<e});}}},K.one('jn_safari-error-page',['safari-error-page','safari-error-reload'],[{parts:[.3,2.300],opts:[ES]},
+ {parts:[.9,3.200],opts:[ES]}]));
+K.acts('jn_safari-error-page',[['safari-error-page','오류 화면 등장'],['safari-error-reload','오류 화면에서 다시 불러오기']],{'safari-error-page':{dur:3.8,parts:[0.3,2.3],box:[393,852],spec:{"el":"주소창 파란 막대, 오류 문구","steps":"파란 막대가 가다가 멈춤 → 빈 화면에 오류 문구가 나타남","enter":"빈 페이지","hold":"","exit":"오류 화면"},rl:null,ond:0,poster:null,k:["er:,h,n,s,u","ly:,web,ui"]},
+'safari-error-reload':{dur:4.4,parts:[0.9,3.2],box:[393,852],spec:{"el":"오류 문구, 다시 로드 버튼, 웹페이지","steps":"다시 로드를 누름 → 파란 막대가 차오름 → 페이지가 나타남","enter":"오류 화면","hold":"","exit":"웹페이지"},rl:null,ond:0,poster:null,k:["er:,h,n,s,u","ly:,web,ui"]}});
+})();
