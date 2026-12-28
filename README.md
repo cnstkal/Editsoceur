@@ -55,7 +55,7 @@
 | `Old/Phone/` | 구형 전화 | `phone` |
 | `featurephone/` | 피처폰 | `oldphone` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |
-| `notifications/` | 알림 화면 | `notify`(알림 목록), `images/`(앱 아이콘) |
+| `notifications/` | 아이폰 푸시 알림 | `notify`, `sim.js`, `sim.css`, `icons/`(`images/`는 홈화면·iPad가 씀) |
 
 ### SNS · 커뮤니티
 | 폴더 | 앱 | 주요 파일 |
