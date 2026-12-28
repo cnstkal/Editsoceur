@@ -29,3 +29,16 @@
   document.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, o);
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^[-+=0]$/.test(e.key)) e.preventDefault(); }, o);
 })();
+
+/* 탭은 모든 화면에서 밑줄 모양(사용자 요청, Edit_video 와 같게) */
+(function () {
+  var T = ':is(.ps-seg,.sub-seg,.edit-tabs,.sc-seg)', B = 'html body ' + T + ' > button';
+  var on = ':is(.on,.active,[aria-selected="true"],[aria-pressed="true"])';
+  var st = document.createElement('style');
+  st.textContent =
+    'html body ' + T + '{display:flex!important;flex-wrap:nowrap!important;gap:0!important;padding:0!important;margin:4px 0 18px!important;background:none!important;border:0!important;border-bottom:1px solid #e4e4e9!important;border-radius:0!important;box-shadow:none!important;overflow-x:auto!important;scrollbar-width:none}' +
+    'html body ' + T + '[hidden]{display:none!important}' +
+    B + '{flex:1 0 auto!important;min-width:0;height:48px!important;padding:0 10px!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#74757d!important;font-size:17px!important;font-weight:700!important;white-space:nowrap}' +
+    B + on + '{color:#17171a!important;box-shadow:inset 0 -3px #e8457a!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();
