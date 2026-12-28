@@ -1,7 +1,7 @@
 /* 버디버디 모션 화면 2: 대화, 쪽지, 애니쪽지, 메시지함, 친구 정보, 파일, 문자, 통화, 홈피, 버디챗 */
 (function(){
 const {lerp,c01,S,E,T,G,clip,rr,cir,line,shade,C,cls,tw,tx,ico,ic,ib,bean,lay,rich,gv,gh,box,win,mb,btn,fld,bar,skin,skinA,strip,pic,avc,sbar,lrow,toast,prog,FR,ME,AK,who}=BD,TM=()=>T('12-25 18:23:06'),AD=()=>T('버디빈 새 이모티콘 24종 등장!!');
-const nm=i=>FR()[i][0],nk=i=>FR()[i][1],hd2=(a,b)=>(x,y,r)=>{const w=tw(a)+10;box(x,y-14,w,20,2,gv(y-14,y+6,['#f4fcfc','#cfeeee']),'#5b979d');tx(a,x+5,y);tx(b,x+w+6,y,{w:r-x-w-8})};
+const nm=i=>(FR()[i]||[''])[0],nk=i=>(FR()[i]||['',''])[1],hd2=(a,b)=>(x,y,r)=>{const w=tw(a)+10;box(x,y-14,w,20,2,gv(y-14,y+6,['#f4fcfc','#cfeeee']),'#5b979d');tx(a,x+5,y);tx(b,x+w+6,y,{w:r-x-w-8})};
 /* ── 대화창 ── 416×426. L [{w 0 나 1.. 상대, x 글, k 나타남, pic 사진}], in 입력 글, tm 도착 시각, ids 여러 명 */
 const TW_=416,TH_=426,TP={send:[258,337],emo:[56,276],font:[26,276],pic:[86,276],clip:[116,276],inv:[307,72],inp:[60,330],x:[402,13]},TK=()=>[[T('파일'),'F'],[T('기능'),'A'],[T('도구'),'T'],[T('도움말'),'H']];
 const talk=(s,t,o)=>{const ids=s.ids||[who()],a=ids[0],F=FR(),me=ME(),p=s.p||{},n=ids.length;win(TW_,TH_,(n>1?nm(a)+' '+T('외')+' '+(n-1)+T('명'):nm(a))+' - '+T('대화중'),o,B0=>{mb(B0,TK(),s.mb);const B={x:B0.x,y:B0.y+22,w:B0.w,h:B0.h-22};skin(B,'bubble',hd2(T('대화상대'),(n>1?nm(a)+' '+T('외')+' '+(n-1)+T('명'):nm(a))+' ('+T('총')+' '+(n+1)+T('명')+')'),[T('초대'),T('화상'),T('음성')],AD(),I=>{
