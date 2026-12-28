@@ -24,14 +24,14 @@ function keep(){db('readwrite',function(s){return s.put(list,'list')}).catch(fun
 /* 사진은 긴 쪽 1600 안으로 줄이고, 영상은 파일 그대로 */
 function read(f,done){if(/^video\//.test(f.type)){done({k:'vid',blob:f});return}var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);done({k:'img',src:c.toDataURL('image/jpeg',.9)})};im.onerror=function(){URL.revokeObjectURL(u);alert('사진을 열지 못했어요.')};im.src=u}
 Object.keys(TTIMG).forEach(function(k){$(k).addEventListener('change',function(){var f=this.files[0];if(!f){TTIMG[k]=null;redraw();return}read(f,function(v){TTIMG[k]=v;redraw()})})});
-window.TTNOW=function(){var o={hold:4,like:'',open:false,csec:3,cms:copy(cms)};for(var k in KEY)o[KEY[k]]=$(k).value;o.vid=TTIMG.fVid;o.av=TTIMG.fAv;o.disc=TTIMG.fD;return o};
+window.TTNOW=function(){var o={hold:4,like:'',open:false,cmin:'fade',csec:3,cms:copy(cms)};for(var k in KEY)o[KEY[k]]=$(k).value;o.vid=TTIMG.fVid;o.av=TTIMG.fAv;o.disc=TTIMG.fD;return o};
 window.TTLIST=function(){return list};
 function render(){$('ttList').innerHTML=list.map(function(c,i){return'<div class="it" data-i="'+i+'"><b>'+(i+1)+'. '+esc(c.n)+' · '+(c.vid&&c.vid.k==='vid'?'영상':'사진')+'</b>'+
   '<label>머무는 시간(초)<input type="number" data-f="hold" min="1" max="60" step="0.5" value="'+c.hold+'"></label>'+
   '<label>좋아요<select data-f="like">'+[['','안 누름'],['dbl','두 번 누르기'],['btn','하트 누르기']].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===c.like?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
   '<label>재생바 시작(%)<input type="number" data-f="pg" min="0" max="100" value="'+esc(c.pg)+'"></label>'+
   '<label class="tg">댓글 열기<input type="checkbox" data-f="open"'+(c.open?' checked':'')+'></label>'+
-  (c.open?'<label>댓글 보는 시간(초)<input type="number" data-f="csec" min="1" max="30" step="0.5" value="'+esc(c.csec)+'"></label>':'')+
+  (c.open?'<label>댓글 글<select data-f="cmin">'+[['fade','하나씩 나타남'],['on','처음부터 떠 있음']].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===(c.cmin||'fade')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><label>댓글 보는 시간(초)<input type="number" data-f="csec" min="1" max="30" step="0.5" value="'+esc(c.csec)+'"></label>':'')+
   '<div class="acts"><button type="button" data-a="u">↑</button><button type="button" data-a="d">↓</button><button type="button" data-a="x">삭제</button></div></div>'}).join('')}
 $('ttAdd').onclick=function(){list.push(window.TTNOW());keep();render();say(list.length+'번째로 담았어요. 사진·영상과 글을 바꾸고 또 담으면 이어져요.')};
 $('ttList').addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;var i=+e.target.closest('.it').dataset.i,j=a==='u'?i-1:i+1;if(a==='x')list.splice(i,1);else if(j>=0&&j<list.length)list.splice(j,0,list.splice(i,1)[0]);keep();render()});

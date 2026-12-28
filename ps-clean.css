@@ -111,3 +111,4 @@ html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd):active{transform:s
 /* 담은 카드 안의 칸은 오른쪽 끝까지 */
 html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList) .it label:has(>input:not([type=checkbox]),>select){display:grid!important;grid-template-columns:var(--lw) minmax(0,1fr)!important;width:100%!important;max-width:none!important}
 html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList) .it label>:is(input:not([type=checkbox]),select):not(#_){width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important}
+html body .ps-side:not(#_) #chatList .it label>input[type=file]:not(#_){width:100%!important;min-width:0!important}

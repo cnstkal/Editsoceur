@@ -1,8 +1,4 @@
-/* 틱톡 댓글 */
-(function(){var d=VW.d,T=TO,K=d.K,W='#fff',S2='#8a8a90';
-VW.page({el:'#snap',name:'tiktok-comments',draw:function(){var tr=!d.c('tBg');K.rr(0,0,393,860,0,'#000');d.sky(d.u('#vBg'),0,0,393,774);if(d.shown('.tabs'))d.thead(d.all('.tabs span').map(function(e){return e.textContent.trim()}).filter(Boolean),2);
- var y=250,bg='#1b1b1d';K.rr(0,y,393,20000,16,bg);var c=d.t('#vCnt');d.mid(c,190,y+31,15,700,W);T.q('sort',200+K.tw(c,15,700)/2,y+26,15,W,{w:2.2});T.q('x',367,y+26,20,W,{w:2.2});y+=52;
- d.all('#list .cm').forEach(function(e){var t=y;d.av(d.src(e,'img'),34,y+20,18);K.txt(d.g(e,'.bd > b'),64,y+14,13,600,S2);var Y=d.para(d.tags(d.g(e,'p'),'#8fb8ff'),64,y+34,282,15,20,W);var im=e.querySelector('.bd > img, .bd .im img, .bd img');if(im&&im.getAttribute('src')&&getComputedStyle(im).display!=='none'){var p=d.pic(im.src),h=p?Math.min(190,150*p.naturalHeight/p.naturalWidth):130;d.img(im.src,64,Y-10,150,h,8);Y+=h+2}
-  var m=e.querySelector('.mt'),tm=(m.firstElementChild&&m.firstElementChild.tagName!=='B'?m.firstElementChild.textContent:m.childNodes[0].textContent||'').trim();K.txt(tm,64,Y+2,12.5,400,S2);K.txt(d.g(m,'b'),64+K.tw(tm,12.5)+14,Y+2,12.5,600,S2);var n=d.g(m,'.r span');T.q('dislike',367,Y-3,17,S2);T.q('hearto',318,Y-3,17,S2);K.txt(n,330,Y+2,12.5,400,S2);Y+=12;
-  if(d.g(e,'.rpl')){K.rr(64,Y+11,26,1,0,'#4a4a50');K.txt(d.g(e,'.rpl').replace(/^[—\-\s]+/,''),98,Y+16,12.5,600,S2);T.q('down',106+K.tw(d.g(e,'.rpl'),12.5,600),Y+12,11,S2,{w:2.6});Y+=26}y=Y+8});
- var B=Math.max(852,y+80)-72;K.rr(0,B,393,100,0,'#1b1b1d');K.rr(0,B,393,.7,0,'#333338');d.av(d.u('#vMe'),32,B+32,17);K.rr(58,B+12,321,40,20,'#2c2c30');K.txt(d.cut(d.t('#vPh'),190,15),74,B+37.500,15,400,S2);T.q('img',296,B+32,21,W);T.q('smile',326,B+32,21,W);T.q('at',356,B+32,20,W);return B+72}})})();
+/* 틱톡 댓글: 댓글 창만(뒤 영상 없음). 피드의 댓글 창과 같은 그림, 높이는 댓글 수에 맞춤 */
+(function(){var d=VW.d;
+VW.page({el:'#snap',name:'tiktok-comments',top:0,min:0,bg:null,draw:function(){var o=TTCMPAGE(),h=Math.max(520,Math.ceil(d.cmHeight(o.list)));
+ d.cmsheet({y:0,iy:h-84,bottom:h,head:'댓글 '+o.cnt,list:o.list,me:o.me,ph:o.ph});return h}})})();

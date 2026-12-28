@@ -1,53 +1,42 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8"><script src="../save-name.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
-<title>틱톡 라이브</title>
+<html lang="ko"><head><meta charset="UTF-8"><script src="../save-name.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script src="../nozoom.js?v=3"></script><title>틱톡 라이브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="tiktok-live.css?v=4">
-<link rel="stylesheet" href="../ps-base.css?v=4"><link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../ps-shell.css?v=2"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
-<body class="studio">
-<div class="ps-wrap"><header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header><div class="ps-grid">
-<section class="card main ps-card ps-main">
-<div class="lbl ps-lbl">라이브 미리보기</div>
-<h2>틱톡 라이브</h2>
-<div class="stage ps-stage"><canvas id="snap" width="1265" height="2535"></canvas></div>
-</section>
-<section class="card side ps-card ps-side">
-<div class="lbl ps-lbl">Edit Panel</div>
-<h2>틱톡 라이브 수정</h2><div class="ps-edwrap"><div class="editor"><div class="ps-pn" data-t="기본">
+<link rel="stylesheet" href="../tinder/tinder.css?v=13"><link rel="stylesheet" href="../ps-editor.css?v=15"><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>틱톡 라이브</h2><p class="ps-sub">실제 앱 비율로 확인하고, 오른쪽에서 바로 수정해요</p>
+<div class="ps-stage"><div id="snap" style="width:100%"></div></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>틱톡 라이브 수정</h2>
+<div class="editor">
+<div class="ps-pn" data-t="기본">
 <label>이름<input id="iName"></label>
 <label>하트 수<input id="iLikes"></label>
 <label>시청자 수<input id="iView"></label>
 <label>팔로우 버튼<input id="iFollow"></label>
 <label>입력창 문구<input id="iType"></label>
-<label>쇼핑백 숫자<input id="iShop"></label>
-<label class="tg">팔로우 버튼 표시<input id="tFollow" type="checkbox"></label>
-</div><div class="ps-pn" data-t="채팅" hidden>
-<label>댓글 1 이름<input id="iC1n"></label>
-<label>댓글 1 내용<input id="iC1t"></label>
-<label>댓글 2 이름<input id="iC2n"></label>
-<label>댓글 2 내용<input id="iC2t"></label>
-<label>댓글 3 이름<input id="iC3n"></label>
-<label>댓글 3 내용<input id="iC3t"></label>
 <label>입장 알림<input id="iJoin"></label>
-<p class="panel-note">이름과 내용을 모두 비우면 그 댓글은 숨겨져</p>
-</div><div class="ps-pn" data-t="이미지" hidden>
+<label class="tg">팔로우 버튼 표시<input id="tFollow" type="checkbox"></label>
+</div>
+<div class="ps-pn" data-t="채팅" hidden>
+<div id="chatList"></div>
+<button type="button" id="chatAdd">댓글 추가</button>
+<p class="panel-note">화면에는 최근 4개까지 보여요. 영상에서는 위에서부터 차례로 올라와요.</p>
+</div>
+<div class="ps-pn" data-t="이미지" hidden>
+<label class="file">배경 사진·영상<input id="fBg" type="file" accept="image/*,video/*"></label>
+<label class="file">프로필 사진<input id="fAv" type="file" accept="image/*"></label>
+<label class="file">시청자 사진 1<input id="fV1" type="file" accept="image/*"></label>
+<label class="file">시청자 사진 2<input id="fV2" type="file" accept="image/*"></label>
 <label>배경 색<input id="iColor" type="color"></label>
-<label class="f">배경 사진<input id="fBg" type="file" accept="image/*"></label>
-<label class="f">프로필 사진<input id="fAv" type="file" accept="image/*"></label>
-<label class="f">시청자 사진 1<input id="fV1" type="file" accept="image/*"></label>
-<label class="f">시청자 사진 2<input id="fV2" type="file" accept="image/*"></label>
-<label class="f">댓글 1 사진<input id="fA1" type="file" accept="image/*"></label>
-<label class="f">댓글 2 사진<input id="fA2" type="file" accept="image/*"></label>
-<label class="f">댓글 3 사진<input id="fA3" type="file" accept="image/*"></label>
-
-</div></div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div>
-</section>
+</div>
+<div class="ps-pn" data-t="영상" hidden>
+<label>하트 수 끝 값<input id="iLikesTo"></label>
+<label>시청자 수 끝 값<input id="iViewTo"></label>
+<p class="panel-note">기본 탭의 숫자에서 시작해 끝 값까지 늘어나요. 비워 두면 그대로예요. 채팅 속도는 「영상 저장」을 누르면 고를 수 있어요.</p>
+</div>
+</div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="anim" type="button">영상 저장</button></div></section>
 </div></div>
-<script src="tiktok-live.js?v=4"></script>
-<script src="../ps-tabs.js?v=3"></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tiktok/live.html"></script><script src="../view/boot.js?v=29" data-v="tiktok-live"></script><link rel="stylesheet" href="../ps-clean.css?v=4">
-</body>
-</html>
+<script>window.PS_ORGANIZE=false</script><script src="tiktok-live.js?v=6"></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=3"></script><script src="../try.js?v=2" data-a="tiktok/live.html"></script><script src="../view/boot.js?v=33" data-v="tiktok-live"></script><link rel="stylesheet" href="../ps-clean.css?v=5">
+</body></html>
