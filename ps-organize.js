@@ -3,6 +3,16 @@
 (function(){
 if(window.__psOrganize)return;window.__psOrganize=true;
 var ON=window.PS_ORGANIZE!==false&&(window.PS_ORGANIZE||/\/(instagram|twitter|facebook|tinder|tiktok|sumone|fromm|bubble|weverse|everytime|community|kakaostory|spinspin|%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8|네이버블로그)\//.test(decodeURIComponent(location.pathname)));
+/* 비율 정하는 칸은 어느 화면이든 첫 탭 맨 위(사용자 요청) */
+function ratio(){var side=document.querySelector('.ps-side');if(!side)return;
+  var sel=side.querySelector('select#iR,select#iRatio,select#iAr,select#iRa,select#ratio,select#ratioSel');if(!sel)return;
+  var pane=side.querySelector('.ps-pn')||side.querySelector('.editor,.ed');if(!pane)return;
+  var b=sel.closest('label,.ps-tg')||sel,up=b.parentNode;
+  if(up!==pane&&up.classList.contains('row')&&up.children.length===1){b=up;up=b.parentNode}
+  if(pane.firstElementChild!==b)pane.insertBefore(b,pane.firstChild);
+  [].forEach.call(pane.querySelectorAll('.pso'),function(c){if(c.children.length<2)c.remove()})} /* 제목만 남은 묶음은 지움 */
+function later(){setTimeout(ratio,30);setTimeout(ratio,600)}
+if(document.readyState==='complete')later();else window.addEventListener('load',later);
 if(!ON)return;
 
 var G=[

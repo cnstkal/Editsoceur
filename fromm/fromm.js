@@ -20,7 +20,7 @@ function render(){
   if(it.type==='date'){h+='<div class="dt"><span>'+esc(it.text)+'</span></div>';return}
   if(it.type==='typ'){h+='<div class="m'+(it.me?' me':'')+' typ" data-sec="'+(it.sec||1.5)+'"><div class="row"><div class="bb tb"><span class="dots"><i></i><i></i><i></i></span></div></div></div>';return}
   var tm=(it.time?'<span class="tm">'+esc(it.time)+'</span>':'')+(it.me&&it.read?'<span class="read-mark">읽음</span>':'');
-  var body=it.img?'<div class="pic" style="'+picStyle(it)+'"></div>':'<div class="bb">'+esc(it.text)+'</div>';
+  var body=it.img&&!it.me?'<div class="pic" style="'+picStyle(it)+'"></div>':'<div class="bb">'+esc(it.text)+'</div>';
   if(it.me)h+='<div class="m me"><div class="row">'+body+tm+'</div></div>';
   else h+='<div class="m"><div class="av"'+(S.avatar?' style="background-image:url('+S.avatar+')"':'')+'></div><div class="bd"><div class="nm">'+esc(S.name)+'</div><div class="row">'+body+tm+'</div></div></div>';
  });
@@ -33,10 +33,9 @@ function edRows(){
   if(it.type==='typ')return '<div class="pe" data-i="'+i+'"><div class="r2">'+who(it)+'<label>입력중 시간(초)<input data-f="sec" type="number" min="0.5" max="10" step="0.1" value="'+esc(it.sec||1.5)+'"></label></div><p style="font-size:12px;color:#888;margin:4px 0 0">💬 입력중… 효과 · 애니메이션에서만 보이고 PNG에는 나오지 않아요. 바로 다음 말풍선 직전에 표시돼요.</p>'+ops+'</div>';
   if(it.type==='date')return '<div class="pe" data-i="'+i+'"><label>날짜 구분선<input data-f="text" value="'+esc(it.text)+'"></label>'+ops+'</div>';
   return '<div class="pe" data-i="'+i+'"><div class="r2">'+who(it)+'<label>시간<input data-f="time" value="'+esc(it.time||'')+'"></label></div>'+
-   (it.me?'<label class="chk"><input type="checkbox" data-f="read"'+(it.read?' checked':'')+'>읽음 표시</label>':'')+
    '<label>내용<textarea rows="2" data-f="text">'+esc(it.text||'')+'</textarea></label>'+
-   '<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>'+
-   (it.img?'<div class="imgc"><label>사진 크기 <b>'+(+it.isz||100)+'%</b><input type="range" data-f="isz" min="20" max="160" step="5" value="'+(+it.isz||100)+'"></label>'+
+   (it.me?'<label class="chk"><input type="checkbox" data-f="read"'+(it.read?' checked':'')+'>읽음 표시</label>':'<label class="file">사진 보내기<input type="file" accept="image/*" data-f="img"></label>')+
+   (it.img&&!it.me?'<div class="imgc"><label>사진 크기 <b>'+(+it.isz||100)+'%</b><input type="range" data-f="isz" min="20" max="160" step="5" value="'+(+it.isz||100)+'"></label>'+
     '<label>가로 위치 <b>'+(+it.ix||0)+'</b><input type="range" data-f="ix" min="-60" max="60" step="0.5" value="'+(+it.ix||0)+'"></label>'+
     '<label>세로 위치 <b>'+(+it.iy||0)+'</b><input type="range" data-f="iy" min="-40" max="40" step="0.5" value="'+(+it.iy||0)+'"></label>'+
     '<div class="ops"><button type="button" class="xb sm" data-a="ir">크기·위치 초기화</button><button type="button" class="xb sm" data-a="ri">사진 빼기</button></div></div>':'')+ops+'</div>';
@@ -44,12 +43,12 @@ function edRows(){
 }
 function init(){
  S=JSON.parse(JSON.stringify(D));
- if($('iR'))$('iR').value=S.ratio;$('iBg').value=S.bg;$('iMe').value=S.me;$('iOther').value=S.other;$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
+ if($('iR'))$('iR').value=S.ratio;$('iBgPic').value='';$('iBgPic').dispatchEvent(new Event('change',{bubbles:true}));$('iName').value=S.name;$('iHint').value=S.hint;$('iTitle').value=S.title;$('iAvatar').value='';$('tInput').checked=S.inputBar;if($('hintRow'))$('hintRow').hidden=!S.inputBar;
  edRows();render();
 }
 if($('iR'))$('iR').addEventListener('change',function(){S.ratio=this.value;render()});
 window.addEventListener('resize',fit);
-[['iBg','bg'],['iMe','me'],['iOther','other']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;render()})});
+window.FRBG='';$('iBgPic').addEventListener('change',function(){var f=this.files[0];if(!f){window.FRBG='';render();return}shrink(f,function(u){window.FRBG=u;render()})});
 $('iName').addEventListener('input',function(){S.name=this.value;render()});
 $('iHint').addEventListener('input',render);
 $('iTitle').addEventListener('input',render);

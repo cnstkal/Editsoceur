@@ -2,9 +2,9 @@
 (function(){
   var $ = function(s){ return document.querySelector(s) };
 
-  var DEF = {days:'프롬친구와 함께한 날', count:'+1160', name:'아티스트 이름', sub:'상태 메시지', btn:'1:1 대화하기'};
+  var DEF = {count:'+1160', name:'아티스트 이름', sub:'상태 메시지'};
   var cfg = JSON.parse(JSON.stringify(DEF));
-  var map = [['inDays','days','aDays'],['inCount','count','aCount'],['inName','name','aName'],['inSub','sub','aSub'],['inBtn','btn','aBtn']];
+  var map = [['inCount','count','aCount'],['inName','name','aName'],['inSub','sub','aSub']];
   function render(){ map.forEach(function(m){ $('#' + m[2]).textContent = cfg[m[1]] }) }
   function fill(){ map.forEach(function(m){ $('#' + m[0]).value = cfg[m[1]] }) }
   map.forEach(function(m){ $('#' + m[0]).addEventListener('input', function(){ cfg[m[1]] = this.value; render() }) });

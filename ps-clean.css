@@ -105,10 +105,11 @@ html body .ps-side:not(#_) :is(.ps-edwrap,.editor) label{white-space:normal!impo
 html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>button)>select:not(#_){flex:1 1 0!important;width:auto!important;min-width:0!important}
 html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:has(>select)>button:not(:only-child){flex:0 0 46px!important;width:46px!important;min-width:0!important}
 /* 담기·더하기 단추: 흰 알약에 분홍 동그라미 + */
-html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd){display:flex!important;align-items:center;justify-content:center;gap:9px;width:100%!important;height:50px!important;margin:6px 0 14px!important;border:0!important;border-radius:25px!important;background:#fff!important;color:#17171a!important;box-shadow:0 2px 14px rgba(23,23,26,.11),0 0 1px rgba(23,23,26,.12)!important;font:inherit;font-size:14.5px!important;font-weight:700!important;cursor:pointer}
-html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd):before{content:"+";display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e8457a;color:#fff;font-size:18px;font-weight:600;line-height:1;padding-bottom:2px;box-sizing:border-box}
-html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd):active{transform:scale(.98)}
+html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd,.frAdd){display:flex!important;align-items:center;justify-content:center;gap:9px;width:100%!important;height:50px!important;margin:6px 0 14px!important;border:0!important;border-radius:25px!important;background:#fff!important;color:#17171a!important;box-shadow:0 2px 14px rgba(23,23,26,.11),0 0 1px rgba(23,23,26,.12)!important;font:inherit;font-size:14.5px!important;font-weight:700!important;cursor:pointer}
+html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd,.frAdd):before{content:"+";display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e8457a;color:#fff;font-size:18px;font-weight:600;line-height:1;padding-bottom:2px;box-sizing:border-box}
+html body .ps-side:not(#_) :is(#tdAdd,#ttAdd,#chatAdd,#cmAdd,.frAdd):active{transform:scale(.98)}
 /* 담은 카드 안의 칸은 오른쪽 끝까지 */
-html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList) .it label:has(>input:not([type=checkbox]),>select){display:grid!important;grid-template-columns:var(--lw) minmax(0,1fr)!important;width:100%!important;max-width:none!important}
-html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList) .it label>:is(input:not([type=checkbox]),select):not(#_){width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important}
+html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList,.frList) .it label:has(>input:not([type=checkbox]),>select){display:grid!important;grid-template-columns:var(--lw) minmax(0,1fr)!important;width:100%!important;max-width:none!important}
+html body .ps-side:not(#_) :is(#tdList,#ttList,#chatList,#cmList,.frList) .it label>:is(input:not([type=checkbox]),select):not(#_){width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important}
 html body .ps-side:not(#_) #chatList .it label>input[type=file]:not(#_){width:100%!important;min-width:0!important}
+html body .ps-side:not(#_) .frList .it label>input[type=file]:not(#_){width:100%!important;min-width:0!important}

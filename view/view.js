@@ -51,7 +51,7 @@ var TOP=0;
 function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;if(d.its)d.its=[];
   K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;ctx.restore()}},0,{exit:false,bg:bg});return bot}
 var probe=document.createElement('canvas').getContext('2d');
-function now(){wait=0;if(!P)return;if(oldBox)flip(d.v('iR')==='16:9'||!!(P.off&&P.off(d)));if(OFF)return;try{
+function now(){wait=0;if(!P)return;if(oldBox)flip(d.v('iR')==='16:9'&&!P.wide||!!(P.off&&P.off(d)));if(OFF)return;try{
   var W=P.w||393,px=W>500?2:3;d.anim=null;
   probe.canvas.width=W>500?300:393;probe.canvas.height=probe.canvas.width;var b=one(probe,20000);H=Math.max(P.min==null?808:P.min,Math.ceil(b-TOP));
   var w=Math.round(W*px),h=Math.min(16000,Math.round(H*px));if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;one(cx,H,P.bg===null?undefined:P.bg)}catch(e){console.error('view',e)}}
