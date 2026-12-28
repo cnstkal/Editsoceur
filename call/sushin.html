@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-stage{display:flex;justify-content:center}#cv{display:block;width:min(390px,100%,calc((100vh - 220px)*393/852));height:auto}#cv.wide{width:100%}.ps-stage:has(#cv.wide){max-width:none!important}</style></head>
+<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-stage{display:flex;justify-content:center}#cv{display:block;width:min(390px,100%,calc((100vh - 220px)*393/852));height:auto}#cv.wide{width:100%}.ps-stage:has(#cv.wide){max-width:none!important}.tl-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.tl-row b{width:18px;font-size:13px;color:#8a8f98}.ps-side .tl-row select{flex:1;min-width:0;margin:0;width:auto}.ps-side .tl-row input{width:72px;flex:none;margin:0}.tl-row span,#tlSum,#vmsg{font-size:13px;color:#8a8f98}.ps-side .tl-row button{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:#fce8ef;color:#d1245f;cursor:pointer}.tl-row button:disabled{opacity:.3}.tl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}.ps-side #addStep{height:44px;padding:0 16px;border:0;border-radius:12px;background:#f2f3f5;font:700 14px Pretendard,sans-serif;cursor:pointer}#vmsg{text-align:center;margin-top:8px}</style></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -24,9 +24,9 @@
 <div class="row"><label>배경 사진<input id="iBg" type="file" accept="image/*"></label></div>
 </div>
 <div class="ps-pn" data-t="영상">
-<div class="row" id="rowMo"><label>움직임<select id="iMo"><option value="y">통화 중으로</option><option value="n">그대로</option></select></label></div>
-<div class="row"><label><span id="secName">영상 길이(초)</span><input id="iSec" type="number" min="1" max="120" step="1" placeholder="최대 120"></label></div>
-</div></section></div><div class="ps-acts"><button id="anim" class="secondary" type="button">영상 저장</button><button id="savePng" class="primary">PNG로 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+<div id="tl"></div>
+<div class="tl-foot"><button type="button" id="addStep">+ 장면 추가</button><span id="tlSum"></span></div>
+</div></section></div><div class="ps-acts"><button id="anim" class="secondary" type="button">영상 저장</button><button id="savePng" class="primary">PNG로 저장</button><button id="reset" class="secondary">초기화</button></div><div id="vmsg" aria-live="polite"></div></section>
 </div></div>
 <script src="../ios26/lib/ios/kit.js?v=4"></script>
 <script src="../ios26/pre.js?v=4"></script>
@@ -37,7 +37,7 @@
 <script src="../ios26/lib/control/base.js?v=4"></script>
 <script src="../ios26/lib/calls/base.js?v=4"></script>
 <script src="../ios26/lib/ios/mp4-muxer.min.js?v=4"></script>
-<script src="sushin.js?v=30"></script>
+<script src="sushin.js?v=32"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
