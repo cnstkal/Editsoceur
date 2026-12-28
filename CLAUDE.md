@@ -65,8 +65,9 @@
 - **통화 영상 저장(`video.js`, 사용자 요청): 폰에서는 바로 저장하지 않고 PNG 처럼 미리보기 창(`save-preview.js`)에 영상이 뜬 뒤 '저장'을 누른다. '걸려 온 전화'는 고른 버튼(수신·거절)이 끝나기 1초 전에 눌린다. '거는 중'은 점 세 개가 움직이는 영상(길이는 같은 칸). '통화 중'일 때 00:01부터 '통화 시간' 칸의 시간까지 1초씩 세고, 영상 길이도 그 초만큼이다.** 단추는 PNG 저장 바로 옆이다(사용자 요청). **MP4만 저장한다(투명 배경 안 씀, 사용자 요청).** 둥근 모서리 바깥은 흰색, 10분까지. 30fps, 886×1822.
 - `wide.html`과 `anim.js`·`studio.js` 등은 다른 앱도 쓰므로 지우지 않는다.
 
-## keyboard 폴더
-- Edit_video 키보드 모션 앱(영상 버전, MOV·MP4)을 그대로 가져온 것(사용자 요청, 메인 '기타'). 고치지 말고 `python3 -I keyboard/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
+## motion 폴더 (Edit_video 모션 앱 그대로)
+- 키보드·챗GPT '메인'·아이폰·맥(`desk`)·카메라·피처폰(`lollipop`, 롤리팝폰)은 Edit_video 모션 앱(영상 버전)을 그대로 쓴다(사용자 요청). 고치지 말고 `python3 -I motion/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
+- 애플 모음·MEME·편지·PC(윈도우)·다크웹·Old Phone·예전 피처폰은 지웠다(사용자 요청). 다시 만들지 않는다. 아이패드(`ipad/`)는 Edit_video 에 없어 이 저장소 화면을 그대로 둔다.
 
 ## 메뉴·탭 모양 (사용자 요청, Edit_video 첫 화면과 같게)
 - 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.
@@ -90,6 +91,8 @@
 ## cyworld · yahoo · chollian 폴더 (고전 화면)
 - Edit_video 의 모션 화면을 그대로 그린다(사용자 요청). 그리기 파일은 `oldweb/lib/`(복사본, 손으로 고치지 않음), 그림은 `commu/`·`blind/`·`fruits/`·`pinterest/`. 다시 가져올 때는 `python3 -I oldweb/tools/port.py <Edit_video>`, 새 그림이 생기면 `oldweb/tools/assets.txt`에 경로를 더한다.
 - 화면 고르기·저장은 `ios26/shell.js`를 같이 쓴다(`SCR.pc=1`). 화면 목록은 각 `index.html`의 `window.SCR`: 둘째 값이 음수면 길이에 대한 비율(대표 장면), `mp4:1`은 영상 저장.
+
+- 야후는 익스플로러 창 틀 없이 페이지만 그림(`oldweb/noframe.js`, 설정의 '인터넷 창 틀'로 켬, 사용자 요청). 세 화면은 `SCR.fast` 로 문구 보임 검사(`seen`)를 건너뜀: 검사가 화면을 수백 번 다시 그려 렉이 걸렸음.
 
 ## 전화 수신 화면 · 페이스톡 · 조각 (사용자 요청)
 - 수신 화면(`call/sushin.html` + `sushin.js`): 세로·가로 모두 세로 단추 디자인, 배경은 초록. 화면 상태는 전화 옴(버튼)·전화 옴(밀어서 받기)·연결 중·통화 중·수신 거절. '연결 중...'은 고정(입력칸 없음). 탭은 기본·영상. 영상 탭은 타임라인(장면마다 초, 장면 추가·삭제, 예: 전화 옴→통화 중→통화 종료)이고, 영상은 만든 뒤 공통 저장 미리보기 창에서 저장. 그림은 `ios26/lib`의 전화 단추를 캔버스에 그림.

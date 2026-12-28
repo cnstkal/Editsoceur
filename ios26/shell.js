@@ -3,10 +3,10 @@
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.SCR,KEY='ed-ios26-'+A.key;
 var ALL=[];A.groups.forEach(function(g){g[1].forEach(function(s){var c=K.clips.find(function(q){return q.id===s[0]});if(!c)return console.error('없는 화면',s[0]);ALL.push({g:g[0],c:c,t:s[1],n:s[2],o:s[3]||{},k:s[0]+'@'+s[2]})})});
-var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
+var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,frame:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(K.mark)K.mark()}
+function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(A.frame){window.OLDWEB_FRAME=S.frame;s.c.box=S.frame?[1040,760]:[977,581]}if(K.mark)K.mark()}
 /* 크기는 숫자일 수도, 고른 값에 따라 달라지는 함수일 수도 있음 */
 function box(c){var b=typeof c.box==='function'?c.box():c.box;return b.map(function(v){return typeof v==='function'?v():v})}
 function phone(c){var b=box(c);return b[0]===393&&b[1]===852}
@@ -39,7 +39,7 @@ function opts(){var b=$('opts');b.innerHTML='';sync(cur);
   if(S.pos[cur.k]!=null||S.opt[cur.k]){var z=el('button','ps-ghost','이 화면 설정 처음으로');z.type='button';z.onclick=function(){delete S.pos[cur.k];delete S.opt[cur.k];keep();opts();fields();later()};b.append(z)}}
 /* 화면을 그릴 때 만들기만 하고 안 보이는 문구(다른 알림 등)는 칸을 만들지 않음: 바꿔 그려서 달라지는 것만 */
 var probe=document.createElement('canvas');
-function seen(keys){if(!keys.length)return keys;var shot=function(){draw(probe,cur,pos(cur),1);return probe.toDataURL()},base=shot();return keys.filter(function(k){var had=k in S.edit,old=S.edit[k],a,b;S.edit[k]='▇▇▇';a=shot();S.edit[k]=' ';b=a===base?shot():a;if(had)S.edit[k]=old;else delete S.edit[k];return a!==base||b!==base})}
+function seen(keys){if(!keys.length||A.fast)return keys;var shot=function(){draw(probe,cur,pos(cur),1);return probe.toDataURL()},base=shot();return keys.filter(function(k){var had=k in S.edit,old=S.edit[k],a,b;S.edit[k]='▇▇▇';a=shot();S.edit[k]=' ';b=a===base?shot():a;if(had)S.edit[k]=old;else delete S.edit[k];return a!==base||b!==base})}
 /* 문구·사진: 지금 장면에 보이는 것만 */
 function fields(){sync(cur);var u=scanNow(),b=$('texts'),p=$('pics');b.innerHTML='';p.innerHTML='';var tk=cur.o.custom?[]:seen(Object.keys(u.t).filter(function(k){return !(cur.o.hide||[]).includes(u.t[k])&&(!A.only||A.only.includes(u.t[k]))})),pk=cur.o.custom?[]:Object.keys(u.p);
   tk.forEach(function(k){var l=el('label','',u.t[k].length>24?u.t[k].slice(0,24)+'…':u.t[k]),i=el('input');i.value=S.edit[k]!=null?S.edit[k]:u.t[k];i.placeholder='(비움)';i.setAttribute('data-nokeep','');i.oninput=function(){if(i.value===u.t[k])delete S.edit[k];else S.edit[k]=i.value;keep();later()};l.append(i);b.append(l)});
@@ -66,7 +66,7 @@ var db=new Promise(function(r){try{var q=indexedDB.open(KEY,1);q.onupgradeneeded
 function put(k,v){return db.then(function(d){if(!d)return;var s=d.transaction('img','readwrite').objectStore('img');v?s.put(v,k):s.delete(k)})}
 function load(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas'),x;c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,c.width,c.height);c.alpha=/png|webp|gif/.test(f.type)&&[[0,0],[c.width-1,0],[0,c.height-1],[c.width-1,c.height-1]].some(function(p){return x.getImageData(p[0],p[1],1,1).data[3]<128});return c})}
 /* 공통 설정 */
-function common(){var b=$('common');b.innerHTML='';if(A.pc)return;b.append(seg('화면 모드',[[false,'라이트'],[true,'다크']],S.dark,function(v){S.dark=v;keep();later()}),seg('기본 문구 언어',[['ko','한국어'],['en','English']],S.lang,function(v){S.lang=v;keep();fields();later()}),seg('위쪽 시간·아일랜드·신호',[[false,'보이기'],[true,'숨기기']],S.nobar,function(v){S.nobar=v;keep();later()}),seg('화면 모서리',[[false,'각지게'],[true,'아이폰처럼 둥글게']],S.round,function(v){S.round=v;keep();later()}))}
+function common(){var b=$('common');b.innerHTML='';if(A.frame)b.append(seg('인터넷 창 틀',[[false,'숨기기'],[true,'보이기']],S.frame,function(v){S.frame=v;keep();later()}));if(A.pc)return;b.append(seg('화면 모드',[[false,'라이트'],[true,'다크']],S.dark,function(v){S.dark=v;keep();later()}),seg('기본 문구 언어',[['ko','한국어'],['en','English']],S.lang,function(v){S.lang=v;keep();fields();later()}),seg('위쪽 시간·아일랜드·신호',[[false,'보이기'],[true,'숨기기']],S.nobar,function(v){S.nobar=v;keep();later()}),seg('화면 모서리',[[false,'각지게'],[true,'아이폰처럼 둥글게']],S.round,function(v){S.round=v;keep();later()}))}
 /* 아이폰 이모지 글꼴은 쓰는 글자만 받아 온다 */
 function emo(){if(K.APPLE)return Promise.resolve();sync(cur);var u=scanNow(),x=Object.keys(u.t).map(function(k){return S.edit[k]!=null?S.edit[k]:u.t[k]}).join('');return Promise.race([document.fonts.load('17px Emj',x||'가').catch(function(){}),new Promise(function(r){setTimeout(r,12000)})])}
 var pvInfo=null;function msg(s){$('msg').textContent=s||'';if(pvInfo&&s)pvInfo.textContent=s}
@@ -87,7 +87,7 @@ if($('saveMp4')){var encode=async function(){if(busy)return;halt();var me=cur,c=
   if(enc&&enc.state!=='closed')enc.close();me.vid=0;c.dur=keepDur;busy=false;$('saveMp4').disabled=false;show()}
   /* 투명 배경 MOV(ProRes 4444). 브라우저가 틀 수 없어서 저장 전 미리보기는 우리 창에서 */
   async function mov(){if(busy)return;var me=cur,c=me.c,px=Math.min(4,1080/Math.min(393,box(c)[0])),k=el('canvas'),fps=30,i,n=Math.round((c.dur+.6)*fps);busy=true;await fonts;await emo();
-    if(!window.ProResMov)await new Promise(function(r){var q=el('script');q.src='../keyboard/ios/prores.js?v=1';q.onload=q.onerror=r;document.body.append(q)});
+    if(!window.ProResMov)await new Promise(function(r){var q=el('script');q.src='../motion/ios/prores.js?v=1';q.onload=q.onerror=r;document.body.append(q)});
     try{me.vid=1;draw(k,me,0,px);var m=new ProResMov(k.width,k.height,fps),x=k.getContext('2d');for(i=0;i<n;i++){draw(k,me,Math.min(c.dur,i/fps),px);m.add(x.getImageData(0,0,k.width,k.height).data);if(i%3===0){msg('영상 저장 중 '+Math.round(i/n*100)+'%');await new Promise(function(r){setTimeout(r,0)})}}down(m.finish(),A.key+'-'+c.id+'.mov',1);msg('MOV로 저장했어요. 배경은 투명해요.')}
     catch(e){msg('저장하지 못했어요. 다시 눌러 주세요.')}me.vid=0;busy=false;show()}
   function movPreview(){var me=cur,c=me.c,raf=0,t0=0,box=el('div','bd-pv'),card=el('div','bd-pv-card'),cv2=el('canvas'),info=el('p','bd-pv-info','투명 배경 MOV'),bar=el('div','bd-pv-bar'),x=el('button','','닫기'),ok=el('button','on','저장');halt();

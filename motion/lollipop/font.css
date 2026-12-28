@@ -1,0 +1,4 @@
+/* 속 화면 글씨체: Gaegu(OFL), LED 글씨 Galmuri */
+@font-face{font-family:LPG;src:url(font/Gaegu-Regular.woff2) format('woff2');font-weight:400;unicode-range:U+0-3130,U+318F-FFFF}
+@font-face{font-family:LPG;src:url(font/Gaegu-Bold.woff2) format('woff2');font-weight:700;unicode-range:U+0-3130,U+318F-FFFF}
+@font-face{font-family:LPD;src:url(../buddy/font/Galmuri11.woff2) format('woff2')}
