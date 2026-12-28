@@ -37,7 +37,7 @@
     if(t.dataset.k==='t'){S.cm[+t.closest('.ecard').dataset.i].t=t.value;cmEd();render();return}
     if(t.dataset.f==='av'&&t.files[0]){var i=+t.closest('.ecard').dataset.i;IGImg.read(t.files[0],function(d){S.cm[i].av=d;render()})}});
   $('cmList').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;S.cm.splice(+b.closest('.ecard').dataset.i,1);cmEd();render()});
-  $('cmAdd').onclick=function(){if(S.cm.length>=8)return;S.cm.push({t:'c',n:'username',x:''});cmEd();render()};
+  $('cmAdd').onclick=function(){if(S.cm.length>=100)return;S.cm.push({t:'c',n:'username',x:''});cmEd();render()};
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
   $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
   $('iPhoto').onchange=function(){if(this.files[0])rd(this.files[0],function(d){var im=new Image();im.onload=function(){ratio=im.width/im.height;bg=d;T={x:0,y:0,s:1};$('iZoom').value=100;render()};im.src=d})};

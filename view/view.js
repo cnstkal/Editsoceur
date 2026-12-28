@@ -77,6 +77,7 @@ async function movie(b){var t=b.textContent,q=P.video(d),W=P.vw||886,Hh=P.vh||80
   catch(e){console.error('view',e);alert('저장하지 못했어요. '+(e.message||''))}d.anim=null;b.disabled=false;b.textContent=t;redraw()}
 /* 스크롤 영상: 잠깐 멈춤 → dist 만큼 일정한 빠르기로(처음·끝은 부드럽게) → 잠깐 멈춤. 빠르기는 아래 '스크롤 속도' 칸 */
 var SPD={slow:60,mid:120,fast:240},spd='mid';try{spd=SPD[localStorage.getItem('es-scroll-speed')]?localStorage.getItem('es-scroll-speed'):'mid'}catch(e){}
+d.spd=function(){return spd};
 d.scroll=function(dist){if(!(dist>0))return{sec:3,at:function(){return{off:0}}};var v=SPD[spd],r=Math.min(.4,dist/v),T=dist/v+r,a=.8;
   return{sec:a+T+1.2,at:function(u){var t=Math.max(0,Math.min(T,u-a)),x=t<r?v*t*t/(2*r):t>T-r?dist-v*(T-t)*(T-t)/(2*r):v*(t-r/2);return{off:x}}}};
 function speedUI(){var b=q(P.vbtn||'#anim'),row=b&&b.closest('.ps-acts');if(!row)return;var w=document.createElement('div');w.className='vw-spd';
