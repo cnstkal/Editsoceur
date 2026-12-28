@@ -32,8 +32,13 @@ function opts(){var b=$('opts');b.innerHTML='';sync(cur);
   if(cur.o.video)return;
   var l=el('label','sc-rg','장면 위치 (움직이는 화면의 한 순간 고르기)'),i=el('input');i.type='range';i.min=0;i.max=1000;i.value=pos(cur)/cur.c.dur*1000;i.setAttribute('data-nokeep','');i.oninput=function(){S.pos[cur.k]=+(i.value/1000*cur.c.dur).toFixed(3);keep();halt();show()};i.onchange=function(){fields();later()};l.append(i);b.append(l);
   if(S.pos[cur.k]!=null||S.opt[cur.k]){var z=el('button','ps-ghost','이 화면 설정 처음으로');z.type='button';z.onclick=function(){delete S.pos[cur.k];delete S.opt[cur.k];keep();opts();fields();later()};b.append(z)}}
+/* 버디버디 '친구' 탭: 메인 창 화면에서만 보임. 목록에 가려진 친구까지 모두 고칠 수 있게 자료에서 바로 만듦 */
+function friends(){var box=$('friends'),used={};if(!box)return used;var on=/^bd-main/.test(cur.c.id),all=on?BD.friendFields():[];box.innerHTML='';
+  all.forEach(function(q){var k=q[0],def=q[1],l=el('label','',q[2]),i=el('input');used[k]=1;i.value=S.edit[k]!=null?S.edit[k]:def;i.placeholder='(비움)';i.setAttribute('data-nokeep','');i.oninput=function(){if(i.value===def)delete S.edit[k];else S.edit[k]=i.value;keep();later()};l.append(i);box.append(l)});
+  setTimeout(function(){[].forEach.call(document.querySelectorAll('.ps-seg button'),function(b){if(b.textContent==='친구')b.hidden=!/^bd-main/.test(cur.c.id)})},60);
+  return used}
 /* 문구·사진: 지금 장면에 보이는 것만 */
-function fields(){sync(cur);var u=K.scan(cur.c,pos(cur)),b=$('texts'),p=$('pics');b.innerHTML='';p.innerHTML='';var tk=Object.keys(u.t),pk=Object.keys(u.p);
+function fields(){sync(cur);var u=K.scan(cur.c,pos(cur)),b=$('texts'),p=$('pics');b.innerHTML='';p.innerHTML='';var fr=friends(),tk=Object.keys(u.t).filter(function(k){return !fr[k]}),pk=Object.keys(u.p);
   tk.forEach(function(k){var l=el('label','',u.t[k].length>24?u.t[k].slice(0,24)+'…':u.t[k]),i=el('input');i.value=S.edit[k]!=null?S.edit[k]:u.t[k];i.placeholder='(비움)';i.setAttribute('data-nokeep','');i.oninput=function(){if(i.value===u.t[k])delete S.edit[k];else S.edit[k]=i.value;keep();later()};l.append(i);b.append(l)});
   /* 이름을 따로 정한 칸(SCR.labels) */
   [].forEach.call(b.children,function(l,n){var q=(A.labels||{})[tk[n]];if(q)l.firstChild.textContent=q});
