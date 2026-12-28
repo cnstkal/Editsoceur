@@ -69,7 +69,7 @@
 - Edit_video 키보드 모션 앱(영상 버전, MOV·MP4)을 그대로 가져온 것(사용자 요청, 메인 '기타'). 고치지 말고 `python3 -I keyboard/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
 
 ## 메뉴·탭 모양 (사용자 요청, Edit_video 첫 화면과 같게)
-- 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 메일은 Gmail. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.
+- 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.
 - 편집칸의 탭(`.ps-seg`·`.sub-seg`·`.edit-tabs`·`.sc-seg`)은 `nozoom.js` 끝의 스타일이 모두 밑줄 모양으로 만든다. 화면마다 알약·상자 모양 탭을 새로 만들지 않는다.
 
 ## 수정창 모양 (사용자 요청)

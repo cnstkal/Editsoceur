@@ -114,7 +114,6 @@
 | `ipad/` | 아이패드 | `index`(홈 화면) |
 | `homescreen/` | 홈 화면 | `index` |
 | `pc/` | 윈도우 | `windows-login`(로그인 화면) |
-| `mail/` | Gmail | `gmail`, `gmail.js`, `gmail.css` |
 | `calc/` | 계산기 | `index` |
 | `시계/` | 시계 | `clock.js`(시계 동작), `editor.js`(편집) |
 | `memo/` | 메모 | `index` |
