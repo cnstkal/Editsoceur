@@ -146,7 +146,6 @@
       L = d;
       S = W / d.LW;
       H = Math.round(d.VIEW * S / 2) * 2; cv.width = W; cv.height = H;
-      $("anStage").style.aspectRatio = W + " / " + H;
       play();
       $("anInfo").textContent = "미리보기 재생 중 (반복). 확인 후 영상 저장을 누르세요.";
       $("anSave").disabled = false;

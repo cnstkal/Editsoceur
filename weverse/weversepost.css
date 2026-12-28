@@ -172,3 +172,5 @@ body.studio .ps-side .ps-edwrap .editor .it .pr>label>input{height:44px}
 .an-acts button:disabled{opacity:.5}
 .ps-acts #animBtn{order:2;flex:1.6;background:#15161a;color:#fff}
 .ps-acts #savePng{order:3}
+
+#anOv .an-stage canvas{max-height:calc(100vh - 360px)!important}

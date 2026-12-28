@@ -1,5 +1,10 @@
-/* 에브리타임 게시판 */
+/* 에브리타임 게시판. 줄 아래: 공감(빨강) · 댓글(하늘) | 시간 | 작성자 */
 (function(){var d=VW.d,E=EV,K=d.K,q=d.fq,INK='#292929',SB='#a6a6a6';
-VW.page({el:'#ef',name:'everytime-board',draw:function(){K.rr(0,0,393,20000,0,'#fff');q('ebk',28,80,22,INK);d.mid(d.t('#eBd'),196.5,78,16.5,700,INK);d.mid(d.t('#eSc'),196.5,97,12.5,400,SB);q('efind',320,80,22,INK);d.kebab(364,80,INK);var y=112;
- d.all('#eL .ep').forEach(function(e){y=d.it(y,function(){if(/\bbk\b/.test(e.className)){y+=70;K.rr(0,y,393,.8,0,'#ededed');return y}K.txt(d.cut(d.g(e,'b'),345,16.5,700),24,y+30,16.5,700,INK);y=d.para(d.g(e,'p'),24,y+53,345,15,21,'#5b5b5b',2)-53+30;var em=e.querySelector('.em'),i=em.querySelector('i'),X=24,t=[].map.call(em.childNodes,function(n){return n.nodeType===3?n.textContent.trim():''}).filter(Boolean);if(i){q('ecm',31,y+22,15,E.CY);K.txt(i.textContent,42,y+27,13.5,600,E.CY);X=52+K.tw(i.textContent,13.5,600)}t.forEach(function(s,j){if(j||i){K.rr(X-4,y+17,1,10,0,'#dedede');X+=5}K.txt(s,X,y+27,13.5,400,SB);X+=K.tw(s,13.5)+9});y+=44;K.rr(0,y,393,.8,0,'#ededed');return y})});
- var B=Math.max(852,y+80);K.shade(12,3,'rgba(0,0,0,.18)',function(){K.rr(134,B-76,125,44,22,'#fff')});d.path('M4 20h4L19 9l-4-4L4 16zM13 7l4 4',163,B-54,19,{c:E.RED,w:2});K.txt('글 쓰기',178,B-48.500,15.5,700,INK);return B}})})();
+d.epage({el:'#ef',name:'everytime-board',
+ head:function(w){q('ebk',28,80,22,INK);d.mid(d.t('#eBd'),w/2,78,16.5,700,INK);d.mid(d.t('#eSc'),w/2,97,12.5,400,SB);q('efind',w-73,80,22,INK);d.kebab(w-29,80,INK)},
+ body:function(y,w){d.all('#eL .ep').forEach(function(e){y=d.it(y,function(){if(/\bbk\b/.test(e.className)){y+=70;K.rr(0,y,w,.8,0,'#ededed');return y}
+   K.txt(d.cut(d.g(e,'b'),w-48,16.5,700),24,y+30,16.5,700,INK);y=d.para(d.g(e,'p'),24,y+53,w-48,15,21,'#5b5b5b',2)-53+30;
+   var em=e.querySelector('.em'),X=24,any=false;
+   [['eup',em.getAttribute('data-l'),E.RED],['ecm',em.getAttribute('data-c'),E.CY]].forEach(function(r){if(!r[1])return;q(r[0],X+7,y+22,15,r[2]);K.txt(r[1],X+18,y+27,13.5,600,r[2]);X+=28+K.tw(r[1],13.5,600);any=true});
+   [em.getAttribute('data-t'),em.getAttribute('data-a')].forEach(function(s){if(!s)return;if(any){K.rr(X-4,y+17,1,10,0,'#dedede');X+=5}any=true;K.txt(s,X,y+27,13.5,400,SB);X+=K.tw(s,13.5)+9});
+   y+=44;K.rr(0,y,w,.8,0,'#ededed');return y})});return y}})})();

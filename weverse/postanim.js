@@ -5,7 +5,7 @@
   var HDR = 53, BAR = 64, MIDH = LH - HDR - BAR;            // 상단바 / 하단 입력창 / 가운데 스크롤 영역
   var S = W / LW, FPS = 30;
   var cv = $("anCv"), cx = cv.getContext("2d");
-  var L = null, mode = "scroll", tl = null, t0 = 0, loopId = 0, rec = null;
+  var SP = 1, L = null, mode = "scroll", tl = null, t0 = 0, loopId = 0, rec = null;
 
   // ----- 캡처: 본문(댓글 숨김) 한 장 + 댓글 카드 한 장씩 -----
   function snapshot() {
@@ -109,7 +109,7 @@
     cancelAnimationFrame(loopId);
     t0 = performance.now();
     (function frame(now) {
-      var t = (now - t0) / 1000;
+      var t = (now - t0) / 1000 * SP;
       if (onEnd && t >= tl.dur) { draw(tl.dur); onEnd(); return; }
       if (!onEnd && t >= tl.dur) { t0 = now; t = 0; }
       draw(t);
@@ -151,6 +151,7 @@
     loop(function () { if (rec.state === "recording") rec.stop(); });
   }
 
+  [].forEach.call(document.querySelectorAll("#anOv [data-sp]"), function (b) { b.onclick = function () { if (rec && rec.state === "recording") return; SP = +b.dataset.sp; [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle("on", x === b); }); if (L) loop(null); }; });
   $("animBtn").onclick = open;
   $("anX").onclick = close;
   $("anReplay").onclick = function () { if (L && !(rec && rec.state === "recording")) { tl = build(mode, L); loop(null); } };

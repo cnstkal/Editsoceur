@@ -66,3 +66,11 @@ body,body *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spa
 
 /* 미리보기 바깥(모서리 빈 부분)도 흰색으로 덮기 */
 .ps-frame>.phone:has(#pf){background:#fff!important}
+
+/* 대댓글·글쓴이 색은 한 줄에(사용자 요청), 본문 사진 목록 */
+html body .ps-side:not(#_):not(#__) #clist .row.xks{display:flex!important;flex-direction:row!important;gap:28px!important;margin:0 0 8px!important}
+html body .ps-side:not(#_):not(#__) #clist .row.xks>label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:auto!important;flex:0 0 auto!important;margin:0!important}
+.phi{display:flex;align-items:center;gap:10px;margin-bottom:8px}.phi img{width:42px;height:42px;object-fit:cover;border-radius:10px}.phi span{flex:1;font-size:13px;font-weight:600}
+.phi button{height:42px;padding:0 16px;border:0;border-radius:11px;background:#fde8ef;color:#d9344d;font-weight:700}
+html body .ps-side label.phadd{display:flex!important;align-items:center;justify-content:center;height:42px;margin:0 0 8px!important;border-radius:11px;background:#eef0f2;font-weight:700;font-size:14px}
+.ps-side label.phadd input{display:none!important}
