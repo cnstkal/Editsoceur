@@ -60,7 +60,7 @@ function renderList(){
  S.msgs.forEach(function(m,i){
   var c=document.createElement('div');c.className='card';
   c.innerHTML='<span class="tag '+m.t+'">'+(m.img?'사진 · ':'')+LBL[m.t]+'</span>'+(m.img?'<img class="thumb" src="'+esc(m.img)+'" style="width:90px;border-radius:10px;display:block;margin:6px 0">':'')+
-  '<label>내용<input type="text" data-k="x"></label>'+
+  (m.img?'':'<label>내용<input type="text" data-k="x"></label>')+
   '<div class="grid2"><label>종류<select data-k="t"><option value="me">내 말풍선 (파랑)</option><option value="them">상대 말풍선 (회색)</option><option value="time">날짜·시간 줄</option></select></label>'+
   '</div>'+
   '<div class="row3" style="margin-top:6px"><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">× 삭제</button></div>';
@@ -80,7 +80,7 @@ function renderList(){
   box.appendChild(c);
  });
 }
-function addImg(t){var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.onchange=function(){var f=fi.files[0];if(!f)return;readFile(f,function(u){S.msgs.push({t:t,x:'',u:false,img:u});renderList();render()})};fi.click()}
+function addImg(t){var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';document.body.appendChild(fi);/* 아이폰은 화면에 붙어 있어야 고른 사진이 들어옴 */fi.onchange=function(){var f=fi.files[0];fi.remove();if(!f)return;readFile(f,function(u){S.msgs.push({t:t,x:'',u:false,img:u});renderList();render()})};fi.click()}
 function add(t){S.msgs.push(M(t,t==='time'?'11월 15일 (일) 오후 11:22':''));renderList();render();
  var inp=document.querySelectorAll('#msgList input[data-k="x"]');if(inp.length)inp[inp.length-1].focus()}
 function bind(){
