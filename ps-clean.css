@@ -124,6 +124,8 @@ html body .ps-side:not(#_):not(#__) .dcr.c4{grid-template-columns:repeat(4,minma
 html body .ps-side:not(#_):not(#__):not(#___):not(#____):not(#_5) .dcr>label:not(#_6){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;margin:0!important;min-width:0}
 html body .ps-side:not(#_):not(#__) .dcr>label>input{width:100%!important;margin:0!important}
 html body .ps-side:not(#_):not(#__) .xks{display:flex!important;flex-direction:row!important;gap:28px!important;margin:0 0 8px!important;padding:0!important}
+html body .ps-side:not(#_):not(#__) .xks.x3{justify-content:space-between;gap:8px!important}
+@media(max-width:400px){html body .ps-side:not(#_):not(#__) .xks.x3{gap:4px!important}html body .ps-side:not(#_):not(#__):not(#___) .xks.x3>label{gap:4px!important;font-size:12px!important;letter-spacing:-.04em!important}html body .ps-side:not(#_):not(#__):not(#___) .xks.x3 input{zoom:.82}}
 html body .ps-side:not(#_):not(#__) .xks>label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:auto!important;flex:0 0 auto!important;margin:0!important}
 html body .ps-side:not(#_):not(#__) :is(.xc,.it,.ecard,.cmi,.cm-card,.cm-box,.card) textarea{min-height:84px!important;line-height:1.45!important}
 html body .ps-side:not(#_):not(#__):not(#___):not(#____):not(#_5) .dcr>label:not(#_6){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;min-width:0!important;margin:0!important;grid-template-columns:none!important}
