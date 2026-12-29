@@ -1,6 +1,6 @@
-/* 설정 하나씩 네모로 묶음(사용자 요청): 검은 제목 띠 · 진한 바탕 · 흰 칸. ps-clean.css 뒤에 불러옴 */
-html body.studio .ps-side:not(#_):not(#__) .editor .sc-box{display:block;background:#dfe2e8!important;border-radius:16px!important;padding:0 12px 12px!important;margin:0 0 22px!important;overflow:hidden}
-html body.studio .ps-side:not(#_):not(#__) .sc-box .sc-h{margin:0 -12px 12px!important;padding:11px 14px;font-size:14px;font-weight:800;color:#fff;background:#2b2d33}
+/* 설정 하나씩 네모로 묶음(사용자 요청): 진한 바탕 · 흰 칸. ps-clean.css 뒤에 불러옴 */
+html body.studio .ps-side:not(#_):not(#__) .editor .sc-box{display:block;background:#dfe2e8!important;border-radius:16px!important;padding:12px!important;margin:0 0 22px!important}
+html body.studio .ps-side:not(#_):not(#__) .sc-box .sc-h{margin:0 0 10px!important;padding:0 2px;font-size:14px;font-weight:800;color:#17171a;background:none}
 html body.studio .ps-side:not(#_):not(#__) .editor .sc-box input:not([type=file]):not([type=checkbox]),
 html body.studio .ps-side:not(#_):not(#__) .editor .sc-box select,
 html body.studio .ps-side:not(#_):not(#__) .editor .sc-box .upl .upl-th,
