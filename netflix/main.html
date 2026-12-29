@@ -51,31 +51,27 @@
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>넷플릭스 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
-<h2>넷플릭스 홈 편집</h2>
 <div class="ps-tg"><span>하단 바 표시</span><label class="sw"><input id="iTab" type="checkbox" checked><i></i></label></div>
-<div class="row"><label class="file">히어로 이미지<input type="file" accept="image/*" data-i="hero"></label><label class="file">프로필 이미지(선택)<input type="file" accept="image/*" data-i="av"></label></div>
-<div class="row"><label>히어로 문구<input data-g="ht"></label></div>
-<div class="row"><label>재생 버튼<input data-g="b1"></label><label>찜 버튼<input data-g="b2"></label></div>
-<div class="row"><label>칩 1<input data-g="c0"></label><label>칩 2<input data-g="c1"></label></div>
-<div class="row"><label>칩 3<input data-g="c2"></label><label>칩 4<input data-g="c3"></label></div>
-<button class="ghost" id="addSx" type="button">+ 섹션 추가</button>
+<label>히어로 이미지<input type="file" accept="image/*" data-i="hero"></label>
+<div id="avRow"><label>프로필 이미지<input type="file" accept="image/*" data-i="av"></label></div>
+<label>히어로 문구<input data-g="ht"></label>
 </div>
 <div class="ps-pn" data-t="탑10" hidden>
-<div class="row"><label>제목<input data-g="t1"></label></div>
 <div id="l1"></div><button class="ghost" data-add="1" type="button">+ 포스터 추가</button>
 </div>
 <div class="ps-pn" data-t="섹션1" hidden>
 <div class="row"><label>제목<input data-g="t2"></label></div>
 <div id="l2"></div><button class="ghost" data-add="2" type="button">+ 포스터 추가</button>
+<button class="ghost" data-addsx type="button">+ 섹션 추가</button>
 </div>
-</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button><button id="anim" type="button" class="secondary">영상 저장</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="main.js?v=4"></script>
-<script>(function(){var c=document.getElementById("iTab"),t=document.querySelector(".ntab");function y(){if(t)t.style.display=c.checked?"":"none"}c.addEventListener("change",y);y()})();</script>
+<script src="main.js?v=6"></script>
+<script>(function(){var c=document.getElementById("iTab"),t=document.querySelector(".ntab");function y(){if(t)t.style.display=c.checked?"":"none";var a=document.getElementById("avRow");if(a)a.style.display=c.checked?"":"none"}c.addEventListener("change",y);y()})();</script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=45" data-v="netflix-main"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=47" data-v="netflix-main"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>
