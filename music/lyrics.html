@@ -32,12 +32,11 @@
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>음악 가사 내용 수정</h2><div class="ps-edwrap"><section class="editor">
   <div class="ps-pn" data-t="기본">
-    <div class="row"><label>곡 제목<input id="iT"></label><label>아티스트<input id="iA"></label></div>
-  </div>
-  <div class="ps-pn" data-t="배경" hidden>
-    <label class="file">앨범 이미지<input id="iArt" type="file" accept="image/*"></label>
-    <div class="musicbox"><div class="trow"><span>앨범 이미지에서 색 자동 추출</span><label class="sw"><input id="iAuto" type="checkbox"><i></i></label></div></div>
-    <div class="row"><label>위쪽 색<input id="iC1" type="color" style="padding:2px;height:44px"></label><label>아래쪽 색<input id="iC2" type="color" style="padding:2px;height:44px"></label><label>포인트 색<input id="iC3" type="color" style="padding:2px;height:44px"></label></div>
+    <label>곡 제목<input id="iT"></label>
+    <label>아티스트<input id="iA"></label>
+    <label>러닝타임<input id="iLen" inputmode="numeric"></label>
+    <label>음량(%)<input id="iVol" type="number" min="0" max="100"></label>
+    <label>재생바(%)<input id="iPos" type="number" min="0" max="100"></label>
   </div>
   <div class="ps-pn" data-t="가사" hidden>
     <label>현재 재생 중인 줄 번호(1부터)<input id="iAct" type="number" min="1"></label>
@@ -45,13 +44,20 @@
     <div id="el"></div>
     <button class="ghost" id="addR" type="button">+ 줄 추가</button>
   </div>
-</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+  <div class="ps-pn" data-t="사진" hidden>
+    <label>앨범 커버<input id="iArt" type="file" accept="image/*"></label>
+  </div>
+  <div class="ps-pn" data-t="영상" hidden>
+    <label>모든 줄 머무는 시간(초)<input id="iAll" type="number" min="0.5" step="0.5"></label>
+    <div id="dwell"></div>
+  </div>
+</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button><button id="anim" type="button" class="secondary">영상 저장</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="lyrics.js?v=2"></script>
+<script src="lyrics.js?v=3"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="phone/live.html?app=music"></script><script src="../view/boot.js?v=45" data-v="music-lyrics"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="phone/live.html?app=music"></script><script src="../view/boot.js?v=49" data-v="music-lyrics"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

@@ -1,11 +1,11 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={title:"나의 플레이리스트",owner:"이름",up:"오늘 업데이트",cover:"",scov:"",
+var DEF={title:"나의 플레이리스트",owner:"이름",up:"오늘 업데이트",cover:"",
 songs:[1,2,3,4,5,6,7,8,9].map(function(){return{t:"곡 제목",s:"가수",img:""}})};
 var D=JSON.parse(JSON.stringify(DEF));
 
 function bg(el,img){el.style.background=img?"url("+img+") center/cover":""}
-function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function rd(f,cb){if(!f){cb("");return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 
 function render(){
   $("vTitle").textContent=D.title;$("vOwner").textContent=D.owner;$("vUp").textContent=D.up;
@@ -13,7 +13,7 @@ function render(){
   var ul=$("vList");ul.innerHTML="";
   D.songs.forEach(function(s){
     var li=document.createElement("li"),th=document.createElement("div"),w=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");
-    th.className="th ph";bg(th,s.img||D.scov);
+    th.className="th ph";bg(th,s.img);
     b.textContent=s.t;m.textContent=s.s;w.appendChild(b);w.appendChild(m);
     li.appendChild(th);li.appendChild(w);ul.appendChild(li);
   });
@@ -22,10 +22,6 @@ function render(){
 function bind(id,k){$(id).oninput=function(){D[k]=this.value;render()}}
 [["iTitle","title"],["iOwner","owner"],["iUp","up"]].forEach(function(a){bind(a[0],a[1])});
 $("iCover").onchange=function(){rd(this.files[0],function(d){D.cover=d;render()})};
-$("iScov").onchange=function(){rd(this.files[0],function(d){D.scov=d;render()})};
-$("clrCover").onclick=function(){D.cover="";$("iCover").value="";render()};
-$("clrScov").onclick=function(){D.scov="";$("iScov").value="";render()};
-
 function songs(){
   var box=$("sList");box.innerHTML="";
   D.songs.forEach(function(s,i){
@@ -40,11 +36,11 @@ function songs(){
     box.appendChild(c);
   });
 }
-$("addSong").onclick=function(){if(D.songs.length>=9)return;D.songs.push({t:"곡 제목",s:"가수",img:""});songs();render()};
+$("addSong").onclick=function(){D.songs.push({t:"곡 제목",s:"가수",img:""});songs();render()};
 
 function fill(){
   $("iTitle").value=D.title;$("iOwner").value=D.owner;$("iUp").value=D.up;
-  ["iCover","iScov"].forEach(function(i){$(i).value=""});
+  $("iCover").value="";
   songs();render();
 }
 $("reset").onclick=function(){D=JSON.parse(JSON.stringify(DEF));fill()};

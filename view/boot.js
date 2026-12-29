@@ -2,7 +2,7 @@
    페이지 맨 끝에 <script src="../view/boot.js?v=2" data-v="insta-post"></script> 한 줄.
    아래 표의 그리기 파일을 차례로 받은 뒤 view/p/insta-post.js 를 불러온다. 하나라도 실패하면 원래 미리보기가 그대로 보인다. */
 (function(){
-var me=document.currentScript,V=me.getAttribute('data-v'),R=me.src.replace(/boot\.js.*$/,''),VER='58';
+var me=document.currentScript,V=me.getAttribute('data-v'),R=me.src.replace(/boot\.js.*$/,''),VER='59';
 /*LIB*/
 var BASE='ios/kit.js faceid/base.js home/base.js island/base.js island/acts.js control/base.js calls/base.js keys/base.js maps/base.js safari/base.js safari/parts.js popup/base.js insta/base.js youtube/art.js naver/art.js fromm/art.js fromm/base.js';
 var APP={
@@ -40,7 +40,7 @@ var APP={
  zoom:'zoom/art.js zoom/m/base.js zoom/m/people.js'
 };
 /*END*/
-var UT=['bubble','sumone','x','tiktok','every','blog','google','youtube','netflix','webtoon','pin','commu','dc','discord']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
+var UT=['bubble','sumone','x','tiktok','every','blog','google','youtube','netflix','webtoon','pin','commu','dc','discord','music']; /* 여러 화면이 같이 쓰는 조각 p/앱.js 가 있는 앱 */
 var app=V.split('-')[0],list=BASE.split(' ').concat((APP[app]||'').split(' ').filter(Boolean)).map(function(p){return 'lib/'+p}).concat(['view.js']).concat(UT.indexOf(app)>=0?['p/'+app+'.js']:[],['p/'+V+'.js']);
 window.VIEW_ROOT=R;
 /* 새 그림이 그려지기 전까지 원래 미리보기를 가림(옛 화면이 잠깐 보이지 않게). 못 그리면 8초 뒤 다시 보임 */
