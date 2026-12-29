@@ -9,5 +9,6 @@ window.PCED=(function(){
   var acts='<div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div>';
   function input(label,f,v,type){return '<label>'+label+'<input data-f="'+f+'"'+(type?' type="'+type+'" min="0" max="100"':'')+' value="'+esc(v)+'"></label>'}
   function num(v){return String(v==null?'':v).replace(/^조회수\s*/,'').replace(/\s*(명|개|회)$/,'').trim()}
-  return{esc:esc,upl:upl,read:read,move:move,acts:acts,input:input,num:num}
+  function head(t){return '<b class="xh">'+esc(t)+'</b>'}
+  return{head:head,esc:esc,upl:upl,read:read,move:move,acts:acts,input:input,num:num}
 })();

@@ -11,10 +11,10 @@
   function done(){persist();render()}
   function lists(){
     $('meBox').innerHTML=E.upl('내 프로필 사진','me',S.me);
-    $('subList').innerHTML=S.subs.map(function(s,i){return '<div class="xc" data-i="'+i+'">'+E.upl('프로필 사진','u',s.u)+E.input('이름','n',s.n)+E.acts+'</div>'}).join('');
+    $('subList').innerHTML=S.subs.map(function(s,i){return '<div class="xc" data-i="'+i+'">'+E.head('구독 '+(i+1))+E.upl('프로필 사진','u',s.u)+E.input('이름','n',s.n)+E.acts+'</div>'}).join('');
     $('chipList').innerHTML=S.chips.map(function(c,i){return '<div class="xc" data-i="'+i+'">'+E.input('카테고리 '+(i+1),'chip',c)+E.acts+'</div>'}).join('');
     sel();
-    $('xlist').innerHTML=S.v.map(function(v,i){return '<div class="xc" data-i="'+i+'">'+E.input('제목','t',v.t)+E.input('채널 이름','c',v.c)+'<div class="row r3">'+E.input('길이','d',v.d)+E.input('조회수','vw',v.vw)+E.input('올린 시기','ago',v.ago)+'</div>'+E.input('재생바 % (0은 안 본 영상)','pg',v.pg,'number')+E.upl('썸네일 사진','th',v.th)+E.upl('프로필 사진','av',v.av)+E.acts+'</div>'}).join('')}
+    $('xlist').innerHTML=S.v.map(function(v,i){return '<div class="xc" data-i="'+i+'">'+E.head('영상 '+(i+1))+E.input('제목','t',v.t)+E.input('채널 이름','c',v.c)+'<div class="row r3">'+E.input('길이','d',v.d)+E.input('조회수','vw',v.vw)+E.input('올린 시기','ago',v.ago)+'</div>'+E.input('재생바 % (0은 안 본 영상)','pg',v.pg,'number')+E.upl('썸네일 사진','th',v.th)+E.upl('프로필 사진','av',v.av)+E.acts+'</div>'}).join('')}
   function sel(){$('iSel').innerHTML=S.chips.map(function(c,i){return '<option value="'+i+'">'+E.esc(c)+'</option>'}).join('');S.sel=Math.max(0,Math.min(S.sel,S.chips.length-1));$('iSel').value=S.sel}
   function set(){$('iSr').value=S.sr;$('iCur').checked=!!S.cur;lists()}
   function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
