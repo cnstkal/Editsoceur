@@ -6,7 +6,8 @@ S.render=function(){clearTimeout(tm);tm=setTimeout(function(){
 S.row=function(el,label,ctrl){var l=document.createElement('label');l.appendChild(document.createTextNode(label));l.appendChild(ctrl);el.appendChild(l)};
 S.text=function(el,label,o,k){var i=document.createElement('input');i.value=o[k];i.oninput=function(){o[k]=i.value;S.render()};S.row(el,label,i)};
 S.file=function(el,label,o,k){var i=document.createElement('input');i.type='file';i.accept='image/*';
-  i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){
+  if(o[k])i.dataset.cur=o[k];
+  i.onchange=function(){var f=i.files[0];if(!f){o[k]='';delete i.dataset.cur;S.render();return}var r=new FileReader();r.onload=function(e){
     var img=new Image();img.onload=function(){
       var scale=Math.min(3,3072/Math.max(img.naturalWidth,img.naturalHeight));
       if(scale<=1){o[k]=e.target.result;S.render();return}
@@ -18,7 +19,12 @@ S.file=function(el,label,o,k){var i=document.createElement('input');i.type='file
   };r.readAsDataURL(f)};S.row(el,label,i)};
 S.btn=function(el,txt,fn,cls){var b=document.createElement('button');b.type='button';b.className='ps-ghost '+(cls||'');b.textContent=txt;b.onclick=fn;el.appendChild(b)};
 S.grp=function(el,txt){var d=document.createElement('div');d.className='ps-grp';d.textContent=txt;el.appendChild(d)};
-S.build=function(){var ed=$('editor'),bar=$('seg');ed.innerHTML='';bar.innerHTML='';
+/* 설정 하나를 네모로 묶음. fn 안에서 S.text 등을 그 네모에 넣음 */
+S.box=function(el,title,fn){var b=document.createElement('div');b.className='sc-box';var h=document.createElement('div');h.className='sc-h';h.textContent=title;b.appendChild(h);el.appendChild(b);fn(b);return b};
+S.sel=function(el,label,o,k,list,fn){var s=document.createElement('select');list.forEach(function(v){var p=document.createElement('option');p.value=v[0];p.textContent=v[1];s.appendChild(p)});s.value=o[k];s.onchange=function(){o[k]=s.value;S.render();if(fn)fn()};S.row(el,label,s)};
+/* 다시 만든 사진 카드에도 넣은 사진이 보이게 */
+function thumbs(){setTimeout(function(){[].forEach.call(document.querySelectorAll('#editor input[type=file][data-cur]'),function(i){var c=i.closest('.upl');if(!c)return;var img=c.querySelector('.upl-th img');img.src=i.dataset.cur;c.querySelector('.upl-th span').hidden=true;c.querySelector('.upl-name').textContent='넣은 사진'})},80)}
+S.build=function(){thumbs();var ed=$('editor'),bar=$('seg');ed.innerHTML='';bar.innerHTML='';
   S.panels.forEach(function(p,i){var d=document.createElement('div');d.className='ps-pn';d.hidden=i!==S.tab;p.build(d);ed.appendChild(d);
     var b=document.createElement('button');b.type='button';b.textContent=p.t;b.className=i===S.tab?'on':'';b.onclick=function(){S.tab=i;S.build()};bar.appendChild(b)})};
 S.start=function(){S.build();S.render()};

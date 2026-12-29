@@ -1,9 +1,8 @@
 (function(){
 S.png='soundcloud-search.png';
-S.init=function(){S.D={q:'ateez',
-  top:{t:'Drip',a:'ATEEZ',p:'65.6K',d:'4:19',img:''},topSelected:false,topSelected:false,
-  pf:[{n:'ATEEZ',img:''}],
-  tr:[{t:'Golden Hour: Pt.5 Ateez - BAD,...',a:'ATEEZ',p:'262.2K',d:'14:58',img:''}]}};
+S.init=function(){S.D={q:'ateez',theme:'white',
+  pf:[{n:'ATEEZ',img:'',f:''}],
+  tr:[{top:'1',t:'Drip',a:'ATEEZ',p:'65.6K',d:'4:19',img:''},{top:'',t:'Golden Hour: Pt.5 Ateez - BAD,...',a:'ATEEZ',p:'262.2K',d:'14:58',img:''}]}};
 S.init();
 S.css='*{box-sizing:border-box;margin:0;letter-spacing:-.02em}button,input{font-family:inherit}html,body{height:100%;background:#121212;color:#fff;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",Arial,sans-serif;overflow:hidden}'+
 '.screen{position:relative;height:100%;display:flex;flex-direction:column;padding-top:24px}'+
@@ -34,37 +33,24 @@ S.js="" +
 var e=S.esc;
 function photo(i,cls,alt){return i?'<img class="'+cls+'" src="'+e(i)+'" alt="'+e(alt||'')+'">':''}
 function row(x,c,selected){return '<div class="row'+(selected?' selected':'')+'"><div class="art '+c+'">'+photo(x.img,'art-img',x.t)+'</div><div class="info"><b>'+e(x.t)+'</b><span class="art-n">'+e(x.a)+'</span><span class="meta">▶ '+e(x.p)+' · '+e(x.d)+'</span></div><i class="dots">•••</i></div>'}
-S.view=function(){var D=S.D,cl=['a1','a2','a3'];
- return '<div class="screen"><div class="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg><input id="q" value="'+e(D.q)+'" autocomplete="off"><button id="clear" class="clr">✕</button></div>'+
- '<nav class="cats"><a class="on">All</a><a>Tracks</a><a>Profiles</a><a>Playlists</a><a>Albums</a></nav><div class="scroll">'+
- '<section data-s="tracks"><h2>Top Result</h2>'+row(D.top,'',D.topSelected)+'</section>'+
- '<section data-s="profiles"><h2>Profiles'+(D.pf.length>=3?'<a>See all</a>':'')+'</h2><div class="profiles">'+D.pf.map(function(p,i){return '<div class="p"><div class="av '+cl[i]+'">'+photo(p.img,'av-img',p.n)+'</div><b>'+e(p.n)+'</b><button>Follow</button></div>'}).join('')+'</div></section>'+
- (D.tr.length?'<section data-s="tracks"><h2>Tracks<a>See all</a></h2>'+D.tr.map(function(x){return row(x,'gold')}).join('')+'</section>':'')+
- '<p id="empty" hidden>No results in this category.</p><div style="height:90px"></div></div>'+
- '<footer class="nav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</div>'+
- '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M6 5h12"/></svg><u class="dot"></u>Feed</div>'+
- '<div class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>Search</div>'+
- '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15 6l4-1 3 14-4 1z"/></svg>Library</div>'+
- '<div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h1v4H2zM5 10h1v6H5zM8 9h1v7H8zM11 8h1v8h-1zM13 8a5 5 0 019 3 3 3 0 01-1 5h-8z"/></svg>Upgrade</div></footer></div>'};
-function song(el,o){S.text(el,'곡 제목',o,'t');S.text(el,'아티스트',o,'a');S.text(el,'재생수',o,'p');S.text(el,'시간',o,'d');S.file(el,'앨범 커버',o,'img')}
+S.view=function(){var D=S.D,cl=['a1','a2','a3'],top=D.tr.filter(function(x){return x.top}),rest=D.tr.filter(function(x){return !x.top});
+ return '<div class="screen"><div class="search"><input id="q" value="'+e(D.q)+'"><button id="clear" class="clr">✕</button></div><div class="scroll">'+
+ (top.length?'<section><h2>Top Result</h2>'+top.map(function(x){return row(x,'')}).join('')+'</section>':'')+
+ '<section><h2>Profiles</h2>'+D.pf.map(function(p,i){return '<div class="p"><div class="av '+cl[i%3]+'">'+photo(p.img,'av-img',p.n)+'</div><b>'+e(p.n)+'</b></div>'}).join('')+'</section>'+
+ (rest.length?'<section><h2>Tracks</h2>'+rest.map(function(x){return row(x,'gold')}).join('')+'</section>':'')+
+ '<p id="empty" hidden></p></div></div>'};
 S.panels=[
- {t:'기본',build:function(el){S.grp(el,'검색창');S.text(el,'검색창 문구',S.D,'q');S.grp(el,'Top Result');song(el,S.D.top);S.btn(el,S.D.topSelected?'선택 강조 해제':'선택 강조 표시',function(){S.D.topSelected=!S.D.topSelected;S.build();S.render()},'add')}},
- {t:'프로필',build:function(el){
-   S.D.pf.forEach(function(p,i){
-     S.grp(el,'프로필 '+(i+1));
-     S.text(el,'이름',p,'n');
-     S.file(el,'프로필 사진',p,'img');
-     if(S.D.pf.length>1) S.btn(el,'프로필 삭제',function(){
-       S.D.pf.splice(i,1);S.build();S.render();
-     });
-   });
-   if(S.D.pf.length<3) S.btn(el,'+ 프로필 추가',function(){
-     S.D.pf.push({n:'새 프로필',img:''});S.build();S.render();
-   },'add');
- }},
- {t:'트랙',build:function(el){S.D.tr.forEach(function(x,i){S.grp(el,'트랙 '+(i+1));song(el,x);
-   S.btn(el,'이 곡 삭제',function(){S.D.tr.splice(i,1);S.build();S.render()})});
-   S.btn(el,'+ 곡 추가',function(){S.D.tr.push({t:'새 곡',a:'ATEEZ',p:'0',d:'3:00',img:''});S.build();S.render()},'add')}}
+ {t:'기본',build:function(el){S.text(el,'검색창 문구',S.D,'q');S.sel(el,'테마',S.D,'theme',[['white','화이트'],['black','블랙']])}},
+ {t:'인물',build:function(el){
+   S.D.pf.forEach(function(p,i){S.box(el,'인물 '+(i+1),function(b){
+     S.file(b,'인물 사진',p,'img');S.text(b,'이름',p,'n');S.sel(b,'팔로우 버튼',p,'f',[['','팔로우'],['1','팔로잉']]);
+     S.btn(b,'인물 삭제',function(){S.D.pf.splice(i,1);S.build();S.render()})})});
+   S.btn(el,'+ 인물 추가',function(){S.D.pf.push({n:'새 인물',img:'',f:''});S.build();S.render()},'add')}},
+ {t:'곡',build:function(el){
+   S.D.tr.forEach(function(x,i){S.box(el,'곡 '+(i+1),function(b){
+     S.sel(b,'구역',x,'top',[['1','탑 리절트'],['','트랙스']]);S.text(b,'곡 제목',x,'t');S.text(b,'아티스트',x,'a');S.text(b,'재생수',x,'p');S.text(b,'시간',x,'d');S.file(b,'앨범 커버',x,'img');
+     S.btn(b,'곡 삭제',function(){S.D.tr.splice(i,1);S.build();S.render()})})});
+   S.btn(el,'+ 곡 추가',function(){S.D.tr.push({top:'',t:'새 곡',a:'ATEEZ',p:'0',d:'3:00',img:''});S.build();S.render()},'add')}}
 ];
 S.start();
 })();

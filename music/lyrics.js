@@ -1,7 +1,7 @@
 (function(){
   var $=function(i){return document.getElementById(i)},STORE='music_lyrics_v2';
   var L=[['여기에 가사를 입력하세요','Type your lyrics here',0],['두 번째 줄은 이렇게 보여요','The second line looks like this',0],['세 번째 줄부터는 점점 흐려져요','From the third line it fades out',0],['멀어질수록 더 번져 보이고','The farther it is, the blurrier',0],['오른쪽 정렬도 쓸 수 있어요','Right-aligned lines work too',1],['마지막 줄까지 이어져요','It goes on to the last line',1]];
-  var DEF={title:'곡 제목',artist:'아티스트',c1:'#5b4034',c2:'#252c45',c3:'#6e3b39',art:'',auto:true,len:'3:34',vol:'40',pos:'32',act:1,fd:true,l:L.map(function(a){return{t:a[0],tr:a[1],r:a[2]}})};
+  var DEF={title:'곡 제목',artist:'아티스트',c1:'#5b4034',c2:'#252c45',c3:'#6e3b39',art:'',bg:'',auto:true,len:'3:34',vol:'40',pos:'32',act:1,fd:true,l:L.map(function(a){return{t:a[0],tr:a[1],r:a[2]}})};
   var S;
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -33,8 +33,8 @@
   function load(reset){
     if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}
     else{try{var v=localStorage.getItem(STORE);S=v?JSON.parse(v):JSON.parse(JSON.stringify(DEF));if(!S||!Array.isArray(S.l))throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}
-    for(var k in DEF)if(S[k]===undefined)S[k]=DEF[k];S.auto=true;
-    F.forEach(function(a){$(a[0]).value=S[a[1]]});$('iFd').checked=!!S.fd;$('iAll').value='';list();render()}
+    for(var k in DEF)if(S[k]===undefined)S[k]=DEF[k];
+    F.forEach(function(a){$(a[0]).value=S[a[1]]});$('iFd').checked=!!S.fd;$('iAll').value='';$('iAuto').checked=!!S.auto;bgBox();list();render()}
   F.forEach(function(a){$(a[0]).addEventListener('input',function(){S[a[1]]=this.value;persist();render()})});
   $('iFd').addEventListener('change',function(){S.fd=this.checked;persist();render()});
   $('iArt').addEventListener('change',function(){var f=this.files[0];if(!f){S.art='';persist();render();return}var r=new FileReader();r.onload=function(){S.art=r.result;persist();render();auto()};r.readAsDataURL(f)});
@@ -44,6 +44,9 @@
   E.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.l;
     if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
     persist();list();render()});
+  function bgBox(){$('bgBox').hidden=!!S.auto;$('mArt').parentNode.dataset.bg=S.bg||''}
+  $('iAuto').addEventListener('change',function(){S.auto=this.checked;persist();bgBox();if(window.VW)VW.redraw()});
+  $('iBg').addEventListener('change',function(){var f=this.files[0];function put(u){S.bg=u;persist();bgBox();if(window.VW)VW.redraw()}if(!f){put('');return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);put(c.toDataURL('image/jpeg',.9))};im.src=r.result};r.readAsDataURL(f)});
   $('dwell').addEventListener('input',function(e){var i=e.target.dataset.i;if(i==null)return;S.l[+i].sec=e.target.value;persist()});
   $('iAll').addEventListener('input',function(){var v=this.value;if(!(+v>0))return;S.l.forEach(function(x){x.sec=v});persist();dwell()});
   $('addR').onclick=function(){S.l.push({t:'',tr:'',r:0});persist();list();render()};
