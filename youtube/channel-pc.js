@@ -18,7 +18,7 @@
     $('slist').innerHTML=S.sec.map(function(s,i){var one=s.ty==='one';
       return '<div class="xc sec" data-s="'+i+'">'+E.head('묶음 '+(i+1)+(s.t?' · '+s.t:''))+'<label>모양<select data-f="ty">'+TY.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===s.ty?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></label>'+E.input(one?'묶음 제목(없어도 됨)':'묶음 제목','t',s.t)+
         (one?s.v.slice(0,1):s.v).map(function(v,j){return video(v,j,one)}).join('')+(one?'':'<button class="ghost" type="button" data-add>+ 영상 추가</button>')+E.acts+'</div>'}).join('')}
-  function seg(){[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.classList.toggle('on',!!S.on===/중/.test(b.dataset.v))})}
+  function seg(){$('sbSel').value=S.on?'구독중':'구독'}
   function set(){Object.keys(TX).forEach(function(id){$(id).value=S[TX[id]]||''});$('iCur').checked=!!S.cur;$('iVf').checked=!!S.vf;seg();lists()}
   function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
     var s=null;try{s=!r&&JSON.parse(localStorage.getItem(STORE))}catch(e){}
@@ -37,10 +37,10 @@
   side.addEventListener('change',function(e){var t=e.target,k=t.dataset.img;
     if(t.id==='iCur'){S.cur=t.checked;return done()}
     if(t.id==='iVf'){S.vf=t.checked;return done()}
+    if(t.id==='sbSel'){S.on=/중/.test(t.value);return done()}
     if(t.dataset.f==='ty'){var w=where(t);w.sec.ty=t.value;if(!w.sec.v.length)w.sec.v.push(vid('임시 영상 제목입니다','1만','1일 전'));lists();return done()}
     if(k&&t.files[0])E.read(t.files[0],function(u){setImg(t,k,u)})});
   side.addEventListener('click',function(e){var t=e.target,k=t.dataset.del,a=t.dataset.a;
-    if(t.closest('#sbSeg')){S.on=/중/.test(t.dataset.v);seg();return done()}
     if(k)return setImg(t,k,'');
     if(t.hasAttribute('data-add')){where(t).sec.v.push(vid('임시 영상 제목입니다','1만','1일 전'));lists();return done()}
     if(!a)return;var w=where(t);if(w.v)E.move(w.sec.v,w.j,a);else E.move(S.sec,w.si,a);lists();done()});

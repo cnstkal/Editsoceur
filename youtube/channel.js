@@ -25,8 +25,8 @@ function img(el,u){el.style.backgroundImage=u?"url('"+u+"')":''}
 /* 숫자·아이디만 적으면 나머지 글자(구독자·명·@)는 저절로. 예전에 저장한 값은 벗겨 냄 */
 function num(v){return String(v||'').replace(/^(구독자|동영상)\s*/,'').replace(/\s*(명|개)$/,'').trim()}
 function hd(v){v=String(v||'').replace(/^@+/,'').trim();return v?'@'+v:''}
-function seg(){[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.classList.toggle('on',/중/.test(S.sb)===/중/.test(b.dataset.v))})}
-[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.onclick=function(){S.sb=b.dataset.v;persist();render()}});
+function seg(){$('sbSel').value=/중/.test(S.sb)?'구독중':'구독'}
+$('sbSel').onchange=function(){S.sb=this.value;persist();render()};
 function render(){
 $('cTime').textContent=S.time;
 var b=pc(S.bat);$('cBf').style.width=b+'%';$('cBt').textContent=Math.round(b);$('cBz').style.display=S.chg?'':'none';

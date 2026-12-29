@@ -53,7 +53,7 @@
 <div class="ec">
 <label>채널 이름<input data-k="nm"></label>
 <label>아이디 (@ 자동)<input data-k="hd"></label>
-<span class="sbl">구독 버튼</span><div class="sc-seg" id="sbSeg" style="display:flex;margin-bottom:10px"><button type="button" data-v="구독">구독 전</button><button type="button" data-v="구독중">구독중</button></div>
+<label>구독 버튼<select id="sbSel"><option value="구독">구독 전</option><option value="구독중">구독중</option></select></label>
 <label>구독자<input data-k="su"></label>
 <label>동영상 수<input data-k="vd"></label>
 <label>설명<input data-k="ds"></label>
@@ -74,7 +74,7 @@
 </div></div></section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="anim" type="button" class="secondary">영상 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="channel.js?v=3"></script>
+<script src="channel.js?v=4"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>

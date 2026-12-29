@@ -20,34 +20,42 @@
 
 
 </div></div></section>
-<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>YouTube PC 영상 상세 내용 수정</h2><div class="ps-edwrap"><section class="editor">
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>YouTube PC 영상 상세 내용 수정</h2><div class="ps-edwrap"><section class="editor ed">
 <div class="ps-pn" data-t="기본">
-  <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">썸네일 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iTh" type="file" accept="image/*"></label><button class="upl-del" id="iTh_del" type="button">삭제</button></div></div>
+  <label>검색창 문구<input id="iSr"></label>
+  <label>댓글 입력창 문구<input id="iPh"></label>
+  <div id="meBox"></div>
+  <div class="ps-tg"><span>마우스 커서 (영상)</span><label class="sw"><input id="iCur" type="checkbox"><i></i></label></div>
+  <label>선택된 분류<select id="iSel"></select></label>
+  <div id="chipList"></div><button class="ghost" id="addChip" type="button">+ 분류 추가</button>
+</div>
+<div class="ps-pn" data-t="영상" hidden>
+  <div id="thBox"></div>
   <label>제목<input id="iTi"></label>
-  <div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">채널 프로필 사진</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iPf" type="file" accept="image/*"></label><button class="upl-del" id="iPf_del" type="button">삭제</button></div></div>
-  <label>칩 (쉼표로 구분, 선택은 앞에 *)<input id="iCh"></label>
-  <label>채널 이름<input id="iCn"></label><label>구독자<input id="iSb"></label>
-    <span class="sbl">구독 버튼</span><div class="sc-seg" id="sbSeg" style="display:flex;margin-bottom:10px"><button type="button" data-v="off">구독 전</button><button type="button" data-v="on">구독중</button></div>
+  <div id="pfBox"></div>
+  <label>채널 이름<input id="iCn"></label>
   <div class="ps-tg"><span>채널 인증 배지</span><label class="sw"><input id="iVf" type="checkbox"><i></i></label></div>
-  <div class="row"><label>좋아요<input id="iLk"></label><label>조회수<input id="iVw"></label><label>올린 시기<input id="iAg"></label></div>
-  <label>설명 (줄바꿈 가능)<textarea id="iDs" rows="4"></textarea></label>
+  <label>구독자<input id="iSb"></label>
+  <label>구독 버튼<select id="sbSel"><option value="off">구독 전</option><option value="on">구독중</option></select></label>
+  <label>좋아요<input id="iLk"></label>
+  <label>조회수<input id="iVw"></label>
+  <label>댓글 수<input id="iCm"></label>
+  <label>올린 시기<input id="iAg"></label>
+  <label>설명<textarea id="iDs" rows="4"></textarea></label>
 </div>
-<div class="ps-pn" data-t="댓글" hidden>
-  <label>댓글<input id="iCm"></label>
-  <div id="xc"></div><button class="ghost" id="addC" type="button">+ 댓글 추가</button>
-</div>
+<div class="ps-pn" data-t="댓글" hidden><div id="xc"></div><button class="ghost" id="addC" type="button">+ 댓글 추가</button></div>
 <div class="ps-pn" data-t="추천 영상" hidden>
-  <div class="ps-tg"><span>오른쪽 추천 영상 보이기</span><label class="sw"><input id="iRo" type="checkbox" checked><i></i></label></div>
+  <div class="ps-tg"><span>추천 영상 보이기</span><label class="sw"><input id="iRo" type="checkbox"><i></i></label></div>
   <div id="xr"></div><button class="ghost" id="addR" type="button">+ 추천 영상 추가</button>
 </div>
-</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button><button id="anim" type="button" class="secondary">영상 저장</button></div></section>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="detail-pc.js?v=10"></script>
+<script src="pc-ed.js?v=3"></script>
+<script src="detail-pc.js?v=11"></script>
 <script src="back.js?v=1"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
-<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script>window.SA_MODE='scroll'</script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="youtube/pc.html"></script><script src="../view/boot.js?v=47" data-v="youtube-watchpc"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="youtube/pc.html"></script><script src="../view/boot.js?v=48" data-v="youtube-watchpc"></script><link rel="stylesheet" href="../ps-clean.css?v=10"><link rel="stylesheet" href="pc-ed.css?v=3">
 </body>
 </html>

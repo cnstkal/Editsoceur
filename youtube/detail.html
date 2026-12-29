@@ -52,7 +52,7 @@
 <label>제목<input data-k="m.n"></label>
 <label>채널 이름<input data-k="m.ch" id="iChn"></label>
 <label>구독자<input data-k="m.su" id="iSu"></label>
-<span class="sbl">구독 버튼</span><div class="sc-seg" id="sbSeg" style="display:flex;margin-bottom:10px"><button type="button" data-v="구독">구독 전</button><button type="button" data-v="구독중">구독중</button></div>
+<label>구독 버튼<select id="sbSel"><option value="구독">구독 전</option><option value="구독중">구독중</option></select></label>
 <label>좋아요<input data-k="m.lk"></label>
 <div class="row r3"><label>조회수<input data-k="m.vw"></label><label>시간<input data-k="m.time"></label></div>
 <div class="row"><label>재생 진행률 %<input data-k="m.pg"></label><label class="file">영상 화면<input type="file" accept="image/*" data-k="m.thRaw"></label><label class="ek"><input type="checkbox" data-k="m.gs">그린스크린 제거(초록 배경 투명)</label><label class="file">채널 사진<input type="file" accept="image/*" data-k="m.av"></label></div>
@@ -94,7 +94,7 @@
 </div></section><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="detail.js?v=16"></script>
+<script src="detail.js?v=17"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script>window.SA_MODE='scroll'</script>

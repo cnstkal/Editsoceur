@@ -39,7 +39,7 @@ $('dV').style.cssText=bgi(m.th);
 $('dPi').style.width=p+'%';$('dPu').style.left=p+'%';$('dPu').style.width=Math.min(7,100-p)+'%';
 $('dN').textContent=m.n;$('dH').textContent=m.ch;
 $('dS').textContent='좋아요 '+m.lk+' · 조회수 '+m.vw+' · '+m.time;
-$('dA0').style.cssText=bgi(m.av);$('dSb').textContent=m.sub;[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.classList.toggle('on',/중/.test(m.sub)===/중/.test(b.dataset.v))});
+$('dA0').style.cssText=bgi(m.av);$('dSb').textContent=m.sub;$('sbSel').value=/중/.test(m.sub)?'구독중':'구독';
 $('dCn').textContent=S.c.cnt;$('dCx').innerHTML=ts(S.c.x);$('dCa').style.cssText=bgi(S.c.av);
 var u=S.u;
 $('df').classList.toggle('cmode',!!S.cl.on);$('cPrev').hidden=!!S.cl.on;$('cList').hidden=!S.cl.on;
@@ -55,7 +55,7 @@ if(e.type==='file')e.addEventListener('change',function(){if(e.files[0])rd(e.fil
 else{var h=function(){put(e.dataset.k,e.type==='checkbox'?e.checked:e.value);if(e.dataset.k==='m.gs')buildTh();persist();render()};e.addEventListener('input',h);e.addEventListener('change',h)}});
 function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!S.m||!S.c||!S.u)throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}if(!S.cl)S.cl=JSON.parse(JSON.stringify(DEF.cl));['ti','c1','c2','act'].forEach(function(k){if(S.cl[k]==null)S.cl[k]=DEF.cl[k]});if(!S.cl.l)S.cl.l=[];if(S.m.ch==null)S.m.ch=DEF.m.ch;if(S.m.su==null)S.m.su=DEF.m.su;if(S.m.th&&!S.m.thRaw)S.m.thRaw=S.m.th;buildTh();set();list();render()}
 $('reset').onclick=function(){load(true)};
-[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.onclick=function(){S.m.sub=b.dataset.v;persist();render()}});
+$('sbSel').onchange=function(){S.m.sub=this.value;persist();render()};
 function list(){var h='';S.cl.l.forEach(function(x,i){
 h+='<div class="ec" data-i="'+i+'"><div class="row"><label>아이디<input data-f="h" value="'+esc(x.h)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label></div>'+
 '<label>내용<textarea rows="3" data-f="x">'+esc(x.x)+'</textarea></label>'+
