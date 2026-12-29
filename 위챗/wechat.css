@@ -1,6 +1,6 @@
 /* 위챗 화면 미리보기(390×845). PNG 는 4배(1560×3380). */
 #wcWrap{width:100%;max-width:390px;margin:0 auto;position:relative;overflow:hidden}
-#wc{width:390px;height:845px;overflow:hidden;background:#fff;color:#181818;font-family:'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Noto Sans CJK KR',sans-serif;display:flex;flex-direction:column;position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal}
+#wc{width:390px;height:845px;overflow:hidden;background:#fff;color:#181818;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;display:flex;flex-direction:column;position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal}
 #wc *{margin:0;padding:0;box-sizing:border-box;font-style:normal}
 #wc svg{flex:none;display:block}
 #wc .w-hd{height:44px;flex:none;background:#ededed;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;position:relative}
@@ -71,3 +71,16 @@
 #wc .w-grp img{object-fit:cover;border-radius:1px}
 #wc .w-grp.w-n9 img{width:13.5px;height:13.5px}#wc .w-grp.w-n4 img{width:21px;height:21px}
 #wc img.w-photo{object-fit:cover;height:auto;max-height:200px}
+/* 목록은 늘어난 만큼 화면이 길어짐 */
+#wc.w-grow{height:auto;min-height:845px;overflow:hidden}#wc.w-grow .w-main{flex:1 0 auto;overflow:visible}
+#wc .w-az{top:120px}
+#wc .w-m .w-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px}#wc .w-m .w-col>em{font-size:12px;color:#8a8a8a;line-height:16px}#wc img.w-photo{width:150px;max-height:220px;border-radius:5px}
+/* 영상 저장 미리보기 */
+.wv{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.wv-card{background:#fff;border-radius:20px;padding:14px;width:min(360px,100%);display:flex;flex-direction:column;gap:10px;align-items:center}
+.wv-card canvas{width:auto;height:min(56vh,600px);max-width:100%;border:1px solid #e5e5ea;object-fit:contain}
+.wv-row{display:flex;gap:8px;width:100%}.wv-row button{flex:1;height:44px;border:0;border-radius:12px;background:#f2f3f5;font:700 14px Pretendard,sans-serif;color:#222;cursor:pointer}.wv-row button.on{background:#e8457a;color:#fff}.wv-row button:disabled{opacity:.5}
+.wv-info{font-size:13px;color:#777;text-align:center}
+html body .ps-side:not(#_) :is(#rows,#people,#items) .pe{background:#e4e6eb!important;border:0!important;border-radius:16px!important;margin:0 0 18px!important;padding:14px 12px!important}
+#wc .w-l time,#wc .w-tags i,#wc .w-l b{white-space:nowrap;flex:none}
+#wc .w-talk.w-full{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px}#wc .w-talk.w-full>*{flex:none}

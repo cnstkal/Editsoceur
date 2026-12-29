@@ -5,25 +5,30 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../chat-editor.css?v=1">
-<link rel="stylesheet" href="wechat.css?v=1"></head>
+<link rel="stylesheet" href="wechat.css?v=4"></head>
 <body class="studio" data-screen="chat"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
 <div class="ps-grid">
-<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>위챗 대화방</h2><div class="ps-stage"><div class="ps-frame"><div id="wcWrap"><div id="wc" lang="zh-CN"></div></div></div></div></section>
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>위챗 대화방</h2><div class="ps-stage"><div class="ps-frame"><div id="wcWrap"><div id="wc" lang="ko"></div></div></div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>대화방 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
-<label>상대 이름<input id="f_name"></label>
-<label>상대 사진<input type="file" accept="image/*" id="p_av"></label>
+<label>방 이름<input id="f_name"></label>
 <label>내 사진<input type="file" accept="image/*" id="p_me"></label>
 </div>
-<div class="ps-pn" data-t="채팅"><div id="items"></div>
-<div class="adds"><button type="button" class="ghost" data-add="m">+ 말풍선</button><button type="button" class="ghost" data-add="time">+ 시간</button><button type="button" class="ghost" data-add="voice">+ 음성</button><button type="button" class="ghost" data-add="sticker">+ 이모티콘</button><button type="button" class="ghost" data-add="photo">+ 사진</button></div></div>
+<div class="ps-pn" data-t="상대">
+<div id="people"></div>
+<div class="adds"><button type="button" class="ghost" id="addPerson">+ 상대 추가</button></div>
+</div>
+<div class="ps-pn" data-t="채팅">
+<div id="items"></div>
+<div class="adds"><button type="button" class="ghost" id="addMsg">+ 말풍선</button><button type="button" class="ghost" id="addTime">+ 시간</button></div>
+</div>
 </section></div>
 <div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button></div>
 <p id="msg" aria-live="polite"></p></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="../ps-tabs.js"></script>
-<script src="wechat.js?v=1"></script>
+<script src="wechat.js?v=3"></script>
 <script src="../save-preview.js"></script><script src="../upl.js?v=7" defer></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body></html>
