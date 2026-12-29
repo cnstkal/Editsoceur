@@ -109,6 +109,7 @@
 | `ipad/` | 아이패드 | `index`(홈 화면) |
 | `calc/` | 계산기 | `index` |
 | `시계/` | 시계 | `clock.js`(시계 동작), `editor.js`(편집) |
+| `sticker/` | 스티커사진 | `index`(기계 화면·사진 넣기·꾸미기·저장), `js/`, `lib/`(얼굴 찾기) |
 | `memo/` | 메모 | `index` |
 | `logo/` | 로고 | `index` |
 | `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |

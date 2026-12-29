@@ -82,8 +82,16 @@
 - `wide.html`과 `anim.js`·`studio.js` 등은 다른 앱도 쓰므로 지우지 않는다.
 
 ## motion 폴더 (Edit_video 모션 앱 그대로)
-- 키보드·아이폰·맥(`desk`)·카메라·피처폰(`lollipop`, 롤리팝폰)은 Edit_video 모션 앱(영상 버전)을 그대로 쓴다(사용자 요청). 고치지 말고 `python3 -I motion/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
+- 키보드·아이폰·맥(`desk`)·카메라·피처폰(`lollipop`, 롤리팝폰. 직접 써보기 `live.html`도 여기에 둠, 사용자 요청)은 Edit_video 모션 앱(영상 버전)을 그대로 쓴다(사용자 요청). 고치지 말고 `python3 -I motion/tools/port.py <Edit_video>`로 다시 가져온다. 저장 이름은 `editsource-kb`로 바꿔 Edit_video 와 섞이지 않게 함.
 - 애플 모음·MEME·편지·PC(윈도우)·다크웹·Old Phone·예전 피처폰은 지웠다(사용자 요청). 다시 만들지 않는다. 아이패드(`ipad/`)는 Edit_video 에 없어 이 저장소 화면을 그대로 둔다.
+
+## 스티커사진 (`sticker/`)
+- 2003~2005년 스티커사진 기계. 전역 `SP`, 화면은 `SP.V`(home·up·edit·out·mine·frames·help). **복고풍 겉모습은 사용자 요청이라 Pretendard·ps-clean.css·밑줄 탭 규칙을 쓰지 않는다.**
+- **제목 띠가 있는 '프레임'은 사용자 요청으로 모두 지웠다. 다시 만들지 않는다.** 대신 사용자가 준 실제 스티커사진(칸마다 다른 그림, 바뀐 배경, 형광펜 글씨, 수첩에 붙인 것)을 기준으로 칸마다 꾸밈(`SP.DS`, `js/cells.js`: `bg` 사람 뒤, `on` 앞, `cut` 배경 바꾸기)이 따로 들어간다. 새 꾸밈은 여기에 한 덩어리로 더하고 `g`(pen·old·mini·sea)를 정한다. 좌표는 칸의 짧은 변이 100.
+- 칸의 꾸밈은 `SP.dsOf`(칸 `q.d` → `S.ds` 목록 → `S.mx` 묶음), 손글씨는 `q.w`. 무늬·글씨 도구 `js/deco.js`(`SP.Q`), 수첩 `js/note.js`, 배치 `js/layout.js`, 그리기 `js/render.js`(`SP.one`이 칸 하나).
+- 남의 캐릭터·잡지 이름을 넣지 않는다. 그림은 `js/art*.js`의 직접 그린 것.
+- 얼굴 찾기·오려 내기(`js/face.js`, `lib/`)와 저장(IndexedDB `edit-sticker`)은 기기 안에서만 한다. 사진을 밖으로 보내는 코드를 넣지 않는다(MediaPipe 는 사용 기록을 보내지 않는 0.10.14 를 유지). 필터는 색·밝기·피부결만, 얼굴 모양은 바꾸지 않는다.
+- 맛보기 사진 출처는 `CREDITS.txt`.
 
 ## 메뉴·탭 모양 (사용자 요청, Edit_video 첫 화면과 같게)
 - 첫 화면과 앱별 목록(`*/index.html`)은 `menu.css` + `<body class="menu">`: 위에는 밑줄 탭(첫 화면), 아래는 흰 카드(`.btn` = `img.i` 아이콘 + `b` 이름 + `span` 설명). 아이콘은 `icons/`. **실제로 있는 앱은 그 앱의 진짜 아이콘을 쓴다(사용자 요청)**: 구글 플레이(`og:image`)나 `itunes.apple.com/lookup`에서 받는다. 없는 화면만 SVG로 그린다. 색 칠한 큰 단추 모양으로 되돌리지 않는다. 새 화면도 같은 카드 한 줄로 넣는다. `home.css` 는 music-home·pinterest/home 편집 화면만 쓴다.

@@ -1,0 +1,19 @@
+반짝샷 스티커사진 — 쓴 것과 출처
+
+맛보기 사진 (p/s*.jpg) : Open Images 에 실린 사진. CC BY 2.0. 크기를 줄였고, 앱이 색을 바꾸고 배경을 오려 냄. p/m*.png 는 사진에서 만든 오려 낼 자리.
+s1.jpg · Dog Running toward Camera · blogdnd · https://www.flickr.com/photos/blogdnd/3456958073 · https://creativecommons.org/licenses/by/2.0/
+s2.jpg · IMG_9324 · Edward Leung · https://www.flickr.com/photos/lcledward/4548862114 · https://creativecommons.org/licenses/by/2.0/
+s3.jpg · Untitled · ilovetoby8397 · https://www.flickr.com/photos/ilovetoby8397/230973571 · https://creativecommons.org/licenses/by/2.0/
+s4.jpg · DSC_0820 · Virginia State Parks · https://www.flickr.com/photos/vastateparksstaff/16969245451 · https://creativecommons.org/licenses/by/2.0/
+s5.jpg · Chewbacca · Norbert Seeböck · https://www.flickr.com/photos/100504007@N05/16771522374 · https://creativecommons.org/licenses/by/2.0/
+s6.jpg · Lavender, 10 weeks · Angelica · https://www.flickr.com/photos/brambleberriesphotography/6056190079 · https://creativecommons.org/licenses/by/2.0/
+s7.jpg · NL* Titran's Kill Eagle · Pieter & Renée Lanser · https://www.flickr.com/photos/titrans/14435420852 · https://creativecommons.org/licenses/by/2.0/
+s8.jpg · 猫、魎皇鬼 · muo1417 · https://www.flickr.com/photos/121004196@N06/14975531355 · https://creativecommons.org/licenses/by/2.0/
+s9.jpg · 나는 이 결혼 반댈세 · Kay Kim · https://www.flickr.com/photos/kaykim/3952093157 · https://creativecommons.org/licenses/by/2.0/
+s10.jpg · IMG_2660 · tetchang · https://www.flickr.com/photos/tetchang/4428164407 · https://creativecommons.org/licenses/by/2.0/
+
+글꼴 (font/) : Jua, Bagel Fat One, Gaegu, Cute Font, Gamja Flower, Dongle, NeoDunggeunmo. 모두 SIL Open Font License 1.1 (https://openfontlicense.org)
+
+얼굴 찾기·사람 오려 내기 (lib/) : MediaPipe Tasks Vision 0.10.14 와 BlazeFace(short range)·Selfie Segmenter 모델, Google. Apache License 2.0 (lib/LICENSE)
+
+스티커·꾸밈·무늬·수첩 그림은 모두 코드로 새로 그린 것.

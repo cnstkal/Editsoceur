@@ -8,7 +8,7 @@ APPS={'keys':('../../index.html',''),
       'iphone':('../../index.html','iphone/live.html'),
       'desk':('../../index.html','desk/live.html'),
       'camera':('../../index.html',''),
-      'lollipop':('../../index.html','lollipop/live.html')}
+      'lollipop':('../../index.html','./live.html')}
 for d in os.listdir(D):
     if d!='tools': shutil.rmtree(D+'/'+d) if os.path.isdir(D+'/'+d) else os.remove(D+'/'+d)
 for d in ('emoji','audio'): shutil.copytree(S+'/'+d,D+'/'+d)
@@ -24,11 +24,16 @@ for app in APPS:
         c=os.path.normpath(app+'/'+m); take(c)
         if c.startswith(app+'/'):
             for u in re.findall(r'url\(([^):]+)\)',open(S+'/'+c,encoding='utf-8').read()): take(os.path.normpath(app+'/'+u.strip('\'"')))
+# 직접 써보기까지 이 저장소에 두는 앱(주소가 ./ 로 시작)
+for app in [a for a in APPS if APPS[a][1].startswith('./')]:
+    G=open(f'{S}/{app}/live.html',encoding='utf-8').read(); take(app+'/live.html')
+    for m in re.findall(r'(?:src|href)="([^":?]+\.(?:js|css))',G): take(os.path.normpath(app+'/'+m))
+shutil.copytree(S+'/soundcloud/a',D+'/soundcloud/a')
 # 화면이 그릴 때 불러오는 그림·글꼴 폴더
 for d in ('blind/img','fromm/p','live/p','pinterest/p','tiktok/v','buddy/font'):
     if os.path.isdir(S+'/'+d): shutil.copytree(S+'/'+d,D+'/'+d,dirs_exist_ok=True)
 # 두 사이트가 같은 주소(cnstkal.github.io)를 쓰므로 저장 이름을 따로 씀
-for f in glob.glob(D+'/**/*.js',recursive=True)+[D+'/'+a+'/index.html' for a in APPS]:
+for f in glob.glob(D+'/**/*.js',recursive=True)+[D+'/'+a+'/index.html' for a in APPS]+glob.glob(D+'/*/live.html'):
     if f.endswith('.min.js'): continue
     t=open(f,encoding='utf-8').read()
     if 'edit-video' in t: open(f,'w',encoding='utf-8').write(t.replace('edit-video','editsource-kb'))
@@ -40,4 +45,8 @@ for app,(back,live) in APPS.items():
     tail='<script src="../../save-preview.js?v=4"></script>'
     if live: tail+=f'<script src="../../try.js?v=2" data-a="{live}"></script>'
     t=t.replace('<meta charset="UTF-8">','<meta charset="UTF-8"><script src="../../save-name.js"></script>',1).replace('</body>',tail+'\n</body>',1)
+    open(f,'w',encoding='utf-8').write(t)
+for f in glob.glob(D+'/*/live.html'):
+    t=open(f,encoding='utf-8').read()
+    t=t.replace('href="../index.html">‹ 뒤로','href="../../index.html">‹ 뒤로').replace('모션 ›','영상 만들기 ›').replace('· Edit Video','· 에딧소스')
     open(f,'w',encoding='utf-8').write(t)
