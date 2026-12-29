@@ -18,40 +18,16 @@
 <div class="lbl ps-lbl">Edit Panel</div>
 <h2>스포티파이 수정</h2><div class="ps-edwrap"><div class="editor"><div class="ps-pn" data-t="기본">
 <label>아티스트 이름<input id="iName"></label>
-<label>월간 청취자<input id="iListen"></label>
-<label>팔로우 버튼<input id="iFollow"></label>
-<label>탭 1<input id="iTab1"></label>
-<label>탭 2<input id="iTab2"></label>
-<label>목록 제목<input id="iPop"></label>
+<label>월간 청취자<input id="iListen" inputmode="numeric"></label>
+<label>아티스트 프로필 이미지<input id="fHead" type="file" accept="image/*"></label>
 </div><div class="ps-pn" data-t="노래" hidden>
-<label>1번 제목<input id="iS1"></label>
-<label>1번 재생수<input id="iP1"></label>
-<label>2번 제목<input id="iS2"></label>
-<label>2번 재생수<input id="iP2"></label>
-<label>3번 제목<input id="iS3"></label>
-<label>3번 재생수<input id="iP3"></label>
-<label>4번 제목<input id="iS4"></label>
-<label>4번 재생수<input id="iP4"></label>
-<label>5번 제목<input id="iS5"></label>
-<label>5번 재생수<input id="iP5"></label>
-<label>6번 제목<input id="iS6"></label>
-<label>6번 재생수<input id="iP6"></label>
-</div><div class="ps-pn" data-t="이미지" hidden>
-<label class="f">상단 사진<input id="fHead" type="file" accept="image/*"></label>
-<label>상단 배경 색<input id="iHead" type="color"></label>
-<label>중간 분위기 색<input id="iTone" type="color"></label>
-<label class="f">작은 앨범 사진<input id="fSmall" type="file" accept="image/*"></label>
-<label class="f">1번 앨범 사진<input id="fA1" type="file" accept="image/*"></label>
-<label class="f">2번 앨범 사진<input id="fA2" type="file" accept="image/*"></label>
-<label class="f">3번 앨범 사진<input id="fA3" type="file" accept="image/*"></label>
-<label class="f">4번 앨범 사진<input id="fA4" type="file" accept="image/*"></label>
-<label class="f">5번 앨범 사진<input id="fA5" type="file" accept="image/*"></label>
-<label class="f">6번 앨범 사진<input id="fA6" type="file" accept="image/*"></label>
-</div></div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div>
+<div id="songs"></div>
+<button type="button" class="ps-ghost add" id="addSong">+ 노래 추가</button>
+</div></div><div class="acts ps-acts"><button id="reset" type="button">초기화</button><button id="save" type="button">PNG 저장</button></div>
 </section>
 </div></div>
-<script src="artist.js?v=1"></script>
+<script src="artist.js?v=2"></script>
 <script src="../ps-tabs.js?v=3"></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="spotify/live.html"></script><script src="../view/boot.js?v=45" data-v="spotify-artist"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="spotify/live.html"></script><script src="../view/boot.js?v=61" data-v="spotify-artist"></script><link rel="stylesheet" href="../ps-clean.css?v=10"><link rel="stylesheet" href="../ed-box.css?v=1">
 </body>
 </html>
