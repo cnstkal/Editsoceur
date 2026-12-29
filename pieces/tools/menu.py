@@ -10,7 +10,7 @@ APPS = [('insta', '인스타그램', 'instagram.png', 'instagram'), ('x', '트�
         ('buddy', '버디버디', 'buddy.svg', None), ('zoom', '줌', 'zoom.png', None), ('google', '구글', 'google.png', 'google'),
         ('naver', '네이버', 'naver.png', 'naver'),
         ('netflix', '넷플릭스', 'netflix.png', 'netflix'), ('soundcloud', '사운드클라우드', 'soundcloud.png', 'soundcloud'),
-        ('spotify', '스포티파이', 'spotify.jpg', 'spotify'), ('pinterest', '핀터레스트', 'pinterest.png', 'pinterest'),
+        ('spotify', '스포티파이', 'spotify.jpg', 'spotify'), ('youtube', '유튜브', 'youtube.png', 'youtube'), ('pinterest', '핀터레스트', 'pinterest.png', 'pinterest'),
         ('notes', '메모', 'memo.jpg', None), ('safari', 'Safari', None, None), ('daangn', '당근', 'daangn.png', 'daangn'),
         ('bereal', 'BeReal', 'bereal.png', None), ('cyworld', '싸이월드', 'cyworld.svg', None)]
 OTHER = [('../call/pieces.html', '전화', 'call.jpg'), ('../ios26/music-pieces.html', '음악', 'music.png'),

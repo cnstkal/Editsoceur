@@ -10,7 +10,7 @@ NAMES = {'bereal': 'BeReal', 'bubble': '버블', 'buddy': '버디버디', 'chatg
          'daangn': '당근', 'discord': '디스코드', 'everytime': '에브리타임', 'facebook': '페이스북', 'fromm': '프롬',
          'google': '구글', 'insta': '인스타그램', 'kakao': '카카오톡', 'naver': '네이버', 'netflix': '넷플릭스',
          'notes': '메모', 'pinterest': '핀터레스트', 'safari': 'Safari', 'soundcloud': '사운드클라우드',
-         'spotify': '스포티파이', 'tiktok': '틱톡', 'tinder': '틴더', 'weverse': '위버스', 'x': '트위터(X)', 'zoom': '줌'}
+         'spotify': '스포티파이', 'youtube': '유튜브', 'tiktok': '틱톡', 'tinder': '틴더', 'weverse': '위버스', 'x': '트위터(X)', 'zoom': '줌'}
 SKIP = ('nozoom', 'prores', 'mp4-muxer', 'ios/sound', 'ios/seq', 'edit.js', 'app.js', 'zz-old')
 # 앱마다 그림을 받는 부름(각 index.html 의 것과 같게)
 BOOT = {a: v + '.ready()' for a, v in dict(daangn='DX', discord='DM', google='GX', netflix='NX', pinterest='PI',
@@ -39,8 +39,10 @@ for app, info in data.items():
             o = {'mov': 1}
             if c['k']:
                 o[c['k']] = it['v']
-            items.append([c['id'], t, it['n'], o])
+            items.append([it.get('id', c['id']), t, it['n'], o])
         groups.append([c['name'], items])
+    # 이 저장소에만 있는 조각(Edit_video 에 부품 묶음이 없는 앱)
+    tags += ['<script src="%s?v=1"></script>' % f for f in info.get('local', [])]
     name = NAMES[app] + ' 조각'
     scr = {'key': app + '-pieces', 'name': name, 'anim': 1, 'groups': groups}
     page = tpl.replace('{{NAME}}', html.escape(name)).replace('{{LIBS}}', '\n'.join(tags))

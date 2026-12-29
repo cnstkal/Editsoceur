@@ -105,6 +105,7 @@
 ## pieces 폴더 (모든 앱의 조각, 사용자 요청)
 - Edit_video 의 '교체용 부품'을 앱마다 `pieces/<앱>.html` 로 보여 준다. 목록은 `pieces/index.html`(첫 화면 '조각 모음')과 각 앱 목록의 카드. 전화·음악·지도·캘린더 조각은 `ios26` 쪽.
 - `pieces/lib/`·`pieces/<앱>.html` 은 손으로 고치지 않고 `python3 -I pieces/tools/port.py <Edit_video>`로 다시 만든다(목록 `tools/list.json`, 그림 `tools/assets.txt`). 카드는 `tools/menu.py`.
+- 유튜브 조각은 Edit_video 에 부품 묶음이 없어 `pieces/youtube-parts.js`(이 저장소 파일, `list.json`의 `local`)가 `youtube/base.js`의 그리기 함수를 떼어 그림.
 - 조각의 문구 칸은 고른 화면에서 실제로 보이는 것만(`ios26/shell.js`의 `seen`, 사용자 요청).
 
 ## zoom (사용자 요청)
