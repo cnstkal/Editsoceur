@@ -47,13 +47,13 @@
 | `kakao/` | 카카오톡 | `index`(목록), `chats`, `chat`(채팅방), `friends`, `profile`(상대·내 프로필 탭), `call`(보이스톡·페이스톡 탭), `noti`, `open`, `search`, `home`, `wide`(16:9 채팅). 미리보기 그림은 `lib/`(Edit_video 복사본) |
 | `imessage/` | iMessage | `message`(채팅), `wide`(16:9) |
 | `galaxy-messages/` | 갤럭시 문자 (대화 목록·채팅방 편집·PNG 저장) | `galaxysms` |
-| `telegram/` | 텔레그램 | `list`(채팅 목록), `chat`(대화방), `call`, `pc`, `menu`, `secret`, `channel`, `story` |
+| `telegram/` | 텔레그램 | `list`(채팅 목록), `chat`(대화방), `call`, `pc` |
 | `discord/` | Discord | `discord` |
 | `buddy/` | 버디버디 | `buddybuddy` |
-| `위챗/` | WeChat | `chats`(목록), `contacts`, `chat`(대화방), `profile` — 중국어 화면, 화면별 수정창·PNG 저장 |
+| `위챗/` | WeChat | `chats`(목록), `contacts`, `chat`(대화방) — 중국어 화면, 화면별 수정창·PNG 저장 |
 | `call/` | 전화 | `call`(통화 화면), `studio` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |
-| `notifications/` | 아이폰 푸시 알림 | `notify`, `sim.js`, `sim.css`, `icons/`(`images/`는 홈화면·iPad가 씀) |
+| `notifications/` | 푸시 알림 | `notify`(알림 카드만, PNG·MP4·MOV), `icons/`(`images/`는 홈화면·iPad가 씀) |
 
 ### SNS · 커뮤니티
 | 폴더 | 앱 | 주요 파일 |

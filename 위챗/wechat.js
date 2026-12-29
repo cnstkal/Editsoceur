@@ -1,4 +1,4 @@
-/* 위챗 화면 4개(한국어) 편집: <body data-screen="chats|contacts|chat|profile"> */
+/* 위챗 화면 3개(한국어) 편집: <body data-screen="chats|contacts|chat"> */
 (function () {
 'use strict';
 var $ = function (i) { return document.getElementById(i); }, SC = document.body.getAttribute('data-screen'), STORE = 'wechat-ko-v1-' + SC, D;
@@ -60,8 +60,7 @@ var DEF = {
   contacts: { badge: '8', list: [['alex', 'Alex'], ['anna', 'Anna'], ['wang', '도현'], ['lina', '나연'], ['lin', '지수'], ['zhang', '준호'], ['zhao', '민지'], ['zhou', '주원'], ['chen', '진우']].map(function (p) { return { a: p[0], name: p[1] }; }) },
   chat: { name: '지수', people: [person(1, 'lin', '지수')], list: [
     { k: 'time', t: '오후 9:20' }, msg(1, '오늘 뭐 해?'), msg('me', '집에서 쉬는 중. 너는?'), msg(1, '방금 장 보고 왔어 ㅎㅎ'), msg('me', 'ㅋㅋㅋㅋ 뭐 샀어?'), msg(1, '사진 보여 줄게'), msg(1, '', { demo: 1 }),
-    { k: 'time', t: '오후 9:31' }, msg('me', '오 맛있겠다')] },
-  profile: { name: '하늘', id: 'haneul_0412', badge: '8' }
+    { k: 'time', t: '오후 9:31' }, msg('me', '오 맛있겠다')] }
 }[SC];
 var LONG = SC === 'chats' || SC === 'contacts';   // 늘어난 만큼 세로로 길어지는 화면
 
@@ -123,15 +122,6 @@ var SCREEN = {
       return (String(m.t || '').trim() ? wrap('<div class="w-b">' + esc(m.t) + '</div>') : '') + (m.img ? wrap(img(m.img, 'w-photo')) : m.demo ? wrap(PHOTO) : '');
     }).join('') + '</div><div class="w-input">' + SVG(C(12, 12, 10) + P('M11 9a4.500 4.500 0 0 1 0 6M13.800 7a8 8 0 0 1 0 10') + '<circle cx="8.500" cy="12" r="1.3" fill="#181818"/>', 29) + '<div></div>' +
       SVG(C(12, 12, 10) + P('M7 13.500h10q-1 4.500-5 4.500t-5-4.500z') + '<g fill="#181818"><circle cx="8.800" cy="9" r="1.3"/><circle cx="15.200" cy="9" r="1.3"/></g>', 29) + SVG(C(12, 12, 10) + P('M12 7v10M7 12h10'), 29) + '</div>';
-  },
-  profile: function () {
-    var item = function (ic, t) { return '<div class="w-it">' + SVG(ic, 24) + '<span>' + t + '</span>' + ICON.chev + '</div>'; };
-    var k = function (d, c, f) { return P(d, c, 1.6, f || 'none'); };
-    return '<div class="w-mhead">' + avatar(D.me, 'me') + '<div class="w-who"><b>' + esc(D.name) + '</b><div class="w-id">위챗 ID: ' + esc(D.id) + '<span>' + SVG(k('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM20 14v1M18 18h2v2M14 20h1', '#808080'), 16) + ICON.chev + '</span></div><div class="w-tags"><i>+ 상태</i></div></div></div>' +
-      '<div class="w-grp-m">' + item(k('M12 3.500c5.500 0 9.800 3.500 9.800 7.800s-4.300 7.800-9.800 7.800c-1 0-2-.1-2.900-.4L4.800 21l.9-3.600c-2.100-1.500-3.500-3.700-3.500-6.1C2.2 7 6.5 3.5 12 3.5zM8 11.500l3 3 5.500-5.500', '#07c160'), '서비스') + '</div>' +
-      '<div class="w-grp-m">' + item(k('M12 3 20 7.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9', '#e8a33d'), '즐겨찾기') + item(k('M3.500 5h17v14h-17zM4 17l5-6 4 4 2.500-2.500L20 17', '#3d83e6') + C(15.5, 9, 1.4, '#3d83e6', 1.5), '모멘트') +
-      item(k('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M6.500 15h4', '#3d83e6'), '주문 및 카드') + item(C(12, 12, 9, '#eeb42f', 1.6) + k('M7.800 14q4.200 4 8.400 0', '#eeb42f') + '<g fill="#eeb42f"><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></g>', '이모티콘') + '</div>' +
-      '<div class="w-grp-m">' + item(k('M12 2.800l8 4.600v9.200l-8 4.600-8-4.600V7.4z', '#3d83e6') + C(12, 12, 3.2, '#3d83e6', 1.6), '설정') + '</div><div class="w-fill"></div>' + tabbar(3);
   }
 };
 function fit() { var w = $('wcWrap'), s = Math.min(1, w.clientWidth / 390); $('wc').style.transform = 'scale(' + s + ')'; w.style.height = $('wc').offsetHeight * s + 'px'; }
@@ -221,11 +211,11 @@ on('addRow', function () { var a = KEYS[D.list.length % KEYS.length]; D.list.pus
 on('addPerson', function () { var id = D.people.reduce(function (m, p) { return Math.max(m, p.id); }, 0) + 1; D.people.push(person(id, KEYS[D.people.length % KEYS.length], '새 친구')); draw('people'); draw('items'); changed(); });
 on('addMsg', function () { D.list.push(msg(D.people[0].id, '새 메시지')); draw('items'); changed(); });
 on('addTime', function () { D.list.push({ k: 'time', t: '오후 9:40' }); draw('items'); changed(); });
-['name', 'id', 'badge'].forEach(function (f) { var el = $('f_' + f); if (el) el.oninput = function () { D[f] = this.value; changed(); }; });
+['name', 'badge'].forEach(function (f) { var el = $('f_' + f); if (el) el.oninput = function () { D[f] = this.value; changed(); }; });
 if ($('p_me')) $('p_me').onchange = function () { var f = this.files[0]; if (!f) { delete D.me; changed(); return; } readImg(f, 256, true, function (u) { D.me = u; changed(); }); };
 function load() {
   try { D = JSON.parse(localStorage.getItem(STORE)) || copy(DEF); } catch (e) { D = copy(DEF); }
-  ['name', 'id', 'badge'].forEach(function (f) { var el = $('f_' + f); if (el) el.value = D[f] || ''; });
+  ['name', 'badge'].forEach(function (f) { var el = $('f_' + f); if (el) el.value = D[f] || ''; });
   $('msg').textContent = ''; boxes.forEach(draw); render();
 }
 $('reset').onclick = function () { try { localStorage.removeItem(STORE); } catch (e) {} if ($('p_me')) $('p_me').value = ''; load(); };
@@ -255,11 +245,8 @@ if ($('anim')) $('anim').onclick = function () {
     .then(function () { btn.disabled = false; });
 };
 function preview(full, k, hh, th, fh) {
-  var VW = 1080, VH = 1920, u = VW / 390, H = VH / u, view = H - hh - th, dist = Math.max(0, fh - hh - th - view);
-  var SPEED = { slow: 60, mid: 130, fast: 260 }, spd = 'mid', raf = 0, t0 = 0, busy = false;
-  var dur = function () { return Math.max(3, dist / SPEED[spd] + 2); };
-  function frame(x, t) {
-    var y = Math.min(dist, Math.max(0, t - 1) * SPEED[spd]);
+  var VW = 1080, VH = 1920, u = VW / 390, H = VH / u, view = H - hh - th;
+  scrollVideo({ name: 'wechat-contacts.mp4', dist: Math.max(0, fh - hh - th - view), draw: function (x, y) {
     x.fillStyle = '#fff'; x.fillRect(0, 0, VW, VH);
     x.drawImage(full, 0, (hh + y) * k, full.width, view * k, 0, hh * u, VW, view * u);
     x.drawImage(full, 0, 0, full.width, hh * k, 0, 0, VW, hh * u);
@@ -268,44 +255,7 @@ function preview(full, k, hh, th, fh) {
     var L = ('↑☆' + INDEX).split(''), step = Math.min(13.6, (view - 16) / L.length), top = hh + (view - step * L.length) / 2;
     x.fillStyle = '#555'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '600 ' + 9.5 * u + 'px sans-serif';
     L.forEach(function (c, i) { x.fillText(c, (390 - 8) * u, (top + step * (i + .5)) * u); });
-  }
-  var box = document.createElement('div'); box.className = 'wv';
-  box.innerHTML = '<div class="wv-card"><canvas width="1080" height="1920"></canvas><p class="wv-info"></p><div class="wv-row" data-r="spd"><button type="button" data-s="slow">느리게</button><button type="button" data-s="mid" class="on">보통</button><button type="button" data-s="fast">빠르게</button></div><div class="wv-row"><button type="button" data-x>닫기</button><button type="button" class="on" data-ok>저장</button></div></div>';
-  document.body.appendChild(box);
-  var cv = box.querySelector('canvas'), x = cv.getContext('2d'), info = box.querySelector('.wv-info');
-  function say() { info.textContent = '영상 길이 약 ' + dur().toFixed(1) + '초'; }
-  function step(n) { t0 = t0 || n; frame(x, ((n - t0) / 1000) % (dur() + .5)); raf = requestAnimationFrame(step); }
-  function play() { cancelAnimationFrame(raf); t0 = 0; say(); raf = requestAnimationFrame(step); }
-  function close() { cancelAnimationFrame(raf); box.remove(); }
-  [].forEach.call(box.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { if (busy) return; spd = b.dataset.s; [].forEach.call(box.querySelectorAll('[data-s]'), function (q) { q.classList.toggle('on', q === b); }); play(); }; });
-  box.querySelector('[data-x]').onclick = function () { if (!busy) close(); };
-  box.querySelector('[data-ok]').onclick = async function () {
-    if (busy) return;
-    if (!window.VideoEncoder) { info.textContent = '이 브라우저는 영상 저장을 지원하지 않아요. 크롬에서 열어 주세요.'; return; }
-    busy = true; cancelAnimationFrame(raf); [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; });
-    var fps = 30, n = Math.ceil(dur() * fps), enc, bad;
-    try {
-      var cfg = { codec: 'avc1.640033', width: VW, height: VH, bitrate: 12e6, framerate: fps };
-      if (!(await VideoEncoder.isConfigSupported(cfg)).supported) throw 0;
-      var mux = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: VW, height: VH, frameRate: fps }, fastStart: 'in-memory' });
-      enc = new VideoEncoder({ output: function (a, m) { mux.addVideoChunk(a, m); }, error: function (e) { bad = e; } }); enc.configure(cfg);
-      for (var i = 0; i < n; i++) {
-        if (bad) throw bad;
-        frame(x, i / fps);
-        var f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
-        enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close();
-        if (i % 6 === 0) info.textContent = '영상 만드는 중... ' + Math.round(i / n * 100) + '%';
-        do { await new Promise(function (r) { setTimeout(r, 0); }); } while (enc.encodeQueueSize > 6 && !bad);
-      }
-      await enc.flush(); if (bad) throw bad; mux.finalize();
-      down(new Blob([mux.target.buffer], { type: 'video/mp4' }), 'wechat-contacts.mp4', 1);
-      close();
-    } catch (e) {
-      busy = false; [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = false; }); play(); info.textContent = '영상을 만들지 못했어요. 다시 눌러 주세요.';
-    }
-    if (enc && enc.state !== 'closed') enc.close();
-  };
-  play();
+  } });
 }
 $('wc').classList.toggle('w-grow', LONG);
 window.addEventListener('resize', fit);

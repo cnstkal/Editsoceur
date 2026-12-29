@@ -3,46 +3,25 @@
 <head>
 <meta charset="utf-8"><script src="../save-name.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script src="../nozoom.js?v=3"></script>
-<title>아이폰 푸시 알림</title>
+<title>푸시 알림</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><style id="ed-back">.ed-back{position:fixed;top:0;left:0;right:0;z-index:99999;height:44px;display:flex;align-items:center;padding:0 16px;background:rgba(255,255,255,.92);border-bottom:1px solid #e5e5e5;color:#0095f6;font-weight:600;font-size:15px;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}</style>
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><link rel="stylesheet" href="sim.css?v=3">
+<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.ps-stage{width:100%;max-width:none!important}#cv{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:12px}
+.nbox{display:flex;flex-direction:column;gap:8px;background:#f2f3f5;border-radius:14px;padding:12px;margin-bottom:10px}#nform>.ghost{margin-bottom:10px}
+.npv{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.npv-c{background:#fff;border-radius:20px;padding:14px;width:min(400px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}.npv-c canvas{width:100%;height:auto;max-height:45vh;object-fit:contain;border:1px solid #e5e5ea;border-radius:10px;background:conic-gradient(#d5d8de 25%,#f4f5f7 0 50%,#d5d8de 0 75%,#f4f5f7 0) 0 0/22px 22px}.npv-c p{margin:0;font-size:13px;color:#777;text-align:center}.npv-r{display:flex;gap:8px}.npv-r button{flex:1;height:42px;border:0;border-radius:12px;background:#f2f3f5;font:700 14px Pretendard,sans-serif;color:#222;cursor:pointer}.npv-r button.on{background:#e8457a;color:#fff}.npv-r button:disabled{opacity:.5}</style>
 </head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
 <div class="ps-grid">
-<section class="ps-card ps-main"><div class="ps-lbl">iPhone 18 Pro · iOS 26</div><h2>푸시 알림</h2><p class="ps-sub">화면을 직접 눌러 보고, 오른쪽에서 알림을 보내요</p>
-<div class="ps-stage"><div id="nstage" hidden><canvas id="ncv" role="img" aria-label="알림만 미리보기"></canvas></div><div class="phwrap" id="phwrap"><div class="ph" id="ph"><div class="scr" id="scr"></div></div></div></div></section>
-<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>알림 보내기</h2><div class="ps-edwrap"><div class="editor">
-<div class="ps-pn" data-t="만들기">
-<label>앱<select id="mApp" data-nokeep></select></label>
-<label>알림 종류<select id="mKind" data-nokeep></select></label>
-<label>제목<input id="mTitle" data-nokeep></label>
-<label>내용<textarea id="mBody" rows="3" data-nokeep></textarea></label>
-<label>이미지<input type="file" accept="image/*" id="iImg"></label>
-<div class="sbtns"><button type="button" class="pri" id="mSend">알림 발생</button><button type="button" id="mBurst">연속 3개</button><button type="button" id="mLater">5초 뒤</button></div>
-</div>
-<div class="ps-pn" data-t="알림만" hidden>
-<div class="sbtns"><button type="button" class="pri" id="nMov">투명 MOV 저장</button><button type="button" class="pri" id="nMp4">그린스크린 MP4 저장</button><button type="button" id="nPng">투명 PNG 저장</button></div>
-<p class="hint" id="nmsg" aria-live="polite"></p>
-<div id="nform"></div>
-</div>
-<div class="ps-pn" data-t="화면" hidden>
-<div class="sbtns"><button type="button" id="sLock">잠그기</button><button type="button" id="sHome">홈 화면</button><button type="button" id="sNc">알림 센터</button><button type="button" id="sSet">알림 설정</button></div>
-<label>어두운 화면<input type="checkbox" id="sDark" data-nokeep></label>
-<label>배경화면<select id="sWall" data-nokeep></select></label>
-<label>배경 사진<input type="file" accept="image/*" id="iWall"></label>
-</div>
-<div class="ps-pn" data-t="샘플" hidden>
-<div class="sbtns"><button type="button" id="dRandom">아무 알림 하나</button><button type="button" id="dSum">예약 요약 지금 전달</button><button type="button" id="dReset">처음 상태로</button></div>
-<p class="hint">알림 누르기: 열기 · 길게 누르기(오른쪽 클릭): 확장 · 왼쪽으로 밀기: 옵션·지우기 · 오른쪽으로 밀기: 열기<br>맨 위에서 아래로: 알림 센터 · 맨 아래에서 위로: 닫기, 홈, 잠금 해제<br>배너를 아래로 끌면 확장, 위로 밀면 닫힘</p>
-</div>
-</div></div></section>
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>푸시 알림</h2>
+<div class="ps-stage"><canvas id="cv" role="img" aria-label="알림 미리보기"></canvas></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>알림 만들기</h2><div class="ps-edwrap"><div class="editor"><div id="nform"></div></div></div>
+<div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button><button id="anim" class="secondary" type="button">영상 저장</button></div>
+<p id="msg" aria-live="polite"></p></section>
 </div></div>
-<script src="sim.js?v=3"></script>
 <script src="../ios26/lib/ios/mp4-muxer.min.js"></script>
 <script src="../motion/ios/prores.js?v=4"></script>
-<script src="alert.js?v=1"></script>
+<script src="alert.js?v=2"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

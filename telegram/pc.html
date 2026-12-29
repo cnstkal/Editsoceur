@@ -1,29 +1,35 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="UTF-8"><script src="../save-name.js?v=1"></script><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>텔레그램 PC</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ios26/emoji.css?v=1">
-<link rel="stylesheet" href="../kakao/studio.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="../ios26/shell.css?v=2">
-<style>html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}body.studio .ps-side .ps-acts #saveMp4{order:3}</style>
+<link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../chat-editor.css?v=1">
+<style>html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.ps-wrap{max-width:1240px!important}.ps-grid{grid-template-columns:minmax(0,1fr)!important}.ps-main{position:static!important}.ps-stage{max-width:none!important;width:100%}#cv{display:block;width:100%;height:auto;border:1px solid #e5e5ea;border-radius:10px}.adds{display:flex;flex-direction:column;gap:8px}</style>
 
 <script src="../nozoom.js?v=3"></script></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
 <div class="ps-grid">
-<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>텔레그램 PC</h2><p class="ps-sub">문구와 사진을 바꾼 뒤 PNG나 영상으로 저장해요</p>
-<div class="ps-stage"><div class="sc-stage" id="stage"><canvas id="cv" role="img" aria-label="화면 미리보기"></canvas></div>
-<div class="sc-now"><b id="nm"></b></div></div></section>
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>텔레그램 PC</h2>
+<div class="ps-stage"><canvas id="cv" role="img" aria-label="PC 화면 미리보기"></canvas></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>PC 수정</h2><div class="ps-edwrap"><section class="editor">
-<div class="ps-pn" data-t="기본"><div id="pick" hidden></div><div id="texts"></div></div>
-<div class="ps-pn" data-t="사진"><div id="pics"></div></div>
-<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+<div class="ps-pn" data-t="기본">
+<label>상대 이름<input id="iRoom"></label>
+<label>상대 사진<input type="file" accept="image/*" id="iAv"></label>
+<label>입력창 메시지<input id="iPh"></label>
+<label>선택한 탭<select id="iFolder"><option value="0">전체</option><option value="1">개인</option><option value="2">그룹</option><option value="3">채널</option></select></label></div>
+<div class="ps-pn" data-t="목록"><div id="rows"></div><button type="button" class="ghost" id="addRow">+ 목록 추가</button></div>
+<div class="ps-pn" data-t="채팅">
+<label class="chk"><input type="checkbox" id="iKb"> 영상에서 내 글을 치는 모습</label>
+<label id="spBox">치는 속도<select id="iSp"><option value="slow">느리게</option><option value="mid">보통</option><option value="fast">빠르게</option></select></label>
+<div id="items"></div>
+<div class="adds"><button type="button" class="ghost" data-add="f">+ 말풍선</button><button type="button" class="ghost" data-add="p">+ 채널 게시글</button><button type="button" class="ghost" data-add="d">+ 날짜 구분선</button><button type="button" class="ghost" data-add="t">+ 입력중 효과 (영상 전용)</button><button type="button" class="ghost" data-add="c">+ 음성·영상 통화</button></div></div>
 </section></div>
-<div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="saveMp4" type="button" hidden>영상 저장</button><button id="reset" class="secondary" type="button">초기화</button></div>
-<div class="sc-msg" id="msg" aria-live="polite"></div></section>
+<div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button><button id="anim" class="secondary" type="button">영상 저장</button></div>
+<p id="msg" aria-live="polite"></p></section>
 </div></div>
 <script src="lib/ios/kit.js?v=1"></script>
 <script src="../ios26/pre.js?v=2"></script>
@@ -50,8 +56,9 @@
 <script src="lib/telegram/m/base.js?v=4"></script>
 <script src="lib/telegram/m/m1.js?v=2"></script>
 <script src="lib/telegram/m/pc.js?v=1"></script>
-<script>window.SCR={"key":"telegram","name":"텔레그램","anim":1,"pc":1,"groups":[["",[["tg-pc",-0.95,"PC 대화",{"mp4":1}]]]]}</script>
-<script src="../ios26/shell.js?v=22"></script><script src="../kakao/studio.js"></script>
-<script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
+<script src="../ps-tabs.js"></script>
+<script src="../view/lib/ios/mp4-muxer.min.js?v=48"></script>
+<script src="items.js?v=1"></script><script src="pc.js?v=1"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../save-preview.js"></script><script src="../upl.js?v=7" defer></script>
 <script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body></html>

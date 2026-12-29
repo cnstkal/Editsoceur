@@ -16,24 +16,30 @@ function build(){
  ed.innerHTML='';
  var bar=document.createElement('div');bar.className='ps-seg';
  var basic=document.createElement('div');basic.className='ps-pn';
- basic.innerHTML='<div class="ps-tg"><span>검색어 목록 열기</span><label class="sw"><input id="gOpen" type="checkbox"><i></i></label></div><div class="ps-tg"><span>AI 모드 버튼</span><label class="sw"><input id="gAi" type="checkbox" checked><i></i></label></div><label>AI 모드 글자<input id="gAiT" value="AI 모드"></label>';
+ basic.innerHTML='<div class="ps-tg"><span>검색어 목록 열기</span><label class="sw"><input id="gOpen" type="checkbox"><i></i></label></div><div class="ps-tg"><span>AI 모드 버튼</span><label class="sw"><input id="gAi" type="checkbox" checked><i></i></label></div>'+
+  '<div class="ps-tg"><span>Google 검색 버튼</span><label class="sw"><input id="gB1" type="checkbox" checked><i></i></label></div><label>버튼 문구<input id="gB1T" value="Google 검색"></label>'+
+  '<div class="ps-tg"><span>I’m Feeling Lucky 버튼</span><label class="sw"><input id="gB2" type="checkbox" checked><i></i></label></div><label>버튼 문구<input id="gB2T" value="I’m Feeling Lucky"></label>';
+ var movie=document.createElement('div');movie.className='ps-pn';movie.hidden=true;
+ movie.innerHTML='<div class="ps-tg"><span>마우스 커서</span><label class="sw"><input id="gCur" type="checkbox" checked><i></i></label></div><label>검색 방법<select id="gHow" data-nokeep><option value="pick">목록에서 골라 누르기</option><option value="type">직접 입력하기</option></select></label><label id="gPickL">고를 검색어<select id="gPick" data-nokeep></select></label><label id="gTypeL" hidden>입력할 검색어<input id="gType" value="오늘 날씨"></label>';
  var list=document.createElement('div');list.className='ps-pn';list.hidden=true;
  list.innerHTML='<div id="gList"></div><button class="addc" id="gAdd" type="button">+ 검색어 추가</button><p class="hint">✓ 강조 체크 시 그 줄이 회색으로 강조돼요 (한 줄만)</p>';
- ed.appendChild(basic);ed.appendChild(list);pn=[basic,list];
- var names=['기본','검색어'];
+ ed.appendChild(basic);ed.appendChild(list);ed.appendChild(movie);pn=[basic,list,movie];
+ var names=['기본','검색어','영상'];
  names.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;if(!i)b.className='on';
   b.onclick=function(){pn.forEach(function(x,j){x.hidden=j!==i});[].forEach.call(bar.children,function(c,j){c.classList.toggle('on',j===i)})};bar.appendChild(b)});
  ed.parentNode.insertBefore(bar,ed);
  drawList();render();
  document.getElementById('gOpen').onchange=function(){S.open=this.checked;render()};
  document.getElementById('gAi').onchange=function(){S.aiOn=this.checked;render()};
- document.getElementById('gAiT').oninput=function(){S.ai=this.value;render()};
+ document.getElementById('gHow').onchange=function(){var t=this.value==='type';document.getElementById('gPickL').hidden=t;document.getElementById('gTypeL').hidden=!t};
  document.getElementById('gAdd').onclick=function(){S.q.push('새 검색어');drawList();render()};
 }
+function picks(){var s=document.getElementById('gPick'),v=+s.value||0;s.innerHTML=S.q.map(function(t,i){return '<option value="'+i+'">'+esc(t)+'</option>'}).join('');s.value=Math.min(v,S.q.length-1)}
 function drawList(){
+ picks();
  document.getElementById('gList').innerHTML=S.q.map(function(t,i){return '<div class="it" data-i="'+i+'"><input class="tx" data-k="t" value="'+esc(t)+'"><label class="fl"><input type="checkbox" data-k="h"'+(S.hl===i+1?' checked':'')+'>강조</label><button type="button" data-d="'+i+'">✕</button></div>'}).join('');
 }
-ed.addEventListener('input',function(e){var t=e.target;if(t.dataset.k==='t'){S.q[+t.closest('.it').dataset.i]=t.value;render()}});
+ed.addEventListener('input',function(e){var t=e.target;if(t.dataset.k==='t'){S.q[+t.closest('.it').dataset.i]=t.value;picks();render()}});
 ed.addEventListener('change',function(e){var t=e.target;if(t.dataset.k==='h'){var i=+t.closest('.it').dataset.i;S.hl=t.checked?i+1:0;drawList();render()}});
 ed.addEventListener('click',function(e){var d=e.target.dataset.d;if(d!=null){S.q.splice(+d,1);if(S.hl===+d+1)S.hl=0;else if(S.hl>+d+1)S.hl--;drawList();render()}});
 function scale(){gp.style.transform='scale('+fit.clientWidth/1288+')'}

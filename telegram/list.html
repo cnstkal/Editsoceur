@@ -20,11 +20,12 @@ html body .ps-side:not(#_) :is(#rows,#stories) .pe input:not([type=file]){backgr
 <section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>텔레그램 채팅 목록</h2>
 <div class="ps-stage"><canvas id="cv" role="img" aria-label="채팅 목록 미리보기"></canvas></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>채팅 목록 수정</h2><div class="ps-edwrap"><section class="editor">
-<div class="ps-pn" data-t="기본"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label></div>
+<div class="ps-pn" data-t="기본"><label>내 프로필 사진<input type="file" accept="image/*" id="iMe"></label>
+<label>선택한 탭<select id="iFolder"><option value="0">전체</option><option value="1">개인</option><option value="2">그룹</option><option value="3">채널</option></select></label></div>
 <div class="ps-pn" data-t="스토리"><div id="stories"></div><button type="button" class="ghost" id="addStory">+ 스토리 추가</button></div>
 <div class="ps-pn" data-t="목록"><div id="rows"></div><button type="button" class="ghost" id="addRow">+ 대화 추가</button></div>
 </section></div>
-<div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button></div>
+<div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button><button id="anim" class="secondary" type="button">영상 저장</button></div>
 <p id="msg" aria-live="polite"></p></section>
 </div></div>
 <script src="lib/ios/kit.js?v=1"></script>
@@ -53,7 +54,8 @@ html body .ps-side:not(#_) :is(#rows,#stories) .pe input:not([type=file]){backgr
 <script src="lib/telegram/m/m1.js?v=2"></script>
 <script src="lib/telegram/m/pc.js?v=1"></script>
 <script src="../ps-tabs.js"></script>
-<script src="list.js?v=1"></script>
+<script src="../view/lib/ios/mp4-muxer.min.js?v=48"></script><script src="../scroll-video.js?v=1"></script>
+<script src="list.js?v=2"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../save-preview.js"></script><script src="../upl.js?v=7" defer></script>
 <script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body></html>

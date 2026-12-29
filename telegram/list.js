@@ -7,7 +7,7 @@ var BL = TGMO.BL, TX = TGMO.TX, GY = TGMO.GY, LN = TGMO.LN, WH = '#fff';
 var tl = IG.tl, tm = IG.tm, lu = IG.lu, ico = TGMO.ico, rr = K.rr, cir = K.cir, line = K.line;
 var row = function (a, name, msg, time, n) { return { a: a, name: name, msg: msg, time: time, n: n }; };
 var DEF = {
-  me: '',
+  me: '', folder: 0,
   stories: [{ a: 'tg1', name: '민지' }, { a: 'tg2', name: '하린' }, { a: 'tg4', name: '태준' }, { a: 'tg5', name: '유키' }],
   rows: [row('tg1', '민지', '늦지 마라~', '오후 1:40', '2'), row('tg6', '루미너스 팬 수다방', '다들 오늘 9시 라이브 잊지 마 🔔', '오후 2:08', '58'),
     row('tg3', '앱 리뉴얼 프로젝트', '서연: B안 좋아요 👏', '오후 2:03', '2'), row('tg2', '하린 정', '😍 스티커', '오후 2:00', '3'),
@@ -27,14 +27,18 @@ function avatar(src, key, n, x, y, r) {
   else MM.av(key, n, x, y, r);
 }
 var height = function () { return Math.max(852, 242 + D.rows.length * 72 + 96); };
-function paint(cv, px) {
-  var H = height(), x = cv.getContext('2d');
-  cv.width = Math.round(W * px); cv.height = Math.round(H * px);
-  x.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+// H = 화면 높이, sc = 목록을 내린 길이(영상). 위쪽과 아래 탭 막대는 그대로
+function paint(cv, px, H, sc) {
+  H = H || height(); sc = sc || 0;
+  var x = cv.getContext('2d'), w = Math.round(W * px), h = Math.round(H * px);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  x.setTransform(w / W, 0, 0, h / H, 0, 0);
   K.on(x, function () {
     rr(-2, -2, W + 4, H + 4, 0, WH);
     D.rows.forEach(function (r, i) {
-      var y = 242 + i * 72, n = String(r.n || '').trim();
+      var y = 242 + i * 72 - sc;
+      if (y > H || y < 170) return;
+      var n = String(r.n || '').trim();
       if (n === '0') n = '';
       avatar(r.av, r.a, i, 40, y + 36, 28);
       tl(r.name, 80, y + 24, 16, 600, TX, 'left', 220);
@@ -43,6 +47,7 @@ function paint(cv, px) {
       rr(80, y + 71.5, 313, .6, 0, LN);
       if (n) TGMO.cnt(n, 381, y + 48);
     });
+    rr(-2, -2, W + 4, 244, 0, WH);
     TGMO.glass(14, 56, 58, 36); tm('편집', 43, 79, 15, 600, TX); tm('채팅', 196.5, 80, 17, 600, TX);
     TGMO.gbtn(321, 74, 'plus'); TGMO.gbtn(367, 74, 'note-pencil');
     [{ me: 1, name: '내 스토리' }].concat(D.stories).forEach(function (s, i) {
@@ -54,9 +59,9 @@ function paint(cv, px) {
     });
     var fx = 14;
     ['전체', '개인', '그룹', '채널'].forEach(function (s, i) {
-      var w = K.tw(s, 14, 600) + 26;
-      if (!i) rr(fx, 203, w, 30, 15, 'rgba(42,171,238,.14)');
-      tm(s, fx + w / 2, 223, 14, 600, i ? GY : BL); fx += w + 4;
+      var w = K.tw(s, 14, 600) + 26, on = i === (+D.folder || 0);
+      if (on) rr(fx, 203, w, 30, 15, 'rgba(42,171,238,.14)');
+      tm(s, fx + w / 2, 223, 14, 600, on ? BL : GY); fx += w + 4;
     });
     // 아래 탭 막대: 화면이 길어지면 같이 내려감. 설정 자리는 내 사진
     var mine = img(D.me), old = MM.IM.tgme;
@@ -140,8 +145,18 @@ $('iMe').onchange = function () {
 };
 function load() {
   try { D = JSON.parse(localStorage.getItem(STORE)); if (!D || !D.rows || !D.stories) throw 0; } catch (e) { D = JSON.parse(JSON.stringify(DEF)); }
-  $('msg').textContent = ''; draw('stories'); draw('rows'); render(); fonts().then(later);
+  $('iFolder').value = D.folder || 0; $('msg').textContent = ''; draw('stories'); draw('rows'); render(); fonts().then(later);
 }
+$('iFolder').onchange = function () { D.folder = +this.value; changed(); };
+// 영상: 9:16 고정, 목록이 바닥까지 스크롤(미리보기에서 빠르기를 고름)
+$('anim').onclick = function () {
+  var b = this; b.disabled = true;
+  fonts().then(function () {
+    b.disabled = false;
+    var H = 1920 / 1080 * W, tmp = document.createElement('canvas');
+    scrollVideo({ name: 'telegram-chats.mp4', dist: Math.max(0, height() - H), draw: function (x, y) { paint(tmp, 1080 / W, H, y); x.drawImage(tmp, 0, 0, 1080, 1920); } });
+  });
+};
 $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음으로 되돌릴까요?')) return; try { localStorage.removeItem(STORE); } catch (e) {} $('iMe').value = ''; load(); };
 $('savePng').onclick = function () {
   var b = this; b.disabled = true;
