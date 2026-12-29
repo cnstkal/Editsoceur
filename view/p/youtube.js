@@ -20,12 +20,19 @@ var y=d.yt={
 /* ── PC ── */
 var I='#0f0f0f',S='#606060',G='#f2f2f2',ic=MM.ico;
 y.b=function(s,x,t,h,z,w,c){K.txt(s,x,t+h/2+z*.355,z,w||400,c||I)};
-y.pc=function(o){K.rr(0,0,1280,9000,0,'#fff');
+y.num=function(v){return String(v==null?'':v).replace(/^조회수\s*/,'').replace(/\s*(명|개|회)$/,'').trim()};
+/* 썸네일 아래 빨간 재생바. p 는 본 만큼(0~100), 0 이면 없음 */
+y.prog=function(x,t,w,h,p){p=Math.max(0,Math.min(100,+p||0))/100;if(!p)return;K.clip(x,t,w,h,11,function(){K.rr(x,t+h-4,w,4,0,'rgba(140,140,140,.85)');K.rr(x,t+h-4,w*p,4,0,'#ff0033')})};
+/* 옆으로 넘기는 둥근 > 단추 */
+y.arrow=function(x,t,r){K.G({},function(){K.cir(x,t,r+1,'rgba(0,0,0,.12)');K.cir(x,t,r,'#fff')});ic('caret-right',x,t,r,I)};
+y.cursor=function(x,t){var g=K.c();g.save();g.translate(x,t);g.scale(1.25,1.25);var p=new Path2D('M0 0V17.5L4.2 13.6L7 20L10 18.7L7.2 12.4H13Z');g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke(p);g.fillStyle='#000';g.fill(p);g.restore()};
+/* PC 머리·왼쪽. 왼쪽 메뉴의 맨 아래 y 를 돌려줌 */
+y.pc=function(o){if(o.nobg){K.rr(0,0,1280,56,0,'#fff');K.rr(0,56,o.slim?72:240,20000,0,'#fff')}else K.rr(0,0,1280,9000,0,'#fff');
  ic('list',36,28,24,I);K.rr(68,16.5,32,23,7,'#ff0033');ic('play',84,28,13,'#fff',1);y.b('YouTube',106,16,24,20,800);
  K.G({},function(){K.rr(295,8,640,40,20,'#fff','#ccc',1);K.clip(873,8,62,40,0,function(){K.rr(853,8.5,81.5,39,19.5,'#f8f8f8','#ccc',1)});K.rr(873,8,1,40,0,'#ccc')});ic('magnifying-glass',904,28,21,I);y.b(o.sr||'검색',314,8,40,16,400,'#757575');
  K.rr(1076.7,10,91.3,36,18,G);ic('plus',1101.7,28,20,I);y.b('만들기',1117,10,36,14,600);ic('bell',1200,28,24,I);y.av(o.me||'',1248,28,16,'나',0);
- if(o.slim){[['house','홈'],['lightning','Shorts'],['broadcast','라이브'],['cards','구독'],['user-circle','내 페이지']].forEach(function(e,i){ic(e[0],36,86+i*70,23,I);d.mid(e[1],36,112.7+i*70,10.5,400,I)});return}
+ if(o.slim){[['house','홈'],['lightning','Shorts'],['broadcast','라이브'],['cards','구독'],['user-circle','내 페이지']].forEach(function(e,i){ic(e[0],36,86+i*70,23,I);d.mid(e[1],36,112.7+i*70,10.5,400,I)});return 446}
  function r(n,s,t,on,f){if(on)K.rr(12,t,216,40,10,G);ic(n,35.5,t+20,23,I,on);y.b(s,67,t,40,14,on?700:400)}function hr(t){K.rr(12,t,216,1,0,'#e5e5e5')}function h(s,t){y.b(s,24,t,31,16,700)}
- r('house','홈',62,o.on==='h');r('lightning','Shorts',102);hr(153);h('구독',165);(o.subs||[]).slice(0,3).forEach(function(e,i){var t=196+i*40;if(o.on===i)K.rr(12,t,216,40,10,G);y.av(e.u,36,t+20,12,e.n,i+1);y.b(d.cut(e.n,120,14,400),68,t,40,14,o.on===i?700:400)});r('cards','모든 구독',316);hr(367);h('내 페이지',379);r('clock-counter-clockwise','시청 기록',410);hr(461);h('탐색',473);[['broadcast','라이브'],['music-notes','음악 라이브'],['game-controller','게임 라이브'],['person-simple-walk','스포츠 라이브'],['chats-circle','토크 라이브'],['film-strip','Shorts 라이브']].forEach(function(e,i){r(e[0],e[1],504+i*40)});hr(755);r('gear','설정',767)};
+ var L=o.subs||[],Z=(L.length-3)*40;r('house','홈',62,o.on==='h');r('lightning','Shorts',102);hr(153);h('구독',165);L.forEach(function(e,i){var t=196+i*40;if(o.on===i)K.rr(12,t,216,40,10,G);y.av(e.u,36,t+20,12,e.n,i+1);y.b(d.cut(e.n||'',150,14,400),68,t,40,14,o.on===i?700:400)});r('cards','모든 구독',316+Z);hr(367+Z);h('내 페이지',379+Z);r('clock-counter-clockwise','시청 기록',410+Z);hr(461+Z);h('탐색',473+Z);[['broadcast','라이브'],['music-notes','음악 라이브'],['game-controller','게임 라이브'],['person-simple-walk','스포츠 라이브'],['chats-circle','토크 라이브'],['film-strip','Shorts 라이브']].forEach(function(e,i){r(e[0],e[1],504+Z+i*40)});hr(755+Z);r('gear','설정',767+Z);return 817+Z};
 y.gcard=function(c,i,x,t,w){y.th(c.u,i,x,t,w,w*.5625,12,c.d);var a=t+w*.5625+12;y.av(c.av||'',x+18,a+18,18,c.ch,i);var L=d.flow([[c.n,{w:600}]],w-100,16);if(L.length>2){L=L.slice(0,2)}d.put(L,x+48,a+16.5,16,21.6,I);var b=a+L.length*21.6+4;y.b(c.ch,x+48,b,15,13,400,S);y.b(c.m,x+48,b+19,15,13,400,S);ic('dots-three-vertical',x+w-20,a+20,20,I);return b+34}
 })();

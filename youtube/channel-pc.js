@@ -1,44 +1,49 @@
 (function(){
-  var $=function(i){return document.getElementById(i)},STORE='editsoceur-youtube-channel-pc-v1',S;
-  var DEF={nm:'Mars U',hd:'marsu',sb:'23만',cn:'12',ds:'채널 자세히 알아보기',lk:'',lu:'',av:'',ft:'4월 기록',fm:'조회수 108만회 · 1주 전',fth:'',sc:'추천',v:[{t:'Q&A',vw:'92만',ago:'6달전',th:''},{t:'12월 기록',vw:'50만',ago:'4달전',th:''},{t:'3월 기록',vw:'34만',ago:'1달전',th:''}]};
-  var DOTS='<svg width="24" height="24" viewBox="0 0 24 24" style="fill:#0f0f0f;stroke:none"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
-  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function bg(u){return u?"background-image:url('"+esc(u)+"')":''}
-  function render(){
-    var h='<div class="c-av" style="'+bg(S.av)+'"></div><div class="c-nm">'+esc(S.nm)+'</div><div class="c-hd"><b>'+esc('@'+hid(S.hd))+'</b> · 구독자 '+esc(num(S.sb))+'명 · 동영상 '+esc(num(S.cn))+'개</div>';
-    h+='<div class="c-ds">'+esc(S.ds)+' <b>...더보기</b>'+(S.lk?'<a href="'+esc(S.lu||'#')+'" target="_blank" rel="noopener">'+esc(S.lk)+'</a>':'')+'</div><div class="c-sub">'+(S.on?'구독중':'구독')+'</div>';
-    h+='<div class="c-tabs"><div class="on">홈</div><div>동영상</div><div>Shorts</div><div>팟캐스트</div><div>재생목록</div><div>게시물</div></div><i class="c-line" style="top:302px"></i>';
-    h+='<div class="c-fth" style="'+bg(S.fth)+'"></div><div class="c-ftt">'+esc(S.ft)+'</div><div class="c-ftm">'+esc(S.fm)+'</div><div class="c-fd">'+DOTS+'</div><i class="c-line" style="top:586px"></i>';
-    h+='<div class="c-sc">'+esc(S.sc)+'</div><div class="c-g">'+S.v.map(function(v){return '<div class="c-c"><div class="t" style="'+bg(v.th)+'"></div><div class="tt">'+esc(v.t)+'</div><div class="m">조회수 '+esc(v.vw)+'회 · '+esc(v.ago)+'</div><div class="dt">'+DOTS+'</div></div>'}).join('')+'</div>';
-    $('pf').innerHTML=h;fit()}
-  function list(){var h='';S.v.forEach(function(v,i){h+='<div class="xc" data-i="'+i+'"><div class="row"><label>제목<input data-f="t" value="'+esc(v.t)+'"></label></div><div class="row"><label>조회수<input data-f="vw" value="'+esc(v.vw)+'"></label><label>올린 시기<input data-f="ago" value="'+esc(v.ago)+'"></label></div><label>썸네일 사진<input type="file" accept="image/*" data-f="th"></label><div class="row"><button type="button" class="xb" data-a="u">↑</button><button type="button" class="xb" data-a="d">↓</button><button type="button" class="xb" data-a="x">✕ 삭제</button></div></div>'});$('xlist').innerHTML=h}
+  var $=function(i){return document.getElementById(i)},STORE='editsoceur-youtube-channel-pc-v1',E=PCED,S,n=0;
+  function vid(t,vw,ago,d,pg){return{t:t,vw:vw,ago:ago,d:d||'10:00',pg:pg||0,th:''}}
+  var DEF={nm:'Mars U',hd:'marsu',on:false,sb:'23만',cn:'12',ds:'채널 자세히 알아보기',lk:'',lu:'',av:'',me:'',cur:true,sec:[
+    {ty:'one',t:'',v:[vid('4월 기록','108만','1주 전','12:36')]},
+    {ty:'sm',t:'동영상',v:[vid('Q&A','92만','6달 전','42:21'),vid('12월 기록','50만','4달 전','54:29',40),vid('3월 기록','34만','1달 전','10:19'),vid('브이로그','9.7만','4일 전','44:15'),vid('근황','12만','6일 전','20:32',100),vid('질문 받기','6천','1시간 전','8:05')]},
+    {ty:'big',t:'추천',v:[vid('여름 기록','11만','2일 전','54:29',15),vid('가을 기록','11만','1개월 전','53:28',20),vid('겨울 기록','25만','1개월 전','40:57')]}]};
+  var TY=[['one','하나만 크게'],['big','크게 여러 개'],['sm','작게 여러 개']];
+  var TX={iNm:'nm',iHd:'hd',iSb:'sb',iCn:'cn',iDs:'ds',iLk:'lk',iLu:'lu'};
+  function copy(o){return JSON.parse(JSON.stringify(o))}
+  /* 그림은 view/p/youtube-channelpc.js 가 window.YTPC 를 읽어 그림 */
+  function render(){window.YTPC=S;$('pf').textContent=++n}
   function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
-  function fit(){var k=Math.min(1,$('pw').clientWidth/1920);$('pf').style.transform='scale('+k+')';$('pf').style.height='auto';$('pf').style.overflow='visible';var base=$('pf').getBoundingClientRect().top,bottom=Math.max(1080,$('pf').scrollHeight);$('pf').querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();bottom=Math.max(bottom,(r.bottom-base)/k)});var h=Math.max(1080,bottom+40);$('pf').style.height=h+'px';$('pw').style.height=h*k+'px'}
-  function num(v){return String(v||'').replace(/\s*(명|개)$/,'').trim()}
-  function hid(v){return String(v||'').replace(/^@+/,'').trim()}
+  function done(){persist();render()}
+  function video(v,j,one){return '<div class="xc" data-j="'+j+'">'+E.input('제목','t',v.t)+'<div class="row r3">'+E.input('길이','d',v.d)+E.input('조회수','vw',v.vw)+E.input('올린 시기','ago',v.ago)+'</div>'+E.input('재생바 %','pg',v.pg,'number')+E.upl('썸네일 사진','th',v.th)+(one?'':E.acts)+'</div>'}
+  function lists(){
+    $('avBox').innerHTML=E.upl('채널 프로필 사진','av',S.av);$('meBox').innerHTML=E.upl('내 프로필 사진','me',S.me);
+    $('slist').innerHTML=S.sec.map(function(s,i){var one=s.ty==='one';
+      return '<div class="xc sec" data-s="'+i+'"><label>모양<select data-f="ty">'+TY.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===s.ty?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></label>'+E.input(one?'묶음 제목(없어도 됨)':'묶음 제목','t',s.t)+
+        (one?s.v.slice(0,1):s.v).map(function(v,j){return video(v,j,one)}).join('')+(one?'':'<button class="ghost" type="button" data-add>+ 영상 추가</button>')+E.acts+'</div>'}).join('')}
   function seg(){[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.classList.toggle('on',!!S.on===/중/.test(b.dataset.v))})}
-  [].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.onclick=function(){S.on=/중/.test(b.dataset.v);try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}seg();render()}});
-  function set(){S.sb=num(S.sb);S.cn=num(S.cn);S.hd=hid(S.hd);seg();$('iNm').value=S.nm;$('iHd').value=S.hd;$('iSb').value=S.sb;$('iCn').value=S.cn;$('iDs').value=S.ds;$('iLk').value=S.lk||'';$('iLu').value=S.lu||'';$('iFt').value=S.ft;$('iFm').value=S.fm;$('iSc').value=S.sc}
-  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}try{var s=!r&&localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!Array.isArray(S.v))throw 0;if(S.sc==null)S.sc=DEF.sc}catch(e){S=JSON.parse(JSON.stringify(DEF))}set();list();render();fit()}
-  var TX={iNm:'nm',iHd:'hd',iSb:'sb',iCn:'cn',iDs:'ds',iLk:'lk',iLu:'lu',iFt:'ft',iFm:'fm',iSc:'sc'};
-  Object.keys(TX).forEach(function(id){$(id).addEventListener('input',function(){S[TX[id]]=this.value;persist();render()})});
-  function readFile(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
-  $('iFth').addEventListener('change',function(){if(this.files[0])readFile(this.files[0],function(d){S.fth=d;persist();render()})});
-$('iFth_del').onclick=function(){S.fth=''; $('iFth').value=''; persist(); render();};
-  $('iAv').addEventListener('change',function(){if(this.files[0])readFile(this.files[0],function(d){S.av=d;persist();render()})});
-$('iAv_del').onclick=function(){S.av=''; $('iAv').value=''; persist(); render();};
-  var L=$('xlist'),ix=function(e){return +e.target.closest('.xc').dataset.i};
-  L.addEventListener('input',function(e){var f=e.target.dataset.f;if(!f||e.target.type==='file')return;S.v[ix(e)][f]=e.target.value;persist();render()});
-  L.addEventListener('change',function(e){var t=e.target;if(t.dataset.f!=='th'||!t.files[0])return;var o=S.v[ix(e)];readFile(t.files[0],function(d){o.th=d;persist();render()})});
-  L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var i=ix(e),m=S.v,t;
-    if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){t=m[i];m[i]=m[i+1];m[i+1]=t}
-    persist();list();render()});
-  $('addV').onclick=function(){S.v.push({t:'임시 영상 제목입니다',vw:'1만',ago:'1일 전',th:''});persist();list();render()};
+  function set(){Object.keys(TX).forEach(function(id){$(id).value=S[TX[id]]||''});$('iCur').checked=!!S.cur;seg();lists()}
+  function load(r){if(r)try{localStorage.removeItem(STORE)}catch(e){}
+    var s=null;try{s=!r&&JSON.parse(localStorage.getItem(STORE))}catch(e){}
+    if(s&&!s.sec&&Array.isArray(s.v)){/* 예전에 저장한 것 옮기기 */
+      var m=String(s.fm||'').split('·');s.sec=[{ty:'one',t:'',v:[{t:s.ft||'',vw:E.num(m[0]),ago:(m[1]||'').trim(),d:'10:00',pg:0,th:s.fth||''}]},{ty:'big',t:s.sc==null?'추천':s.sc,v:s.v.map(function(v){return{t:v.t,vw:E.num(v.vw),ago:v.ago,d:'10:00',pg:0,th:v.th||''}})}];
+      ['ft','fm','fth','sc','v'].forEach(function(k){delete s[k]})}
+    S=s&&Array.isArray(s.sec)?s:copy(DEF);
+    S.sb=E.num(S.sb);S.cn=E.num(S.cn);S.hd=String(S.hd||'').replace(/^@+/,'');if(S.cur==null)S.cur=true;if(S.me==null)S.me='';
+    set();render()}
+  var side=document.querySelector('.ps-side');
+  function where(t){var s=t.closest('[data-s]'),v=t.closest('[data-j]');if(!s)return null;var si=+s.dataset.s;return{si:si,sec:S.sec[si],v:v?S.sec[si].v[+v.dataset.j]:null,j:v?+v.dataset.j:-1}}
+  function setImg(t,k,u){var w=where(t);if(w)w.v[k]=u;else S[k]=u;done()}
+  side.addEventListener('input',function(e){var t=e.target,f=t.dataset.f;
+    if(TX[t.id]){S[TX[t.id]]=t.value;return done()}
+    if(!f||t.type==='file'||t.tagName==='SELECT')return;var w=where(t);(w.v||w.sec)[f]=t.value;done()});
+  side.addEventListener('change',function(e){var t=e.target,k=t.dataset.img;
+    if(t.id==='iCur'){S.cur=t.checked;return done()}
+    if(t.dataset.f==='ty'){var w=where(t);w.sec.ty=t.value;if(!w.sec.v.length)w.sec.v.push(vid('임시 영상 제목입니다','1만','1일 전'));lists();return done()}
+    if(k&&t.files[0])E.read(t.files[0],function(u){setImg(t,k,u)})});
+  side.addEventListener('click',function(e){var t=e.target,k=t.dataset.del,a=t.dataset.a;
+    if(t.closest('#sbSeg')){S.on=/중/.test(t.dataset.v);seg();return done()}
+    if(k)return setImg(t,k,'');
+    if(t.hasAttribute('data-add')){where(t).sec.v.push(vid('임시 영상 제목입니다','1만','1일 전'));lists();return done()}
+    if(!a)return;var w=where(t);if(w.v)E.move(w.sec.v,w.j,a);else E.move(S.sec,w.si,a);lists();done()});
+  $('addS').onclick=function(){S.sec.push({ty:'sm',t:'새 묶음',v:[vid('임시 영상 제목입니다','1만','1일 전')]});lists();done()};
   $('reset').onclick=function(){load(true)};
-  $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
-    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas($('pf'),{scale:4,width:1920,height:Math.max(1080,$('pf').scrollHeight),useCORS:true,backgroundColor:'#fff',logging:false})}).then(function(c){
-      c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='youtube-channel-pc.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t})
-    }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};
-  addEventListener('resize',fit);
   load(false);
 })();
