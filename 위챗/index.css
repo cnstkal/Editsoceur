@@ -1,7 +1,0 @@
-/* 위챗 허브: 커뮤니티 허브와 같은 2열 타일 (home.css 사용) */
-.top{text-align:left;margin-bottom:8px}
-.top a{color:#e8457a;text-decoration:none;font-weight:700;font-size:15px}
-.btn.hb-main{background:linear-gradient(125deg,#b8ebc6,#8ed9a4);color:#30384a;text-shadow:none}
-.btn.hb-con{background:linear-gradient(125deg,#c5ccf1,#9eaae5);color:#30384a;text-shadow:none}
-.btn.hb-chat{background:linear-gradient(125deg,#f8e08e,#f0c85a);color:#30384a;text-shadow:none}
-.btn.hb-room{background:linear-gradient(125deg,#f1c5ce,#e59ead);color:#30384a;text-shadow:none}

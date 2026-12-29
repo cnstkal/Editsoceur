@@ -50,7 +50,7 @@
 | `telegram/` | 텔레그램 | `list`(채팅 목록), `chat`(대화방), `call`, `pc`, `menu`, `secret`, `channel`, `story` |
 | `discord/` | Discord | `discord` |
 | `buddy/` | 버디버디 | `buddybuddy` |
-| `위챗/` | WeChat | `chats`(목록), `contacts`, `chat`(대화방), `profile` — 중국어 화면 이미지 한 장씩 |
+| `위챗/` | WeChat | `chats`(목록), `contacts`, `chat`(대화방), `profile` — 중국어 화면, 화면별 수정창·PNG 저장 |
 | `call/` | 전화 | `call`(통화 화면), `studio` |
 | `zoom/` | Zoom | `zoom`(화상 회의 화면) |
 | `notifications/` | 아이폰 푸시 알림 | `notify`, `sim.js`, `sim.css`, `icons/`(`images/`는 홈화면·iPad가 씀) |
