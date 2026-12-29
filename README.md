@@ -114,7 +114,8 @@
 | `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |
 | `chatgpt/` | ChatGPT | `chat`(채팅, `lib/`는 복사본), `gpt-pc`(PC), `gpt-anim.js`, `back.js` |
 | `animalcrossing/` | 동물의 숲 말풍선 | `animal-crossing` |
-| `etc/` | 기타 | `bereal`, `guideline_ko`(증명사진 가이드), `shomei_shashin`(일본 증명사진), `스냅챗`(자막바) |
+| `etc/` | 기타 | 센티넬로 가는 메뉴 |
+| `bereal/` | 비리얼 | `feed`, `camera`(앞뒤 사진 편집), `time`, `realmoji`, `comments`, `profile`, `memories`, `tools/make.py` |
 
 ### 사진 · 이미지 편집 (`edit/`)
 `edit/index.html`에서 아래 효과 페이지로 이동합니다.
