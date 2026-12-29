@@ -47,7 +47,7 @@
 | `kakao/` | 카카오톡 | `index`(목록), `chats`, `chat`(채팅방), `friends`, `profile`(상대·내 프로필 탭), `call`(보이스톡·페이스톡 탭), `noti`, `open`, `search`, `home`, `wide`(16:9 채팅). 미리보기 그림은 `lib/`(Edit_video 복사본) |
 | `imessage/` | iMessage | `message`(채팅), `wide`(16:9) |
 | `galaxy-messages/` | 갤럭시 문자 (대화 목록·채팅방 편집·PNG 저장) | `galaxysms` |
-| `telegram/` | 텔레그램 | `telegram`(채팅) |
+| `telegram/` | 텔레그램 | `list`(채팅 목록), `chat`(대화방), `call`, `pc`, `menu`, `secret`, `channel`, `story` |
 | `discord/` | Discord | `discord` |
 | `buddy/` | 버디버디 | `buddybuddy` |
 | `위챗/` | WeChat | `chats`(목록), `contacts`, `chat`(대화방), `profile` — 중국어 화면 이미지 한 장씩 |

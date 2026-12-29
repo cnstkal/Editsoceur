@@ -1,6 +1,6 @@
 """Edit_video 의 텔레그램 그리기 파일을 telegram/lib 로 다시 복사한다(손으로 고치지 않음).
    python3 -I telegram/tools/port.py <Edit_video 폴더>
-   새 파일이 생기면 telegram/index.html 의 script 줄도 맞춘다."""
+   새 파일이 생기면 telegram 화면 페이지들의 script 줄도 맞춘다."""
 import pathlib, re, shutil, sys
 src = pathlib.Path(sys.argv[1]).resolve()
 root = pathlib.Path(__file__).resolve().parents[2]
