@@ -10,6 +10,7 @@
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<style>.it{display:flex;align-items:center;gap:6px;border:1px solid #e9eaee;border-radius:14px;padding:8px;margin-bottom:8px}.ps-side .it input{height:36px;margin:0;border:1px solid #e9eaee;border-radius:10px;padding:0 10px;font-size:14px;min-width:0}.ps-side .it .tx{flex:1 1 0;width:0}.ps-side .it .dt{flex:0 0 72px;width:72px}.ps-side .it button{flex:none;height:36px;border:0;border-radius:10px;background:#fff1f3;color:#e0245e;font-weight:700;padding:0 10px}.ps-side .addc{width:100%;height:46px;border:0;border-radius:14px;background:#e8457a;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin:6px 0 10px}</style>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -31,19 +32,22 @@
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>네이버 검색기록 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
-  <h2>검색기록 편집</h2>
-  <label>검색창 문구<input id="iPh"></label>
-  <div class="ps-tg"><span>하단 바 표시 (취소·아이콘)</span><label class="sw"><input id="iIc" type="checkbox"><i></i></label></div>
-  <h2 style="margin-top:14px">최근 검색어</h2><div id="el"></div>
-  <button class="ghost" id="addR" type="button">+ 검색어 추가</button>
-
-</div></section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+<label>검색창 문구<input id="iPh"></label>
+<div class="ps-tg"><span>하단 바 표시 (취소·아이콘)</span><label class="sw"><input id="iIc" type="checkbox"><i></i></label></div>
+<div class="ps-tg"><span>키보드 (영상에서 올라와서 침)</span><label class="sw"><input id="iKb" type="checkbox"><i></i></label></div>
+<label>영상에서 입력할 검색어<input id="iType"></label>
+</div>
+<div class="ps-pn" data-t="목록">
+<div id="el"></div>
+<button class="addc" id="addR" type="button">+ 검색어 추가</button>
+</div>
+</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="anim" type="button" class="secondary">영상 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="search.js?v=1"></script>
+<script src="search.js?v=2"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script>
-<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="naver/live.html"></script><script src="../view/boot.js?v=45" data-v="naver-search"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="naver/live.html"></script><script src="../view/boot.js?v=46" data-v="naver-search"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

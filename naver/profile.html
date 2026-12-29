@@ -10,6 +10,7 @@
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script><style>.pb{aspect-ratio:auto!important;padding-top:0!important;margin-top:0!important}.ps-frame .phone{min-height:0!important}</style>
+<style>.nh{display:block;font-size:14px;margin:6px 0 8px}.it{display:flex;align-items:center;gap:6px;margin-bottom:6px}.ps-side .it input,.ps-side .it textarea{margin:0;min-width:0;border:1px solid #e9eaee;border-radius:10px;padding:7px 10px;font-size:14px}.ps-side .it input{height:36px;flex:1 1 0;width:0}.ps-side .it .lb{flex:0 0 86px;width:86px}.ps-side .it textarea{flex:1 1 0;width:0;height:36px;min-height:36px;line-height:20px;resize:vertical;field-sizing:content;max-height:120px}.ps-side .it button{flex:none;height:36px;min-width:32px;border:0;border-radius:10px;background:#f2f3f5;font-weight:700;cursor:pointer}.ps-side .it button[data-a=x]{background:#fff1f3;color:#e0245e}.ps-side .addc{width:100%;height:42px;border:0;border-radius:12px;background:#f2f3f5;font-weight:700;cursor:pointer;margin:4px 0 10px}</style>
 </head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
@@ -30,9 +31,10 @@
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>네이버 인물 프로필 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
 <label>검색어 / 이름<input id="iQ"></label>
-<label>탭 (쉼표로 구분)<input id="iTabs"></label>
-<label>선택된 탭 번호(1부터)<input id="iAct" type="number" min="1"></label>
-<label>하단 안내문구 (줄바꿈 가능)<textarea id="iFt" rows="3"></textarea></label>
+<label>본인참여 날짜<input id="iDate"></label>
+<label>선택된 탭<select id="iAct" data-nokeep></select></label>
+<b class="nh">탭</b><div id="tl"></div>
+<button class="addc" id="addT" type="button">+ 탭 추가</button>
 </div>
 <div class="ps-pn" data-t="프로필" hidden>
 <div class="row"><label>직업 (배우, 아이돌, 가수…)<input id="iCat"></label><label>테마색<input id="iTc" type="color" style="padding:2px;height:44px"></label></div>
@@ -42,10 +44,10 @@
 </section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="profile.js?v=4"></script>
+<script src="profile.js?v=5"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script>
-<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="naver/live.html"></script><script src="../view/boot.js?v=45" data-v="naver-profile"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../upl.js?v=7" defer></script><script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="naver/live.html"></script><script src="../view/boot.js?v=46" data-v="naver-profile"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

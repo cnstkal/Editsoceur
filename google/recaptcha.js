@@ -20,6 +20,11 @@ l.appendChild(f);p.appendChild(l)})(i);
 }
 ['iKey','iTxt','iTh'].forEach(function(k){$(k).addEventListener('input',r)});
 $('reset').onclick=load;
+$('save').onclick=function(){
+ var b=this;if(busy)return;if(!window.html2canvas){alert('저장 도구를 불러오지 못했어요. 새로고침해 주세요.');return}
+ b.disabled=true;
+ html2canvas($('cap'),{scale:3,backgroundColor:'#fff',useCORS:true}).then(function(c){var a=document.createElement('a');a.download='recaptcha.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();b.disabled=false},function(){b.disabled=false;alert('PNG 저장에 실패했어요.')});
+};
 var busy=false;
 var cur=document.createElement('div');cur.id='cur';cur.hidden=true;
 cur.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L16 21l-3 1.3L10 14.8 5.8 19z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -96,4 +101,5 @@ $('anim').onclick=function(){
  }
  step(0).then(finish,function(e){alert('MP4 저장에 실패했어요: '+(e&&e.message||e));finish()});
 };
+load();
 })();

@@ -92,7 +92,7 @@
 ### 검색 · 뉴스 · 지도 · 쇼핑
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
-| `google/` | Google | `google search`(검색), `google person search`, `google-image`, `google-video`, `recaptcha` |
+| `google/` | Google | `google search`(검색), `recaptcha` |
 | `naver/` | 네이버 | `search`(검색기록), `jisikin2`(지식iN), `profile`(인물) |
 | `namuwiki/` | 나무위키 | `wiki`(문서), `studio` |
 | `news/` | 뉴스 (가짜) | `news`(기사), `news-table` |
