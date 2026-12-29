@@ -10,7 +10,7 @@
 <style data-hide-status>:is(span,b)[id$="Time"],#eTm,.isl,.ys,.ysig,.ywf,.ybt,.dsg,.dwf,#df .dbt,.msg,.mwf,.mbt,.ewf,.ebt,.nwf,.nbt,.sb:has([id$="Time"])>svg:not(.lc),.sb:has([id$="Time"])+.bt,.sb:has([id$="Time"]) .bt{display:none!important}</style><style id="ed-font">html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}</style><link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <style>@media(max-width:1099px){.ps-stage,.stage,.ps-frame,.ps-main,.ps-card{min-height:0!important;height:auto!important}.phone{min-height:0!important;height:auto!important}}</style>
-<link rel="stylesheet" href="../ps-editor.css?v=15"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
+<link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="wide.css?v=1"><style id="pa">body{animation:paIn .28s ease both}body.pa-out{animation:paOut .18s ease forwards}@keyframes paIn{from{opacity:0}to{opacity:1}}@keyframes paOut{to{opacity:0}}@media (prefers-reduced-motion:reduce){body,body.pa-out{animation:none}}</style><script id="pa-js">(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(javascript:|mailto:|tel:)/.test(h))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add("pa-out");setTimeout(function(){location.href=u.href},180)},true);window.addEventListener("pageshow",function(){document.body.classList.remove("pa-out")})})();</script></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a><button class="ps-pvbtn" id="pvBtn" type="button" hidden>미리보기 모드</button></header>
 <div class="ps-grid">
@@ -24,20 +24,22 @@
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>넷플릭스 재생 내용 수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn" data-t="기본">
-<h2>재생화면 편집</h2>
-<div class="row"><div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">배경 사진(그린스크린)</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iBg" type="file" accept="image/*"></label><button class="upl-del" id="iBg_del" type="button">삭제</button></div></div><label class="xk"><input id="iClr" type="checkbox"> 초록 복원</label></div>
-<div class="row"><label>제목<input id="iTi"></label><label>남은 시간<input id="iTm"></label></div>
-<div class="row"><label>진행(%)<input id="iPg"></label><label>밝기(%)<input id="iBr"></label></div>
-<label>자막<input id="iSb"></label>
+<label>배경 사진(그린스크린)<input id="iBg" type="file" accept="image/*"></label>
+<label>제목<input id="iTi"></label>
+<label>전체 길이<input id="iTm"></label>
+<label>진행(%)<input id="iPg"></label>
+<label>영상 시작<input id="iFrom" inputmode="numeric"></label>
+<label>영상 끝<input id="iTo" inputmode="numeric"></label>
 <div class="musicbox"><div class="trow"><span>재생 중(일시정지 아이콘)</span><label class="sw"><input id="iPl" type="checkbox"><i></i></label></div><div class="trow"><span>밝기 버튼 표시</span><label class="sw"><input id="iBrOn" type="checkbox"><i></i></label></div><div class="trow"><span>재생 버튼 표시</span><label class="sw"><input id="iPlOn" type="checkbox"><i></i></label></div><div class="trow"><span>10초 건너뛰기 버튼 표시</span><label class="sw"><input id="iSkOn" type="checkbox"><i></i></label></div></div>
 
-</div></section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+<label id="brRow">밝기(%)<input id="iBr"></label>
+</div></section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button><button id="anim" type="button" class="secondary">영상 저장</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="player.js?v=1"></script>
+<script src="player.js?v=2"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=45" data-v="netflix-player"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=48" data-v="netflix-player"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

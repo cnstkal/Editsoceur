@@ -1,0 +1,9 @@
+/* 재생·PC 화면: 미리보기를 크게, 수정창은 오른쪽(사용자 요청) */
+@media(min-width:1100px){
+html body.studio .ps-wrap{max-width:none!important;padding:24px 24px 40px!important}
+html body.studio .ps-grid{grid-template-columns:minmax(0,1fr) clamp(380px,27vw,460px);align-items:start}
+html body.studio .ps-main{padding:24px}
+}
+html body.studio .ps-stage .ps-frame,html body.studio .ps-stage .phone,html body.studio .ps-stage .pw{display:block!important;width:100%!important;max-width:none!important}
+html body.studio .ps-stage{max-width:none!important;width:100%!important;margin:0!important}
+html body.studio .ps-stage #vwCv{width:100%!important;max-width:none!important}

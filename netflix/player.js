@@ -1,7 +1,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={ti:"시즌 2: 1화 '1화'",tm:'7:27',pg:'7.7',br:'58',sb:'감사합니다!',pl:true,brOn:true,plOn:true,skOn:true};
-var T=[['iTi','ti'],['iTm','tm'],['iPg','pg'],['iBr','br'],['iSb','sb']];
+var DEF={ti:"시즌 2: 1화 '1화'",tm:'7:27',pg:'7.7',br:'58',from:'0:10',to:'0:20',pl:true,brOn:true,plOn:true,skOn:true};
+var T=[['iTi','ti'],['iTm','tm'],['iPg','pg'],['iBr','br'],['iFrom','from'],['iTo','to']];
 var S,STORE='editsoceur-netflix-player-v1',pf=$('pf');
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('저장 실패',e)}}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -37,18 +37,16 @@ var ps=pf.querySelectorAll('.a');for(var i=0;i<ps.length;i++)if(!ps[i].innerHTML
 function fit(){pf.style.fontSize=pf.clientWidth/852+'px'}
 function render(){
 pf.style.backgroundImage=S.bg?"url('"+S.bg+"')":'';
-$('pTi').textContent=S.ti;$('pTm').textContent=S.tm;$('pSb').textContent=S.sb;
+$('pTi').textContent=S.ti;$('pTm').textContent=S.tm;$('brRow').style.setProperty('display',S.brOn===false?'none':'',S.brOn===false?'important':'');
 var p=Math.max(0,Math.min(100,+S.pg||0));
 $('pRd').style.width=p+'%';$('pKb').style.left='calc('+p+'% - 9em)';
 $('pBr').style.height=(+S.br||0)+'%';$('pBrI').style.display=S.brOn===false?'none':'';$('pBrB').style.display=S.brOn===false?'none':'';$('pPl').style.display=S.plOn===false?'none':'';$('pSk').style.display=S.skOn===false?'none':'';
 $('pPl').innerHTML=S.pl?'<svg viewBox="0 0 30 36" style="width:30em;height:36em;fill:#fff;stroke:none"><rect x="0" y="0" width="8" height="36"/><rect x="21.500" y="0" width="8" height="36"/></svg>':'<svg viewBox="0 0 30 36" style="width:30em;height:36em;fill:#fff;stroke:#fff;stroke-width:3"><path d="M2 2v32l27-16z"/></svg>'}
 function set(){T.forEach(function(p){$(p[0]).value=S[p[1]]});$('iPl').checked=S.pl;$('iBrOn').checked=S.brOn!==false;$('iPlOn').checked=S.plOn!==false;$('iSkOn').checked=S.skOn!==false}
-function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var s=localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!S||typeof S!=='object')throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();render()}
+function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var s=localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!S||typeof S!=='object')throw 0;for(var k in DEF)if(S[k]===undefined)S[k]=DEF[k]}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();render()}
 function glob(){T.forEach(function(p){S[p[1]]=$(p[0]).value});S.pl=$('iPl').checked;S.brOn=$('iBrOn').checked;S.plOn=$('iPlOn').checked;S.skOn=$('iSkOn').checked;persist();render()}
 T.map(function(p){return p[0]}).concat(['iPl','iBrOn','iPlOn','iSkOn']).forEach(function(id){$(id).addEventListener('input',glob);$(id).addEventListener('change',glob)});
-$('iBg').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.bg=r.result;persist();render()};r.readAsDataURL(f)});
-$('iBg_del').onclick=function(){S.bg=''; $('iBg').value=''; persist(); render();};
-$('iClr').addEventListener('change',function(){S.bg='';this.checked=false;persist();render()});
+$('iBg').addEventListener('change',function(){var f=this.files[0];if(!f){S.bg='';persist();render();return}var r=new FileReader();r.onload=function(){S.bg=r.result;persist();render()};r.readAsDataURL(f)});
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){

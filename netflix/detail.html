@@ -56,27 +56,31 @@
 
 </div></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>넷플릭스 상세 내용 수정</h2><div class="ps-edwrap"><section class="editor">
-<input type="hidden" id="iTm"><input type="hidden" id="iBt"><input type="hidden" id="iIs"><input type="checkbox" id="iSc" hidden><input type="checkbox" id="iHd" hidden>
 <div class="ps-pn" data-t="기본">
-<div class="row"><label>제목<input id="iTi"></label><label>연도<input id="iYr"></label><label>등급<input id="iRt"></label></div>
-<label>에피소드 문구<input id="iEp"></label>
-</div>
-<div class="ps-pn" data-t="작품" hidden>
-<div class="row"><div class="upl"><div class="upl-th"><img alt=""><span>없음</span></div><div class="upl-body"><span class="upl-label">영상 이미지</span><b class="upl-name">선택된 파일 없음</b><label class="upl-btn">변경<input id="iVi" type="file" accept="image/*"></label><button class="upl-del" id="iVi_del" type="button">삭제</button></div></div><label>진행(%)<input id="iPg"></label></div>
-<label>자막(줄바꿈 가능)<textarea id="iSb" rows="2"></textarea></label>
+<label>썸네일 사진·영상<input id="iVi" type="file" accept="image/*,video/*"></label>
+<label>제목<input id="iTi"></label>
+<label>종류<select id="iKd"><option>시리즈</option><option>영화</option></select></label>
+<div class="musicbox"><div class="trow"><span>N 로고</span><label class="sw"><input id="iLg" type="checkbox"><i></i></label></div><div class="trow"><span>내가 찜한 콘텐츠에 체크</span><label class="sw"><input id="iMy" type="checkbox"><i></i></label></div><div class="trow"><span>음소거</span><label class="sw"><input id="iMu" type="checkbox"><i></i></label></div></div>
+<label>평가<select id="iRv"><option value="">평가 전</option><option value="up">붐업</option><option value="down">붐따</option></select></label>
+<label>연도<input id="iYr"></label>
+<label>등급<input id="iRt"></label>
+<label id="epRow">에피소드 수<input id="iEp" type="number" min="1" inputmode="numeric"></label>
+<label>재생바(%)<input id="iPg" type="number" min="0" max="100" inputmode="decimal"></label>
 <label>설명<textarea id="iDs" rows="3"></textarea></label>
-<div class="row"><label>출연<input id="iCs"></label><label>크리에이터<input id="iCr"></label></div>
-<h2 style="margin-top:14px">회차</h2>
+<label>출연<input id="iCs"></label>
+<label>크리에이터<input id="iCr"></label>
+</div>
+<div class="ps-pn" data-t="회차" hidden>
 <div id="nlist"></div>
 <button class="ghost" id="addE" type="button">+ 회차 추가</button>
 </div>
-</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button></div></section>
+</section></div><div class="ps-acts"><button id="savePng" class="primary">PNG 저장</button><button id="reset" class="secondary">초기화</button><button id="anim" type="button" class="secondary" hidden>영상 저장</button></div></section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="detail.js?v=1"></script>
+<script src="detail.js?v=2"></script>
 <script>(function(){var b=document.getElementById("pvBtn");b.onclick=function(){var on=document.body.classList.toggle("pvmode");this.textContent=on?"편집 모드":"미리보기 모드"}})();</script>
 <script src="studio.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
-<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=45" data-v="netflix-detail"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
+<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="netflix/live.html"></script><script src="../view/boot.js?v=48" data-v="netflix-detail"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
 </html>

@@ -1,7 +1,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DEF={bg:'',ti:'Mars',ep:'시즌 1: 1화 외계인?',tm:'4:03',pg:'13.2',bf:'15.9',pl:false};
-var T=[['iTi','ti'],['iEp','ep'],['iTm','tm'],['iPg','pg'],['iBf','bf']];
+var DEF={bg:'',ti:'Mars',ep:'시즌 1: 1화 외계인?',tm:'4:03',pg:'13.2',bf:'15.9',from:'0:10',to:'0:20',pl:false};
+var T=[['iTi','ti'],['iEp','ep'],['iTm','tm'],['iPg','pg'],['iBf','bf'],['iFrom','from'],['iTo','to']];
 var S,STORE='editsoceur-netflix-player-pc-v1',pf=$('pf');
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn('저장 실패',e)}}
 function sv(vb,p,s,x){return '<svg viewBox="'+vb+'" style="width:'+s+'em;height:'+s+'em;'+(x||'')+'">'+p+'</svg>'}
@@ -40,11 +40,10 @@ var p=cl(S.pg),b=Math.max(p,cl(S.bf));
 $('pRd').style.width=p+'%';$('pBf').style.width=b+'%';$('pKb').style.left='calc('+p+'% - 7em)';
 $('pPl').innerHTML=S.pl?PAU:PLY}
 function set(){T.forEach(function(p){$(p[0]).value=S[p[1]]});$('iPl').checked=S.pl}
-function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var s=localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!S||typeof S!=='object')throw 0}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();render()}
+function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var s=localStorage.getItem(STORE);S=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF));if(!S||typeof S!=='object')throw 0;for(var k in DEF)if(S[k]===undefined)S[k]=DEF[k]}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();render()}
 function glob(){T.forEach(function(p){S[p[1]]=$(p[0]).value});S.pl=$('iPl').checked;persist();render()}
 T.map(function(p){return p[0]}).concat(['iPl']).forEach(function(id){$(id).addEventListener('input',glob);$(id).addEventListener('change',glob)});
-$('iBg').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){S.bg=r.result;persist();render()};r.readAsDataURL(f)});
-$('iClr').addEventListener('change',function(){S.bg='';this.checked=false;persist();render()});
+$('iBg').addEventListener('change',function(){var f=this.files[0];if(!f){S.bg='';persist();render();return}var r=new FileReader();r.onload=function(){S.bg=r.result;persist();render()};r.readAsDataURL(f)});
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
