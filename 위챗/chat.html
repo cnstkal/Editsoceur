@@ -1,61 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head><script src="../nozoom.js?v=3"></script>
-<meta charset="UTF-8">
+<html lang="ko"><head><meta charset="UTF-8"><script src="../save-name.js?v=1"></script><script src="../nozoom.js?v=3"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>위챗 대화방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../instagram/studio.css?ig=1">
-<link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="chat.css?v=3">
-</head>
-<body class="studio" data-file="wechat-chat">
-<div class="ps-wrap">
-  <header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
-  <div class="ps-grid">
-
-    <section class="ps-card ps-main">
-      <div class="ps-lbl">Live Preview</div>
-      <div class="ps-stage"><div class="ps-frame">
-        <div class="wc-screen" id="screen">
-          <div class="wc-head"><svg class="l" viewBox="0 0 24 24" style="left:10px"><path d="M15 4l-8 8 8 8"/></svg><span class="ch-bd" id="cBadge">105</span><span id="cName">대화 상대</span><svg class="r" viewBox="0 0 24 24" style="fill:#111;stroke:none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
-          <div class="wc-scroll"><div class="ch-msgs" id="cMsgs"></div></div>
-          <div class="ch-bar">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9.5c1.5 1.5 1.5 3.5 0 5M12 7.5c2.5 2.7 2.5 6.3 0 9"/></svg>
-            <div id="cPh">길게 눌러 텍스트로 변환</div>
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14c1 2.5 7 2.5 8 0z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>
-          </div>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="ps-card ps-side">
-      <div class="ps-lbl">Edit Panel</div>
-      <h2>대화방 수정</h2>
-      <div class="ps-seg"><button class="on" type="button" data-k="0">기본</button><button type="button" data-k="1">채팅</button></div>
-      <div class="ps-edwrap"><section class="editor">
-        <div class="ps-pn" data-t="기본">
-          <label>대화 상대 이름<input id="inName" maxlength="24"></label>
-          <label>안 읽은 수 배지<input id="inBadge" maxlength="4"></label>
-          <label>입력창 안내 문구<input id="inPh" maxlength="30"></label>
-          <label>화면 비율<select id="iRa"><option value="p">세로 (기본)</option><option value="w">16:9 가로</option></select></label>
-          <label>내 사진<input type="file" accept="image/*" id="iMe"></label>
-          <label>상대 사진<input type="file" accept="image/*" id="iPeer"></label>
-        </div>
-        <div class="ps-pn" data-t="채팅" hidden>
-          <div id="rows"></div>
-          <button class="ghost" id="addMsg" type="button">+ 메시지 추가</button>
-        </div>
-      </section></div>
-      <div class="ps-acts"><button id="savePng" type="button" class="primary">PNG 저장</button><button id="reset" type="button">초기화</button></div>
-    </section>
-
-  </div>
-</div>
-<script src="../upl.js?v=7" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="save.js?v=1"></script><script>window.CHAT_ANIM={root:"#screen",list:".ch-msgs",file:"wechat-chat"};</script><script src="../kakao/anim.js?v=14"></script><script src="chat.js?v=3"></script>
-<script src="../cache-clear.js?v=9"></script>
-<link rel="stylesheet" href="../ps-clean.css?v=10">
-</body>
-</html>
+<link rel="stylesheet" href="../menu.css?v=2">
+<style>figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;margin-bottom:10px;border:1px solid #e5e5ea}figure a{display:inline-block;padding:8px;font-weight:700}</style></head>
+<body class="menu"><main>
+<a class="back" href="index.html">‹ 뒤로</a>
+<h1>대화방</h1>
+<figure><img src="shots/chat.png?v=1" alt="대화방" width="1560" height="3380"><a href="shots/chat.png?v=1" download="wechat-chat.png">PNG 저장</a></figure>
+</main></body></html>

@@ -1,0 +1,35 @@
+/* 갤럭시 문자 미리보기(360×780). PNG 는 4배(1440×3120). */
+#gpWrap{width:100%;max-width:360px;margin:0 auto;position:relative;overflow:hidden}
+#gp{width:360px;height:780px;overflow:hidden;background:#fff;color:#111;font-family:Pretendard,sans-serif;display:flex;flex-direction:column;position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;-webkit-font-smoothing:antialiased;letter-spacing:-.2px;line-height:normal}
+#gp *{margin:0;padding:0;box-sizing:border-box;font-style:normal}
+#gp svg{flex:none;display:block}
+#gp .g-st{height:34px;flex:none}
+#gp .g-nv{height:48px;flex:none;margin-top:auto}
+#gp .g-av{width:44px;height:44px;border-radius:17px}
+#gp .g-title{height:108px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:400;padding-top:8px}
+#gp .g-tools{height:48px;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:22px;padding-right:18px}
+#gp .g-rows{flex:1;overflow:hidden}
+#gp .g-row{height:70px;display:flex;align-items:center;padding-left:18px;gap:14px}
+#gp .g-c{flex:1;height:100%;min-width:0;padding-right:18px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-bottom:1px solid #ececef}
+#gp .g-row:last-child .g-c{border:0}
+#gp .g-l1,#gp .g-l2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#gp .g-l1 b{font-size:16px;font-weight:500}#gp .g-l1 time{font-size:11.500px;color:#85868b}
+#gp .g-l2 p{font-size:13.500px;color:#77787d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:19px}
+#gp .g-l2 i{min-width:19px;height:19px;border-radius:10px;background:#f4762d;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px}
+#gp .g-un b{font-weight:700}#gp .g-un p{color:#222;font-weight:500}
+#gp .g-fab{position:absolute;right:20px;bottom:68px;width:56px;height:56px;border-radius:50%;background:#3478f6;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#gp .g-bar{height:58px;flex:none;display:flex;align-items:center;padding:0 14px 0 8px;gap:16px}
+#gp .g-bar .g-av{width:34px;height:34px;border-radius:13px;margin-left:-8px}
+#gp .g-bar b{flex:1;font-size:18px;font-weight:600;margin-left:-6px}
+#gp .g-talk{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 8px;overflow:hidden}
+#gp .g-day{text-align:center;font-size:11.500px;color:#7d7e83;margin:18px 0 8px}
+#gp .g-m{display:flex;align-items:flex-end;gap:6px;margin-top:8px}#gp .g-m.g-out{justify-content:flex-end}
+#gp .g-m .g-b{max-width:246px;padding:9px 14px;font-size:15px;line-height:21px;border-radius:19px}
+#gp .g-in .g-b{background:#f0f0f3}#gp .g-out .g-b{background:#3478f6;color:#fff}
+#gp .g-m time{font-size:10.500px;color:#8b8c91;padding-bottom:2px}
+#gp .g-input{flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px 4px}
+#gp .g-pill{flex:1;height:40px;border-radius:20px;background:#f2f2f5;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 15px}
+#gp .g-pill span{font-size:14.500px;color:#8b8c91}
+#gp img.g-av{object-fit:cover}
+#gp .g-m .g-b{white-space:pre-wrap;overflow-wrap:anywhere}
+#gp .g-m .g-b.g-ph{padding:0;overflow:hidden;background:none}#gp .g-ph img{display:block;max-width:220px;max-height:280px;border-radius:19px}
