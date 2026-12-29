@@ -1,6 +1,6 @@
 (function(){
   var $=function(i){return document.getElementById(i)},STORE='editsoceur-youtube-detail-pc-v1',S;
-  var DEF={th:'',pf:'',ti:'예뻐서 죄송합니다',cn:'윤호짱',sb:'32만명',lk:'3.2만',vw:'323만회',ag:'3시간 전',ds:'죄송합니다',more:'',cm:'18,832',chips:'모두,내 검색결과,*윤호짱 제공,관련 콘텐츠,추천,최근에 업로드된 동영상',
+  var DEF={th:'',pf:'',ti:'예뻐서 죄송합니다',cn:'윤호짱',sb:'32만',lk:'3.2만',vw:'323만회',ag:'3시간 전',ds:'죄송합니다',more:'',cm:'18,832',chips:'모두,내 검색결과,*윤호짱 제공,관련 콘텐츠,추천,최근에 업로드된 동영상',
     c:[{n:'@wjdbqjwe',ag:'2시간 전',t:'지금 사과 영상 찍는데 예쁜 척 하는 건가요? 자숙하세요',l:'1만',r:'',av:''},{n:'@푸도동',ag:'3시간 전',t:'조용히 좀 하세요 얼굴 보는데 집중이 안되잖아요',l:'9.3천',r:'',av:''},{n:'@bura_soba',ag:'38분 전',t:'아부라소바 맛집 ㅊㅊ 좀',l:'1.2천',r:'',av:''},{n:'@남자민수',ag:'2시간 전',t:'5:16 잘나왔네여',l:'4.3천',r:'',av:''},{n:'@최광식',ag:'3시간 전',t:'안녕하세요! 도덕 수업 선플 달기 활동을 하고 있는 초등학교 6학년입니다. 윤호짱님 개예뻐요.',l:'5천',r:'',av:''}],
     r:[['27년간 귀여우면 생기는 일','320만','3개월 전'],['골반통신: 이상 감지 모드','18만','4일 전'],['안댄는것은안돼는것.','43만','2주일 전'],['예쁘면 다냐?','457만','6개월 전'],['내가 그걸 모를까','97만','2개월 전'],['고무짜기','36만','1일 전'],['처음에는 장난으로 좋아했는데','77만','3개월 전']].map(function(x){return {t:x[0],c:'윤호짱',vw:x[1],ag:x[2],d:'',th:''}})};
   function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -29,7 +29,7 @@
   function chips(){return String(S.chips||'').split(',').map(function(s){return s.trim()}).filter(Boolean).map(function(s){var on=s[0]==='*';return '<span class="c'+(on?' on':'')+'">'+esc(on?s.slice(1):s)+'</span>'}).join('')}
   function render(){
     var h='<div class="vd" style="'+bg(S.th)+'"></div><div class="ti">'+esc(S.ti)+'</div>';
-    h+='<div class="ch"><div class="pf" style="'+bg(S.pf)+'"></div><div class="nm"><b>'+esc(S.cn)+(S.vf?'<svg class="vf" viewBox="0 0 24 24" style="fill:#606060;stroke:none"><path d="M12 2 14.4 4.300 17.700 4.100 18.500 7.300 21.400 9 20 12l1.400 3-2.900 1.700-.8 3.200-3.300-.2L12 22l-2.400-2.300-3.300.2-.8-3.200L2.600 15 4 12 2.600 9l2.900-1.700.8-3.200 3.300.2z"/><path d="m8 12.200 2.700 2.700L16.200 9.400" style="fill:none;stroke:#fff;stroke-width:2.200"/></svg>':'')+'</b><span>구독자 '+esc(S.sb)+'</span></div>'+(S.ss==='none'?'':S.ss==='on'?'<div class="sb sbon">'+I.bl+I.cv+'</div>':'<div class="sbk">'+esc(S.st||'구독')+'</div>')+
+    h+='<div class="ch"><div class="pf" style="'+bg(S.pf)+'"></div><div class="nm"><b>'+esc(S.cn)+(S.vf?'<svg class="vf" viewBox="0 0 24 24" style="fill:#606060;stroke:none"><path d="M12 2 14.4 4.300 17.700 4.100 18.500 7.300 21.400 9 20 12l1.400 3-2.900 1.700-.8 3.200-3.300-.2L12 22l-2.400-2.300-3.300.2-.8-3.200L2.600 15 4 12 2.600 9l2.900-1.700.8-3.200 3.300.2z"/><path d="m8 12.200 2.700 2.700L16.200 9.400" style="fill:none;stroke:#fff;stroke-width:2.200"/></svg>':'')+'</b><span>구독자 '+esc(String(S.sb||'').replace(/\s*명$/,''))+'명</span></div>'+(S.ss==='none'?'':S.ss==='on'?'<div class="sb sbon">'+I.bl+I.cv+'</div>':'<div class="sbk">'+esc(S.st||'구독')+'</div>')+
       '<div class="acts"><div class="pill">'+I.up+esc(S.lk)+'<i></i>'+I.dn+'</div><div class="pill round">'+I.sh+'</div><div class="pill round">'+I.more+'</div></div></div>';
     h+='<div class="ds"><b>조회수 '+esc(S.vw)+'&nbsp;&nbsp;'+esc(S.ag)+'</b><br>'+esc(S.ds)+(S.more?'<span class="more">'+esc(S.more)+'</span>':'')+'</div>';
     h+='<div class="cm"><h4>댓글 '+esc(S.cm)+'개<span>'+I.sort+'정렬 기준</span></h4>';

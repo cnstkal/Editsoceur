@@ -6,11 +6,17 @@ var y=d.yt={
  meta:function(e){var a=[];[].forEach.call(e.childNodes,function(n){var t=(n.textContent||'').replace(/^▷/,'').trim();if(t&&t!=='·'&&n.nodeName!=='svg')a.push(n.textContent[0]==='▷'?'조회수 '+t+'회':t)});return a.join(' · ')},
  /* YT.card 그대로, 글과 사진만 */
  card:function(c,Y0){var p=P();y.th(c.u,c.i,0,Y0,393,221,0,c.d);if(c.pg){K.rr(0,Y0+218,393,3,0,'rgba(255,255,255,.35)');K.rr(0,Y0+218,393*c.pg,3,0,Y.RED)}y.av(c.av,30,Y0+252,18,c.ch,c.i);var n=Y.para(c.n,60,Y0+251,290,15,600,p.ink,2,20);K.txt(d.cut(c.m,290,12.5,400),60,Y0+251+n*20,12.5,400,p.sub);Y.icon('dots',378,Y0+245,20,p.ink);return Y0+Y.CH},
- /* 댓글 하나: 05-set.js 의 item 그대로 */
- cm:function(e,i,Y0){var h=e.querySelector('.mh'),t=[];[].forEach.call(h.childNodes,function(n){if(n.nodeType===3)t.push(n.textContent.trim())});var a=e.querySelector('.mav'),u=d.src(a),id='v'+i;if(u)K.O.img['tk_cm'+id]=d.pic(u)||undefined;else delete K.O.img['tk_cm'+id];
-  var L=e.querySelectorAll('.ma > span:not(.mlk):not(.mdk)'),r=/([\d.,천만]+)개/.exec(d.g(e,'.mr')),lk=e.querySelector('.mlk svg, .ma svg'),f=lk&&/^#0f/.test(lk.getAttribute('fill')||'');
-  var c=[i,t[0]||'',t[1]||'',e.querySelector('.mt').textContent,L[0]?L[0].textContent:'0',r?r[1]:0,id,0],o={};K.O.lang='ko';Y.item(c,0,Y0,o);if(f)like(c,Y0);return Y0+Y.ih(c,{})}};
-function like(c,Y0){var p=P(),n=Y.wrapT(c[3],308,15.5,400).length,I=Y0+12+24.7+(Math.max(1,n)-1)*22+29.7,g=K.c();g.save();g.translate(55.7,I);g.scale(20/24,20/24);g.translate(-12,-12);g.fillStyle=p.ink;g.fill(new Path2D('M4.1 18.7V12.4H6.8C7.9 12.4 8.4 11.7 8.7 10.7L10.8 3.7C12.9 4 14 5.3 13.6 7.2L12.9 10.7H18.2C20.1 10.7 21 12 20.3 13.5C20.6 14.3 20.2 15.2 19.5 15.7C19.7 16.7 19.3 17.6 18.6 18.1C18.4 19.6 17.6 20.4 16.2 20.4H12C9.8 20.4 8.5 18.7 6.8 18.7Z'));g.restore()}
+ /* 댓글 하나: 사진 · @아이디 · 시간 / 글 / 좋아요·싫어요·답글 / 파란 '답글 N개' */
+ cm:function(e,i,Y0){var p=P(),h=e.querySelector('.mh'),t=[];[].forEach.call(h.childNodes,function(n){if(n.nodeType===3)t.push(n.textContent.trim())});var a=e.querySelector('.mav'),u=d.src(a),name=String(t[0]||'').replace(/^@+/,''),L=e.querySelectorAll('.ma > span:not(.mlk):not(.mdk)'),r=/([\d.,천만]+)개/.exec(d.g(e,'.mr')),lk=e.querySelector('.mlk svg, .ma svg'),dk=e.querySelector('.mdk svg'),on=function(s){return s&&/^#0f/.test(s.getAttribute('fill')||'')},n=L[0]?L[0].textContent:'';
+  d.yt.av(u,28,Y0+22,16,name||(a?a.textContent:''),i);K.txt(d.cut('@'+name+(t[1]?' · '+t[1]:''),300,12.5,400),54,Y0+19,12.5,400,p.sub);Y.icon('dots',377,Y0+16,16,p.ink);
+  var k=Y.para(e.querySelector('.mt').textContent,54,Y0+40,315,14.5,400,p.ink,0,20),z=Y0+40+(Math.max(1,k)-1)*20+24;
+  Y.icon(on(lk)?'likef':'like',62,z,17,p.ink);var x=76;if(n&&n!=='0'){K.txt(n,x,z+4.5,12.5,400,p.ink);x+=K.tw(n,12.5,400)+4}Y.icon(on(dk)?'dislikef':'dislike',x+22,z+1,17,p.ink);Y.icon('cmt',x+66,z+1,17,p.ink);z+=16;
+  if(r){z+=18;K.txt('답글 '+r[1]+'개',54,z,13.5,600,Y.BLU);Y.icon('down',62+K.tw('답글 '+r[1]+'개',13.5,600),z-5,11,Y.BLU);z+=8}return z+12},
+ /* 댓글 창 전체. y0 창 위, chips [[글,켜짐]], items .mi 들, ph 입력칸 글('' 이면 입력칸 없음) → 맨 아래 y */
+ sheet:function(y0,title,chips,items,ph,o){var p=P();o=o||{};K.clip(0,y0,393,20000,0,function(){K.rr(0,y0,393,20040,16,p.sh)});K.rr(178,y0+9,37,4,2,'rgba(128,128,128,.45)');K.txt(title,16,y0+44,17,700,p.ink);Y.icon('x',368,y0+38,22,p.ink);
+  var X=16;chips.forEach(function(c){if(!c[0])return;var w=K.tw(c[0],13.5,600)+24;K.rr(X,y0+60,w,32,8,c[1]?p.sel:p.chip);d.mid(c[0],X+w/2,y0+81,13.5,600,c[1]?p.selt:p.ink);X+=w+8});K.rr(0,y0+104,393,.7,0,p.ln);
+  var y=y0+108;items.forEach(function(e,i){y=d.it(y,function(){return d.yt.cm(e,i,y)})});var B=Math.max(852,y+(ph?66:0));if(d.hid)return B;
+  if(ph){var iy=B-66;K.rr(0,iy,393,400,0,p.sh);K.rr(0,iy,393,.7,0,p.ln);Y.me(30,iy+32,15);K.rr(56,iy+14,323,36,18,p.chip);K.txt(d.cut(ph,280,14,400),72,iy+37,14,400,p.sub)}return B}};
 /* ── PC ── */
 var I='#0f0f0f',S='#606060',G='#f2f2f2',ic=MM.ico;
 y.b=function(s,x,t,h,z,w,c){K.txt(s,x,t+h/2+z*.355,z,w||400,c||I)};

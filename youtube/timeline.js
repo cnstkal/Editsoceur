@@ -21,7 +21,7 @@ var h='';S.v.forEach(function(x,i){h+='<div class="yc"><div class="yv" style="'+
 $('yL').innerHTML=h}
 function list(){var h='';S.v.forEach(function(x,i){
 h+='<div class="ec" data-i="'+i+'"><label>제목<input data-f="n" value="'+esc(x.n)+'"></label><label>채널명<input data-f="ch" value="'+esc(x.ch)+'"></label>'+
-'<div class="row"><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label><label>업로드 시간<input data-f="time" value="'+esc(x.time)+'"></label><label>길이<input data-f="dur" value="'+esc(x.dur)+'"></label></div>'+
+'<div class="row r3"><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label><label>업로드 시간<input data-f="time" value="'+esc(x.time)+'"></label><label>길이<input data-f="dur" value="'+esc(x.dur)+'"></label></div>'+
 '<div class="row" style="align-items:center"><label class="file">썸네일<input type="file" accept="image/*" data-f="th"></label><label class="file">채널 사진<input type="file" accept="image/*" data-f="av"></label></div>'+
 '<div class="row"><button type="button" class="eb" data-a="u">↑</button><button type="button" class="eb" data-a="d">↓</button><button type="button" class="eb" data-a="x">✕ 삭제</button></div></div>'});
 $('ylist').innerHTML=h}

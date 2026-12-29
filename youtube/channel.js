@@ -3,7 +3,7 @@ var $=function(i){return document.getElementById(i)};
 var CX=[36,107,183,258,338],SCROLL_MID=592.5,STICKY=72.5,TAB_Y=420;
 var BG=['linear-gradient(#1b1740,#c92d78)','linear-gradient(#fbe3f1,#f2a6cf)','linear-gradient(#f6efd8,#d9d0f2)','linear-gradient(#fdd3e6,#e84c8f)','linear-gradient(#5a3a7a,#c43a5a)'];
 var DEF={time:'9:41',bat:'80',chg:false,sc:0,
-nm:'샘플 채널',hd:'@samplechannel',su:'구독자 1만명',vd:'동영상 120개',sb:'구독',
+nm:'샘플 채널',hd:'samplechannel',su:'1만',vd:'120',sb:'구독',
 ds:'샘플 채널 소개 문구입니다. 원하는 내용으로 바꿔 주세요.',lk:'example.com 외 링크 1개',
 tabs:['홈','동영상','Shorts','라이브','재생목록'],act:'0',
 f:{n:'대표 영상 샘플 제목입니다',ch:'샘플 채널',vw:'1만',time:'1개월 전',dur:'3:13',mu:false,cb:false},
@@ -22,12 +22,17 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function pc(v){v=parseFloat(v);return isNaN(v)?0:Math.max(0,Math.min(100,v))}
 function bgi(u,d){return u?"background-image:url('"+u+"')":(d?'background-image:'+d:'')}
 function img(el,u){el.style.backgroundImage=u?"url('"+u+"')":''}
+/* 숫자·아이디만 적으면 나머지 글자(구독자·명·@)는 저절로. 예전에 저장한 값은 벗겨 냄 */
+function num(v){return String(v||'').replace(/^(구독자|동영상)\s*/,'').replace(/\s*(명|개)$/,'').trim()}
+function hd(v){v=String(v||'').replace(/^@+/,'').trim();return v?'@'+v:''}
+function seg(){[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.classList.toggle('on',/중/.test(S.sb)===/중/.test(b.dataset.v))})}
+[].forEach.call(document.querySelectorAll('#sbSeg button'),function(b){b.onclick=function(){S.sb=b.dataset.v;persist();render()}});
 function render(){
 $('cTime').textContent=S.time;
 var b=pc(S.bat);$('cBf').style.width=b+'%';$('cBt').textContent=Math.round(b);$('cBz').style.display=S.chg?'':'none';
 img($('cBn'),S.bn);img($('cAv'),S.av);
-$('cNm').textContent=S.nm;$('cHd').textContent=S.hd;$('cSu').textContent=S.su;$('cVd').textContent=S.vd;
-$('cDs').innerHTML=esc(S.ds)+'<b>...더보기</b>';$('cLk').textContent=S.lk;$('cSb').textContent=S.sb;
+$('cNm').textContent=S.nm;$('cHd').textContent=hd(S.hd);$('cSu').textContent=num(S.su)?'구독자 '+num(S.su)+'명':'';$('cVd').textContent=num(S.vd)?'동영상 '+num(S.vd)+'개':'';
+$('cDs').innerHTML=esc(S.ds)+'<b>...더보기</b>';$('cLk').textContent=S.lk;$('cSb').textContent=S.sb;seg();
 var sc=Math.max(0,parseFloat(S.sc)||0);$('cS').style.transform='translateY('+(-sc)+'px)';
 var T=Math.max(TAB_Y-sc,STICKY);$('cTb').style.top=T+'px';
 var tf=$('cTf');tf.style.height=T>STICKY?'0px':(STICKY-58)+'px';
@@ -49,7 +54,7 @@ $('iAct').addEventListener('change',function(){S.act=this.value;persist();render
 function scr(v){S.sc=v;set();persist();render()}
 function list(){var h='';S.l.forEach(function(x,i){
 h+='<div class="ec" data-i="'+i+'"><label>제목<input data-f="n" value="'+esc(x.n)+'"></label><label>채널명 줄<input data-f="ch" value="'+esc(x.ch)+'"></label>'+
-'<div class="row"><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label><label>길이<input data-f="dur" value="'+esc(x.dur)+'"></label><label>진행률 %<input data-f="pg" value="'+esc(x.pg)+'"></label></div>'+
+'<div class="row r3"><label>조회수<input data-f="vw" value="'+esc(x.vw)+'"></label><label>시간<input data-f="time" value="'+esc(x.time)+'"></label><label>길이<input data-f="dur" value="'+esc(x.dur)+'"></label></div><label>진행률 %<input data-f="pg" value="'+esc(x.pg)+'"></label>'+
 '<div class="row" style="align-items:center"><label class="file">썸네일<input type="file" accept="image/*" data-f="th"></label><label class="ek"><input type="checkbox" data-f="sc"'+(x.sc?' checked':'')+'> 채널명 표시</label></div>'+
 '<div class="row"><button type="button" class="eb" data-a="u">↑</button><button type="button" class="eb" data-a="d">↓</button><button type="button" class="eb" data-a="x">✕ 삭제</button></div></div>'});
 $('clist').innerHTML=h}
@@ -61,7 +66,7 @@ L.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var
 if(a==='x')m.splice(i,1);else if(a==='u'&&i>0){var t=m[i];m[i]=m[i-1];m[i-1]=t}else if(a==='d'&&i<m.length-1){var t2=m[i];m[i]=m[i+1];m[i+1]=t2}
 persist();list();render()});
 $('addV').onclick=function(){S.l.push({n:'',ch:'',sc:false,vw:'',time:'1시간 전',dur:'10:00',mu:false,pg:'0'});persist();list();render()};
-function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!S.f||!Array.isArray(S.l)||!Array.isArray(S.tabs)||S.tabs.length!==5)throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}set();list();render()}
+function load(reset){if(reset){try{localStorage.removeItem(STORE)}catch(e){}S=JSON.parse(JSON.stringify(DEF))}else{try{var saved=localStorage.getItem(STORE);S=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEF));if(!S||!S.f||!Array.isArray(S.l)||!Array.isArray(S.tabs)||S.tabs.length!==5)throw new Error('invalid saved data')}catch(e){S=JSON.parse(JSON.stringify(DEF))}}S.su=num(S.su);S.vd=num(S.vd);S.hd=String(S.hd||'').replace(/^@+/,'');set();list();render()}
 $('reset').onclick=function(){load(true)};
 $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
