@@ -29,9 +29,9 @@ function draw(cv,t,px,vid){const w=WIDTH(),x=cv.getContext('2d'),name=S0.rn,base
   /* 장면 하나. o:{u 장면 안 시간,d 장면 길이,talk 앞선 통화 시간,prev,next} */
   function screen(st,o){const u=o.u,d=o.d,label=s=>s==='0'?'연결 중...':s==='1'?mm(base+o.talk+(st==='1'?u:0)):S0.ed;
     if(isRing(st)){const drag=st==='r2',ans=o.next==='0'||o.next==='1',v=drag&&ans?E(u,d-.8,.7):0;
-      title('휴대전화',{z:38});bottom(()=>{small(drag,1);if(drag)slide(R2+12,v,o.t);else answer(0,ans?K.press(u,d-.35):0,o.next==='3'?K.press(u,d-.35):0)});return}
+      title('휴대전화');bottom(()=>{small(drag,1);if(drag)slide(R2+12,v,o.t);else answer(0,ans?K.press(u,d-.35):0,o.next==='3'?K.press(u,d-.35):0)});return}
     if(isRing(o.prev)&&st!=='3'&&u<1){const drag=o.prev==='r2',k=S(u,0,.6,.84),q=clamp(k,0,1);
-      title(q<.5?'휴대전화':label(st),{z:lerp(38,33,q)});
+      title(q<.5?'휴대전화':label(st));
       bottom(()=>{if(q<1){small(drag,1-clamp(q*3,0,1));if(drag)G({a:1-clamp(q*2.5,0,1)},()=>slide(R2+12,1,o.t))}
         grid6({},{},{k:S(u,.1,.55,.8),skip:['end'],off:st==='0'?['ft']:[]});
         if(!drag)answer(k,0,0);else{const a=clamp(q*2-.6,0,1);if(a>0)G({a},()=>{cb(hang,BX[1],R2,{f:RD,z:38});mid('종료',BX[1],R2+57,15,500,W)})}});return}
