@@ -8,7 +8,7 @@ APPS = [('insta', '인스타그램', 'instagram.png', 'instagram'), ('x', '트�
         ('weverse', '위버스', 'weverse.png', 'weverse'), ('everytime', '에브리타임', 'everytime.png', 'everytime'),
         ('discord', '디스코드', 'discord.png', 'discord'), ('kakao', '카카오톡', 'kakao.png', 'kakao'),
         ('buddy', '버디버디', 'buddy.svg', None), ('zoom', '줌', 'zoom.png', None), ('google', '구글', 'google.png', 'google'),
-        ('naver', '네이버', 'naver.png', 'naver'), ('chatgpt', 'ChatGPT', 'chatgpt.png', 'chatgpt'),
+        ('naver', '네이버', 'naver.png', 'naver'),
         ('netflix', '넷플릭스', 'netflix.png', 'netflix'), ('soundcloud', '사운드클라우드', 'soundcloud.png', 'soundcloud'),
         ('spotify', '스포티파이', 'spotify.jpg', 'spotify'), ('pinterest', '핀터레스트', 'pinterest.png', 'pinterest'),
         ('notes', '메모', 'memo.jpg', None), ('safari', 'Safari', None, None), ('daangn', '당근', 'daangn.png', 'daangn'),

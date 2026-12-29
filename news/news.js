@@ -62,11 +62,11 @@ row.appendChild(t);row.appendChild(s);row.appendChild(x);row.appendChild(ci);L.a
 }
 function fit(){
 var box=$('fit'),art=$('art'),col=$('col');
-/* 폭 고정(1920): 글이 길어지면 아래로 늘어나고 글자 크기는 그대로 */
-var W=1920;col.style.width=W+'px';col.style.minHeight='0';
+/* 폭은 비율대로(16:9 1920, 9:16 1080). 세로는 그 비율이 기본이고 글이 길면 더 늘어남 */
+var tall=$('iRatio').value==='9:16',W=tall?1080:1920;col.style.width=W+'px';col.style.minHeight=(tall?1920:1080)+'px';
 art.style.width=W+'px';
-var s=box.clientWidth/art.offsetWidth;
-art.style.transform='scale('+s+')';
+var bw=tall?Math.min(box.clientWidth,480):box.clientWidth,s=bw/art.offsetWidth;
+art.style.transform='scale('+s+')';art.style.left=(box.clientWidth-bw)/2+'px';
 box.style.height=art.offsetHeight*s+'px';
 }
 function fill(){
@@ -81,7 +81,8 @@ inp.onchange=function(){var f=inp.files[0];if(!f)return;
 var r=new FileReader();r.onload=function(){photos.push({src:r.result,after:0,cap:''});render()};r.readAsDataURL(f)};
 inp.click();
 };
-$('reset').onclick=fill;
+$('reset').onclick=function(){$('iRatio').value='16:9';fill()};
+$('iRatio').addEventListener('change',fit);
 
 var tabs=document.querySelectorAll('#seg button'),pns=document.querySelectorAll('.ps-pn');
 tabs.forEach(function(b,i){b.onclick=function(){

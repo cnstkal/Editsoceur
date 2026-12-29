@@ -1,10 +1,10 @@
 *{box-sizing:border-box;margin:0;font-family:Pretendard,sans-serif;letter-spacing:-.02em}
 body{background:#f6f6f6;color:#0d0d0d}
 .pw{width:100%;overflow:hidden;position:relative;background:#000}
-#pf{position:absolute;left:0;top:0;width:1920px;height:auto;min-height:1080px;background:#fff;transform-origin:0 0;overflow:visible}
+#pf{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
 #pf svg{display:block;flex:none;fill:none;stroke:#0d0d0d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ht{position:absolute;left:52px;top:52px;font-size:27px;line-height:34px}.ht i{font-style:normal;color:#6b6b6b;margin-left:6px}
-.col{position:absolute;left:391px;top:192px;width:1187px}
+.col{position:absolute;left:391px;top:120px;bottom:40px;width:1187px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.col>*{flex:none}.col.has-in{bottom:160px}
 .u{display:flex;justify-content:flex-end;margin-bottom:67px}
 .u div{background:#f4f4f4;border-radius:33px;min-height:66px;padding:12px 30px;font-size:23px;line-height:42px;white-space:pre-wrap;word-break:break-word;max-width:80%}
 .a{font-size:23px;line-height:41px;white-space:pre-wrap;word-break:break-word;margin:-20px 0 40px}

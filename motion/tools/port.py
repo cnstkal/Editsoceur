@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Edit_video 의 모션 앱(영상 버전)을 그대로 가져옴. 쓰는 법: python3 -I motion/tools/port.py <Edit_video 폴더>
-키보드·챗GPT·아이폰·맥(desk)·카메라·롤리팝폰이 ios·emoji·audio 를 같이 쓰므로 모두 motion/ 아래에 둔다."""
+키보드·아이폰·맥(desk)·카메라·롤리팝폰이 ios·emoji·audio 를 같이 쓰므로 모두 motion/ 아래에 둔다."""
 import os,re,shutil,sys,glob
 S=sys.argv[1]; D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 앱: (돌아갈 곳, 직접 써보기 주소 또는 '')
 APPS={'keys':('../../index.html',''),
-      'chatgpt':('../../chatgpt/index.html','chatgpt/live.html'),
       'iphone':('../../index.html','iphone/live.html'),
       'desk':('../../index.html','desk/live.html'),
       'camera':('../../index.html',''),

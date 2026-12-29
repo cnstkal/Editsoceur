@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><script src="../save-name.js?v=1"></script><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ChatGPT 채팅</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../ios26/emoji.css?v=1">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15"><link rel="stylesheet" href="../chat-editor.css?v=1">
+<style>html,body,body *{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+#cv{display:block;width:min(440px,100%);height:auto;margin:0 auto;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.adds{display:flex;flex-direction:column;gap:8px}.ps-side .adds button{flex:none;height:44px;min-height:0;padding:0}</style>
+<script src="../nozoom.js?v=3"></script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>ChatGPT 채팅</h2>
+<div class="ps-stage"><canvas id="cv" role="img" aria-label="채팅 미리보기"></canvas></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>채팅 수정</h2><div class="ps-edwrap"><section class="editor">
+<div class="ps-pn" data-t="기본">
+<label class="chk"><input type="checkbox" id="iIn"> 입력창 표시</label>
+<label id="phBox">입력창 글자<input id="iPh"></label></div>
+<div class="ps-pn" data-t="채팅">
+<label class="chk"><input type="checkbox" id="iKb"> 키보드 켜기 (영상에서 내 글을 치는 모습)</label>
+<label id="spBox">치는 속도<select id="iSp"><option value="slow">느리게</option><option value="mid">보통</option><option value="fast">빠르게</option></select></label>
+<div id="items"></div>
+<div class="adds"><button type="button" class="ghost" id="addU">+ 내 말풍선</button><button type="button" class="ghost" id="addB">+ 답변</button></div></div>
+</section></div>
+<div class="ps-acts"><button id="reset" class="secondary" type="button">초기화</button><button id="savePng" class="primary" type="button">PNG 저장</button><button id="anim" class="secondary" type="button">영상 저장</button></div>
+<p id="msg" aria-live="polite"></p></section>
+</div></div>
+<script src="lib/ios/kit.js?v=1"></script>
+<script src="../ios26/pre.js?v=2"></script>
+<script src="lib/chatgpt/fixed.js?v=1"></script>
+<script src="lib/faceid/base.js?v=1"></script>
+<script src="lib/home/base.js?v=1"></script>
+<script src="lib/island/base.js?v=1"></script>
+<script src="lib/island/acts.js?v=1"></script>
+<script src="lib/control/base.js?v=1"></script>
+<script src="lib/calls/base.js?v=1"></script>
+<script src="lib/keys/base.js?v=1"></script>
+<script src="lib/maps/base.js?v=1"></script>
+<script src="lib/safari/base.js?v=1"></script>
+<script src="lib/safari/parts.js?v=1"></script>
+<script src="lib/popup/base.js?v=1"></script>
+<script src="lib/insta/base.js?v=1"></script>
+<script src="lib/youtube/art.js?v=1"></script>
+<script src="lib/naver/art.js?v=1"></script>
+<script src="lib/fromm/art.js?v=1"></script>
+<script src="lib/fromm/base.js?v=1"></script>
+<script src="lib/chatgpt/art.js?v=1"></script>
+<script src="lib/chatgpt/m/base.js?v=1"></script>
+<script src="lib/chatgpt/m/screens.js?v=1"></script>
+<script src="../ps-tabs.js"></script>
+<script src="../telegram/items.js?v=1"></script>
+<script src="chat.js?v=1"></script>
+<script src="../view/lib/ios/mp4-muxer.min.js?v=48"></script>
+<script src="../save-preview.js?v=4"></script>
+<script src="../upl.js?v=7" defer></script>
+<link rel="stylesheet" href="../ps-clean.css?v=10">
+</body></html>

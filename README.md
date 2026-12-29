@@ -93,8 +93,7 @@
 | 폴더 | 앱 | 주요 파일 |
 |---|---|---|
 | `google/` | Google | `google search`(검색), `recaptcha` |
-| `naver/` | 네이버 | `search`(검색기록), `jisikin2`(지식iN), `profile`(인물) |
-| `namuwiki/` | 나무위키 | `wiki`(문서), `studio` |
+| `naver/` | 네이버 | `search`(검색기록), `profile`(인물) |
 | `news/` | 뉴스 (가짜) | `news`(기사), `news-table` |
 | `news-table/` | 뉴스 표 | `news-table` |
 | `map/` | 지도 | `map` |
@@ -112,7 +111,7 @@
 | `memo/` | 메모 | `index` |
 | `logo/` | 로고 | `index` |
 | `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |
-| `chatgpt/` | ChatGPT | `gpt-pc`(PC), `gpt-anim.js`, `back.js` · 메인은 `motion/chatgpt/`(Edit_video 모션 앱) |
+| `chatgpt/` | ChatGPT | `chat`(채팅, `lib/`는 복사본), `gpt-pc`(PC), `gpt-anim.js`, `back.js` |
 | `animalcrossing/` | 동물의 숲 말풍선 | `animal-crossing` |
 | `etc/` | 기타 | `bereal`, `guideline_ko`(증명사진 가이드), `shomei_shashin`(일본 증명사진), `스냅챗`(자막바) |
 
