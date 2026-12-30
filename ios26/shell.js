@@ -58,7 +58,7 @@ function fields(){sync(cur);var u=scanNow(),b=$('texts'),p=$('pics');b.innerHTML
   if(!tk.length&&!A.only)b.append(el('p','sc-hint','이 화면에는 바꿀 문구가 없어요.'));
   pk.forEach(function(k){p.append(fileLabel(k,u.p[k]))});
   if(!pk.length&&!cur.o.custom)p.append(el('p','sc-hint','이 화면에는 사진 자리가 없어요.'));
-  if(window.SCRP)SCRP({cur:cur,now:function(){return cur},texts:b,S:S,keep:keep,later:later,fields:fields,file:fileLabel,drop:function(k){delete O.img[k];put(k)}});
+  if(window.SCRP)SCRP({cur:cur,now:function(){return cur},texts:b,S:S,keep:keep,later:later,fields:fields,file:fileLabel,copy:function(a,b){if(!O.img[a])return;O.img[b]=O.img[a];names[b]=names[a];db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').get(a);q.onsuccess=function(){if(q.result)put(b,q.result)}})},drop:function(k){delete O.img[k];put(k)}});
   setTimeout(cards,90);setTimeout(cards,400)}
 /* 사진 한 장 넣는 칸. 넣거나 지우면 done(있음) */
 var fileNo=0;

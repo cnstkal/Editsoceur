@@ -6,10 +6,13 @@ const NAMES={'cy-open':'미니홈피','cy-guest':'방명록·일촌평','cy-phot
 const LINK={'cy-open':[815,119],'cy-diary':[815,181],'cy-photo':[815,212],'cy-guest':[815,274],'cy-ilchon':[130,608],'cy-note':[215,608]};
 /* 미니홈피에서 넘어갈 때 누를 곳(사용자 요청): '새 소식'의 그 종류 글, 글 숫자칸, 오른쪽 메뉴. 홈 오른쪽 칸의 왼쪽 위는 (248,111) */
 const KIND={'cy-diary':['dy',0,'일기','다이어리'],'cy-photo':['pt',1,'사진','사진첩'],'cy-guest':['gb',3,'방명','방명록']};
-const newsAt=id=>(CYX.H.news||[]).slice(0,5).findIndex(n=>n.k===KIND[id][0]);
-function via(prev,id){if(prev!=='cy-open'||!KIND[id])return'tab';const v=(CYX.H.via||{})[id]||'news';return v==='news'&&newsAt(id)<0?'tab':v}
-function spot(prev,id){const v=via(prev,id);if(v==='news')return[318,130+newsAt(id)*20];if(v==='cnt'){const i=KIND[id][1];return[578+(i%2)*110,140+Math.floor(i/2)*28]}return LINK[id]}
-const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(id=>NAMES[id]),mouseOn=()=>CYX.H.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id);
+const newsAt=id=>(CYX.H.news||[]).slice(0,5).findIndex(n=>n.k===KIND[base(id)][0]);
+function via(prev,id){if(prev!=='cy-open'||!KIND[base(id)])return'tab';const v=(CYX.H.via||{})[id]||'news';return v==='news'&&newsAt(id)<0?'tab':v}
+function spot(prev,id){const v=via(prev,id);if(v==='news')return[318,130+newsAt(id)*20];if(v==='cnt'){const i=KIND[base(id)][1];return[578+(i%2)*110,140+Math.floor(i/2)*28]}return LINK[base(id)]}
+/* 더 추가한 사진첩(cy-photo2~4)은 '사진첩'과 같게 다루고, 있을 때만 보임 */
+const base=id=>id.replace(/\d+$/,''),albums=()=>(CYX.X&&CYX.X.al)||[],have=id=>!!NAMES[base(id)]&&(base(id)===id||albums().includes(+id.slice(8))),
+  label=id=>base(id)==='cy-photo'&&albums().length?'사진첩 '+(id.slice(8)||1):NAMES[base(id)],ids=()=>Object.keys(NAMES).flatMap(k=>k==='cy-photo'?[k,...albums().slice().sort().map(n=>k+n)]:[k]);
+const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(have),mouseOn=()=>CYX.H.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id);
 /* 처음부터 떠 있기: 순서대로 뜨는 조건을 뺌 */
 const flat=o=>CYX.H.load==='on'&&o&&o.ld?{...o,ld:undefined}:o,hp=M.hp,home=M.home;M.hp=(u,t,o)=>hp(u,t,flat(o));M.home=(u,t,o)=>home(u,t,flat(o));
 /* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
@@ -39,17 +42,30 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(!b||!on||on.textContent!=='영상'||!film().length)return;e.stopImmediatePropagation();e.preventDefault();IOS26.clip(FILM())},true);
 /* ── 편집칸 ── */
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-window.CYFILM=api=>{const box=document.getElementById('cyVid');box.innerHTML='';const H=CYX.H,keep=()=>{api.keep();api.later()},again=()=>{api.keep();api.fields();api.later()};
+/* 영상에서 그 화면이 기본으로 머무는 초(보통 빠르기) */
+const secs=id=>Math.round(lengthOf(id)/rate()*10)/10;
+/* 화면 탭: 사진첩 더 추가하기(지금 고른 사진첩을 그대로 복사하고, 복사본은 목록부터) */
+function addAlbum(api){const X=CYX.X,n=[2,3,4].find(k=>!albums().includes(k));if(!n)return;
+  const cur=api.now().c.id,from=base(cur)==='cy-photo'?cur:'cy-photo',P=JSON.parse(JSON.stringify(X['ph'+from.slice(8)]||X.ph)),id='cy-photo'+n;
+  const renew=(list,key)=>(list||[]).forEach(e=>{const o=e.id;e.id=++X.seq;if(key)api.copy(key+o,key+e.id)});
+  renew(P.pics,'cy-ph-');renew(P.lst,'cy-ls-');P.first='list';X['ph'+n]=P;X.own[id]=JSON.parse(JSON.stringify(X.own[from]||{}));
+  api.copy('cy-'+from.slice(3)+'-me','cy-'+id.slice(3)+'-me');X.al=albums().concat(n);api.keep();buttons(api);IOS26.pick(IOS26.ALL.find(s=>s.c.id===id),1)}
+function buttons(api){const all=[...document.querySelectorAll('.sc-grid button')].filter(b=>b.s&&base(b.s.c.id)==='cy-photo');if(!all.length)return;
+  all.forEach(b=>{const id=b.s.c.id,ok=have(id);b.style.display=ok?'':'none';if(ok){b.s.n=label(id);b.lastChild.textContent=b.s.n}});
+  const grid=all[0].parentNode;let add=grid.querySelector('.cy-add');if(!add){add=el('button','cy-add','＋ 사진첩 추가');add.type='button';add.style.justifyContent='center';grid.insertBefore(add,all[all.length-1].nextSibling)}
+  add.onclick=()=>addAlbum(api);add.style.display=albums().length<3?'':'none'}
+window.CYFILM=api=>{buttons(api);const box=document.getElementById('cyVid');box.innerHTML='';const H=CYX.H,keep=()=>{api.keep();api.later()},again=()=>{api.keep();api.fields();api.later()};
   const select=(name,k,list)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=H[k]||'';s.onchange=()=>{H[k]=s.value;keep()};l.append(s);return l};
   const top=el('div','xc');top.append(select('미니홈피 등장','load',[['','순서대로 뜨기'],['on','처음부터 떠 있기']]),select('마우스 화살표','mouse',[['','보이기'],['n','숨기기']]));box.append(el('h4','','영상 설정'),top);
   box.append(el('h4','','화면 담기'));const grid=el('div','sc-grid');box.append(grid);
-  Object.keys(NAMES).forEach(id=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[id]);b.onclick=()=>{const a=(H.hold||[]).slice(0,film().length);a[film().length]=0;H.hold=a;H.film=film().concat(id);again()};grid.append(b);
+  ids().forEach(id=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+label(id)+' · '+secs(id)+'초');b.onclick=()=>{const a=(H.hold||[]).slice(0,film().length);a[film().length]=0;H.hold=a;H.film=film().concat(id);again()};grid.append(b);
     setTimeout(()=>{const s=window.IOS26&&IOS26.ALL.find(s=>s.c.id===id);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},250)});
   const L=film();box.append(el('h4','','영상 순서 ('+L.length+')'));
   L.forEach((id,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
-      k.onclick=()=>{const n=film();const h=film().map((_,k)=>+(H.hold||[])[k]||0);if(a==='x'){n.splice(i,1);h.splice(i,1)}else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id;const t=h[i];h[i]=h[j];h[j]=t}H.film=n;H.hold=h;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);{const hl=el('label','','머무는 시간(초)'),hs=el('input');hs.type='text';hs.inputMode='decimal';hs.autocomplete='off';hs.placeholder='0';hs.setAttribute('data-nokeep','');hs.value=(H.hold||[])[i]||'';hs.oninput=function(){const t=hs.value.replace(/[^\d.]/g,'');if(t!==hs.value)hs.value=t;const a=(H.hold||[]).slice();a[i]=Math.min(600,parseFloat(t)||0);H.hold=a;keep()};hl.append(hs);d.append(hl)}
-    if(i&&L[i-1]==='cy-open'&&KIND[id]){const [, ,tag,menu]=KIND[id],l=el('label','','누를 곳'),se=el('select');se.setAttribute('data-nokeep','');
+      k.onclick=()=>{const n=film();const h=film().map((_,k)=>+(H.hold||[])[k]||0);if(a==='x'){n.splice(i,1);h.splice(i,1)}else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id;const t=h[i];h[i]=h[j];h[j]=t}H.film=n;H.hold=h;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+label(id)+' · 기본 '+secs(id)+'초'),ops);{const hl=el('label','','머무는 시간(초)'),hs=el('input');hs.type='text';hs.inputMode='decimal';hs.autocomplete='off';hs.placeholder='0';hs.setAttribute('data-nokeep','');hs.value=(H.hold||[])[i]||'';hs.oninput=function(){const t=hs.value.replace(/[^\d.]/g,'');if(t!==hs.value)hs.value=t;const a=(H.hold||[]).slice();a[i]=Math.min(600,parseFloat(t)||0);H.hold=a;keep();sum()};hl.append(hs);d.append(hl)}
+    if(i&&L[i-1]==='cy-open'&&KIND[base(id)]){const [, ,tag,menu]=KIND[base(id)],l=el('label','','누를 곳'),se=el('select');se.setAttribute('data-nokeep','');
       (newsAt(id)<0?[]:[['news',"새 소식의 '"+tag+"' 글"]]).concat([['cnt',"'"+menu+"' 숫자칸"],['tab',"오른쪽 '"+menu+"' 메뉴"]]).forEach(p=>{const o=el('option','',p[1]);o.value=p[0];se.append(o)});
       se.value=via('cy-open',id);se.onchange=()=>{H.via=Object.assign({},H.via,{[id]:se.value});keep()};l.append(se);d.append(l)}box.append(d)});
+  const tot=el('p','sc-hint'),sum=()=>{tot.textContent=L.length?'영상 전체 약 '+Math.round(timeline().total/rate()*10)/10+'초 (화면 넘어갈 때 '+MOVE+'초씩 포함)':''};box.append(tot);sum();
   box.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'))};
 })();

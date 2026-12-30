@@ -82,7 +82,7 @@ const R=RMO;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 /* 고른 화면에 필요 없는 탭은 띄우지 않음. 탭 줄은 kakao/studio.js 가 늦게 만들 수 있음 */
 let shown='',ilchon=false;
-function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','영상','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
+function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','영상','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-photo2':['게시글'],'cy-photo3':['게시글'],'cy-photo4':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
   [...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();tabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
 let ST=null;
@@ -127,11 +127,20 @@ window.SCRP=function(api){
   if(guestIs){
     if(rv){list(cm,'일촌평',Q.ic,r=>[input('내용',r,'x'),input('이름',r,'name'),check('N 표시',r,'n')],()=>({x:'',name:'새 일촌',n:true}));return}
     list(pics,'방명록 글',Q.gb,g=>[api.file('cy-gb-'+g.id,'상대 프로필 이미지'),pair(input('넘버',g,'no',5),input('이름',g,'name')),input('날짜',g,'date'),input('멘트',g,'x',0,true),input('답글 (안 써도 됨)',g,'re')],()=>({id:++Q.seq,no:String(num(Q.gb[0]&&Q.gb[0].no)+1),name:'새 친구',date:'2006.12.29 12:00',x:'',re:''}))}
-  else if(id==='cy-photo'){const P=Z.ph;
+  else if(/^cy-photo/.test(id)){const P=Z['ph'+id.slice(8)]||Z.ph;
+    if(id!=='cy-photo'){const del=document.createElement('button'),n=+id.slice(8);del.type='button';del.className='xb';del.textContent='✕ 이 사진첩 삭제';
+      del.onclick=()=>{if(!confirm('이 사진첩을 지울까요?'))return;Z.al=(Z.al||[]).filter(k=>k!==n);delete Z['ph'+n];delete Z.own[id];H.film=(H.film||['cy-open','cy-photo']).filter(k=>k!==id);H.hold=[];api.keep();IOS26.pick(IOS26.ALL.find(s=>s.c.id==='cy-photo'),1)};post.append(del)}
+
     if(!P.fd)P.fd=D.FD.map(n=>({id:++Z.seq,n}));
     if(!P.lst)P.lst=[{id:91,t:'하늘',def:'f71'},{id:92,t:'오늘의 셀카',def:'b9'}];if(!P.first)P.first='post';
+    /* 기본 탭(사용자 요청): 제목 옆 '전체 N' 숫자와, 왼쪽에서 고른 카테고리 */
+    const fd=P.fd||(P.fd=D.FD.map(n=>({id:++Z.seq,n})));
+    if(P.all==null)P.all=P.total;
+    group(base,'사진첩',[input('전체 숫자',P,'all',4),select('카테고리',P,'sel',[['','전체 보기']].concat(fd.map(e=>[String(e.id),e.n||'(이름 없음)'])))]);
+    base.prepend(base.lastChild.previousSibling,base.lastChild);
+    if(!fd.some(e=>String(e.id)===P.sel))P.sel='';
     group(post,'처음 화면',[select('사진첩 열면',P,'first',[['post','글 바로'],['list','목록부터']])]);
-    group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('전체',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
+    group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('장수',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
     list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
     /* 내 댓글(사용자 요청): 영상에서 직접 치고, 등록하거나 등록 직전에 지움 */
     list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';if(c.me&&c.n==='새 친구')c.n='';
