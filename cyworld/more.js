@@ -61,5 +61,12 @@ screen('cy-ilchon','ilchon',[230,150,410,284],(t,bg)=>{const u=U0,I=X.il,v=who(I
   if(t>.35&&t<b+.15)M.pop('일촌 신청',230,150,410,284,()=>{face('cy-il-face',v,16,14,66);tl(I.name+'님께 일촌을 신청합니다.',96,40,14,700,TL,'left',296);q('일촌이 되면 일촌 공개 글을 볼 수 있습니다.',96,62,12,400,GY);[[I.name+'님은 나의',I.nk,1,.8],['나는 '+I.name+'님의',I.mk,2,.8],['남길 말',I.msg,2.9,.8]].forEach((r,i)=>{const y=96+i*36;tl(r[0],16,y+17,13,400,'#777','left',118);const s=type(r[1],t,r[2],r[3]);M.box(140,y,246,25);tl(s,148,y+17,13.5,400,'#222','left',232);if(t>r[2]-.2&&t<r[2]+r[3]+.1&&t%.8<.5)lu(()=>rr(150+Math.min(232,tw(s,13.5,400)),y+4,1,17,0,'#000'))});M.bt('신청하기',118,212,80,press(t,b),1);M.bt('취소',206,212,70,0)});
   if(ok)M.pop('일촌',250,190,370,196,()=>{M.head(u.mm,60,16,80);face('cy-il-face',v,224,16,80);for(let i=0;i<3;i++){const j=K.S(t,b+.7+i*.12,.4,.5);G({s:j,x:182,y:56},()=>q('♥',160+i*22,64,18,700,'#ff5f86','center'))}tl(u.n+'님과 '+I.name+'님이',182,122,14,400,TL,'center',340);q('일촌이 되었습니다!',182,144,15,700,'#f07818','center')});
   R.mouse(t,[[0,560,470],[.9,470,262],[b,388,406,1],[b+1.6,600,480]])});
+/* 인터넷 창 숨기기(미니홈피 설정, 모든 화면에 적용): 제목 줄·상태 줄 없이 페이지만 */
+const hw0=M.hw;M.hw=fn=>CYX.noframe()?G({dx:3,dy:29},fn):hw0(fn);
+['cy-open','cy-guest','cy-photo','cy-diary','cy-note','cy-ilchon'].forEach(id=>{const c=K.clips.find(q=>q.id===id),d=Object.getOwnPropertyDescriptor(c,'box'),box=d.get?d.get:()=>d.value,draw=c.draw;
+  /* 창만 저장(배경 끄기)일 때는 그대로 */
+  const bare=()=>CYX.noframe()&&!(opt('bg')==='n'&&id!=='cy-open'&&id!=='cy-guest'&&id!=='cy-diary');
+  Object.defineProperty(c,'box',{get:()=>bare()?[1018,597]:box(),set(){},configurable:true});
+  c.draw=t=>bare()?G({dx:-23,dy:-49},()=>draw(t)):draw(t)});
 Object.assign(CYX,{init,dim,picsOf});Object.defineProperty(CYX,'X',{get:()=>X});
 })();

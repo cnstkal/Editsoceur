@@ -7,7 +7,7 @@ const NAV=['홈','프로필','다이어리','사진첩','게시판','방명록']
 const defaults=()=>({skin:'sky',today:'17',total:'8431',tt:'하늘이네 다락방',td:'flutter',it:'오늘도 하늘 한 번 보기.\n느리게 걸어도 괜찮아 ^-^',n:'이하늘',sx:'여',by:'1985.04.12',link:'http://www.cyworld.com/haneul81',
   cnt:{dy:['1','4'],pt:['0','5'],bd:['0','3'],gb:['1','6']},
   news:[{k:'dy',x:'첫눈이 왔다.',n:true},{k:'gb',x:'하늘아~ 들렀다 간다!',n:true},{k:'gb',x:'방명록 1등 놓쳤네.',n:false},{k:'pt',x:'거품 눈사람 라떼',n:false},{k:'gb',x:'언니 이번 주에 시간 돼요?',n:false}],
-  bgm:'읽지 않은 쪽지 - 서연우',rank:[{n:'액티브',v:'12'},{n:'페이머스',v:'8431'},{n:'프렌들리',v:'46'},{n:'카르마',v:'3'},{n:'카인드',v:'5'}],scrap:'5',fav:'4'});
+  frame:'',bgm:'읽지 않은 쪽지 - 서연우',rank:[{n:'액티브',v:'12'},{n:'페이머스',v:'8431'},{n:'프렌들리',v:'46'},{n:'카르마',v:'3'},{n:'카인드',v:'5'}],scrap:'5',fav:'4'});
 let H=defaults(),W=H,GUEST=false;
 const FRIEND=D.U[1],copy=v=>JSON.parse(JSON.stringify(v));
 const guests=()=>({own:{},seq:10,
@@ -85,9 +85,9 @@ let shown='',ilchon=false;
 function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
   [...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();tabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
-window.CYX={U0,MY,FRIEND,cover,view,apply};
+window.CYX={U0,MY,FRIEND,cover,view,apply,noframe:()=>H.frame==='n'};
 window.SCRP=function(api){
-  const id=api.cur.c.id,post=document.getElementById('cyNews'),cm=document.getElementById('cyCm');post.innerHTML='';cm.innerHTML='';const $=i=>document.getElementById(i),dyb=$('cyDy'),ntb=$('cyNt'),ilb=$('cyIl');dyb.innerHTML=ntb.innerHTML=ilb.innerHTML='';ilchon=id==='cy-guest'&&(api.S.opt[api.cur.k]||{}).do==='r';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
+  const id=api.cur.c.id,post=document.getElementById('cyNews'),cm=document.getElementById('cyCm');post.innerHTML='';cm.innerHTML='';const $=i=>document.getElementById(i),dyb=$('cyDy'),ntb=$('cyNt'),ilb=$('cyIl'),setb=$('cySet');dyb.innerHTML=ntb.innerHTML=ilb.innerHTML=setb.innerHTML='';ilchon=id==='cy-guest'&&(api.S.opt[api.cur.k]||{}).do==='r';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
   const base=api.texts,pics=document.getElementById('pics');base.innerHTML='';pics.innerHTML='';
   let done=()=>{};const redraw=()=>{done();init(api.S);api.keep();api.later()},again=()=>{done();init(api.S);api.keep();api.fields();api.later()};
   const input=(name,o,k,n,area)=>{const l=el('label','',name),i=el(area?'textarea':'input');if(area)i.rows=3;i.value=o[k];i.setAttribute('data-nokeep','');i.autocomplete='off';if(n)i.inputMode='numeric';i.oninput=()=>{if(n)i.value=i.value.replace(/\D/g,'').slice(0,n);o[k]=i.value;redraw()};l.append(i);return l};
@@ -111,6 +111,7 @@ window.SCRP=function(api){
   group(base,'스크랩 · 즐겨찾기',[pair(input('스크랩',O,'scrap',5),input('즐겨찾기',O,'fav',5))]);
   };
   if(id==='cy-open'){basic(H);
+  setb.append(select('인터넷 창',H,'frame',[['','보이기'],['n','숨기기']]));
   list(post,'새 소식',H.news,n=>[select('종류',n,'k',[['dy','일기'],['gb','방명'],['pt','사진']]),input('내용',n,'x'),check('N 표시',n,'n')],()=>({k:'dy',x:'',n:true}),5);
   group(pics,'사진',[api.file('cy-me','내 프로필 사진'),api.file('cy-room','미니룸 사진')]);return}
   /* 다른 화면: 미니홈피 값을 물려받고, 여기서 고친 칸만 그 화면에 따로 담음(미니홈피는 안 바뀜) */
