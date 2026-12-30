@@ -51,8 +51,8 @@ for f, app, name, live, back, cfg, groups in P:
         h = re.sub(r'<style>@font-face.*?(?=body\.studio)', '<style>', h, count=1)
         if cfg.get('anim'):
             h = h.replace('.sc-stage canvas{width:100%;height:auto!important}', '')
-        h = re.sub(r'/\* 도트 글꼴.*?</script>', lambda _: '</script>\n<script src="../ios26/shell.js?v=24"></script><script src="../kakao/studio.js"></script>', h, count=1, flags=re.S)
-    h = h.replace('shell.js?v=22', 'shell.js?v=24')
+        h = re.sub(r'/\* 도트 글꼴.*?</script>', lambda _: '</script>\n<script src="../ios26/shell.js?v=26"></script><script src="../kakao/studio.js"></script>', h, count=1, flags=re.S)
+    h = h.replace('shell.js?v=22', 'shell.js?v=26')
     h = h.replace('<script src="../cache-clear.js?v=9"></script>', '<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="%s"></script>' % live)
     (R / f).parent.mkdir(exist_ok=True)
     (R / f).write_text(h, 'utf8')
