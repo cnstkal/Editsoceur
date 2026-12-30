@@ -92,7 +92,8 @@ function read(o){const d=H.rd,title=d.title||(H.ph[0]?H.ph[0].s:''),L=lay(o.full
   lb(()=>{rr(210,136,758,2,0,BU);rr(210,138,758,26,0,'#eaf2fb')});q(title,220,155,12,700,'#28467a','left',560);M.N(226+Math.min(560,tw(title,12,700)),155);q(d.date,958,155,12,400,GY,'right',150);
   d.photos.forEach((p,i)=>{const y=174+i*388;lb(()=>{rr(341,y,496,376,0,'#f4f9ff','#6f8fbf',1);rr(348,y+7,482,362,0,'#333')});big(p,i,y)});
   const rc=d.rc===''?'':String(Number(d.rc)+o.rc),cc=(d.cc===''?d.cms.length:Number(d.cc))+o.added;
-  q(d.text,589,e+22,12,400,TL,'center',700);q('조회 '+d.v+'    추천',579,e+44,12,400,TL,'right');q(rc,589,e+44,12,700,'#e8352c');q('댓글 '+cc,Math.max(622,599+tw(rc,12,700)),e+44,12);M.b('추천하기',516,e+54,84,o.pr||0,'blu');M.b('내 컴퓨터에 저장',610,e+54,122,o.ps||0);
+  q(d.text,589,e+22,12,400,TL,'center',700);/* 조회·추천·댓글 줄과 단추는 사진 가운데(589)에 맞춤(사용자 요청) */
+  const s1='조회 '+d.v+'    추천',s3='댓글 '+cc,w1=tw(s1,12,400),w2=tw(rc,12,700),x0=589-(w1+10+w2+10+tw(s3,12,400))/2;q(s1,x0,e+44,12,400,TL);q(rc,x0+w1+10,e+44,12,700,'#e8352c');q(s3,x0+w1+w2+20,e+44,12);M.b('추천하기',481,e+54,84,o.pr||0,'blu');M.b('내 컴퓨터에 저장',575,e+54,122,o.ps||0);
   lb(()=>rr(210,e+90,758,L.input-e-62,0,'#f7fafe','#c4d6ee',1));q('댓글',220,e+108,12);o.rows.forEach((c,i)=>cm(c,L.first+i*24));
   const iy=L.input;bx(300,iy,440,21,'#fff','#8ba7cf');q(H.nick,222,iy+15,12,700,'#28467a','left',74);if(o.typed!=null){q(o.typed,306,iy+15,12,400,'#333','left',425);if(o.t%1<.55)lu(()=>rr(307+Math.min(425,tw(o.typed,12,400)),iy+3,1,14,0,'#000'))}M.b('댓글등록',750,iy-1,76,o.pk||0)}
 /* 창에 담기. 창 틀을 끈 멈춘 그림만 끝까지 한 장 */
@@ -115,7 +116,7 @@ register('hd-read','사진 보기·댓글',()=>lay(rowsNow()).h,()=>{const q=tim
   let add=0;if(c.w&&s>c.reg+.2){rows.push({n:H.nick,g:'f',x:V.x,d:'12.29 15:30',nw:1});add++;if(V.re&&s>c.reg+1.4){rows.push({n:H.al.nick,g:gender(),x:V.re,d:'12.29 15:31',nw:1,re:1});add++}}
   const typing=c.w&&s>c.T3+.4&&s<c.reg+.2;
   win(1,c.L.h,y,'u/pretty/p1',()=>read({full:rowsNow()+added(),rows,added:add,rc:tr>0&&s>tr+.12?1:0,pr:tr>0?press(s,tr):0,ps:tsv>0?press(s,tsv):0,typed:typing?V.x.slice(0,Math.floor(Math.max(0,s-c.T3-.6)/1.6*V.x.length)):null,pk:c.w?press(s,c.reg):0,t:s}));
-  const P=[[0,560,430]],e=c.L.e;if(tr>0)P.push([tr,558,e+65-c.A,1]);if(tsv>0)P.push([tsv,670,e+65-c.A,1]);
+  const P=[[0,560,430]],e=c.L.e;if(tr>0)P.push([tr,523,e+65-c.A,1]);if(tsv>0)P.push([tsv,636,e+65-c.A,1]);
   if(c.w)P.push([c.T3+.3,480,c.L.input+11-c.dist,1],[c.reg,788,c.L.input+11-c.dist,1],[c.reg+1,660,440]);M.mouse(s,P)});
 
 /* ── 화상채팅: 뒤는 방 목록, 앞은 화상채팅 창(끄고 켜기·위치) ── */
