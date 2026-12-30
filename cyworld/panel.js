@@ -13,12 +13,12 @@ const FRIEND=D.U[1],copy=v=>JSON.parse(JSON.stringify(v));
 const guests=()=>({own:{},seq:10,
   gb:[{id:1,no:'6',name:'박민지',date:'2006.12.28 21:30',x:'나 왔다 간다~ ㅋㅋ\n미니룸 진짜 이쁘다!!\n주말에 보자 ♥',re:'고마워~ 주말에 봐!!'},{id:2,no:'5',name:'박민지',date:'2006.12.28 21:14',x:'하늘아~ 들렀다 간다!\n스킨 바꾼 거 이쁘다 ♥',re:'고마워 민지야 ㅋㅋ'},{id:3,no:'4',name:'최준호',date:'2006.12.27 19:02',x:'방명록 1등 놓쳤네.\n감기 조심하고!',re:''}],
   ic:[{x:'언제나 웃게 해 주는 친구 ♥',name:'단짝 박민지',n:true}].concat(D.RV.filter(r=>r[0]===MY).map(r=>({x:r[2],name:((M.il(U0).find(m=>m[0]===r[1])||['',''])[1]+' '+M.U(r[1]).n).trim(),n:!r[3]})))});
-let Q=null;const view=()=>Object.assign(copy(H),copy(Q.own));
+let Q=null;const view=own=>Object.assign(copy(H),copy(own||Q.own));
 const num=v=>+v||0;
-function apply(v,g){W=v;GUEST=!!g;D.BG.my=[W.bgm,'',2,1,0,'#8fc7e8'];
+function apply(v,g){W=v;GUEST=g||'';D.BG.my=[W.bgm,'',2,1,0,'#8fc7e8'];
   Object.assign(U0,{sk:D.SK[W.skin]?W.skin:'sky',cnt:[num(W.today),num(W.total)],tt:W.tt,td:W.td,it:W.it,n:W.n,sx:W.sx,by:W.by,bgm:['my']})}
 function init(S){if(!S.cy||!S.cy.cnt)S.cy=Object.assign(defaults(),S.cy);if(!S.cyg||!S.cyg.gb)S.cyg=guests();H=S.cy;Q=S.cyg;
-  Object.values(S.opt||{}).forEach(o=>delete o.who);apply(H)}
+  Object.values(S.opt||{}).forEach(o=>delete o.who);if(window.CYX&&CYX.init)CYX.init(S);apply(H)}
 const cover=(m,x,y,w,h)=>{const k=Math.max(w/m.width,h/m.height),sw=w/k,sh=h/k;lu(()=>K.c().drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,x,y,w,h))};
 /* 재생기: 제목만 */
 const pl0=M.pl;M.pl=(k,x,y,t,C)=>{if(k!=='my')return pl0(k,x,y,t,C);lb(()=>rr(x,y,146,66,4,'#e3e6e8','#777',1));q('♬',x+7,y+15,13,700,'#2a9ac0');q('배경음악',x+22,y+15,12);lb(()=>rr(x+1,y+21,144,20,0,C||'#238db3'));
@@ -39,7 +39,7 @@ M.hp=(u,t,o)=>{o=o||{};const V=data(u),C=M.tb(u),on=o.ld||(()=>1),sk=o.sk||u.sk,
   q('TODAY',62,70,12,400,'#666');tl(String(u.cnt[0]),105,70,12,700,'#e8542c');const tx=Math.max(130,113+tw(String(u.cnt[0]),12,700));q('|  TOTAL',tx,70,12,400,'#888');tl(u.cnt[1].toLocaleString('en-US'),tx+52,70,12,400,'#666','left',Math.max(20,228-tx-52));
   const td=D.TD[u.ti]||{},tt=u.tt;let x=236;if(td.a){q(td.a,x,71,14,700,td.c);x+=tw(td.a,14,700)+6}tl(tt,x,71,14,700,C,'left',300);if(td.b)q(td.b,x+Math.min(300,tw(tt,14,700))+6,71,14,700,td.c);tl(V.link,756,70,12,400,GY,'right',230);
   lb(()=>{rr(37,78,186,483,7,'#e9eaeb','#6e7478',1);rr(44,85,172,469,5,'#fff');rr(235,78,522,483,7,'#fff','#6e7478',1)});
-  const X=51,w=158;if(on(1)){const m=u.id===MY&&(GUEST&&K.O.img['cy-g-me']||K.O.img['cy-me']);if(m)cover(m,X,92,w,120);else if(/^r:/.test(u.ph))clip(X,92,w,120,4,()=>M.room(u,-150,-5,t,{r:u.ph==='r:pinkroom'?u.rm:{sc:u.ph.slice(2),wl:'cream',fl:'wood',it:[],mx:248,my:222}}));else im(u.ph,'대표 사진',X,92,w,120)}lb(()=>{for(let i=0;i<w;i+=4)rr(X+i,216,2,1,0,'#777')});lb(()=>rr(X,221,w,22,4,'#fff','#9aa0a3',1));q('TODAY IS..',X+8,236,12,700,'#2a9ac0');M.face(u.td,X+83,224);q(D.MO[u.td][0],X+103,236,13);
+  const X=51,w=158;if(on(1)){const m=u.id===MY&&(GUEST&&K.O.img['cy-'+GUEST+'-me']||K.O.img['cy-me']);if(m)cover(m,X,92,w,120);else if(/^r:/.test(u.ph))clip(X,92,w,120,4,()=>M.room(u,-150,-5,t,{r:u.ph==='r:pinkroom'?u.rm:{sc:u.ph.slice(2),wl:'cream',fl:'wood',it:[],mx:248,my:222}}));else im(u.ph,'대표 사진',X,92,w,120)}lb(()=>{for(let i=0;i<w;i+=4)rr(X+i,216,2,1,0,'#777')});lb(()=>rr(X,221,w,22,4,'#fff','#9aa0a3',1));q('TODAY IS..',X+8,236,12,700,'#2a9ac0');M.face(u.td,X+83,224);q(D.MO[u.td][0],X+103,236,13);
   if(on(2))u.it.split('\n').slice(0,8).forEach((l,i)=>tl(l,X,264+i*20,13,400,'#555','left',w));q('▸',X,440,12,400,'#f07818');q('HISTORY',X+10,440,12,400,'#333');lb(()=>{for(let i=0;i<w;i+=4)rr(X+i,447,2,1,0,'#777')});
   const n=Math.min(90,tw(u.n,13,700));tl(u.n,X,467,13,700,'#1d3b7c','left',90);lb(()=>rr(X+n+4,456,14,14,3,'#fff','#888',1));q(u.sx==='남'?'♂':'♀',X+n+11,467,12,400,'#f07818','center');tl(u.by,X+n+22,467,12,400,'#444','left',w-n-22);tl((V.link.replace(/\/+$/,'').split('/').pop()||u.id)+'@cyworld.example',X,486,11.5,400,GY,'left',w+8);
   lb(()=>{rr(100,500,33,22,4,'#fff','#777',1);rr(51,519,158,29,4,'#eee','#777',1);rr(51,498,50,24,4,'#eee','#777',1);rr(51.6,518,48.8,6,0,'#eee')});q('홈주인',76,513,12.5,400,'#222','center');q('나',116,514,12.5,400,'#777','center');const SY=524;bx(55,SY,150,20,'#9fdcf2','#7f9db9');q('★일촌 파도타기',59,SY+15,12.5);lu(()=>{rr(187,SY+2,16,16,2,'#c3d3fd','#98b0ea',1);line([[191,SY+8],[195,SY+12],[199,SY+8]],'#4d6185',2)});
@@ -67,7 +67,7 @@ const face=(e,x,y)=>{const m=K.O.img['cy-gb-'+e.id];if(m)cover(m,x+4,y+32,62,90)
 const gitem=(e,x,y,w,C)=>{bx(x,y,w,24,'#f2f5f6','#d3dbdf');tl('NO.'+e.no,x+7,y+16,12,400,'#888','left',40);tl(e.name,x+52,y+16,13,700,C,'left',90);tl('('+e.date+')',x+148,y+16,12,400,GY,'left',w-156);bx(x+4,y+32,62,90,'#fff','#e0e4e6');face(e,x,y);
   e.x.split('\n').slice(0,4).forEach((l,i)=>tl(l,x+80,y+50+i*22,13.5,400,TL,'left',w-90));if(e.re){bx(x,y+130,w,26,'#f2f5f6');tl(W.n,x+8,y+147,13,400,C,'left',60);tl(': '+e.re,x+16+Math.min(60,tw(W.n,13,400)),y+147,13,400,TL,'left',w-90)}};
 const guest=K.clips.find(c=>c.id==='cy-guest');
-guest.draw=t=>{SF.setDK(0);apply(view(),1);G({dx:20,dy:20},()=>{const u=U0,rv=opt('do')==='r',a=.7,b=rv?2.6:3.3,on=t>b+.15;M.gu=u;
+guest.draw=t=>{SF.setDK(0);apply(view(),'g');G({dx:20,dy:20},()=>{const u=U0,rv=opt('do')==='r',a=.7,b=rv?2.6:3.3,on=t>b+.15;M.gu=u;
   if(rv){const L=Q.ic,e=L[0],s=e?e.x:'';M.hw(()=>M.hp(u,t+3,{own:0,r:(x,y,w,C)=>{const room=GUEST&&K.O.img['cy-room'];if(room)cover(room,x+61,y-10,480*.79,260*.79);else M.room(u,x+61,y-10,t,{z:.79});M.h4('What friends say',x,y+218,w,M.BU,'한마디로 표현해봐~');bx(x,y+232,w,36,'#f2f5f6');q('일촌평',x+8,y+255,13);M.box(x+56,y+239,w-116,22);
       if(!on){const now=type(s,t,a,1.4);tl(now,x+62,y+255,13,400,TL,'left',w-130);if(t%1<.55)lu(()=>rr(x+63+Math.min(w-130,tw(now,13,400)),y+242,1,16,0,'#000'))}M.bt('확인',x+w-52,y+238,46,press(t,b),1);
       (on?L:L.slice(1)).forEach((r,i)=>{const Y=y+292+i*24;if(on&&!i&&t<b+1.6)lb(()=>rr(x,Y-16,w,22,0,'#fff2cf'));const z='· '+r.x,zw=Math.min(320,tw(z,13.5,400)),nm='('+r.name+')';tl(z,x+2,Y,13.5,400,TL,'left',320);tl(nm,x+8+zw,Y,13,400,C,'left',140);if(r.n)M.nn(x+14+zw+Math.min(140,tw(nm,13,400)),Y);M.ln(x,Y+7,w)})}}));
@@ -82,16 +82,16 @@ const R=RMO;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 /* 고른 화면에 필요 없는 탭은 띄우지 않음. 탭 줄은 kakao/studio.js 가 늦게 만들 수 있음 */
 let shown='',ilchon=false;
-function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=id==='cy-open'?['화면','기본','게시글','사진']:id==='cy-guest'?['화면','기본','사진','설정'].concat(ilchon?['댓글']:[]):['화면','기본','사진','설정'];let lost=0;
+function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
   [...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();tabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
+window.CYX={U0,MY,FRIEND,cover,view,apply};
 window.SCRP=function(api){
-  const id=api.cur.c.id,post=document.getElementById('cyNews'),cm=document.getElementById('cyCm');post.innerHTML='';cm.innerHTML='';ilchon=id==='cy-guest'&&(api.S.opt[api.cur.k]||{}).do==='r';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
-  if(id!=='cy-open'&&id!=='cy-guest')return;
+  const id=api.cur.c.id,post=document.getElementById('cyNews'),cm=document.getElementById('cyCm');post.innerHTML='';cm.innerHTML='';const $=i=>document.getElementById(i),dyb=$('cyDy'),ntb=$('cyNt'),ilb=$('cyIl');dyb.innerHTML=ntb.innerHTML=ilb.innerHTML='';ilchon=id==='cy-guest'&&(api.S.opt[api.cur.k]||{}).do==='r';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
   const base=api.texts,pics=document.getElementById('pics');base.innerHTML='';pics.innerHTML='';
   let done=()=>{};const redraw=()=>{done();init(api.S);api.keep();api.later()},again=()=>{done();init(api.S);api.keep();api.fields();api.later()};
   const input=(name,o,k,n,area)=>{const l=el('label','',name),i=el(area?'textarea':'input');if(area)i.rows=3;i.value=o[k];i.setAttribute('data-nokeep','');i.autocomplete='off';if(n)i.inputMode='numeric';i.oninput=()=>{if(n)i.value=i.value.replace(/\D/g,'').slice(0,n);o[k]=i.value;redraw()};l.append(i);return l};
-  const select=(name,o,k,list)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;redraw()};l.append(s);return l};
+  const select=(name,o,k,list,re)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;re?again():redraw()};l.append(s);return l};
   const check=(name,o,k)=>{const l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!o[k];i.setAttribute('data-nokeep','');i.onchange=()=>{o[k]=i.checked;redraw()};l.append(i,' '+name);return l};
   const card=(box,rows)=>{const d=el('div','xc');d.append(...rows);box.append(d)};
   const group=(box,title,rows)=>{box.append(el('h4','',title));card(box,rows)};
@@ -113,13 +113,28 @@ window.SCRP=function(api){
   if(id==='cy-open'){basic(H);
   list(post,'새 소식',H.news,n=>[select('종류',n,'k',[['dy','일기'],['gb','방명'],['pt','사진']]),input('내용',n,'x'),check('N 표시',n,'n')],()=>({k:'dy',x:'',n:true}),5);
   group(pics,'사진',[api.file('cy-me','내 프로필 사진'),api.file('cy-room','미니룸 사진')]);return}
-  /* 방명록: 미니홈피 값을 물려받고, 여기서 고친 칸만 방명록에 따로 담음(미니홈피는 안 바뀜) */
-  const O=view(),rv=((api.S.opt[api.cur.k]||{}).do)==='r';let before=JSON.stringify(O);
-  const save=()=>{const was=JSON.parse(before);Object.keys(O).forEach(k=>{if(JSON.stringify(O[k])!==JSON.stringify(was[k]))Q.own[k]=copy(O[k])});before=JSON.stringify(O)};
-  /* 기본 칸만 save 를 거침 */
-  done=save;basic(O);
-  group(pics,'내 사진',[api.file('cy-g-me','내 프로필 사진')]);
-  if(rv){list(cm,'일촌평',Q.ic,r=>[input('내용',r,'x'),input('이름',r,'name'),check('N 표시',r,'n')],()=>({x:'',name:'새 일촌',n:true}));return}
-  list(pics,'방명록 글',Q.gb,g=>[api.file('cy-gb-'+g.id,'상대 프로필 이미지'),pair(input('넘버',g,'no',5),input('이름',g,'name')),input('날짜',g,'date'),input('멘트',g,'x',0,true),input('답글 (안 써도 됨)',g,'re')],()=>({id:++Q.seq,no:String(num(Q.gb[0]&&Q.gb[0].no)+1),name:'새 친구',date:'2006.12.29 12:00',x:'',re:''}))};
+  /* 다른 화면: 미니홈피 값을 물려받고, 여기서 고친 칸만 그 화면에 따로 담음(미니홈피는 안 바뀜) */
+  const Z=CYX.X,guestIs=id==='cy-guest',key=guestIs?'g':id.slice(3),own=guestIs?Q.own:(Z.own[id]=Z.own[id]||{}),O=view(own),rv=((api.S.opt[api.cur.k]||{}).do)==='r';let before=JSON.stringify(O);
+  done=()=>{const was=JSON.parse(before);Object.keys(O).forEach(k=>{if(JSON.stringify(O[k])!==JSON.stringify(was[k]))own[k]=copy(O[k])});before=JSON.stringify(O)};
+  basic(O);
+  group(pics,'내 사진',[api.file('cy-'+key+'-me','내 프로필 사진')]);
+  if(guestIs){
+    if(rv){list(cm,'일촌평',Q.ic,r=>[input('내용',r,'x'),input('이름',r,'name'),check('N 표시',r,'n')],()=>({x:'',name:'새 일촌',n:true}));return}
+    list(pics,'방명록 글',Q.gb,g=>[api.file('cy-gb-'+g.id,'상대 프로필 이미지'),pair(input('넘버',g,'no',5),input('이름',g,'name')),input('날짜',g,'date'),input('멘트',g,'x',0,true),input('답글 (안 써도 됨)',g,'re')],()=>({id:++Q.seq,no:String(num(Q.gb[0]&&Q.gb[0].no)+1),name:'새 친구',date:'2006.12.29 12:00',x:'',re:''}))}
+  else if(id==='cy-photo'){const P=Z.ph;
+    group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('전체',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
+    list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
+    list(post,'댓글',P.cms,c=>[input('이름',c,'n'),input('댓글',c,'x')],()=>({n:'새 친구',x:''}),4)}
+  else if(id==='cy-diary'){const d=Z.dy,nums=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[String(a+i),(a+i)+u]);d.d=String(Math.min(+d.d,CYX.dim(+d.y,+d.m)));
+    group(dyb,'날짜',[select('년도',d,'y',nums(2000,2010,'년'),1),select('월',d,'m',nums(1,12,'월'),1),select('날짜',d,'d',nums(1,CYX.dim(+d.y,+d.m),'일'))]);
+    group(dyb,'기분 · 날씨',[select('기분',d,'mood',Object.keys(D.MO).map(k=>[k,D.MO[k][0]])),select('날씨',d,'we',Object.keys(D.WE).map(k=>[k,D.WE[k]]))]);
+    group(dyb,'일기',[input('코멘트',d,'x',0,true)])}
+  else if(id==='cy-note'){const n=Z.nt;
+    group(ntb,'받은 쪽지',[api.file('cy-nt-face','프사'),input('보낸 사람 이름',n,'from'),input('시간',n,'time'),input('내용',n,'x',0,true)]);
+    group(ntb,'답장 (영상에서 침)',[input('답장 내용',n,'re',0,true)])}
+  else if(id==='cy-ilchon'){const I=Z.il,title=(l,t)=>{l.firstChild.textContent=t;return l};
+    const a=input('',I,'nk'),b=input('',I,'mk'),names=()=>{title(a,(I.name||'상대')+'님은 나의');title(b,'나는 '+(I.name||'상대')+'님의')},nm=input('상대 이름',I,'name'),i=nm.querySelector('input'),f=i.oninput;i.oninput=()=>{f();names()};names();
+    group(ilb,'상대',[api.file('cy-il-face','상대 프사'),nm]);group(ilb,'일촌명',[a,b,input('남길 말',I,'msg')])}
+};
 window.SCRP.init=init;
 })();
