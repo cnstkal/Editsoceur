@@ -143,13 +143,16 @@ function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;El
 /* 비율 칸(iR)이 16:9 이거나 P.off(d) 가 참이면 원래 미리보기를 그대로 보여 줌 */
 var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
 window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
-window.VW={d:d,redraw:redraw,save:save,cv:cv,
+var mo;
+window.VW={d:d,redraw:redraw,save:save,cv:cv,hush:function(){mo&&mo.takeRecords()},
+ /* 지금 모습 한 장 + 줄(d.it) 자리 */
+ snap:function(w){if(!P||OFF)return null;d.its=[];var c=shot(w),its=d.its;d.its=null;return{c:c,H:H,its:its,TOP:TOP,W:P.w||393}},
  parts:parts,page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
   try{O.dark=p.dark?!!p.dark(d):false;P.draw&&one(probe,808)}catch(e){console.error('view',e);return} /* 못 그리면 원래 미리보기 */
   cv.id='vwCv';cv.style.cssText='display:block;width:100%;max-width:'+(p.max||(p.w>500?'none':'390px'))+';height:auto;margin:0 auto;border-radius:0;'+(p.bg===null?'background:repeating-conic-gradient(#8c8c8c 0 25%,#7d7d7d 0 50%) 0 0/20px 20px;':'')+'touch-action:pan-y';
   var box=document.createElement('div');box.className='vw-old';box.setAttribute('aria-hidden','true');box.style.cssText='position:absolute;left:-12000px;top:0;width:'+Math.max(320,host.offsetWidth||390)+'px;pointer-events:none';
   host.parentNode.insertBefore(cv,host);host.parentNode.insertBefore(box,host);box.appendChild(host);box.dataset.w=parseInt(box.style.width);oldBox=box;if(p.css){var st=document.createElement('style');st.textContent=p.css;document.head.appendChild(st)}if(p.touch)touch(p.touch);hooks();setTimeout(hooks,1500);
-  new MutationObserver(redraw).observe(host,{subtree:true,childList:true,characterData:true,attributes:true});
+  (mo=new MutationObserver(redraw)).observe(host,{subtree:true,childList:true,characterData:true,attributes:true});
   ['input','change','click'].forEach(function(n){document.addEventListener(n,function(){redraw();setTimeout(redraw,120)})});
   /* PNG 저장은 캔버스로 */
   document.addEventListener('click',function(e){if(OFF)return;var b=e.target.closest&&e.target.closest('button');if(!b||b.id==='saveMp4')return;if(P.video&&b.matches(P.vbtn||'#anim')){e.preventDefault();e.stopImmediatePropagation();preview();return}hooks();if(p.png?b.matches(p.png):/PNG|이미지 저장|^저장$/.test(b.textContent)&&b.closest('.ps-acts,.ps-side,.ps-savers')){e.preventDefault();e.stopImmediatePropagation();save(b)}},true);
