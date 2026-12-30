@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
 <link rel="stylesheet" href="../ios26/shell.css?v=2">
-<style>@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11.woff2);font-weight:400}@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11-Bold.woff2);font-weight:700}body.studio .ps-side .ps-acts #saveMp4{order:3}body.studio .ps-main .ps-stage{max-width:none}.sc-stage canvas{width:100%;height:auto!important}</style>
+<style>@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11.woff2);font-weight:400}@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11-Bold.woff2);font-weight:700}body.studio .ps-side .ps-acts #saveMp4{order:3}body.studio .ps-main .ps-stage{max-width:none}.sc-stage canvas{width:100%;height:auto!important}.bd-pv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75)}.bd-pv-card{width:min(420px,100%);max-height:100%;overflow:auto;padding:14px;border-radius:18px;background:#fff}.bd-pv canvas{display:block;margin:0 auto;max-width:100%;max-height:56vh;width:auto!important;height:auto!important}.bd-pv-info{margin:8px 0;text-align:center;font-size:13px;color:#6f6f76}.bd-pv-t{display:block;font-size:13px;font-weight:700;color:#6f6f76;margin-bottom:6px}.bd-pv .sc-seg{display:flex}.bd-pv .sc-seg button{flex:1}.bd-pv-bar{display:flex;gap:8px;margin-top:12px}.bd-pv-bar button{flex:1;height:48px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;background:#f2f3f5;color:#222;cursor:pointer}.bd-pv-bar button.on{background:#e8457a;color:#fff}</style>
 <script src="../nozoom.js?v=3"></script></head>
 <body class="studio"><div class="ps-wrap">
 <header class="ps-top"><a class="ps-back" href="../index.html">‹ 뒤로</a></header>
@@ -19,16 +19,23 @@
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>화면 고르기·수정</h2><div class="ps-edwrap"><section class="editor">
 <div class="ps-pn sc-list" data-t="화면" id="list"></div>
 <div class="ps-pn" data-t="기본"><div id="texts"></div></div>
+<div class="ps-pn" data-t="게시글"><div id="cyNews"></div></div>
+<div class="ps-pn" data-t="다이어리"><div id="cyDy"></div></div>
+<div class="ps-pn" data-t="쪽지"><div id="cyNt"></div></div>
+<div class="ps-pn" data-t="일촌"><div id="cyIl"></div></div>
 <div class="ps-pn" data-t="사진"><div id="pics"></div></div>
-<div class="ps-pn" data-t="설정"><div id="common"></div><div id="opts"></div></div>
+<div class="ps-pn" data-t="댓글"><div id="cyCm"></div></div>
+<div class="ps-pn" data-t="영상"><div id="cyVid"></div></div>
+<div class="ps-pn" data-t="설정"><div id="common"></div><div id="cySet"></div><div id="opts"></div></div>
 </section></div>
 <div class="ps-acts"><button id="savePng" class="primary" type="button">PNG로 저장</button><button id="saveMp4" type="button" hidden>영상 저장</button><button id="reset" class="secondary" type="button">초기화</button></div>
 <div class="sc-msg" id="msg" aria-live="polite"></div></section>
 </div></div>
 <script src="../oldweb/lib/ios/kit.js?v=1"></script><script src="../buddy/lib/one.js?v=1"></script><script src="../oldweb/lib/faceid/base.js?v=1"></script><script src="../oldweb/lib/home/base.js?v=1"></script><script src="../oldweb/lib/island/base.js?v=1"></script><script src="../oldweb/lib/island/acts.js?v=1"></script><script src="../oldweb/lib/control/base.js?v=1"></script><script src="../oldweb/lib/calls/base.js?v=1"></script><script src="../oldweb/lib/keys/base.js?v=1"></script><script src="../oldweb/lib/maps/base.js?v=1"></script><script src="../oldweb/lib/safari/base.js?v=1"></script><script src="../oldweb/lib/safari/parts.js?v=1"></script><script src="../oldweb/lib/popup/base.js?v=1"></script><script src="../oldweb/lib/insta/base.js?v=1"></script><script src="../oldweb/lib/youtube/art.js?v=1"></script><script src="../oldweb/lib/naver/art.js?v=1"></script><script src="../oldweb/lib/fromm/art.js?v=1"></script><script src="../oldweb/lib/fromm/base.js?v=1"></script><script src="../oldweb/lib/live/icons.js?v=1"></script><script src="../oldweb/lib/live/icons2.js?v=1"></script><script src="../oldweb/lib/live/mm.js?v=1"></script><script src="../oldweb/lib/live/ie.js?v=1"></script><script src="../oldweb/lib/cyworld/px.js?v=1"></script><script src="../oldweb/lib/cyworld/mini.js?v=1"></script><script src="../oldweb/lib/cyworld/room.js?v=1"></script><script src="../oldweb/lib/cyworld/data.js?v=1"></script><script src="../oldweb/lib/cyworld/store.js?v=1"></script><script src="../oldweb/lib/live/retromo.js?v=1"></script><script src="../oldweb/lib/cyworld/fixed.js?v=1"></script><script src="../oldweb/lib/cyworld/m.js?v=1"></script><script src="../oldweb/lib/cyworld/m1.js?v=1"></script>
-<script>window.SCR={"key":"cyworld","name":"싸이월드","anim":0,"pc":1,"fast":1,"groups":[["미니홈피",[["cy-open",-0.8,"미니홈피",{"mp4":1}],["cy-tab",-0.5,"메뉴 눌러 보기",{"mp4":1}],["cy-surf",-0.8,"파도타기",{"mp4":1}]]],["미니룸",[["cy-room",-0.5,"미니룸 꾸미기",{"mp4":1}],["cy-minimi",-0.5,"미니미 갈아입히기",{"mp4":1}]]],["선물가게",[["cy-shop",-0.2,"선물가게",{"mp4":1}],["cy-pay",-0.2,"도토리 충전",{"mp4":1}]]],["글·사진",[["cy-guest",-0.8,"방명록·일촌평",{"mp4":1}],["cy-photo",-0.2,"사진첩",{"mp4":1}],["cy-diary",-0.8,"다이어리",{"mp4":1}]]],["일촌",[["cy-ilchon",-0.5,"일촌 맺기",{"mp4":1}],["cy-note",-0.2,"쪽지",{"mp4":1}]]]]};
+<script src="panel.js?v=5"></script><script src="more.js?v=2"></script><script src="film.js?v=2"></script>
+<script>window.SCR={"key":"cyworld","name":"싸이월드","anim":0,"pc":1,"fast":1,"groups":[["미니홈피",[["cy-open",-0.8,"미니홈피",{"mp4":1}],["cy-guest",-0.8,"방명록·일촌평",{"mp4":1}],["cy-photo",-0.2,"사진첩",{"mp4":1}],["cy-diary",-0.95,"다이어리",{"mp4":1}]]],["일촌",[["cy-note",-0.2,"쪽지",{"mp4":1}],["cy-ilchon",-0.5,"일촌 맺기",{"mp4":1}]]]]};
 /* 도트 글꼴을 받은 뒤에 화면 고르기를 켬 */
-(function(){var on=0;function add(u,f){var s=document.createElement('script');s.src=u;s.onload=f;document.body.append(s)}function go(){if(on++)return;add('../ios26/shell.js?v=22',function(){add('../kakao/studio.js')})}Promise.all([document.fonts.load('13px Galmuri11','가A'),document.fonts.load('700 13px Galmuri11','가A')]).then(go,go);setTimeout(go,6000)})()</script>
+(function(){var on=0;function add(u,f){var s=document.createElement('script');s.src=u;s.onload=f;document.body.append(s)}function go(){if(on++)return;add('../ios26/shell.js?v=26',function(){add('../kakao/studio.js')})}Promise.all([document.fonts.load('13px Galmuri11','가A'),document.fonts.load('700 13px Galmuri11','가A')]).then(go,go);setTimeout(go,6000)})()</script>
 <script src="../back-anim.js?v=1" defer></script><script src="../upl.js?v=7" defer></script>
 <script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=10">
 </body></html>

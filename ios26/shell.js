@@ -6,7 +6,7 @@ var ALL=[];A.groups.forEach(function(g){g[1].forEach(function(s){var c=K.clips.f
 var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,frame:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(A.frame){window.OLDWEB_FRAME=S.frame;s.c.box=S.frame?[1040,760]:[977,581]}if(K.mark)K.mark()}
+function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;s.c.vid=!!s.vid;if(A.frame){window.OLDWEB_FRAME=S.frame||!!s.o.fix;s.c.box=OLDWEB_FRAME?[1040,760]:[977,581]}if(K.mark)K.mark()}
 /* 크기는 숫자일 수도, 고른 값에 따라 달라지는 함수일 수도 있음 */
 function box(c){var b=typeof c.box==='function'?c.box():c.box;return b.map(function(v){return typeof v==='function'?v():v})}
 function phone(c){var b=box(c);return b[0]===393&&b[1]===852}
@@ -17,7 +17,7 @@ function draw(cv,s,t,px,bg){sync(s);var c=s.c,w=box(c)[0],h=box(c)[1],W=Math.rou
   if(c.full){w=393;h=852;W=Math.round(w*px);H=Math.round(h*px);cv.width=W;cv.height=H;K.render(x,c,t,{exit:false,bg:bg});return}
   var m=Math.max(1/.9,180*1.001/Math.min(w,h)),bw=Math.ceil(W*m),bh=Math.ceil(H*m);tmp.canvas.width=bw;tmp.canvas.height=bh;K.render(tmp,c,t,{exit:false,bg:bg});cv.width=W;cv.height=H;x.drawImage(tmp.canvas,-(bw-W)/2,-(bh-H)/2)}
 var cv=$('cv');
-function fit(){sync(cur);var s=cur,p=phone(s.c)||s.c.full,w=p?393:box(s.c)[0],h=p?852:box(s.c)[1],st=$('stage'),mw=st.clientWidth-(p?0:24),mh=innerWidth<1100?Math.max(320,innerHeight*.6):Math.max(420,innerHeight-300),k=Math.min(mw/w,mh/h,2);cv.style.width=Math.round(w*k)+'px';cv.style.height=Math.round(h*k)+'px';st.classList.toggle('ck',!!(!p||S.round||O.opt.ly));return A.pc?Math.max(Math.min(4,1600/w),k*Math.min(2,devicePixelRatio||1)):k*Math.min(2,devicePixelRatio||1)}
+function fit(){sync(cur);var s=cur,p=phone(s.c)||s.c.full,w=p?393:box(s.c)[0],h=p?852:box(s.c)[1],st=$('stage'),mw=st.clientWidth-(p?0:24),mh=innerWidth<1100?Math.max(320,innerHeight*.6):Math.max(420,innerHeight-300),k=Math.min(mw/w,A.tall&&!p?2:mh/h,2);cv.style.width=Math.round(w*k)+'px';cv.style.height=Math.round(h*k)+'px';st.classList.toggle('ck',!!(!p||S.round||O.opt.ly));return A.pc?Math.max(Math.min(4,1600/w),k*Math.min(2,devicePixelRatio||1)):k*Math.min(2,devicePixelRatio||1)}
 function show(){sync(cur);draw(cv,cur,pos(cur),fit())}
 /* 움직임: 처음부터 한 번 보여 주고 고른 장면에서 멈춤 */
 function run(){if(!A.anim){show();return}if(matchMedia('(prefers-reduced-motion:reduce)').matches){show();return}var t0=0,me=play={},px=fit();(function f(n){if(play!==me||busy)return;if(n&&!t0)t0=n;var t=t0?(n-t0)/1000:0,E=pos(cur);draw(cv,cur,Math.min(t,cur.c.dur),px);if(t<cur.c.dur)requestAnimationFrame(f);else setTimeout(function(){if(play===me){play=null;show()}},700)})()}
@@ -27,11 +27,11 @@ function scanNow(){var t=pos(cur);return K.scan(cur.c,K.scanA&&/-pieces$/.test(A
 var tl;function later(){halt();show();clearTimeout(tl);tl=setTimeout(function(){thumbs();emo().then(function(){if(!play&&!busy)show()})},400)}
 /* 화면 목록 */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var s=e.target.s;draw(e.target,s,pos(s),phone(s.c)||s.c.full?.55:A.pc?Math.min(2,360/box(s.c)[0]):.9);sync(cur)}})},{rootMargin:'150px'});
-function thumbs(){[].forEach.call(document.querySelectorAll('.sc-grid canvas'),function(c){io.unobserve(c);io.observe(c)})}
+function thumbs(){[].forEach.call(document.querySelectorAll('.sc-list canvas'),function(c){io.unobserve(c);io.observe(c)})}
 function list(){var b=$('list'),g;if(!b)return drop();b.innerHTML='';A.groups.forEach(function(q){b.append(el('h4','',q[0]));g=el('div','sc-grid');b.append(g);ALL.filter(function(s){return s.g===q[0]}).forEach(function(s){var u=el('button',s===cur?'on':''),c=el('canvas');u.type='button';c.width=c.height=2;c.s=s;u.append(c,s.n);u.onclick=function(){if(!busy)pick(s,1)};u.s=s;g.append(u);io.observe(c)})})}
 function drop(){var l=el('label','',A.select),q=el('select');q.setAttribute('data-nokeep','');ALL.forEach(function(s){var o=el('option','',s.n);o.value=s.k;q.append(o)});q.value=cur.k;q.onchange=function(){if(!busy)pick(ALL.find(function(s){return s.k===q.value}),1)};l.append(q);$('pick').innerHTML='';$('pick').append(l)}
 function pick(s,go){halt();cur=s;S.cur=s.k;keep();[].forEach.call(document.querySelectorAll('.sc-grid button'),function(b){b.classList.toggle('on',b.s===s)});$('nm').textContent=s.n;if(A.pc&&$('saveMp4'))$('saveMp4').hidden=!(s.o.video||s.o.mp4);if($('saveMov'))$('saveMov').hidden=!s.o.mov;opts();fields();if(go)run();else show();emo().then(function(){if(!play&&!busy)show()});if(go&&innerWidth<1100)$('stage').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function seg(n,l,v,fn){var d=el('div','sc-opt'),g=el('div','sc-seg');d.append(el('span','',n),g);l.forEach(function(p){var b=el('button',p[0]===v?'on':'',p[1]);b.type='button';b.onclick=function(){[].forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});fn(p[0])};g.append(b)});return d}
+function seg(n,l,v,fn){if(A.dropdown){var lb=el('label','',n),se=el('select');se.setAttribute('data-nokeep','');l.forEach(function(p,i){var o=el('option','',p[1]);o.value=i;o.selected=p[0]===v;se.append(o)});se.onchange=function(){fn(l[+se.value][0])};lb.append(se);return lb}var d=el('div','sc-opt'),g=el('div','sc-seg');d.append(el('span','',n),g);l.forEach(function(p){var b=el('button',p[0]===v?'on':'',p[1]);b.type='button';b.onclick=function(){[].forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});fn(p[0])};g.append(b)});return d}
 function opts(){var b=$('opts');b.innerHTML='';sync(cur);
   ((cur.c.shown?cur.c.shown():cur.c.opts)||[]).forEach(function(q){if(q.type==='range'){var r=el('label','',q.n),n=el('input');n.type='range';n.min=q.min;n.max=q.max;n.step=q.step;n.value=(S.opt[cur.k]||{})[q.k]==null?q.v:S.opt[cur.k][q.k];n.setAttribute('data-nokeep','');n.oninput=function(){(S.opt[cur.k]=S.opt[cur.k]||{})[q.k]=+n.value;keep();halt();show()};n.onchange=later;r.append(n);b.append(r);return}if(q.type!=='seg'||/동작|방향|손가락|시점 바꾸기/.test(q.n))return;b.append(seg(q.n,q.l,q.k==='mc'&&cur.o.video?((S.opt[cur.k]||{}).mc||''):O.opt[q.k]==null?(q.v==null?'':q.v):O.opt[q.k],function(v){(S.opt[cur.k]=S.opt[cur.k]||{})[q.k]=v;keep();fields();later()}))});
   if(cur.o.video||cur.o.custom||cur.o.still)return;
@@ -69,13 +69,13 @@ function load(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,1
 function common(){var b=$('common');b.innerHTML='';if(A.frame)b.append(seg('인터넷 창 틀',[[false,'숨기기'],[true,'보이기']],S.frame,function(v){S.frame=v;keep();later()}));if(A.pc)return;b.append(seg('화면 모드',[[false,'라이트'],[true,'다크']],S.dark,function(v){S.dark=v;keep();later()}),seg('기본 문구 언어',[['ko','한국어'],['en','English']],S.lang,function(v){S.lang=v;keep();fields();later()}),seg('위쪽 시간·아일랜드·신호',[[false,'보이기'],[true,'숨기기']],S.nobar,function(v){S.nobar=v;keep();later()}),seg('화면 모서리',[[false,'각지게'],[true,'아이폰처럼 둥글게']],S.round,function(v){S.round=v;keep();later()}))}
 /* 아이폰 이모지 글꼴은 쓰는 글자만 받아 온다 */
 function emo(){if(K.APPLE)return Promise.resolve();sync(cur);var u=scanNow(),x=Object.keys(u.t).map(function(k){return S.edit[k]!=null?S.edit[k]:u.t[k]}).join('');return Promise.race([document.fonts.load('17px Emj',x||'가').catch(function(){}),new Promise(function(r){setTimeout(r,12000)})])}
-var pvInfo=null;function msg(s){$('msg').textContent=s||'';if(pvInfo&&s)pvInfo.textContent=s}
+var pvInfo=null,clipPreview;function msg(s){$('msg').textContent=s||'';if(pvInfo&&s)pvInfo.textContent=s}
 function down(b,n,seen){var a=el('a');a.spvDone=seen;a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
 var fonts=Promise.race([Promise.all([400,500,600,700,800,900].map(function(w){return document.fonts.load(w+' 17px Pretendard','가A').catch(function(){})})),new Promise(function(r){setTimeout(r,8000)})]);
-$('savePng').onclick=function(){var b=this;if(busy)return;b.disabled=true;halt();msg('저장 중…');fonts.then(emo).then(function(){var c=el('canvas');draw(c,cur,pos(cur),phone(cur.c)||cur.c.full?3:Math.min(4,2400/box(cur.c)[0]));c.toBlob(function(f){b.disabled=false;if(!f)return msg('저장하지 못했어요. 다시 눌러 주세요.');down(f,A.key+'-'+cur.c.id+'.png');msg('PNG로 저장했어요. ('+c.width+'×'+c.height+')');show()},'image/png')})};
+$('savePng').onclick=function(){var b=this;if(busy)return;b.disabled=true;halt();msg('저장 중…');fonts.then(emo).then(function(){var c=el('canvas');draw(c,cur,pos(cur),phone(cur.c)||cur.c.full?3:Math.min(4,2400/box(cur.c)[0],A.tall?Math.sqrt(16e6/(box(cur.c)[0]*box(cur.c)[1])):4));c.toBlob(function(f){b.disabled=false;if(!f)return msg('저장하지 못했어요. 다시 눌러 주세요.');down(f,A.key+'-'+cur.c.id+'.png');msg('PNG로 저장했어요. ('+c.width+'×'+c.height+')');show()},'image/png')})};
 $('reset').onclick=function(){if(!confirm('바꾼 문구와 사진, 설정을 모두 처음으로 되돌릴까요?'))return;var k=S.cur;S=JSON.parse(JSON.stringify(DEF));S.cur=k;Object.keys(O.img).forEach(function(q){delete O.img[q];put(q)});keep();common();opts();fields();later()};
 if($('replay'))$('replay').onclick=run;
-if($('saveMp4')){var encode=async function(){if(busy)return;halt();var me=cur,c=me.c,p=phone(c)||c.full,px=p?1080/393:Math.min(4,1080/Math.min(393,box(c)[0]||393),1920/box(c)[0]),k=el('canvas'),fps=me.o.fps||60,keepDur=c.dur,enc,bad,i,n;
+if($('saveMp4')){var encode=async function(sp){if(busy)return;halt();var me=sp||cur,c=me.c,p=phone(c)||c.full,px=p?1080/393:Math.min(4,1080/Math.min(393,box(c)[0]||393),1920/box(c)[0]),k=el('canvas'),fps=me.o.fps||60,keepDur=c.dur,enc,bad,i,n;
   if(!window.VideoEncoder)return msg('이 브라우저는 영상 저장을 지원하지 않아요. 크롬에서 열어 주세요.');busy=true;$('saveMp4').disabled=true;await fonts;await emo();
   if(window.Mp4Muxer===undefined)await new Promise(function(r){var q=el('script');q.src='../view/lib/ios/mp4-muxer.min.js';q.onload=q.onerror=r;document.body.append(q)});
   if(c.plan){me.vid=1;sync(me);c.dur=c.plan()}else if(me.o.mp4)me.vid=1;n=Math.round((c.dur+.6)*fps);
@@ -98,20 +98,20 @@ if($('saveMp4')){var encode=async function(){if(busy)return;halt();var me=cur,c=
     bar.append(x,ok);card.append(cv2,info,bar);box.append(card);document.body.append(box);raf=requestAnimationFrame(step)}
   if($('saveMov'))$('saveMov').onclick=function(){if(!busy)fonts.then(movPreview)};
   /* 버디버디: 저장 전에 미리보기 창에서 빠르기를 고름(사용자 요청) */
-  function preview(){var me=cur,c=me.c,keepDur=c.dur,raf=0,t0=0,box=el('div','bd-pv'),card=el('div','bd-pv-card'),cv2=el('canvas'),info=el('p','bd-pv-info'),g=el('div','sc-seg'),bar=el('div','bd-pv-bar'),x=el('button','','닫기'),ok=el('button','on',matchMedia('(hover:none) and (pointer:coarse)').matches?'영상 만들기':'영상 저장') /* 폰은 만든 뒤 save-preview 창에서 저장 */,w=box(c)[0],dur=0;
+  function preview(sp){var me=sp&&sp.c?sp:cur,c=me.c,keepDur=c.dur,raf=0,t0=0,pv=el('div','bd-pv'),card=el('div','bd-pv-card'),cv2=el('canvas'),info=el('p','bd-pv-info'),g=el('div','sc-seg'),bar=el('div','bd-pv-bar'),x=el('button','','닫기'),ok=el('button','on',matchMedia('(hover:none) and (pointer:coarse)').matches?'영상 만들기':'영상 저장') /* 폰은 만든 뒤 save-preview 창에서 저장 */,w=box(c)[0],dur=0;
     var O2=S.opt[me.k]=S.opt[me.k]||{};halt();
     function plan(){me.vid=1;sync(me);dur=c.plan();c.dur=dur;me.vid=0;t0=0;info.textContent='영상 길이 약 '+dur.toFixed(1)+'초'}
     function step(n){t0=t0||n;var t=((n-t0)/1000)%(dur+.6);me.vid=1;try{draw(cv2,me,Math.min(t,dur),Math.min(2.4,720/w))}finally{me.vid=0}raf=requestAnimationFrame(step)}
     function play(){cancelAnimationFrame(raf);plan();raf=requestAnimationFrame(step)}
-    function close(){cancelAnimationFrame(raf);box.remove();pvInfo=null;c.dur=keepDur;show()}
+    function close(){cancelAnimationFrame(raf);pv.remove();pvInfo=null;c.dur=keepDur;show()}
     [['slow','느리게'],['mid','보통'],['fast','빠르게']].forEach(function(p){var b=el('button',(O2.spd||'mid')===p[0]?'on':'',p[1]);b.type='button';b.onclick=function(){if(busy)return;O2.spd=p[0];keep();[].forEach.call(g.children,function(q){q.classList.toggle('on',q===b)});play()};g.append(b)});
-    x.type=ok.type='button';x.onclick=function(){if(!busy)close()};ok.onclick=async function(){if(busy)return;cancelAnimationFrame(raf);ok.disabled=x.disabled=true;pvInfo=info;c.dur=keepDur;await encode();close()};
-    bar.append(x,ok);card.append(cv2,info,el('span','bd-pv-t',c.id==='bd-main-open'?'스크롤 빠르기':'속도'),g,bar);box.append(card);document.body.append(box);play()}
-  $('saveMp4').onclick=function(){if(busy)return;if(cur.o.video)fonts.then(preview);else encode()}}
+    x.type=ok.type='button';x.onclick=function(){if(!busy)close()};ok.onclick=async function(){if(busy)return;cancelAnimationFrame(raf);ok.disabled=x.disabled=true;pvInfo=info;c.dur=keepDur;await encode(me);close()};
+    bar.append(x,ok);card.append(cv2,info,el('span','bd-pv-t',c.id==='bd-main-open'?'스크롤 빠르기':'속도'),g,bar);pv.append(card);document.body.append(pv);play()}
+  clipPreview=preview;$('saveMp4').onclick=function(){if(busy)return;if(cur.o.video)fonts.then(preview);else encode()}}
 addEventListener('resize',function(){if(!play&&cur)show()});
 /* 그림을 늦게 받는 앱(조각): 다 받으면 다시 그림 */
 if(window.PREADY)PREADY.then(function(){fields();thumbs();run()});
-window.IOS26={ALL:ALL,draw:draw,pick:pick,S:S};
+window.IOS26={ALL:ALL,draw:draw,pick:pick,S:S,clip:function(s){if($('saveMp4')&&!busy)fonts.then(function(){clipPreview(s)})}};
 cur=ALL.find(function(s){return s.k===S.cur})||ALL[0];common();list();pick(cur);
 fonts.then(function(){thumbs();run()});
 db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').openCursor(),w=[];q.onsuccess=function(){var c=q.result;if(c){w.push([c.key,c.value]);c.continue()}else if(w.length)Promise.all(w.map(function(p){names[p[0]]=p[1].n;return load(p[1].b).then(function(v){O.img[p[0]]=v},function(){})})).then(function(){fields();later()})}});

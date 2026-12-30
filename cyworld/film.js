@@ -1,0 +1,43 @@
+/* '영상' 탭(사용자 요청): 미니홈피 등장 방식, 화면을 담아 순서대로 이어붙인 영상(하두리와 같은 방식). more.js 다음에 불러온다. */
+(function(){
+const {G,press}=K,M=CYMO,R=RMO;
+const NAMES={'cy-open':'미니홈피','cy-guest':'방명록·일촌평','cy-photo':'사진첩','cy-diary':'다이어리','cy-note':'쪽지','cy-ilchon':'일촌 맺기'};
+/* 누르면 그 화면으로 가는 곳(창 안 좌표): 오른쪽 메뉴, 아래 '일촌 신청'·'쪽지 보내기' */
+const LINK={'cy-open':[815,119],'cy-diary':[815,181],'cy-photo':[815,212],'cy-guest':[815,274],'cy-ilchon':[130,608],'cy-note':[215,608]};
+const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(id=>NAMES[id]),mouseOn=()=>CYX.H.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id);
+/* 처음부터 떠 있기: 순서대로 뜨는 조건을 뺌 */
+const flat=o=>CYX.H.load==='on'&&o&&o.ld?{...o,ld:undefined}:o,hp=M.hp,home=M.home;M.hp=(u,t,o)=>hp(u,t,flat(o));M.home=(u,t,o)=>home(u,t,flat(o));
+/* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
+let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM)p=[[p[0][0],...FROM]].concat(p.slice(1));if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
+/* 화면 하나를 그 화면의 설정대로 t 초 모습으로 */
+function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,CYX.S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
+  try{c.draw(t,1064,688)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}
+const lengthOf=id=>{const c=clipOf(id);return c.plan?c.plan():c.dur},MOVE=1.1;
+const rate=()=>({slow:.75,mid:1,fast:1.35})[K.O.opt.spd]||1;
+function timeline(){const L=film(),T=[];let at=0;L.forEach((id,i)=>{const len=lengthOf(id);T.push({id,at,len,move:i<L.length-1?MOVE:0});at+=len+(i<L.length-1?MOVE:0)});return{T,total:at}}
+(function(){const base=clipOf('cy-guest'),n=Object.assign({},base,{id:'cy-film',name:'이어붙인 영상',opts:[],shown:null});
+  Object.defineProperty(n,'box',{get:()=>CYX.noframe()?[1018,597]:[1064,688],set(){},configurable:true});
+  Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
+  n.plan=()=>Math.max(1,timeline().total/rate());
+  n.draw=t=>{const {T,total}=timeline();if(!T.length)return;let s=Math.min(t*rate(),total),i=0;while(i<T.length-1&&s>=T[i].at+T[i].len+T[i].move)i++;
+    const g=T[i],u=s-g.at,from=i?LINK[g.id]:null;
+    if(!g.move||u<g.len){scene(g.id,Math.min(u,g.len),from,1);return}
+    /* 끝난 화면에서 다음 메뉴를 눌러 넘어감 */
+    const cap={};scene(g.id,g.len,from,0,cap);if(mouseOn()){const keep=K.O.opt;K.O.opt={mc:''};G(CYX.noframe()?{dx:-3,dy:-29}:{dx:20,dy:20},()=>m0(u-g.len,[[0,...(cap.at||[560,420])],[.75,...LINK[T[i+1].id],1]]));K.O.opt=keep}};
+  K.clips.push(n)})();
+const FILM=()=>({c:clipOf('cy-film'),k:'cy-film@film',o:{video:1,fps:30},t:0,n:'이어붙인 영상'});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#saveMp4'),on=document.querySelector('.ps-side .ps-seg button.on');
+  if(!b||!on||on.textContent!=='영상'||!film().length)return;e.stopImmediatePropagation();e.preventDefault();IOS26.clip(FILM())},true);
+/* ── 편집칸 ── */
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+window.CYFILM=api=>{const box=document.getElementById('cyVid');box.innerHTML='';const H=CYX.H,keep=()=>{api.keep();api.later()},again=()=>{api.keep();api.fields();api.later()};
+  const select=(name,k,list)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=H[k]||'';s.onchange=()=>{H[k]=s.value;keep()};l.append(s);return l};
+  const top=el('div','xc');top.append(select('미니홈피 등장','load',[['','순서대로 뜨기'],['on','처음부터 떠 있기']]),select('마우스 화살표','mouse',[['','보이기'],['n','숨기기']]));box.append(el('h4','','영상 설정'),top);
+  box.append(el('h4','','화면 담기'));const grid=el('div','sc-grid');box.append(grid);
+  Object.keys(NAMES).forEach(id=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[id]);b.onclick=()=>{H.film=film().concat(id);again()};grid.append(b);
+    setTimeout(()=>{const s=window.IOS26&&IOS26.ALL.find(s=>s.c.id===id);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},250)});
+  const L=film();box.append(el('h4','','영상 순서 ('+L.length+')'));
+  L.forEach((id,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
+      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);box.append(d)});
+  box.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'))};
+})();
