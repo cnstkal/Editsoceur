@@ -1,4 +1,4 @@
-"""Edit_video 의 싸이월드·야후·천리안 그리기 파일을 oldweb/lib 로 다시 복사한다(손으로 고치지 않음).
+"""Edit_video 의 싸이월드·야후·천리안·2004년 컴퓨터 그리기 파일을 oldweb/lib 로 다시 복사한다(손으로 고치지 않음).
    python3 -I oldweb/tools/port.py <Edit_video 폴더>
    그림(commu 등)은 화면이 요청하는 것을 assets 목록에 적는다."""
 import pathlib, re, shutil, sys
@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).resolve().parents[2]
 lib = root / 'oldweb' / 'lib'
 SKIP = ('nozoom', 'prores', 'mp4-muxer', 'sound', 'seq', 'edit.js', 'app.js')
 shutil.rmtree(lib, ignore_errors=True)
-for app in ('cyworld', 'yahoo', 'chollian'):
+for app in ('cyworld', 'yahoo', 'chollian', 'pc2004'):
     html = (src / app / 'index.html').read_text(encoding='utf-8')
     for u in re.findall(r'<script src="([^"]+)"', html):
         p = u.split('?')[0]

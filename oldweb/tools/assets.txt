@@ -68,3 +68,7 @@ commu/img/u1.jpg
 fruits/img/etc47.jpg
 commu/img/e10.jpg
 pinterest/p/x11.jpg
+haduri/p/angel2.jpg
+haduri/p/pretty1.jpg
+haduri/p/bunny3.jpg
+haduri/p/star2.jpg
