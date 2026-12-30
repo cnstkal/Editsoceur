@@ -60,5 +60,5 @@
   document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
   P[0].load(false);P[1].load(false);
   var w='';try{w=localStorage.getItem(WHO)||''}catch(e){}
-  pick(w==='me'||/who=me/.test(location.search));
+  var wq=/[?&]who=(me|other)/.exec(location.search);pick(wq?wq[1]==='me':w==='me');
 })();

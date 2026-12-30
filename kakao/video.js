@@ -47,7 +47,7 @@ function picker(q,first,note){return function(box,swap,saveBtn){
     if(done[key]&&cur===key)swap(done[key],m.name+'.mp4')}
   paint()}}
 /* PNG 저장 옆에 'MP4 저장'. get() 은 누를 때 지금 탭의 {key 페이스톡이면 'f', time, screen} */
-window.VIDEO=function(get){
+window.VIDEO=function(get){window.PFV=get;
   var acts=document.querySelector('.ps-acts'),b=document.createElement('button'),note=document.createElement('p'),label='MP4 저장';
   b.type='button';b.id='saveMp4';b.className='primary';b.textContent=label;acts.appendChild(b);
   /* 초기화 · PNG 저장 · MP4 저장 순서, 두 저장 단추는 같은 모양 */

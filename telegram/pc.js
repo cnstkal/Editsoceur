@@ -132,6 +132,12 @@ function load() {
 }
 $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음으로 되돌릴까요?')) return; store.clear(); $('iAv').value = ''; load(); };
 $('savePng').onclick = function () { TGI.png(this, fonts, function (c) { paint(c, 2); }, 'telegram-pc.png'); };
+/* 이어붙인 영상(pagefilm.js)에서 부름 */
+window.PF = async function () {
+  await fonts(); await new Promise(function (r) { setTimeout(r, 600); });
+  var P = TGI.plan(D.items, { type: D.type, sp: D.sp }), c = document.createElement('canvas');
+  return { sec: P.sec, frame: function (t) { paint(c, 1.6, t, P); return c; } };
+};
 $('anim').onclick = function () {
   var b = this;
   fonts().then(function () {

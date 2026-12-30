@@ -84,6 +84,12 @@ function load() {
 }
 $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음으로 되돌릴까요?')) return; store.clear(); $('iAv').value = $('iMe').value = ''; load(); };
 $('savePng').onclick = function () { TGI.png(this, fonts, function (c) { paint(c, 3); }, 'telegram-call.png'); };
+/* 이어붙인 영상(pagefilm.js)에서 부름 */
+window.PF = async function () {
+  await fonts(); await new Promise(function (r) { setTimeout(r, 600); });
+  var N = total(), c = document.createElement('canvas');
+  return { sec: N, frame: function (t) { paint(c, 886 / W, Math.min(N - .001, t)); return c; } };
+};
 $('anim').onclick = function () { var N = total(); TGI.video(this, { fonts: fonts, sec: N, pics: [D.av, D.me], name: 'telegram-call.mp4', paint: function (c, u) { paint(c, 1080 / W, Math.min(N - .001, u)); } }); };
 load();
 [300, 1000, 2500].forEach(function (t) { setTimeout(render, t); });

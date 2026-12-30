@@ -244,9 +244,10 @@ if ($('anim')) $('anim').onclick = function () {
     .catch(function () { az.style.visibility = ''; $('msg').textContent = '영상을 만들지 못했어요. 다시 눌러 주세요.'; })
     .then(function () { btn.disabled = false; });
 };
-function preview(full, k, hh, th, fh) {
+function preview(full, k, hh, th, fh) { var s = scroller(full, k, hh, th, fh); scrollVideo({ name: 'wechat-contacts.mp4', dist: s.dist, draw: s.draw }); }
+function scroller(full, k, hh, th, fh) {
   var VW = 1080, VH = 1920, u = VW / 390, H = VH / u, view = H - hh - th;
-  scrollVideo({ name: 'wechat-contacts.mp4', dist: Math.max(0, fh - hh - th - view), draw: function (x, y) {
+  return { dist: Math.max(0, fh - hh - th - view), draw: function (x, y) {
     x.fillStyle = '#fff'; x.fillRect(0, 0, VW, VH);
     x.drawImage(full, 0, (hh + y) * k, full.width, view * k, 0, hh * u, VW, view * u);
     x.drawImage(full, 0, 0, full.width, hh * k, 0, 0, VW, hh * u);
@@ -255,8 +256,18 @@ function preview(full, k, hh, th, fh) {
     var L = ('↑☆' + INDEX).split(''), step = Math.min(13.6, (view - 16) / L.length), top = hh + (view - step * L.length) / 2;
     x.fillStyle = '#555'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '600 ' + 9.5 * u + 'px sans-serif';
     L.forEach(function (c, i) { x.fillText(c, (390 - 8) * u, (top + step * (i + .5)) * u); });
-  } });
+  } };
 }
+/* 이어붙인 영상(pagefilm.js)에서 부름. 채팅·대화방은 멈춘 화면, 대화 상대는 바닥까지 스크롤 */
+window.PF = async function () {
+  await document.fonts.ready; await new Promise(function (r) { setTimeout(r, 800); });
+  if (SC !== 'contacts') { var still = await capture(886 / 390); return { sec: 2.5, frame: function () { return still; } }; }
+  var az = $('wc').querySelector('.w-az'), hh = $('wc').querySelector('.w-hd').offsetHeight, th = $('wc').querySelector('.w-tabs').offsetHeight, fh = $('wc').offsetHeight;
+  az.style.visibility = 'hidden';
+  var full = await capture(1080 / 390); az.style.visibility = '';
+  var s = scroller(full, full.width / 390, hh, th, fh), c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  return { sec: Math.max(3, s.dist / 130 + 2), frame: function (t) { s.draw(c.getContext('2d'), Math.min(s.dist, Math.max(0, t - 1) * 130)); return c; } };
+};
 $('wc').classList.toggle('w-grow', LONG);
 window.addEventListener('resize', fit);
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('wcWrap'));

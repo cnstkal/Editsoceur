@@ -128,7 +128,9 @@ window.SCRP=function(api){
   else if(id==='cy-photo'){const P=Z.ph;
     group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('전체',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
     list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
-    list(post,'댓글',P.cms,c=>[input('이름',c,'n'),input('댓글',c,'x')],()=>({n:'새 친구',x:''}),4)}
+    /* 내 댓글(사용자 요청): 영상에서 직접 치고, 등록하거나 등록 직전에 지움 */
+    list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';
+      return c.me?[mine,select('치고 나서',c,'end',[['add','등록하기'],['del','지우기']]),input('댓글',c,'x')]:[mine,input('이름',c,'n'),input('댓글',c,'x')]},()=>({n:'새 친구',x:''}),4)}
   else if(id==='cy-diary'){const d=Z.dy,nums=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[String(a+i),(a+i)+u]);d.d=String(Math.min(+d.d,CYX.dim(+d.y,+d.m)));
     group(dyb,'날짜',[select('년도',d,'y',nums(2000,2010,'년'),1),select('월',d,'m',nums(1,12,'월'),1),select('날짜',d,'d',nums(1,CYX.dim(+d.y,+d.m),'일'))]);
     group(dyb,'기분 · 날씨',[select('기분',d,'mood',Object.keys(D.MO).map(k=>[k,D.MO[k][0]])),select('날씨',d,'we',Object.keys(D.WE).map(k=>[k,D.WE[k]]))]);

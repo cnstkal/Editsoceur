@@ -36,7 +36,7 @@ function paint(){Object.keys(S.im).forEach(function(k){KV.img(k,S.im[k])});P.dra
 /* 탭: 기본은 모서리·상단바만(view.js). 보통은 내용(글)·이미지(사진), 통화는 보이스톡·페이스톡(페이스톡은 화면 사진이 더 있음) */
 var TABS=P.tabs||['기본','내용','이미지'];
 function fields(){
- var panes=ed.querySelectorAll('.ps-pn'),text=P.text(),pics=P.pics();if(!P.tabs){text=[[],text,[]];pics=[[],[],pics]}
+ var panes=ed.querySelectorAll('.ps-pn:not([data-t="영상"])'),text=P.text(),pics=P.pics();if(!P.tabs){text=[[],text,[]];pics=[[],[],pics]}
  [].forEach.call(panes,function(pane,n){
  [].slice.call(pane.children).forEach(function(c){if(!c.querySelector||!c.querySelector('#corner'))if(c.id!=='corner')c.remove()});
  text[n].forEach(function(q){var l=el('label','',q[1]),i;
@@ -47,7 +47,7 @@ function fields(){
   i.onchange=function(){var f=i.files[0];if(!f){delete S.im[q[0]];KV.img(q[0],'');persist();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.im[q[0]]=c.toDataURL('image/jpeg',.92);persist();KV.img(q[0],S.im[q[0]])};im.src=r.result};r.readAsDataURL(f)};
   l.append(i);pane.append(l)})})}
 TABS.forEach(function(n,i){var d=el('div','ps-pn');d.setAttribute('data-t',n);d.hidden=!!i;ed.append(d)});
-load();fields();KV.draw(paint);
+load();var mq=/[?&]mode=([vf])/.exec(location.search);if(mq)S.v.mode=mq[1]==='f'?'f':'';fields();KV.draw(paint);
 /* 보이스톡·페이스톡 탭을 누르면 미리보기도 그 통화로 (탭 줄은 studio.js 가 만듦) */
 if(KIND==='call')document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ps-seg button');if(!b||b.textContent!=='보이스톡'&&b.textContent!=='페이스톡')return;S.v.mode=b.textContent==='페이스톡'?'f':'';persist();KV.redraw()});
 /* 영상: 00:01부터 통화 시간까지 */

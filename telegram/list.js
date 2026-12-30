@@ -158,6 +158,12 @@ $('anim').onclick = function () {
   });
 };
 $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음으로 되돌릴까요?')) return; try { localStorage.removeItem(STORE); } catch (e) {} $('iMe').value = ''; load(); };
+/* 이어붙인 영상(pagefilm.js)에서 부름 */
+window.PF = async function () {
+  await fonts(); await new Promise(function (r) { setTimeout(r, 600); });
+  var H = 1920 / 1080 * W, tmp = document.createElement('canvas'), dist = Math.max(0, height() - H);
+  return { sec: Math.max(3, dist / 130 + 2), frame: function (t) { paint(tmp, 886 / W, H, Math.min(dist, Math.max(0, t - 1) * 130)); return tmp; } };
+};
 $('savePng').onclick = function () {
   var b = this; b.disabled = true;
   fonts().then(function () {
