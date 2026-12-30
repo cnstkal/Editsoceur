@@ -17,7 +17,7 @@ let Q=null;const view=own=>Object.assign(copy(H),copy(own||Q.own));
 const num=v=>+v||0;
 function apply(v,g){W=v;GUEST=g||'';D.BG.my=[W.bgm,'',2,1,0,'#8fc7e8'];
   Object.assign(U0,{sk:D.SK[W.skin]?W.skin:'sky',cnt:[num(W.today),num(W.total)],tt:W.tt,td:W.td,it:W.it,n:W.n,sx:W.sx,by:W.by,bgm:['my']})}
-function init(S){if(!S.cy||!S.cy.cnt)S.cy=Object.assign(defaults(),S.cy);if(!S.cyg||!S.cyg.gb)S.cyg=guests();H=S.cy;Q=S.cyg;
+function init(S){ST=S;if(!S.cy||!S.cy.cnt)S.cy=Object.assign(defaults(),S.cy);if(!S.cyg||!S.cyg.gb)S.cyg=guests();H=S.cy;Q=S.cyg;
   Object.values(S.opt||{}).forEach(o=>delete o.who);if(window.CYX&&CYX.init)CYX.init(S);apply(H)}
 const cover=(m,x,y,w,h)=>{const k=Math.max(w/m.width,h/m.height),sw=w/k,sh=h/k;lu(()=>K.c().drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,x,y,w,h))};
 /* 재생기: 제목만 */
@@ -82,11 +82,14 @@ const R=RMO;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 /* 고른 화면에 필요 없는 탭은 띄우지 않음. 탭 줄은 kakao/studio.js 가 늦게 만들 수 있음 */
 let shown='',ilchon=false;
-function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
+function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=['화면','기본','사진','영상','설정'].concat({'cy-open':['게시글'],'cy-guest':ilchon?['댓글']:[],'cy-photo':['게시글'],'cy-diary':['다이어리'],'cy-note':['쪽지'],'cy-ilchon':['일촌']}[id]||[]);let lost=0;
   [...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();tabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
+let ST=null;
 window.CYX={U0,MY,FRIEND,cover,view,apply,noframe:()=>H.frame==='n'};
+Object.defineProperty(CYX,'H',{get:()=>H});Object.defineProperty(CYX,'S',{get:()=>ST});
 window.SCRP=function(api){
+  if(window.CYFILM)CYFILM(api);
   const id=api.cur.c.id,post=document.getElementById('cyNews'),cm=document.getElementById('cyCm');post.innerHTML='';cm.innerHTML='';const $=i=>document.getElementById(i),dyb=$('cyDy'),ntb=$('cyNt'),ilb=$('cyIl'),setb=$('cySet');dyb.innerHTML=ntb.innerHTML=ilb.innerHTML=setb.innerHTML='';ilchon=id==='cy-guest'&&(api.S.opt[api.cur.k]||{}).do==='r';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
   const base=api.texts,pics=document.getElementById('pics');base.innerHTML='';pics.innerHTML='';
   let done=()=>{};const redraw=()=>{done();init(api.S);api.keep();api.later()},again=()=>{done();init(api.S);api.keep();api.fields();api.later()};
