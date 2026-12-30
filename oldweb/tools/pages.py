@@ -13,10 +13,6 @@ P = [
   ('첫 화면·학교', [('dm-home', -.6, '첫 화면'), ('dm-class', -.9, '우리 반 게시판')]),
   ('꾸미기', [('dm-style', -.9, '아이스타일'), ('dm-dress', -.7, '아바타')]),
   ('대화·동영상', [('dm-msn', -.9, '메신저', {'fix': 1}), ('dm-chat', -.9, '채팅방'), ('dm-movie', -.8, '동영상')])]),
- ('naverold/index.html', 'naverold', '옛 네이버', 'naverold/live.html', '../index.html', dict(pc=1, fast=1, frame=1), [
-  ('첫 화면·검색', [('nv-home', -.6, '첫 화면'), ('nv-search', -.8, '검색 결과')]),
-  ('지식iN·카페·블로그', [('nv-kin', -.8, '지식iN'), ('nv-cafe', -.9, '카페'), ('nv-blog', -.95, '블로그')]),
-  ('메일·뉴스', [('nv-mail', -.8, '메일'), ('nv-news', -.5, '뉴스 기사')])]),
  ('blind/app.html', 'blind', '블라인드', 'blind/live.html', 'index.html', dict(pc=1, anim=1, fast=1), [
   ('홈·글', [('bl-scroll', 0, '홈 피드'), ('bl-open', -1, '글 상세'), ('bl-comment', -.95, '댓글 쓰기'), ('bl-write', 4, '글쓰기')]),
   ('회사', [('bl-corp', -.95, '회사 홈'), ('bl-review', -.95, '기업 리뷰'), ('bl-salary', -.95, '연봉 비교')]),
