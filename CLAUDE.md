@@ -116,6 +116,7 @@
 - Edit_video 의 모션 화면을 그대로 그린다(사용자 요청). 그리기 파일은 `oldweb/lib/`(복사본, 손으로 고치지 않음), 그림은 `commu/`·`blind/`·`fruits/`·`pinterest/`. 다시 가져올 때는 `python3 -I oldweb/tools/port.py <Edit_video>`, 새 그림이 생기면 `oldweb/tools/assets.txt`에 경로를 더한다.
 - 화면 고르기·저장은 `ios26/shell.js`를 같이 쓴다(`SCR.pc=1`). 화면 목록은 각 `index.html`의 `window.SCR`: 둘째 값이 음수면 길이에 대한 비율(대표 장면), `mp4:1`은 영상 저장.
 
+- 싸이월드 화면은 미니홈피·방명록(일촌평)·사진첩·다이어리·쪽지·일촌 맺기만. 메뉴 눌러 보기·파도타기·미니룸·미니미·선물가게·도토리 충전은 지움(사용자 요청, 다시 만들지 않는다).
 - 야후는 익스플로러 창 틀 없이 페이지만 그림(`oldweb/noframe.js`, 설정의 '인터넷 창 틀'로 켬, 사용자 요청). 세 화면은 `SCR.fast` 로 문구 보임 검사(`seen`)를 건너뜀: 검사가 화면을 수백 번 다시 그려 렉이 걸렸음.
 
 ## haduri · damoim · naverold · blind 폴더 (사용자 요청)
