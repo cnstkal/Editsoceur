@@ -167,9 +167,10 @@ window.SCRP=function(api){
   const select=(name,o,k,list,re)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;re?again():redraw()};l.append(s);return l};
   const check=(name,o,k,re)=>{const l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!o[k];i.setAttribute('data-nokeep','');i.onchange=()=>{o[k]=i.checked;re?again():redraw()};l.append(i,' '+name);return l};
   const card=(box,rows)=>{const d=el('div','xc');rows.forEach(r=>r&&d.append(r));box.append(d);return d};
-  /* 더하고 빼는 목록 */
+  /* 더하고 빼는 목록. 카드 아래 한 줄: ↑ ↓ ✕ 삭제 (다른 화면들의 .ops 모양) */
   const list=(box,title,arr,max,rows,make,drop)=>{box.append(el('h4','',title+(max?' ('+arr.length+'/'+max+')':' ('+arr.length+')')));
-    arr.forEach((it,i)=>{const x=el('button','xb','✕ 삭제');x.type='button';x.onclick=()=>{arr.splice(i,1);if(drop)drop(it);again()};card(box,rows(it,i).concat(x))});
+    arr.forEach((it,i)=>{const ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);if(a!=='x')k.setAttribute('aria-label',a==='u'?'위로':'아래로');
+      k.onclick=()=>{if(a==='x'){arr.splice(i,1);if(drop)drop(it)}else{const j=a==='u'?i-1:i+1;if(j<0||j>=arr.length)return;arr[i]=arr[j];arr[j]=it}again()};ops.append(k)});card(box,rows(it,i).concat(ops))});
     if(!max||arr.length<max){const a=el('button','addc','+ 추가');a.type='button';a.onclick=()=>{arr.push(make());again()};box.append(a)}};
   const drop=e=>api.drop('rm-hd-'+e.id),file=(e,name)=>api.file('rm-hd-'+e.id,name);
   if(id==='hd-room'){const C=H.cam,names=()=>[['you',C.you||'상대'],['me',H.nick||'나'],['sys','안내 글']];
