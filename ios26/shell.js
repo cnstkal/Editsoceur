@@ -6,7 +6,7 @@ var ALL=[];A.groups.forEach(function(g){g[1].forEach(function(s){var c=K.clips.f
 var DEF={cur:'',dark:false,lang:'ko',nobar:true,round:false,frame:false,edit:{},opt:{},pos:{},bg:'#00ff00'},S=JSON.parse(JSON.stringify(DEF)),names={},cur,play=null,busy=false;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(A.frame){window.OLDWEB_FRAME=S.frame;s.c.box=S.frame?[1040,760]:[977,581]}if(K.mark)K.mark()}
+function sync(s){O.lang=S.lang;O.dark=S.dark;O.nobar=S.nobar;O.touch=false;O.edit=S.edit;O.opt=Object.assign({},s.o,S.opt[s.k]);if(window.SCRP){SCRP.init(S);O.buddy=S.buddy;O.talk=S.talk;O.note=S.note;O.info=S.info;O.hp=S.hp;O.room=S.room;O.toast=S.toast;O.ask=S.ask}if(s.o.mp4&&!s.vid)O.opt.mc='n';if(s.o.video){O.opt.mc=s.vid&&(S.opt[s.k]||{}).mc!=='n'?'':'n';if(s.vid)O.opt.play=1}K.square=!S.round;if(A.frame){window.OLDWEB_FRAME=S.frame||!!s.o.fix;s.c.box=OLDWEB_FRAME?[1040,760]:[977,581]}if(K.mark)K.mark()}
 /* 크기는 숫자일 수도, 고른 값에 따라 달라지는 함수일 수도 있음 */
 function box(c){var b=typeof c.box==='function'?c.box():c.box;return b.map(function(v){return typeof v==='function'?v():v})}
 function phone(c){var b=box(c);return b[0]===393&&b[1]===852}

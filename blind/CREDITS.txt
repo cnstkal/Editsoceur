@@ -1,0 +1,44 @@
+블라인드 샘플 사진 출처
+
+Open Images V7에 실린 Flickr 사진, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ (크기에 맞게 잘라 씀)
+글과 사람은 모두 지어낸 것으로 사진과 관계없음. 회사 로고 경로는 Simple Icons(CC0)와 새로 쓴 글자. 앱 이름은 글자로 씀.
+
+- work: "Cappuccino! #lunch" / Walter Lim / https://www.flickr.com/photos/coolinsights/15256923880
+- move: "purple heart gold fountain open" / Holly von Winckel / https://www.flickr.com/photos/ornatelier/20629761591
+- pay: "Euros" / Adrian / https://www.flickr.com/photos/aditza121/263855194
+- money: "Pot of Gold" / Jeremy Schultz / https://www.flickr.com/photos/tao_zhyn/442965594
+- job: "My New Scribble Stick" / notnef / https://www.flickr.com/photos/fentonetal/10918184674
+- intv: "Suits!" / Cydcor / https://www.flickr.com/photos/cydcor/17101018951
+- career: "Escalier en colimaçon" / Frédéric BISSON / https://www.flickr.com/photos/zigazou76/16480224709
+- office: "Triple screen display ready #tour2controle #houston" / flexbox / https://www.flickr.com/photos/geekgrunge/7180727278
+- dev: "I'm a switcher" / Quim Pagans / https://www.flickr.com/photos/tempus7/1172644431
+- i_elec: "LG전자, 중국산 G3 ‘짝퉁’폰 단속 강화" / LG전자 / https://www.flickr.com/photos/lge/16765351767
+- i_car: "Audi A3 Sportback" / Martin de Witte / https://www.flickr.com/photos/martindew/19120338009
+- i_it: "Another setup shot" / Matthew Pearce / https://www.flickr.com/photos/48126477@N05/14794148557
+- i_shop: "Fruit corner" / J. Triepke / https://www.flickr.com/photos/piro007/17201430348
+- i_fin: "DSC00657" / Mark Gstohl / https://www.flickr.com/photos/howieluvzus/3012377627
+- i_game: "worn keys" / Mike McCune / https://www.flickr.com/photos/mccun934/15052439521
+- i_air: "Planespotting FFM" / Carsten Frenzl / https://www.flickr.com/photos/cfaobam/14243752686
+- i_bio: "I was just in this" / Joe Goldberg / https://www.flickr.com/photos/goldberg/8447710669
+- i_chem: "Cool?" / Andy Powell / https://www.flickr.com/photos/andypowe11/3465727549
+- i_food: "Target keeps their chips cold" / m anima / https://www.flickr.com/photos/banky177/15746655722
+- desk: "Right now" / Rodrigo Galindez / https://www.flickr.com/photos/rodrigogalindez/3546880002
+- meet: "Edinburgh Napier University, Edinburgh" / This is Edinburgh / https://www.flickr.com/photos/126452848@N08/15187952365
+- herb: "Herb Garden" / Whitney / https://www.flickr.com/photos/whitneyinchicago/3559297373
+- succ: "Succulent Show" / Henry Zbyszynski / https://www.flickr.com/photos/hankzby/16354747383
+- box: "Thank You Cards" / Joshua Blount / https://www.flickr.com/photos/stickwithjosh/5020374464
+- note: "My New Scribble Stick" / notnef / https://www.flickr.com/photos/fentonetal/10918184674
+- esc: "St Petersburg Metro" / J.Elliott / https://www.flickr.com/photos/midsommarnights/7209608108
+- van: "Volkswagen Westfalia" / ilikewaffles11 / https://www.flickr.com/photos/72637915@N03/15610122656
+- mug: "crema" / jenny downing / https://www.flickr.com/photos/jenny-pics/2380302499
+- mon: "Another setup shot" / Matthew Pearce / https://www.flickr.com/photos/48126477@N05/14794148557
+- calc: "TAN Generator" / Justus Blümer / https://www.flickr.com/photos/justusbluemer/6044933517
+- book: "Poetry / Music" / Bob Doran / https://www.flickr.com/photos/humblog/5673497439
+- shelf: "Melbourne Fruiterer" / macinate / https://www.flickr.com/photos/macinate/2056496046
+- pens: "Sharpies!!!!!" / Cristian Borquez / https://www.flickr.com/photos/seo2/8146445660
+- clock: "Side-Mounted Station Clock | Pottery Barn outdoor wicker is a favorite of ours! So is this find by pattimccullough." / Wicker Paradise / https://www.flickr.com/photos/wicker-furniture/8684735343
+- tulip: "DSC_0114" / Thanh-Tung Nguyen / https://www.flickr.com/photos/markryan1990/5409500700
+- suit: "오늘 새로 산 마이에요 마음에 들어요☺️" / Linusblanket17 / https://www.flickr.com/photos/linusblanket17/15232890911
+- bag: "Scotch & Soda Dokument portfölj" / Per Ljung / https://www.flickr.com/photos/ljungsgarderob/6116144396
+- stair: "Untitled" / Thomas Leuthard / https://www.flickr.com/photos/thomasleuthard/8813442932
+- tower: "2014_08_14_fortlee-walk_093" / Doc Searls / https://www.flickr.com/photos/docsearls/15092062011
