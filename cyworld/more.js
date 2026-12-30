@@ -5,7 +5,7 @@ const {G,rr,cir,line,tw,clip,press,E}=K,{lb,lu,lp,tl,opt}=IG,{im,bx,q,type}=RMO,
 const {U0,MY,FRIEND,cover,view,apply}=CYX,who=n=>D.U.find(u=>u.n===n)||FRIEND;
 const nick=(a,b)=>(M.il(a).find(m=>m[0]===b.id)||['','친한 친구'])[1];
 const defs=()=>({own:{},seq:20,
-  ph:{title:'거품 눈사람 라떼',no:'1',total:'4',body:'단골 카페 사장님이 그려 주셨다!\n아까워서 못 마심 ㅠㅠ',pics:[{id:1,def:'r36'},{id:2,def:'f71'},{id:3,def:'b9'},{id:4,def:'a6'}],cms:[{n:'박민지',x:'우와 나도 데려가 ㅠㅠ'},{n:'김태호',x:'커피는 식기 전에 마셔라 ㅋㅋ'}],scrap:false},
+  ph:{title:'입맛이 없다',no:'1',total:'3',body:'누구 때문에 입맛이 없네 에휴',pics:[{id:1,def:'r36'},{id:2,def:'f71'},{id:3,def:'b9'}],fd:[{id:1,n:'일상'},{id:2,n:'ㄴ'}],cms:[{n:'송민기',x:'존나 잘먹고다니는데'},{n:'김태호',x:'입맛 있었다간 사람도 잡아먹겠네~'}],scrap:false},
   dy:{y:'2006',m:'12',d:'28',mood:'flutter',we:'snow',x:'첫눈이 왔다.\n수업 끝나고 다 같이 운동장으로 뛰어나감.\n손이 꽁꽁 얼어도 좋았던 하루 ♪'},
   nt:{from:FRIEND.n,time:'2006-12-28 21:42',x:'야 뭐해?? ㅋㅋ\n나 미니룸 새로 꾸몄어!\n놀러 와서 방명록 꼭 남겨~',re:'응 좋아 ㅋㅋ\n이따 싸이에서 봐~'},
   il:{name:FRIEND.n,nk:nick(U0,FRIEND),mk:nick(FRIEND,U0),msg:'우리 일촌 해요 ^^'}});
