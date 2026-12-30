@@ -153,8 +153,8 @@ function talk(){const k=RATE[(K.O.opt||{}).spd]||1;let t=.3,on=null;const L=H.ca
 
 /* ── 탭 ── */
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const TABS={'hd-open':['기본','꾸미기','사진'],'hd-album':['기본','사진'],'hd-read':['기본','게시글','댓글','영상'],'hd-room':['기본','채팅','사진','설정']};
-function showTabs(id){const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=TABS[id]||['기본','꾸미기','사진'];let lost=0;[...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
+const TABS={'hd-open':['화면','기본','꾸미기','사진'],'hd-album':['화면','기본','사진'],'hd-read':['화면','기본','게시글','댓글','영상'],'hd-room':['화면','기본','채팅','사진','설정']};
+function showTabs(id){const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=TABS[id]||['화면','기본','꾸미기','사진'];let lost=0;[...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 window.SCRP=function(api){
   const $=i=>document.getElementById(i),base=$('hdBase'),deco=$('hdDeco'),pics=$('hdPics'),post=$('hdPost'),cms=$('hdCms'),vid=$('hdVid'),chat=$('hdChat'),set=$('hdSet'),id=api.cur.c.id;
   $('common').hidden=id==='hd-room';
