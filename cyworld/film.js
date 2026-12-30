@@ -19,16 +19,16 @@ function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c
   try{c.draw(t,1064,688)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}
 const lengthOf=id=>{const c=clipOf(id);return c.plan?c.plan():c.dur},MOVE=1.1;
 const rate=()=>({slow:.75,mid:1,fast:1.35})[K.O.opt.spd]||1;
-function timeline(){const L=film(),T=[];let at=0;L.forEach((id,i)=>{const len=lengthOf(id);T.push({id,at,len,move:i<L.length-1?MOVE:0});at+=len+(i<L.length-1?MOVE:0)});return{T,total:at}}
+function timeline(){const L=film(),T=[];let at=0;L.forEach((id,i)=>{const d=lengthOf(id),len=d+(+(CYX.H.hold||[])[i]||0)*rate();T.push({id,at,d,len,move:i<L.length-1?MOVE:0});at+=len+(i<L.length-1?MOVE:0)});return{T,total:at}}
 (function(){const base=clipOf('cy-guest'),n=Object.assign({},base,{id:'cy-film',name:'이어붙인 영상',opts:[],shown:null});
   Object.defineProperty(n,'box',{get:()=>CYX.noframe()?[1018,597]:[1064,688],set(){},configurable:true});
   Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
   n.plan=()=>Math.max(1,timeline().total/rate());
   n.draw=t=>{const {T,total}=timeline();if(!T.length)return;let s=Math.min(t*rate(),total),i=0;while(i<T.length-1&&s>=T[i].at+T[i].len+T[i].move)i++;
     const g=T[i],u=s-g.at,from=i?spot(T[i-1].id,g.id):null;
-    if(!g.move||u<g.len){scene(g.id,Math.min(u,g.len),from,1);return}
+    if(!g.move||u<g.len){scene(g.id,Math.min(u,g.d),from,1);return}
     /* 끝난 화면에서 다음 메뉴를 눌러 넘어감 */
-    const cap={};scene(g.id,g.len,from,0,cap);if(mouseOn()){const keep=K.O.opt;K.O.opt={mc:''};G(CYX.noframe()?{dx:-3,dy:-29}:{dx:20,dy:20},()=>m0(u-g.len,[[0,...(cap.at||[560,420])],[.75,...spot(g.id,T[i+1].id),1]]));K.O.opt=keep}};
+    const cap={};scene(g.id,g.d,from,0,cap);if(mouseOn()){const keep=K.O.opt;K.O.opt={mc:''};G(CYX.noframe()?{dx:-3,dy:-29}:{dx:20,dy:20},()=>m0(u-g.len,[[0,...(cap.at||[560,420])],[.75,...spot(g.id,T[i+1].id),1]]));K.O.opt=keep}};
   K.clips.push(n)})();
 const FILM=()=>({c:clipOf('cy-film'),k:'cy-film@film',o:{video:1,fps:30},t:0,n:'이어붙인 영상'});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#saveMp4'),on=document.querySelector('.ps-side .ps-seg button.on');
@@ -39,11 +39,11 @@ window.CYFILM=api=>{const box=document.getElementById('cyVid');box.innerHTML='';
   const select=(name,k,list)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=H[k]||'';s.onchange=()=>{H[k]=s.value;keep()};l.append(s);return l};
   const top=el('div','xc');top.append(select('미니홈피 등장','load',[['','순서대로 뜨기'],['on','처음부터 떠 있기']]),select('마우스 화살표','mouse',[['','보이기'],['n','숨기기']]));box.append(el('h4','','영상 설정'),top);
   box.append(el('h4','','화면 담기'));const grid=el('div','sc-grid');box.append(grid);
-  Object.keys(NAMES).forEach(id=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[id]);b.onclick=()=>{H.film=film().concat(id);again()};grid.append(b);
+  Object.keys(NAMES).forEach(id=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[id]);b.onclick=()=>{const a=(H.hold||[]).slice(0,film().length);a[film().length]=0;H.hold=a;H.film=film().concat(id);again()};grid.append(b);
     setTimeout(()=>{const s=window.IOS26&&IOS26.ALL.find(s=>s.c.id===id);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},250)});
   const L=film();box.append(el('h4','','영상 순서 ('+L.length+')'));
   L.forEach((id,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
-      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);
+      k.onclick=()=>{const n=film();const h=film().map((_,k)=>+(H.hold||[])[k]||0);if(a==='x'){n.splice(i,1);h.splice(i,1)}else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id;const t=h[i];h[i]=h[j];h[j]=t}H.film=n;H.hold=h;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);{const hl=el('label','','머무는 시간'),hs=el('select');hs.setAttribute('data-nokeep','');[['0','기본'],['1','+1초'],['2','+2초'],['3','+3초'],['5','+5초'],['10','+10초']].forEach(function(p){const o=el('option','',p[1]);o.value=p[0];hs.append(o)});hs.value=String((H.hold||[])[i]||0);hs.onchange=function(){const a=(H.hold||[]).slice();a[i]=+hs.value;H.hold=a;keep()};hl.append(hs);d.append(hl)}
     if(i&&L[i-1]==='cy-open'&&KIND[id]){const [, ,tag,menu]=KIND[id],l=el('label','','누를 곳'),se=el('select');se.setAttribute('data-nokeep','');
       (newsAt(id)<0?[]:[['news',"새 소식의 '"+tag+"' 글"]]).concat([['cnt',"'"+menu+"' 숫자칸"],['tab',"오른쪽 '"+menu+"' 메뉴"]]).forEach(p=>{const o=el('option','',p[1]);o.value=p[0];se.append(o)});
       se.value=via('cy-open',id);se.onchange=()=>{H.via=Object.assign({},H.via,{[id]:se.value});keep()};l.append(se);d.append(l)}box.append(d)});

@@ -22,8 +22,11 @@ function yt(e,m){var h=one(e,'.mh'),t=texts(h);if(t[0])t[0].textContent='@'+m.n.
 var A=VW&&APP[V];if(!A)return;
 var KEY='mycm-'+V,S={n:'나',p:'',l:[]},show=null;try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* 댓글마다 이름을 적으면 다른 사람이 치는 것(그때 사진은 기본) */
+function who(c){return String(c.n||'').trim()||S.n||'나'}
+function pic(c){return who(c)===(S.n||'나')?S.p:''}
 /* 지금 보일 내 댓글: 평소엔 '등록하기'만, 영상에서는 앞에서 show 개 */
-function mine(){var l=S.l.filter(function(c){return c.end!=='del'&&c.t.trim()});return(show==null?l:l.slice(0,show)).map(function(c){return{n:S.n||'나',t:c.t,p:S.p}})}
+function mine(){var l=S.l.filter(function(c){return c.end!=='del'&&c.t.trim()});return(show==null?l:l.slice(0,show)).map(function(c){return{n:who(c),t:c.t,p:pic(c)}})}
 function insert(){var add=[];if(!A.list)return add;var all=[].slice.call(document.querySelectorAll(A.list));if(!all.length)return add;
   var base=all.filter(function(e){return !A.reply||!e.classList.contains(A.reply)}).pop()||all[all.length-1],box=all[all.length-1].parentNode,at=all[all.length-1].nextSibling,n=all.length;
   mine().forEach(function(m){var e=base.cloneNode(true);if(A.reply)e.classList.remove(A.reply);e.removeAttribute('id');A.fill(e,m,++n);box.insertBefore(e,at);add.push(e)});return add}
@@ -38,8 +41,8 @@ function panel(){var side=document.querySelector('.ps-side');if(!side)return;
   function render(){box.innerHTML='';box.appendChild(el('h4',{},'내 댓글 (영상에서 직접 치기)'));
     var me=el('label',{},'내 이름'),mi=el('input',{type:'text'});mi.value=S.n;mi.oninput=function(){S.n=mi.value;keep();VW.redraw()};me.appendChild(mi);box.appendChild(me);
     if(V!=='every-post'&&V!=='dc-post'&&V!=='commu-daum-post'&&V!=='commu-qoo'&&V!=='commu-ins'){var ph=el('label',{},'내 사진'),f=el('input',{type:'file',accept:'image/*',id:'mycmPh'});f.onchange=function(){var x=f.files[0];if(!x){S.p='';keep();VW.redraw();return}var u=URL.createObjectURL(x),im=new Image();im.onload=function(){var k=Math.min(1,200/Math.max(im.width,im.height)),c=el('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.p=c.toDataURL('image/jpeg',.9);URL.revokeObjectURL(u);keep();VW.redraw()};im.src=u};ph.appendChild(f);box.appendChild(ph)}
-    S.l.forEach(function(c,i){var it=el('div',{'class':'it'}),a=el('label',{},'댓글'),t=el('input',{type:'text'}),b=el('label',{},'치고 나서'),s=el('select',{},'<option value="add">등록하기</option><option value="del">지우기</option>'),x=el('button',{type:'button','class':'mb'},'✕ 삭제');
-      t.value=c.t;t.oninput=function(){c.t=t.value;keep();VW.redraw()};a.appendChild(t);s.value=c.end||'add';s.onchange=function(){c.end=s.value;keep();VW.redraw()};b.appendChild(s);x.onclick=function(){S.l.splice(i,1);keep();render();VW.redraw()};it.appendChild(a);it.appendChild(b);it.appendChild(x);box.appendChild(it)});
+    S.l.forEach(function(c,i){var it=el('div',{'class':'it'}),w=el('label',{},'이름'),wi=el('input',{type:'text',placeholder:'비우면 내 이름'}),a=el('label',{},'댓글'),t=el('input',{type:'text'}),b=el('label',{},'치고 나서'),s=el('select',{},'<option value="add">등록하기</option><option value="del">지우기</option>'),x=el('button',{type:'button','class':'mb'},'✕ 삭제');
+      t.value=c.t;t.oninput=function(){c.t=t.value;keep();VW.redraw()};a.appendChild(t);s.value=c.end||'add';s.onchange=function(){c.end=s.value;keep();VW.redraw()};b.appendChild(s);wi.value=c.n||'';wi.oninput=function(){c.n=wi.value;keep();VW.redraw()};w.appendChild(wi);it.appendChild(w);x.onclick=function(){S.l.splice(i,1);keep();render();VW.redraw()};it.appendChild(a);it.appendChild(b);it.appendChild(x);box.appendChild(it)});
     var add=el('button',{type:'button','class':'mb'},'+ 내 댓글 추가');add.onclick=function(){S.l.push({t:'',end:'add'});keep();render()};box.appendChild(add);
     if(S.l.length){var go=el('button',{type:'button','class':'mb go'},'댓글 치는 영상 저장');go.onclick=function(){film().catch(function(e){console.error(e);alert('영상을 만들지 못했어요. '+(e.message||''))})};box.appendChild(go)}}
   render();
@@ -47,10 +50,10 @@ function panel(){var side=document.querySelector('.ps-side');if(!side)return;
   if(pn)pn.appendChild(box);else if(acts)acts.parentNode.insertBefore(box,acts);else side.appendChild(box)}
 
 /* ── 영상: 댓글 끝까지 내려간 뒤 키보드로 치고 등록/지우기 ── */
-var W=393,VH=1576*393/886,BAR=58;
+var W=393,VH=1920*393/1080,BAR=58;
 function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 function wait(t){return new Promise(function(r){setTimeout(r,t)})}
-async function snaps(n){var out=[],k;for(k=0;k<=n;k++){show=k;var q=VW.snap(886);await wait(250);q=VW.snap(886);if(!q)throw new Error('16:9에서는 안 돼요.');
+async function snaps(n){var out=[],k;for(k=0;k<=n;k++){show=k;var q=VW.snap(1080);await wait(250);q=VW.snap(1080);if(!q)throw new Error('16:9에서는 안 돼요.');
     if(q.W!==393){throw new Error('9:16에서만 돼요.')}
     var ys=q.its.filter(function(i){return i.e>i.y}),end=A.cut?q.H-A.cut:ys.length?Math.max.apply(null,ys.map(function(i){return i.e}))-q.TOP+10:q.H,hdr=A.hdr||(ys.length?ys[0].y-q.TOP:60);
     var s=q.c.width/393,px=q.c.getContext('2d').getImageData(3,Math.max(0,Math.min(q.c.height-1,Math.round((end-3)*s))),1,1).data;
@@ -58,7 +61,7 @@ async function snaps(n){var out=[],k;for(k=0;k<=n;k++){show=k;var q=VW.snap(886)
   show=null;VW.redraw();return out}
 function plan(shots,speed){var rate={slow:8,mid:12,fast:18}[speed],seg=[],t=.8,k=0;
   var scroll=Math.max(0,shots[0].end-(VH-BAR));var T0=t,sd=scroll?Math.min(2.6,.5+scroll/350):0;t+=sd+.3;
-  S.l.filter(function(c){return c.t.trim()}).forEach(function(c){var ks=KY.strokes(c.t),o={t:c.t,ks:ks,end:c.end||'add',chars:Array.from(c.t),a:t,k:k};
+  S.l.filter(function(c){return c.t.trim()}).forEach(function(c){var ks=KY.strokes(c.t),o={p:pic(c),t:c.t,ks:ks,end:c.end||'add',chars:Array.from(c.t),a:t,k:k};
     o.up=t+.25;o.ty=o.up+.45;o.te=o.ty+ks.length/rate;t=o.te+.6;
     if(o.end==='del'){o.da=t;o.de=t+o.chars.length*.09*12/rate;o.down=o.de+.35}else{o.press=t;o.down=t+.3;k++}
     t=o.down+1.2;o.b=t;seg.push(o)});
@@ -79,7 +82,7 @@ function frame(ctx,shots,P,u){var s=ctx.canvas.width/393,o=null,i;for(i=0;i<P.se
     if(prevEnd!=null&&fade<1){var y=prevEnd-off;if(y<VH-bot)K.G({a:1-fade},function(){K.rr(0,y-8,393,VH-bot-y+8,0,q.bg)})}
     g.drawImage(q.c,0,0,q.c.width,hdr*is,0,0,393,hdr);
     var d=O.dark,y0=VH-bot;K.rr(0,y0,393,bot,0,d?'#161618':'#fff');K.rr(0,y0,393,.8,0,d?'#333':'#e4e4e8');
-    VW.d.av(S.p,28,y0+29,16);K.rr(52,y0+10,267,38,19,d?'#2a2b2f':'#f1f2f4');
+    VW.d.av(o&&u<o.b?o.p:S.p,28,y0+29,16);K.rr(52,y0+10,267,38,19,d?'#2a2b2f':'#f1f2f4');
     var vis=text,tw=K.tw(vis,15,400);while(tw>236&&vis){vis=Array.from(vis).slice(1).join('');tw=K.tw(vis,15,400)}
     if(text)K.txt(vis,68,y0+34.5,15,400,d?'#fff':'#111');else if(!typing)K.txt('댓글 추가…',68,y0+34.5,15,400,'#9a9aa2');
     if(typing&&(u*2|0)%2===0)K.rr(68+(text?tw+1:0),y0+19,1.6,20,0,'#2f7cf6');
@@ -106,8 +109,8 @@ async function film(){var list=S.l.filter(function(c){return c.t.trim()});if(!li
   play()}
 async function encode(shots,P,info){if(!window.VideoEncoder)throw new Error('이 브라우저는 MP4 저장이 안 돼요.');
   if(!window.Mp4Muxer)await new Promise(function(r,n){var s=el('script');s.src=window.VIEW_ROOT+'lib/ios/mp4-muxer.min.js';s.onload=r;s.onerror=n;document.head.appendChild(s)});
-  var c=el('canvas');c.width=886;c.height=1576;var x=c.getContext('2d'),bad,mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:886,height:1576,frameRate:30},fastStart:'in-memory'}),
-    en=new VideoEncoder({output:function(a,m){mux.addVideoChunk(a,m)},error:function(e){bad=e}});en.configure({codec:'avc1.640033',width:886,height:1576,bitrate:10e6,framerate:30});
+  var c=el('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d'),bad,mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:1080,height:1920,frameRate:30},fastStart:'in-memory'}),
+    en=new VideoEncoder({output:function(a,m){mux.addVideoChunk(a,m)},error:function(e){bad=e}});en.configure({codec:'avc1.640033',width:1080,height:1920,bitrate:18e6,framerate:30});
   var N=Math.round(P.sec*30),i;for(i=0;i<N;i++){if(bad)throw bad;frame(x,shots,P,i/30);var f=new VideoFrame(c,{timestamp:Math.round(i*1e6/30),duration:33333});en.encode(f,{keyFrame:i%30===0});f.close();if(i%4===0){info.textContent='만드는 중 '+Math.round(i/N*100)+'%';await wait(0)}while(en.encodeQueueSize>6)await wait(4)}
   await en.flush();en.close();mux.finalize();var a=el('a');a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download=V+'-comment.mp4';document.body.appendChild(a);a.spvDone=1;a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',panel);else panel();

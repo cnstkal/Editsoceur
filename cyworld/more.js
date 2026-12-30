@@ -14,9 +14,10 @@ const init=S=>{if(!S.cyx||!S.cyx.ph)S.cyx=defs();X=S.cyx};
 const face=(key,v,x,y,z)=>{const m=K.O.img[key];if(m)cover(m,x,y,z,z);else M.head(v.mm,x,y,z)};
 /* 화면 하나: 뒤(미니홈피)와 창들. 창 자리(rect)는 배경을 껐을 때의 그림 크기 */
 function screen(id,key,rect,draw){const c=K.clips.find(q=>q.id===id);
-  const off=()=>opt('bg')==='n';
+  /* 투명 배경(배경 끄기)은 없앰: 늘 미니홈피 위에 창이 뜬 MP4·PNG(사용자 요청) */
+  const off=()=>false;
   Object.defineProperty(c,'box',{get:()=>off()?[rect[2]+40,rect[3]+40]:[WW+40,WH+40],set(){},configurable:true});
-  c.opts.push({k:'bg',n:'배경',type:'seg',v:'',l:[['','보이기'],['n','끄기']]});
+  c.opts=c.opts.filter(o=>o.k!=='bg');
   c.draw=t=>{SF.setDK(0);apply(view(X.own[id]||{}),key);M.gu=U0;const o=off();G({dx:o?20-rect[0]:20,dy:o?20-rect[1]:20},()=>draw(t,back=>{if(!o)back()}))};return c}
 /* ── 사진첩 ── */
 const picsOf=()=>X.ph.pics.length?X.ph.pics:[{id:0,def:'r36'}];
@@ -28,26 +29,31 @@ const keys=s=>{const out=[''];let done='';for(const ch of s){const u=ch.charCode
 const mineList=()=>X.ph.cms.slice(0,4).filter(c=>c.me&&String(c.x||'').trim());
 function writes(){let t=lastAt()-.6;return mineList().map(c=>{const K_=keys(String(c.x).trim()),w={c,K:K_,at:t+.5,ty:t+.85};w.done=w.ty+Math.max(.6,(K_.length-1)*.09);w.del=c.end==='del';
   w.press=w.done+.9;w.erase=w.done+.7;w.gone=w.erase+Math.max(.4,[...String(c.x).trim()].length*.07);w.end=w.del?w.gone+.5:w.press+.9;t=w.end;return w})}
+/* 내 댓글에 이름을 적으면 그 사람이 씀 */
+const by=c=>String(c.n||'').trim()||U0.n;
 const wrote=()=>{const L=writes();return L.length?L[L.length-1].end+.3:lastAt()};
 const photoPage=(x,y,w,C)=>{const p=X.ph;M.h4('사진첩',x,y,w,C,'전체 '+(+p.total||1));['전체 보기',...D.FD].forEach((f,i)=>q(f,x,y+28+i*22,12.5,i?400:700,i?TL:C));bx(x+88,y+16,1,400,'#e0e4e6');bx(x+102,y+14,w-102,24,'#f2f5f6','#d3dbdf');tl(p.title,x+110,y+30,13,700,TL,'left',w-118);shot(picsOf()[0],x+110,y+48,w-118,250);
   p.body.split('\n').slice(0,2).forEach((l,i)=>tl(l,x+104,y+322+i*20,13,400,'#555','left',w-106));bx(x+102,y+366,w-102,54,'#f2f5f6');p.cms.filter(c=>!c.me).slice(0,2).forEach((c,i)=>{const n=Math.min(70,tw(c.n,13,400));tl(c.n,x+110,y+384+i*20,13,400,C,'left',70);tl(': '+c.x,x+114+n,y+384+i*20,13,400,TL,'left',w-124-n)})};
-const RECT=[150,34,570,560];Object.defineProperty(RECT,3,{get:()=>mineList().length?596:560});
+const RECT=[150,34,570,560];Object.defineProperty(RECT,3,{get:()=>mineList().length?582:560});
 const ph=screen('cy-photo','photo',RECT,(t,bg)=>{const u=U0,p=X.ph,L=picsOf(),N=flips();let i=0;while(i<N&&t>clickAt(i+1)+.1)i++;
   const k=i?E(t,clickAt(i)+.1,.35):1,W=writes(),S0=wrote(),still=!ph.vid,sc=p.scrap&&t>S0+.1&&t<S0+1.62,done=p.scrap&&t>S0+1.65;
   bg(()=>M.hw(()=>M.hp(u,3,{tab:3,own:0,r:photoPage})));
-  M.pop(u.n+'님의 사진첩',150,34,570,RECT[3],()=>{bx(14,12,536,26,'#f2f5f6','#d3dbdf');tl(p.title,22,30,14,700,TL,'left',440);q(counter(i),542,30,12,400,GY,'right');
+  /* 영상에서는 창이 '툭' 커지며 열림(사용자 요청) */
+  /* 인터넷 창을 숨기면 창을 조금 줄여 미니홈피 안에 들어오게 */
+  const h=RECT[3],fit=CYX.noframe()?Math.min(1,536/h):1,cy=CYX.noframe()?318:34+h/2,at=(x,y)=>[435+(x-435)*fit,cy+(y-34-h/2)*fit];
+  const op=still?1:E(t,.25,.35);if(op>0)G({dy:cy-34-h/2},()=>G({s:fit*(.82+.18*op),a:Math.min(1,op*1.6),x:435,y:34+h/2},()=>M.pop(u.n+'님의 사진첩',150,34,570,RECT[3],()=>{bx(14,12,536,26,'#f2f5f6','#d3dbdf');tl(p.title,22,30,14,700,TL,'left',440);q(counter(i),542,30,12,400,GY,'right');
     clip(62,50,440,280,0,()=>{if(k<1)shot(L[i-1],62-440*k,50,440,280);shot(L[i],62+440*(1-k),50,440,280)});
     [['◀',18],['▶',516]].forEach((b,j)=>{const on=j&&i<N&&press(t,clickAt(i+1))>.4;lb(()=>rr(b[1],166,30,46,0,on?'#ddd':'#fff','#ccc',1));G({a:j?(i>=N?.35:1):(i?1:.35)},()=>q(b[0],b[1]+15,195,14,400,TL,'center'))});
     p.body.split('\n').slice(0,2).forEach((l,n)=>tl(l,20,356+n*21,13.5,400,'#555','left',440));q('스크랩',540,392,13,700,sc?'#f07818':M.tb(u),'right');
     /* 내 댓글은 등록을 누른 뒤에 목록에 올라옴 */
-    let c=p.cms.slice(0,4).filter(m=>!m.me);W.forEach(w=>{if(!w.del&&(still||t>w.press+.1))c.push({n:u.n,x:String(w.c.x).trim(),nw:1})});if(done)c.push({n:who(FRIEND.n).n,x:'퍼가요~ ♡',nw:1});c=c.slice(-4);bx(14,404,536,18+Math.max(1,c.length)*23,'#f2f5f6');
+    let c=p.cms.slice(0,4).filter(m=>!m.me);W.forEach(w=>{if(!w.del&&(still||t>w.press+.1))c.push({n:by(w.c),x:String(w.c.x).trim(),nw:1})});if(done)c.push({n:who(FRIEND.n).n,x:'퍼가요~ ♡',nw:1});c=c.slice(-4);bx(14,404,536,18+Math.max(1,c.length)*23,'#f2f5f6');
     c.forEach((m,n)=>{const Y=424+n*23,w=Math.min(90,tw(m.n,13.5,400));tl(m.n,24,Y,13.5,400,M.tb(u),'left',90);tl(': '+m.x,28+w,Y,13.5,400,TL,'left',500-w);if(m.nw)M.nn(40+w+tw(m.x,13.5,400),Y)});
     if(W.length){const w=W.find(w=>t<w.end)||W[W.length-1],on=!still&&t>w.at&&t<(w.del?w.end:w.press+.1),n=Math.min(w.K.length-1,Math.max(0,Math.floor((t-w.ty)/((w.done-w.ty)/(w.K.length-1))))),full=String(w.c.x).trim(),
       left=[...full].length-Math.max(0,Math.ceil((t-w.erase)/((w.gone-w.erase)/[...full].length))),s=!on?'':w.del&&t>w.erase?[...full].slice(0,Math.max(0,left)).join(''):t<w.ty?'':w.K[n];
-      tl(u.n,24,537,13.5,700,M.tb(u),'left',70);M.box(100,520,388,25);let v=s;while(v&&tw(v,13.5,400)>370)v=v.slice(1);tl(v,108,537,13.5,400,'#222','left',374);
-      if(on&&t%.8<.5)lu(()=>rr(109+Math.min(372,tw(v,13.5,400)),524,1,17,0,'#000'));M.bt('확인',498,521,52,!w.del&&!still?press(t,w.press):0,1)}});
+      tl(by(w.c),24,537,13.5,700,M.tb(u),'left',70);M.box(100,520,388,25);let v=s;while(v&&tw(v,13.5,400)>370)v=v.slice(1);tl(v,108,537,13.5,400,'#222','left',374);
+      if(on&&t%.8<.5)lu(()=>rr(109+Math.min(372,tw(v,13.5,400)),524,1,17,0,'#000'));M.bt('확인',498,521,52,!w.del&&!still?press(t,w.press):0,1)}})));
   if(sc)M.pop('스크랩',330,250,320,196,()=>{tl(p.title,16,30,13.5,700,TL,'left',288);q('내 사진첩',16,58,13);M.box(82,43,90,21);q('일상',88,58,13);bx(16,74,12,12,'#fff','#888');lu(()=>line([[18,80],[21,83],[26,76]],'#2f8f2f',2));q("댓글로 '퍼가요~ ♡' 남기기",34,85,13);M.bt('스크랩',82,112,72,press(t,S0+1.5),1);M.bt('취소',162,112,62,0)});
-  const P=[[0,560,420]];for(let n=1;n<=N;n++)P.push([clickAt(n),684,250,1]);W.forEach(w=>{P.push([w.at,353,593,1],[w.done+.2,420,615]);if(!w.del)P.push([w.press,677,593,1])});if(p.scrap)P.push([S0,672,450,1],[S0+1.5,450,402,1]);P.push([S0+(p.scrap?2.8:.2),600,500]);R.mouse(t,P)});
+  const P=[[0,560,420]];for(let n=1;n<=N;n++)P.push([clickAt(n),...at(684,250),1]);W.forEach(w=>{P.push([w.at,...at(353,593),1],[w.done+.2,...at(420,615)]);if(!w.del)P.push([w.press,...at(677,593),1])});if(p.scrap)P.push([S0,672,450,1],[S0+1.5,450,402,1]);P.push([S0+(p.scrap?2.8:.2),600,500]);R.mouse(t,P)});
 ph.plan=()=>wrote()+(X.ph.scrap?3.2:mineList().length?.8:.6);
 /* ── 다이어리 ── */
 const DOW='일월화수목금토',dim=(y,m)=>new Date(y,m,0).getDate();
@@ -77,7 +83,7 @@ screen('cy-ilchon','ilchon',[230,150,410,284],(t,bg)=>{const u=U0,I=X.il,v=who(I
 const hw0=M.hw;M.hw=fn=>CYX.noframe()?G({dx:3,dy:29},fn):hw0(fn);
 ['cy-open','cy-guest','cy-photo','cy-diary','cy-note','cy-ilchon'].forEach(id=>{const c=K.clips.find(q=>q.id===id),d=Object.getOwnPropertyDescriptor(c,'box'),box=d.get?d.get:()=>d.value,draw=c.draw;
   /* 창만 저장(배경 끄기)일 때는 그대로 */
-  const bare=()=>CYX.noframe()&&!(opt('bg')==='n'&&id!=='cy-open'&&id!=='cy-guest'&&id!=='cy-diary');
+  const bare=()=>CYX.noframe();
   Object.defineProperty(c,'box',{get:()=>bare()?[1018,597]:box(),set(){},configurable:true});
   c.draw=t=>bare()?G({dx:-23,dy:-49},()=>draw(t)):draw(t)});
 Object.assign(CYX,{init,dim,picsOf});Object.defineProperty(CYX,'X',{get:()=>X});

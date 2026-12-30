@@ -14,13 +14,13 @@ let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM){const s=FROM.s;
 function scene(id,t,from,mouse,cap){const s=screen(id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
   try{c.draw(t,977,581)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}
 const MOVE=1.2;
-function timeline(){const L=film(),T=[];let t=0;L.forEach((id,i)=>{const s=cfg.start(id,i,S.nv.load),len=clipOf(id).dur-s,move=i<L.length-1?MOVE:0;T.push({id,at:t,s,len,move});t+=len+move});return{T,total:t}}
+function timeline(){const L=film(),T=[];let t=0;L.forEach((id,i)=>{const s=cfg.start(id,i,S.nv.load),d=clipOf(id).dur-s,len=d+(+(S.nv.hold||[])[i]||0)*rate(),move=i<L.length-1?MOVE:0;T.push({id,at:t,s,d,len,move});t+=len+move});return{T,total:t}}
 const rate=()=>({slow:.75,mid:1,fast:1.35})[K.O.opt.spd]||1;
 (function(){const n=Object.assign({},clipOf(home),{id:'ed-film',name:'이어붙인 영상',opts:[],shown:null});
   Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
   n.plan=()=>Math.max(1,timeline().total/rate());
   n.draw=t=>{const {T,total}=timeline();if(!T.length)return;let now=Math.min(t*rate(),total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].len+T[i].move)i++;
-    const g=T[i],u=now-g.at,end=g.s+g.len,from=i?{s:g.s,at:cfg.link(T[i-1].id,g.id,optOf(T[i-1].id))}:null;
+    const g=T[i],u=now-g.at,end=g.s+g.d,from=i?{s:g.s,at:cfg.link(T[i-1].id,g.id,optOf(T[i-1].id))}:null;
     if(!g.move||u<g.len){scene(g.id,Math.min(g.s+u,end),from,1);return}
     /* 아래로 내려간 화면은 먼저 위로 올린 뒤 누름 */
     const v=u-g.len,cap={},up=(cfg.top||{})[g.id];scene(g.id,up!=null&&v>.2?up:end,from,0,cap);
@@ -55,11 +55,11 @@ window.SCRP=function(api){
   const v=document.getElementById('ed-vid');v.innerHTML='';const H=S.nv,sets=el('div','xc');
   sets.append(select('첫 화면 시작',H.load||'',[['','주소 치는 것부터'],['on','다 떠 있는 것부터']],x=>{H.load=x;keep()}),select('마우스 화살표',H.mouse||'',[['','보이기'],['n','숨기기']],x=>{H.mouse=x;keep()}));
   v.append(el('h4','','영상 설정'),sets,el('h4','','화면 담기'));const grid=el('div','sc-grid');v.append(grid);
-  Object.keys(NAMES).forEach(x=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[x]);b.onclick=()=>{H.film=film().concat(x);again()};grid.append(b);
+  Object.keys(NAMES).forEach(x=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[x]);b.onclick=()=>{const a=(H.hold||[]).slice(0,film().length);a[film().length]=0;H.hold=a;H.film=film().concat(x);again()};grid.append(b);
     setTimeout(()=>{const s=window.IOS26&&screen(x);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},300)});
   const L=film();v.append(el('h4','','영상 순서 ('+L.length+')'));
   L.forEach((x,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
-      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=x}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[x]),ops);v.append(d)});
+      k.onclick=()=>{const n=film();const h=film().map((_,k)=>+(H.hold||[])[k]||0);if(a==='x'){n.splice(i,1);h.splice(i,1)}else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=x;const t=h[i];h[i]=h[j];h[j]=t}H.film=n;H.hold=h;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[x]),ops);{const hl=el('label','','머무는 시간'),hs=el('select');hs.setAttribute('data-nokeep','');[['0','기본'],['1','+1초'],['2','+2초'],['3','+3초'],['5','+5초'],['10','+10초']].forEach(function(p){const o=el('option','',p[1]);o.value=p[0];hs.append(o)});hs.value=String((H.hold||[])[i]||0);hs.onchange=function(){const a=(H.hold||[]).slice();a[i]=+hs.value;H.hold=a;keep()};hl.append(hs);d.append(hl)};v.append(d)});
   v.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'));
   shown=TABS.filter(t=>t==='화면'||t==='영상'||t==='설정'||t==='기본'||box[t]&&box[t].children.length||other&&t==='사진');showTabs()};
 window.SCRP.init=s=>{S=s;if(!s.nv)s.nv={}};

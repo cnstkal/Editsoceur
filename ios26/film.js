@@ -35,7 +35,7 @@ function paint(T,t,px,bg,from,hide,cap){var s=T.s,c=s.c,keep=c.dur,o=S.all.opt[s
   /* 창 화면은 뜨기 전 빈 곳에 바탕색이 보이게 */if(A.key==='buddy')bg=undefined;
   FROM=from?{fx:from[0],fy:from[1],W:Math.round(T.w*px),H:Math.round(T.h*px)}:null;CAP=cap||null;
   try{IOS26.draw(off,s,Math.min(t,T.d),px,bg)}finally{FROM=CAP=null;s.vid=0;c.dur=keep;if(hide){if(had)o.mc=old;else delete o.mc}}}
-function plan(){var L=list().map(byKey),T=[],at=0;L.forEach(function(s,i){var n=info(s),move=i<L.length-1?(mouseOn()&&GO[A.key]?MOVE:FADE):0;T.push({s:s,at:at,d:n.d,w:n.w,h:n.h,move:move});at+=n.d+move});
+function plan(){var L=list().map(byKey),T=[],at=0;L.forEach(function(s,i){var n=info(s),move=i<L.length-1?(mouseOn()&&GO[A.key]?MOVE:FADE):0;var w=(+(S.fm.hold||[])[i]||0)*rate();T.push({s:s,at:at,d:n.d,wait:w,w:n.w,h:n.h,move:move});at+=n.d+w+move});
   var W=Math.max.apply(null,T.map(function(q){return q.w}).concat(1)),H=Math.max.apply(null,T.map(function(q){return q.h}).concat(1));return{T:T,total:at,W:W,H:H}}
 var P=null;
 function rate(){return({slow:.75,mid:1,fast:1.35})[(S.all.opt[FILM.k]||{}).spd]||1}
@@ -46,10 +46,10 @@ function arrow(x,px,py,k,z){x.save();x.translate(px,py);if(k>0&&k<1){x.strokeSty
 function ease(v){return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
 function film(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
   x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H);var T=P.T;if(!T.length)return;
-  var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].move)i++;
+  var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].wait+T[i].move)i++;
   var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=i&&click?go(T[i-1].s.c.id,q.s.c.id):null;
-  if(!q.move||u<=q.d){paint(q,u,px,bg,from,hide);place(x,cv,q,px);return}
-  var v=u-q.d,n=T[i+1];
+  if(!q.move||u<=q.d+q.wait){paint(q,u,px,bg,from,hide);place(x,cv,q,px);return}
+  var v=u-q.d-q.wait,n=T[i+1];
   if(!click){paint(q,q.d,px,bg,from,hide);place(x,cv,q,px);var a=Math.min(1,v/q.move);paint(n,0,px,bg,null,hide);x.globalAlpha=a;place(x,cv,n,px);x.globalAlpha=1;return}
   /* 앞 화면의 마우스가 멈춘 자리를 알아낸 뒤, 마우스 없는 끝 모습 위에서 다음 곳을 누름 */
   var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:[.55,.7];
@@ -74,10 +74,10 @@ function render(){if(!API||!window.IOS26)return;var H=S.fm,keep=function(){API.k
   box.innerHTML='';
   if(!TOUCH[A.key]){var l=el('label','','마우스 화살표'),se=el('select');se.setAttribute('data-nokeep','');[['','보이기'],['n','숨기기']].forEach(function(p){var o=el('option','',p[1]);o.value=p[0];se.append(o)});se.value=H.mouse||'';se.onchange=function(){H.mouse=se.value;keep();P=null};l.append(se);var card=el('div','xc');card.append(l);box.append(el('h4','','영상 설정'),card)}
   box.append(el('h4','','화면 담기'));var grid=el('div','sc-grid');box.append(grid);
-  screens().forEach(function(s){var b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+s.n);b.onclick=function(){H.film=list().concat(s.k);again()};grid.append(b);thumb(cv,s)});
+  screens().forEach(function(s){var b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+s.n);b.onclick=function(){var a=(H.hold||[]).slice(0,list().length);a[list().length]=0;H.hold=a;H.film=list().concat(s.k);again()};grid.append(b);thumb(cv,s)});
   var L=list();box.append(el('h4','','영상 순서 ('+L.length+')'));
   L.forEach(function(k,i){var d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(function(a){var x=el('button','xb',a[1]);x.type='button';x.setAttribute('data-a',a[0]);
-      x.onclick=function(){var n=list();if(a[0]==='x')n.splice(i,1);else{var j=a[0]==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=k}H.film=n;again()};ops.append(x)});d.append(el('b','',(i+1)+'. '+byKey(k).n),ops);box.append(d)});
+      x.onclick=function(){var n=list();var h=list().map(function(_,q){return +(H.hold||[])[q]||0});if(a[0]==='x'){n.splice(i,1);h.splice(i,1)}else{var j=a[0]==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=k;var t=h[i];h[i]=h[j];h[j]=t}H.film=n;H.hold=h;again()};ops.append(x)});d.append(el('b','',(i+1)+'. '+byKey(k).n),ops);{const hl=el('label','','머무는 시간'),hs=el('select');hs.setAttribute('data-nokeep','');[['0','기본'],['1','+1초'],['2','+2초'],['3','+3초'],['5','+5초'],['10','+10초']].forEach(function(p){const o=el('option','',p[1]);o.value=p[0];hs.append(o)});hs.value=String((H.hold||[])[i]||0);hs.onchange=function(){const a=(H.hold||[]).slice();a[i]=+hs.value;H.hold=a;keep();P=null};hl.append(hs);d.append(hl)}box.append(d)});
   box.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'))}
 /* 작은 그림은 영상 탭을 볼 때만, 보이는 것부터 */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var s=e.target.s;IOS26.draw(e.target,s,s.t<0?-s.t*s.c.dur:s.t,.3)})});

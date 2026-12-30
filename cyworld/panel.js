@@ -94,6 +94,8 @@ window.SCRP=function(api){
   const base=api.texts,pics=document.getElementById('pics');base.innerHTML='';pics.innerHTML='';
   let done=()=>{};const redraw=()=>{done();init(api.S);api.keep();api.later()},again=()=>{done();init(api.S);api.keep();api.fields();api.later()};
   const input=(name,o,k,n,area)=>{const l=el('label','',name),i=el(area?'textarea':'input');if(area)i.rows=3;i.value=o[k];i.setAttribute('data-nokeep','');i.autocomplete='off';if(n)i.inputMode='numeric';i.oninput=()=>{if(n)i.value=i.value.replace(/\D/g,'').slice(0,n);o[k]=i.value;redraw()};l.append(i);return l};
+  /* 내 댓글 칸의 이름: 비우면 미니홈피 주인 이름 */
+  const nm=c=>{const l=input('이름',c,'n');l.querySelector('input').placeholder='비우면 내 이름';return l};
   const select=(name,o,k,list,re)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;re?again():redraw()};l.append(s);return l};
   const check=(name,o,k)=>{const l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!o[k];i.setAttribute('data-nokeep','');i.onchange=()=>{o[k]=i.checked;redraw()};l.append(i,' '+name);return l};
   const card=(box,rows)=>{const d=el('div','xc');d.append(...rows);box.append(d)};
@@ -116,7 +118,7 @@ window.SCRP=function(api){
   if(id==='cy-open'){basic(H);
   setb.append(select('인터넷 창',H,'frame',[['','보이기'],['n','숨기기']]));
   list(post,'새 소식',H.news,n=>[select('종류',n,'k',[['dy','일기'],['gb','방명'],['pt','사진']]),input('내용',n,'x'),check('N 표시',n,'n')],()=>({k:'dy',x:'',n:true}),5);
-  group(pics,'사진',[api.file('cy-me','내 프로필 사진'),api.file('cy-room','미니룸 사진')]);return}
+  group(pics,'사진',[api.file('cy-me','내 프로필 사진'),api.file('cy-room','미니룸 사진·영상',null,1)]);return}
   /* 다른 화면: 미니홈피 값을 물려받고, 여기서 고친 칸만 그 화면에 따로 담음(미니홈피는 안 바뀜) */
   const Z=CYX.X,guestIs=id==='cy-guest',key=guestIs?'g':id.slice(3),own=guestIs?Q.own:(Z.own[id]=Z.own[id]||{}),O=view(own),rv=((api.S.opt[api.cur.k]||{}).do)==='r';let before=JSON.stringify(O);
   done=()=>{const was=JSON.parse(before);Object.keys(O).forEach(k=>{if(JSON.stringify(O[k])!==JSON.stringify(was[k]))own[k]=copy(O[k])});before=JSON.stringify(O)};
@@ -129,8 +131,8 @@ window.SCRP=function(api){
     group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('전체',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
     list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
     /* 내 댓글(사용자 요청): 영상에서 직접 치고, 등록하거나 등록 직전에 지움 */
-    list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';
-      return c.me?[mine,select('치고 나서',c,'end',[['add','등록하기'],['del','지우기']]),input('댓글',c,'x')]:[mine,input('이름',c,'n'),input('댓글',c,'x')]},()=>({n:'새 친구',x:''}),4)}
+    list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';if(c.me&&c.n==='새 친구')c.n='';
+      return c.me?[mine,nm(c),select('치고 나서',c,'end',[['add','등록하기'],['del','지우기']]),input('댓글',c,'x')]:[mine,input('이름',c,'n'),input('댓글',c,'x')]},()=>({n:'새 친구',x:''}),4)}
   else if(id==='cy-diary'){const d=Z.dy,nums=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[String(a+i),(a+i)+u]);d.d=String(Math.min(+d.d,CYX.dim(+d.y,+d.m)));
     group(dyb,'날짜',[select('년도',d,'y',nums(2000,2010,'년'),1),select('월',d,'m',nums(1,12,'월'),1),select('날짜',d,'d',nums(1,CYX.dim(+d.y,+d.m),'일'))]);
     group(dyb,'기분 · 날씨',[select('기분',d,'mood',Object.keys(D.MO).map(k=>[k,D.MO[k][0]])),select('날씨',d,'we',Object.keys(D.WE).map(k=>[k,D.WE[k]]))]);
