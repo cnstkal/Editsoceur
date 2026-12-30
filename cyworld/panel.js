@@ -1,0 +1,86 @@
+/* 싸이월드 미니홈피 편집칸(기본·게시글·사진, 사용자 요청). oldweb/lib 는 복사본이라 고치지 않고,
+   미니홈피 그리기(CYMO.hp·home·pl)를 여기서 감싸 내 값(S.cy)으로 그린다. 좌표는 원래 것 그대로.
+   m.js·m1.js 다음, ios26/shell.js 앞에 불러온다. */
+(function(){
+const {G,rr,cir,line,tw,clip}=K,I=IG,{lb,lu,tl}=IG,{T,im,bx,q}=RMO,D=CYD,M=CYMO,TL='#444',GY='#999',BU=M.BU,MY='haneul81',U0=D.U[0];
+const NAV=['홈','프로필','다이어리','사진첩','게시판','방명록'],RK=[[30,'#ef6a78'],[20000,'#6cb06a'],[100,'#5fa9ad'],[12,'#666'],[30,'#d9b310']];
+const defaults=()=>({skin:'sky',today:'17',total:'8431',tt:'하늘이네 다락방',td:'flutter',it:'오늘도 하늘 한 번 보기.\n느리게 걸어도 괜찮아 ^-^',n:'이하늘',sx:'여',by:'1985.04.12',link:'http://www.cyworld.com/haneul81',
+  cnt:{dy:['1','4'],pt:['0','5'],bd:['0','3'],gb:['1','6']},
+  news:[{k:'dy',x:'첫눈이 왔다.',n:true},{k:'gb',x:'하늘아~ 들렀다 간다!',n:true},{k:'gb',x:'방명록 1등 놓쳤네.',n:false},{k:'pt',x:'거품 눈사람 라떼',n:false},{k:'gb',x:'언니 이번 주에 시간 돼요?',n:false}],
+  bgm:'읽지 않은 쪽지 - 서연우',rank:[{n:'액티브',v:'12'},{n:'페이머스',v:'8431'},{n:'프렌들리',v:'46'},{n:'카르마',v:'3'},{n:'카인드',v:'5'}],scrap:'5',fav:'4'});
+let H=defaults();
+const num=v=>+v||0;
+function init(S){if(!S.cy||!S.cy.cnt)S.cy=Object.assign(defaults(),S.cy);H=S.cy;D.BG.my=[H.bgm,'',2,1,0,'#8fc7e8'];
+  Object.assign(U0,{sk:D.SK[H.skin]?H.skin:'sky',cnt:[num(H.today),num(H.total)],tt:H.tt,td:H.td,it:H.it,n:H.n,sx:H.sx,by:H.by,bgm:['my']})}
+const cover=(m,x,y,w,h)=>{const k=Math.max(w/m.width,h/m.height),sw=w/k,sh=h/k;lu(()=>K.c().drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,x,y,w,h))};
+/* 재생기: 제목만 */
+const pl0=M.pl;M.pl=(k,x,y,t,C)=>{if(k!=='my')return pl0(k,x,y,t,C);lb(()=>rr(x,y,146,66,4,'#e3e6e8','#777',1));q('♬',x+7,y+15,13,700,'#2a9ac0');q('배경음악',x+22,y+15,12);lb(()=>rr(x+1,y+21,144,20,0,C||'#238db3'));
+  clip(x+4,y+21,138,20,0,()=>{const s=H.bgm,w=tw(s,13,400)+50,d=t<1.2?0:(t-1.2)*32%w;[0,1].forEach(i=>tl(s,x+7-d+i*w,y+36,13,400,'#fff'))});
+  const B=(X,w)=>rr(X,y+46,w,15,2,'#fff','#999',1),V=y+53.5,tri=(a,d)=>{const g=K.c();g.beginPath();g.moveTo(a,V-4);g.lineTo(a+6*d,V);g.lineTo(a,V+4);g.closePath();g.fillStyle='#222';g.fill()};
+  lu(()=>{B(x+6,17);rr(x+10,V-4,1.5,8,0,'#222');tri(x+19,-1);B(x+26,17);rr(x+31,V-3.5,7,7,0,'#222');B(x+46,17);tri(x+50,1);rr(x+58,V-4,1.5,8,0,'#222');rr(x+68,V-1,36,2,0,'#bbb');cir(x+86,V,4.5,'#777');B(x+109,31)});q('LIST',x+124.5,y+58,11.5,400,'#333','center')};
+/* 내 홈피는 고친 값, 친구 홈피는 원래 값 */
+const data=u=>{if(u.id===MY)return H;const il=M.il(u).length,d=u.dy.length,g=u.gb.length,news=M.news(u).map(n=>({k:n[0],x:I.cut(T(n[1]),0,13,210),n:n[2]<1}));
+  return{bgm:D.BG[u.bgm[0]][0],link:'http://www.cyworld.com/'+u.id,news,cnt:{dy:[1,d],pt:[0,u.pt.length],bd:[0,u.bd.length],gb:[1,g]},scrap:u.pt.length,fav:il,
+    rank:[['액티브',u.pt.length+u.bd.length+d],['페이머스',u.cnt[1]],['프렌들리',il*10+g],['카르마',D.RV.filter(r=>r[0]===u.id).length],['카인드',u.pt.reduce((n,p)=>n+p[6].length,0)]].map(r=>({n:r[0],v:r[1]}))}};
+/* 오른쪽 칸: 줄 이름·숫자(5개까지), 스크랩·즐겨찾기 */
+const side=(u,t,V)=>{const X=862,Y=36;lb(()=>{const g=K.c().createLinearGradient(0,Y,0,Y+18);g.addColorStop(0,'#777');g.addColorStop(1,'#444');rr(X,Y,146,18,2,g,'#222',1);rr(X,Y+21,146,151,0,'rgba(255,255,255,.92)')});q('CYWORLD HOME ▸▸',X+73,Y+13,12,700,'#fff','center');
+  V.rank.slice(0,5).forEach((r,i)=>{const y=Y+41+i*17,[max,col]=RK[i];tl(r.n,X+8,y,12,400,TL,'left',50);lb(()=>{rr(X+56,y-7,36,5,0,'#d0d0d0');rr(X+56,y-7,36*Math.max(.06,Math.min(1,num(r.v)/max)),5,0,col)});q('↑',X+99,y,12,700,'#e02020','center');tl(String(num(r.v)),X+107,y,12,400,TL,'left',36)});
+  lb(()=>[Y+118,Y+143].forEach(y=>{for(let i=0;i<130;i+=4)rr(X+8+i,y,2,1,0,'#999')}));tl('스크랩 '+num(V.scrap)+' 즐겨찾기 '+num(V.fav),X+8,Y+135,12,400,TL,'left',132);
+  lb(()=>{rr(X,Y+176,90,21,2,'#ffd34d','#9a7a20',1);rr(X+92,Y+176,54,21,2,'#ffd34d','#9a7a20',1)});q('내 미니홈피 가기',X+45,Y+191,11,400,'#333','center');q('로그아웃',X+119,Y+191,11,400,'#333','center');M.pl(u.id===MY?'my':u.bgm[0],X,Y+206,t,M.tb(u))};
+M.hp=(u,t,o)=>{o=o||{};const V=data(u),C=M.tb(u),on=o.ld||(()=>1),sk=o.sk||u.sk,bk=D.SK[sk].bk;M.tile(sk,0,0,1018,597);if(!on(0))return;G({dy:-18},()=>{
+  lb(()=>{rr(14,36,766,548,9,bk,'rgba(0,0,0,.28)',1);const g=K.c();g.save();g.strokeStyle='#fff';g.setLineDash([5,4]);g.beginPath();g.roundRect(19.5,41.5,755,537,6);g.stroke();g.restore();rr(26,48,742,524,6,'#e6e7e8','#8a9296',1)});
+  q('TODAY',62,70,12,400,'#666');tl(String(u.cnt[0]),105,70,12,700,'#e8542c');const tx=Math.max(130,113+tw(String(u.cnt[0]),12,700));q('|  TOTAL',tx,70,12,400,'#888');tl(u.cnt[1].toLocaleString('en-US'),tx+52,70,12,400,'#666','left',Math.max(20,228-tx-52));
+  const td=D.TD[u.ti]||{},tt=u.tt;let x=236;if(td.a){q(td.a,x,71,14,700,td.c);x+=tw(td.a,14,700)+6}tl(tt,x,71,14,700,C,'left',300);if(td.b)q(td.b,x+Math.min(300,tw(tt,14,700))+6,71,14,700,td.c);tl(V.link,756,70,12,400,GY,'right',230);
+  lb(()=>{rr(37,78,186,483,7,'#e9eaeb','#6e7478',1);rr(44,85,172,469,5,'#fff');rr(235,78,522,483,7,'#fff','#6e7478',1)});
+  const X=51,w=158;if(on(1)){const m=u.id===MY&&K.O.img['cy-me'];if(m)cover(m,X,92,w,120);else if(/^r:/.test(u.ph))clip(X,92,w,120,4,()=>M.room(u,-150,-5,t,{r:u.ph==='r:pinkroom'?u.rm:{sc:u.ph.slice(2),wl:'cream',fl:'wood',it:[],mx:248,my:222}}));else im(u.ph,'대표 사진',X,92,w,120)}lb(()=>{for(let i=0;i<w;i+=4)rr(X+i,216,2,1,0,'#777')});lb(()=>rr(X,221,w,22,4,'#fff','#9aa0a3',1));q('TODAY IS..',X+8,236,12,700,'#2a9ac0');M.face(u.td,X+83,224);q(D.MO[u.td][0],X+103,236,13);
+  if(on(2))u.it.split('\n').slice(0,8).forEach((l,i)=>tl(l,X,264+i*20,13,400,'#555','left',w));q('▸',X,440,12,400,'#f07818');q('HISTORY',X+10,440,12,400,'#333');lb(()=>{for(let i=0;i<w;i+=4)rr(X+i,447,2,1,0,'#777')});
+  const n=Math.min(90,tw(u.n,13,700));tl(u.n,X,467,13,700,'#1d3b7c','left',90);lb(()=>rr(X+n+4,456,14,14,3,'#fff','#888',1));q(u.sx==='남'?'♂':'♀',X+n+11,467,12,400,'#f07818','center');tl(u.by,X+n+22,467,12,400,'#444','left',w-n-22);tl((V.link.replace(/\/+$/,'').split('/').pop()||u.id)+'@cyworld.example',X,486,11.5,400,GY,'left',w+8);
+  lb(()=>{rr(100,500,33,22,4,'#fff','#777',1);rr(51,519,158,29,4,'#eee','#777',1);rr(51,498,50,24,4,'#eee','#777',1);rr(51.6,518,48.8,6,0,'#eee')});q('홈주인',76,513,12.5,400,'#222','center');q('나',116,514,12.5,400,'#777','center');const SY=524;bx(55,SY,150,20,'#9fdcf2','#7f9db9');q('★일촌 파도타기',59,SY+15,12.5);lu(()=>{rr(187,SY+2,16,16,2,'#c3d3fd','#98b0ea',1);line([[191,SY+8],[195,SY+12],[199,SY+8]],'#4d6185',2)});
+  if(o.r&&on(3))clip(236,79,520,481,6,()=>o.r(245,100,502,C));
+  lu(()=>[122,151,462,491].forEach(y=>{const g=K.c().createLinearGradient(0,y+3,0,y+8);[[0,'#888'],[.4,'#fff'],[1,'#777']].forEach(a=>g.addColorStop(...a));cir(219,y+5.5,4,null,'#777',1.5);cir(239,y+5.5,4,null,'#777',1.5);rr(218.5,y+3,21,5,2.5,g,'#777',.8)}));
+  NAV.forEach((nm,i)=>{const a=(o.tab||0)===i,y=94+i*31,pk=o.pk&&o.pk[0]===i?o.pk[1]:0;lb(()=>{const g=K.c();g.beginPath();g.roundRect(a?774:780,y,a?71:67,28,[0,6,6,0]);g.fillStyle=a?'#fff':C;g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.stroke();if(pk>.3){g.fillStyle='rgba(255,255,255,.3)';g.fill()}});q(nm,a?810:813,y+19,13,a?700:400,a?'#333':'#fff','center')});
+  lb(()=>rr(24,590,o.own===0?262:196,16,0,'rgba(255,255,255,.8)'));q(o.own===0?'즐겨찾기 | 일촌 신청 | 쪽지 보내기 | 창 닫기':'즐겨찾기 추가 | 주소 복사 | 창 닫기',32,602,12);
+  if(on(4))side(u,t,V);
+  if(o.sel!=null&&o.sel>=0){const L=M.il(u),n=L.length+1;lb(()=>rr(55,SY-n*19-2,190,n*19+2,0,'#fff','#444',1));L.forEach((l,i)=>{const y=SY-n*19+i*19;if(o.sel===i+1)lb(()=>rr(56,y-1,188,19,0,'#316ac5'));tl(T(M.U(l[0]).n)+' ('+T(l[1])+')',61,y+13,12.5,400,o.sel===i+1?'#fff':TL)});q('▶ 랜덤 파도타기',61,SY-6,12.5)}})};
+/* 홈 오른쪽: 새 소식(5개까지), 글 숫자, 미니룸(사진을 넣으면 사진) */
+M.home=(u,t,o)=>(x,y,w,C)=>{o=o||{};const V=data(u),on=o.ld||(()=>1);q('Updated news',x,y,13,700,BU);q('TODAY STORY',x+tw('Updated news',13,700)+7,y,10,400,'#aaa');bx(x,y+6,w,1,'#d3dbdf');
+  if(on(4))V.news.slice(0,5).forEach((n,i)=>{const Y=y+24+i*20;M.bdg(n.k,x,Y);tl(n.x,x+34,Y,13,400,TL,'left',215);if(n.n)M.nn(x+38+Math.min(215,tw(n.x,13,400)),Y);M.ln(x,Y+5,270)});
+  if(on(5))[['다이어리','dy'],['사진첩','pt'],['게시판','bd'],['방명록','gb']].forEach(([s,k],i)=>{const X=x+290+(i%2)*110,Y=y+34+Math.floor(i/2)*28,c=V.cnt[k];bx(X-6,Y-18,110,28,'#fafafa','#cfd6d9');q(s,X,Y,13);tl(num(c[0])+'/'+num(c[1]),X+62,Y,13,400,'#888','left',24);if(num(c[0]))M.nn(X+87,Y)});
+  q('Mini Room',x,y+146,13,700,BU);q('EXPRESS YOURSELF',x+tw('Mini Room',13,700)+7,y+146,10,400,'#aaa');tl(u.n+'의 미니룸',x+w,y+146,13,700,BU,'right',220);bx(x,y+152,w,1,'#d3dbdf');const ry=y+158;
+  if(on(6)){bx(x+10,ry,482,262,'#fff','#c5cdd1');const m=u.id===MY&&K.O.img['cy-room'];if(m)cover(m,x+11,ry+1,480,260);else M.room(u,x+11,ry+1,t,{say:o.say&&on(7)?o.say:0,ps:o.ps});
+    if(o.own!==0){let X=x+w-8;['미니룸 꾸미기','미니미 꾸미기'].forEach(s=>{q(s,X,ry+278,12,400,TL,'right');X-=tw(s,12,400)+9;q('▸',X,ry+278,12,400,'#f07818');X-=12})}
+    q('What friends say',x,ry+301,13,700,BU);tl('한마디로 표현해봐~',x+tw('What friends say',13,700)+8,ry+301,12,400,'#555')}};
+
+/* ── 편집칸 ── */
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+/* 고른 화면에 필요 없는 탭은 띄우지 않음. 탭 줄은 kakao/studio.js 가 늦게 만들 수 있음 */
+let shown='';
+function tabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=id==='cy-open'?['화면','기본','게시글','사진']:['화면','기본','사진','설정'];let lost=0;
+  [...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
+new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();tabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
+window.SCRP=function(api){
+  const id=api.cur.c.id,post=document.getElementById('cyNews');post.innerHTML='';tabs(id);setTimeout(()=>tabs(api.now().c.id),60);
+  if(id!=='cy-open')return;
+  const base=api.texts,pics=document.getElementById('pics');base.innerHTML='';pics.innerHTML='';
+  const redraw=()=>{init(api.S);api.keep();api.later()},again=()=>{init(api.S);api.keep();api.fields();api.later()};
+  const input=(name,o,k,n,area)=>{const l=el('label','',name),i=el(area?'textarea':'input');if(area)i.rows=3;i.value=o[k];i.setAttribute('data-nokeep','');i.autocomplete='off';if(n)i.inputMode='numeric';i.oninput=()=>{if(n)i.value=i.value.replace(/\D/g,'').slice(0,n);o[k]=i.value;redraw()};l.append(i);return l};
+  const select=(name,o,k,list)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;redraw()};l.append(s);return l};
+  const check=(name,o,k)=>{const l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!o[k];i.setAttribute('data-nokeep','');i.onchange=()=>{o[k]=i.checked;redraw()};l.append(i,' '+name);return l};
+  const card=(box,rows)=>{const d=el('div','xc');d.append(...rows);box.append(d)};
+  const group=(box,title,rows)=>{box.append(el('h4','',title));card(box,rows)};
+  const pair=(a,b)=>{const d=el('div','dcr c2');d.append(a,b);return d};
+  const list=(box,title,arr,rows,make)=>{box.append(el('h4','',title+' ('+arr.length+'/5)'));
+    arr.forEach((it,i)=>{const ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);if(a!=='x')k.setAttribute('aria-label',a==='u'?'위로':'아래로');
+      k.onclick=()=>{if(a==='x')arr.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=arr.length)return;arr[i]=arr[j];arr[j]=it}again()};ops.append(k)});card(box,rows(it).concat(ops))});
+    if(arr.length<5){const a=el('button','addc','+ 추가');a.type='button';a.onclick=()=>{arr.push(make());again()};box.append(a)}};
+  group(base,'테마',[select('테마',H,'skin',Object.keys(D.SK).map(k=>[k,D.SK[k].n]))]);
+  group(base,'미니홈피',[input('이름(제목)',H,'tt'),input('링크',H,'link'),pair(input('투데이',H,'today',6),input('토탈',H,'total',9))]);
+  group(base,'프로필',[select('TODAY IS',H,'td',Object.keys(D.MO).map(k=>[k,D.MO[k][0]])),input('소개글',H,'it',0,true),input('이름',H,'n'),select('성별',H,'sx',[['여','여'],['남','남']]),input('생년월일',H,'by')]);
+  group(base,'배경음악',[input('제목',H,'bgm')]);
+  group(base,'새 글 / 전체 숫자',[['다이어리','dy'],['사진첩','pt'],['게시판','bd'],['방명록','gb']].map(([s,k])=>pair(input(s+' 새 글',H.cnt[k],0,3),input(s+' 전체',H.cnt[k],1,4))));
+  list(base,'싸이월드 홈',H.rank,r=>[pair(input('이름',r,'n'),input('↑ 숫자',r,'v',6))],()=>({n:'새 항목',v:'0'}));
+  group(base,'스크랩 · 즐겨찾기',[pair(input('스크랩',H,'scrap',5),input('즐겨찾기',H,'fav',5))]);
+  list(post,'새 소식',H.news,n=>[select('종류',n,'k',[['dy','일기'],['gb','방명'],['pt','사진']]),input('내용',n,'x'),check('N 표시',n,'n')],()=>({k:'dy',x:'',n:true}));
+  group(pics,'사진',[api.file('cy-me','내 프로필 사진'),api.file('cy-room','미니룸 사진')])};
+window.SCRP.init=init;
+})();
