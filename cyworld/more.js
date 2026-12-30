@@ -5,7 +5,7 @@ const {G,rr,cir,line,tw,clip,press,E}=K,{lb,lu,lp,tl,opt}=IG,{im,bx,q,type}=RMO,
 const {U0,MY,FRIEND,cover,view,apply}=CYX,who=n=>D.U.find(u=>u.n===n)||FRIEND;
 const nick=(a,b)=>(M.il(a).find(m=>m[0]===b.id)||['','친한 친구'])[1];
 const defs=()=>({own:{},seq:20,
-  ph:{title:'입맛이 없다',no:'1',total:'3',body:'누구 때문에 입맛이 없네 에휴',pics:[{id:1,def:'r36'},{id:2,def:'f71'},{id:3,def:'b9'}],fd:[{id:1,n:'일상'},{id:2,n:'ㄴ'}],cms:[{n:'송민기',x:'존나 잘먹고다니는데'},{n:'김태호',x:'입맛 있었다간 사람도 잡아먹겠네~'}],scrap:false},
+  ph:{title:'입맛이 없다',no:'1',total:'3',body:'누구 때문에 입맛이 없네 에휴',pics:[{id:1,def:'r36'},{id:2,def:'f71'},{id:3,def:'b9'}],fd:[{id:1,n:'일상'},{id:2,n:'ㄴ'}],first:'post',lst:[{id:91,t:'하늘',def:'f71'},{id:92,t:'오늘의 셀카',def:'b9'}],cms:[{n:'송민기',x:'존나 잘먹고다니는데'},{n:'김태호',x:'입맛 있었다간 사람도 잡아먹겠네~'}],scrap:false},
   dy:{y:'2006',m:'12',d:'28',mood:'flutter',we:'snow',x:'첫눈이 왔다.\n수업 끝나고 다 같이 운동장으로 뛰어나감.\n손이 꽁꽁 얼어도 좋았던 하루 ♪'},
   nt:{from:FRIEND.n,time:'2006-12-28 21:42',x:'야 뭐해?? ㅋㅋ\n나 미니룸 새로 꾸몄어!\n놀러 와서 방명록 꼭 남겨~',re:'응 좋아 ㅋㅋ\n이따 싸이에서 봐~'},
   il:{name:FRIEND.n,nk:nick(U0,FRIEND),mk:nick(FRIEND,U0),msg:'우리 일촌 해요 ^^'}});
@@ -33,7 +33,14 @@ function writes(){let t=lastAt()-.6;return mineList().map(c=>{const K_=keys(Stri
 const by=c=>String(c.n||'').trim()||U0.n;
 const wrote=()=>{const L=writes();return L.length?L[L.length-1].end+.3:lastAt()};
 /* 사진첩은 창을 띄우지 않고 미니홈피 안쪽이 사진첩 화면으로 바뀜(사용자 요청). x·y·w 는 안쪽 화면 자리 */
-const ph=screen('cy-photo','photo',[0,0,WW,WH],t=>{const u=U0,p=X.ph,L=picsOf(),N=flips();let i=0;while(i<N&&t>clickAt(i+1)+.1)i++;
+const ph=screen('cy-photo','photo',[0,0,WW,WH],t=>{const u=U0,p=X.ph,L=picsOf(),N=flips();
+  /* '목록부터': 작은 사진 목록이 먼저 뜨고, 첫 칸을 누르면 글로 */
+  const LT=p.first==='list'?1.8:0,T0=t,listing=LT&&(!ph.vid||t<LT);t=Math.max(0,t-LT);
+  if(listing){const lst=[{t:p.title,e:L[0],k:null}].concat((p.lst||[]).map(e=>({t:e.t,e,k:'cy-ls-'+e.id}))).slice(0,9),a=ph.vid?E(T0,.2,.3):1;
+    M.hw(()=>M.hp(u,3,{tab:3,own:0,r:(x,y,w,C)=>{if(a>0)G({a},()=>{M.h4('사진첩',x,y,w,C,'전체 '+(+p.total||1));['전체 보기',...(p.fd?p.fd.map(e=>String(e.n||'')):D.FD)].forEach((f,n)=>tl(f,x,y+28+n*22,12.5,n?400:700,n?TL:C,'left',82));bx(x+88,y+16,1,436,'#e0e4e6');
+      lst.forEach((o,n)=>{const X0=x+102+(n%3)*137,Y=y+22+Math.floor(n/3)*142;bx(X0,Y,126,106,'#fff','#c5cdd1');const m=o.k&&K.O.img[o.k];if(m)cover(m,X0+4,Y+4,118,98);else shot(o.e,X0+4,Y+4,118,98);tl(String(o.t||''),X0+63,Y+124,12.5,400,TL,'center',124)})})}}));
+    if(ph.vid)R.mouse(T0,[[0,560,420],[1.2,413,203,1]]);return}
+  let i=0;while(i<N&&t>clickAt(i+1)+.1)i++;
   const k=i?E(t,clickAt(i)+.1,.35):1,W=writes(),S0=wrote(),still=!ph.vid,sc=p.scrap&&t>S0+.1&&t<S0+1.62,done=p.scrap&&t>S0+1.65;
   const page=(x,y,w,C)=>{M.h4('사진첩',x,y,w,C,'전체 '+(+p.total||1));['전체 보기',...(p.fd?p.fd.map(e=>String(e.n||'')):D.FD)].forEach((f,n)=>tl(f,x,y+28+n*22,12.5,n?400:700,n?TL:C,'left',82));bx(x+88,y+16,1,436,'#e0e4e6');const X0=x+102,V=w-102;
     bx(X0,y+14,V,24,'#f2f5f6','#d3dbdf');tl(p.title,X0+8,y+30,13,700,TL,'left',V-60);q(counter(i),X0+V-8,y+30,12,400,GY,'right');
@@ -52,8 +59,8 @@ const ph=screen('cy-photo','photo',[0,0,WW,WH],t=>{const u=U0,p=X.ph,L=picsOf(),
   M.hw(()=>M.hp(u,3,{tab:3,own:0,r:(x,y,w,C)=>{if(op>0)G({a:op},()=>page(x,y,w,C))}}));
   if(sc)M.pop('스크랩',330,250,320,196,()=>{tl(p.title,16,30,13.5,700,TL,'left',288);q('내 사진첩',16,58,13);M.box(82,43,90,21);q('일상',88,58,13);bx(16,74,12,12,'#fff','#888');lu(()=>line([[18,80],[21,83],[26,76]],'#2f8f2f',2));q("댓글로 '퍼가요~ ♡' 남기기",34,85,13);M.bt('스크랩',82,112,72,press(t,S0+1.5),1);M.bt('취소',162,112,62,0)});
   /* 마우스 자리: 안쪽 화면 좌표에서 창 틀만큼(3,11) 옮김 */
-  const P=[[0,560,420]];for(let n=1;n<=N;n++)P.push([clickAt(n),733,267,1]);W.forEach(w=>{P.push([w.at,550,551,1],[w.done+.2,610,566]);if(!w.del)P.push([w.press,722,551,1])});if(p.scrap)P.push([S0,738,432,1],[S0+1.5,450,402,1]);P.push([S0+(p.scrap?2.8:.2),640,500]);R.mouse(t,P)});
-ph.plan=()=>wrote()+(X.ph.scrap?3.2:mineList().length?.8:.6);
+  const P=[[0,...(LT?[413,203]:[560,420])]];for(let n=1;n<=N;n++)P.push([clickAt(n),733,267,1]);W.forEach(w=>{P.push([w.at,550,551,1],[w.done+.2,610,566]);if(!w.del)P.push([w.press,722,551,1])});if(p.scrap)P.push([S0,738,432,1],[S0+1.5,450,402,1]);P.push([S0+(p.scrap?2.8:.2),640,500]);R.mouse(t,P)});
+ph.plan=()=>(X.ph.first==='list'?1.8:0)+wrote()+(X.ph.scrap?3.2:mineList().length?.8:.6);
 /* ── 다이어리 ── */
 const DOW='일월화수목금토',dim=(y,m)=>new Date(y,m,0).getDate();
 screen('cy-diary','diary',[0,0,WW,WH],(t)=>{const u=U0,d=X.dy,Y_=+d.y,mo=+d.m,day=Math.min(+d.d,dim(Y_,mo)),first=new Date(Y_,mo-1,1).getDay(),all=d.x.split('\n').slice(0,11).join('\n'),A=[.8,1.5],w0=2,n=Math.floor(Math.max(0,Math.min(1,(t-w0)/(Math.min(4,all.length*.075)||1)))*all.length),L=all.slice(0,n).split('\n');

@@ -13,7 +13,11 @@ const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(id=>NAMES[id]),mouseO
 /* 처음부터 떠 있기: 순서대로 뜨는 조건을 뺌 */
 const flat=o=>CYX.H.load==='on'&&o&&o.ld?{...o,ld:undefined}:o,hp=M.hp,home=M.home;M.hp=(u,t,o)=>hp(u,t,flat(o));M.home=(u,t,o)=>home(u,t,flat(o));
 /* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
-let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM)p=[[p[0][0],...FROM]].concat(p.slice(1));if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
+let FROM=null,CAP=null;
+/* 싸이월드 마우스: 조금 작게, 누를 때 동그라미가 퍼짐(사용자 요청) */
+const A0=K.ptr,small=(x,y,k)=>G({s:.78-.14*(k||0),x,y},()=>A0(x,y,0));
+const m0=(t,p)=>{if(IG.opt('mc')==='n')return;p.forEach(q=>{const d=t-q[0];if(q[3]&&d>=0&&d<.45)IG.lu(()=>{const g=K.c();g.save();g.globalAlpha*=1-d/.45;g.beginPath();g.arc(q[1],q[2],5+d*48,0,7);g.lineWidth=4.5;g.strokeStyle='#fff';g.stroke();g.lineWidth=2.5;g.strokeStyle='#f07818';g.stroke();g.restore()})});K.mouse(t,p,small,.6,press)};
+R.mouse=(t,p)=>{if(FROM)p=[[p[0][0],...FROM]].concat(p.slice(1));if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
 /* 화면 하나를 그 화면의 설정대로 t 초 모습으로 */
 function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,CYX.S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
   try{c.draw(t,1064,688)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}

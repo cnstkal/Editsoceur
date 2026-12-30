@@ -129,11 +129,14 @@ window.SCRP=function(api){
     list(pics,'방명록 글',Q.gb,g=>[api.file('cy-gb-'+g.id,'상대 프로필 이미지'),pair(input('넘버',g,'no',5),input('이름',g,'name')),input('날짜',g,'date'),input('멘트',g,'x',0,true),input('답글 (안 써도 됨)',g,'re')],()=>({id:++Q.seq,no:String(num(Q.gb[0]&&Q.gb[0].no)+1),name:'새 친구',date:'2006.12.29 12:00',x:'',re:''}))}
   else if(id==='cy-photo'){const P=Z.ph;
     if(!P.fd)P.fd=D.FD.map(n=>({id:++Z.seq,n}));
+    if(!P.lst)P.lst=[{id:91,t:'하늘',def:'f71'},{id:92,t:'오늘의 셀카',def:'b9'}];if(!P.first)P.first='post';
+    group(post,'처음 화면',[select('사진첩 열면',P,'first',[['post','글 바로'],['list','목록부터']])]);
     group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('전체',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
     list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
     /* 내 댓글(사용자 요청): 영상에서 직접 치고, 등록하거나 등록 직전에 지움 */
     list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';if(c.me&&c.n==='새 친구')c.n='';
       return c.me?[mine,nm(c),select('치고 나서',c,'end',[['add','등록하기'],['del','지우기']]),input('댓글',c,'x')]:[mine,input('이름',c,'n'),input('댓글',c,'x')]},()=>({n:'새 친구',x:''}),4);
+    list(post,'목록의 다른 칸',P.lst,e=>[input('제목',e,'t'),api.file('cy-ls-'+e.id,'작은 사진')],()=>({id:++Z.seq,t:'',def:''}),8);
     list(post,'폴더',P.fd,e=>[input('폴더 이름',e,'n')],()=>({id:++Z.seq,n:'새 폴더'}),12)}
   else if(id==='cy-diary'){const d=Z.dy,nums=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[String(a+i),(a+i)+u]);d.d=String(Math.min(+d.d,CYX.dim(+d.y,+d.m)));
     group(dyb,'날짜',[select('년도',d,'y',nums(2000,2010,'년'),1),select('월',d,'m',nums(1,12,'월'),1),select('날짜',d,'d',nums(1,CYX.dim(+d.y,+d.m),'일'))]);
