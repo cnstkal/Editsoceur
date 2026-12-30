@@ -30,6 +30,9 @@ function init(s){S=s;if(!s.hd||!s.hd.rd||!s.hd.cam)s.hd=Object.assign(defaults()
 /* ── 그림 ── */
 const who=(n,g,x,y,a,m)=>{let w=tw(n,12,700);if(m)w=Math.min(w,m);if(a==='center')x-=(w+11)/2;if(g)M.ic(g,x,y-10);q(n,x+11,y,12,700,LK,'left',m)};
 const photo=(e,x,y,w,h)=>{const mine=K.O.img['rm-hd-'+e.id];im(mine?'hd-'+e.id:e.def||'hd-'+e.id,'사진',x,y,w,h)};
+/* 게시글·사진첩에 넣은 사진: 직접 써보기의 캠 화질 보정 + 왼쪽 위 하두리 로고(사용자 요청). 넣은 사진이 없으면 기본 그림(이미 입혀져 있음) */
+const SHOT=new WeakMap();
+const snap=(e,x,y,w,h)=>{const m=K.O.img['rm-hd-'+e.id];if(!m)return photo(e,x,y,w,h);let c=SHOT.get(m);if(!c){c=HC.mk(640,480);HC.draw(c,0,{s:{k:'i',m},sd:7});SHOT.set(m,c)}lu(()=>K.c().drawImage(c,x,y,w,h))};
 const thumb=(e,x,y,w)=>{const h=w*.75;lb(()=>rr(x-2,y-2,w+4,h+4,0,'#fff','#9aa9c2',1));photo(e,x,y,w,h);q(e.s,x+w/2,y+h+17,12,400,LK,'center',w+14);who(e.n,e.g,x+w/2,y+h+32,'center',w)};
 M.head=(on,me)=>{HDL.draw(K.c(),8,8,168);const r=me?'로그아웃 | 쪽지함 | 공지사항 | 이용안내':'로그인 | 회원가입 | 쪽지함 | 공지사항 | 이용안내';q(r,966,20,12,400,LK,'right');if(me){const w=tw(r,12,400);q('님',958-w,20,12,400,TL,'right');q(me==='my'?H.nick:K.T('별빛소녀'),946-w,20,12,700,TL,'right',300)}
   bx(420,32,80,21,'#fff','#8ba7cf');q('캠사진',426,47,12,400,'#333');lu(()=>line([[486,40],[490,45],[494,40]],'#333',1.6));bx(502,32,190,21,'#fff','#8ba7cf');if(H.q)q(H.q,508,47,12,400,'#333','left',180);M.b('검색',698,32,48,0);q('인기검색어: '+H.kw,966,47,12,400,GY,'right',214);
@@ -77,12 +80,12 @@ function side(){const a=H.al,X=8;lb(()=>{rr(X,99,190,360,0,'#fff','#6f9bd6',1);r
   M.b('친구추가',X+14,408,76,0);M.b('쪽지',X+100,408,76,0);M.b('1:1 채팅',X+14,434,76,0);M.b('화상채팅',X+100,434,76,0,'blu')}
 const tabs=()=>{['사진첩 ('+H.ph.length+')','프로필','방명록'].forEach((s,i)=>{bx(210+i*114,99,110,27,i?'#eaf2fb':BU,'#a9c4e6');q(s,265+i*114,117,12,i?400:700,i?LK:'#fff','center')});lb(()=>rr(210,126,758,2,0,BU))};
 const gender=()=>H.al.sex==='남자'?'m':'f';
-function album(dn){side();tabs();q('사진 '+H.ph.length+'장   최신순 | 추천순 | 조회순 | 댓글순',214,148,12);H.ph.forEach((e,i)=>{const X=226+(i%4)*186,Y=168+Math.floor(i/4)*180;lb(()=>rr(X-2,Y-2,164,124,0,!i&&dn?'#ffe9a8':'#fff',!i&&dn?OR:'#9aa9c2',1));photo(e,X,Y,160,120);q(e.s,X+80,Y+137,12,400,LK,'center',174);who(H.al.nick,gender(),X+80,Y+152,'center',150);q('조회 '+e.v+' · 추천 '+e.rc,X+80,Y+167,12,400,GY,'center')})}
+function album(dn){side();tabs();q('사진 '+H.ph.length+'장   최신순 | 추천순 | 조회순 | 댓글순',214,148,12);H.ph.forEach((e,i)=>{const X=226+(i%4)*186,Y=168+Math.floor(i/4)*180;lb(()=>rr(X-2,Y-2,164,124,0,!i&&dn?'#ffe9a8':'#fff',!i&&dn?OR:'#9aa9c2',1));snap(e,X,Y,160,120);q(e.s,X+80,Y+137,12,400,LK,'center',174);who(H.al.nick,gender(),X+80,Y+152,'center',150);q('조회 '+e.v+' · 추천 '+e.rc,X+80,Y+167,12,400,GY,'center')})}
 const albumH=()=>Math.max(581,H.ph.length?168+Math.floor((H.ph.length-1)/4)*180+182:581);
 const endP=()=>174+Math.max(1,H.rd.photos.length)*388-12;
 function lay(rows){const e=endP(),first=e+130,input=Math.max(e+126,first+24*(rows-1)+14);return{e,first,input,h:Math.max(581,input+56)}}
 /* 게시물 사진: 첫 장을 안 넣었으면 사진첩 첫 사진 */
-const big=(p,i,y)=>{const own=K.O.img['rm-hd-'+p.id];photo(own||i||!H.ph[0]?p:H.ph[0],349,y+8,480,360)};
+const big=(p,i,y)=>{const own=K.O.img['rm-hd-'+p.id];snap(own||i||!H.ph[0]?p:H.ph[0],349,y+8,480,360)};
 const cm=(c,y)=>{const re=c.re?18:0;if(c.g)M.ic(c.g,222+re,y-10);if(re)q('└',222,y,12,400,GY);q(c.n,234+re,y,12,700,LK,'left',120);q(c.x,360,y,12,400,TL,'left',500);q(c.d,960,y,12,400,GY,'right',84);lb(()=>{for(let i=0;i<744;i+=4)rr(216+i,y+8,2,1,0,'#c4d6ee')});if(c.nw)M.N(366+Math.min(500,tw(c.x,12,400)),y)};
 /* o: rows 댓글 줄, added 새로 단 수, rc 추천 더하기, pr 추천 눌림, ps 저장 눌림, typed 치는 글, pk 등록 눌림, t */
 function read(o){const d=H.rd,title=d.title||(H.ph[0]?H.ph[0].s:''),L=lay(o.full),e=L.e;side();tabs();
@@ -153,20 +156,26 @@ function talk(){const k=RATE[(K.O.opt||{}).spd]||1;let t=.3,on=null;const L=H.ca
 
 /* ── 탭 ── */
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const TABS={'hd-open':['화면','기본','꾸미기','사진'],'hd-album':['화면','기본','사진'],'hd-read':['화면','기본','게시글','댓글','영상'],'hd-room':['화면','기본','채팅','사진','설정']};
-function showTabs(id){const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=TABS[id]||['화면','기본','꾸미기','사진'];let lost=0;[...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
+const TABS={'hd-open':['화면','기본','꾸미기','사진'],'hd-album':['화면','기본','사진'],'hd-read':['화면','기본','게시글','댓글','영상'],'hd-room':['화면','기본','채팅','사진','설정'],'hd-post':['화면','기본','설정']};
+/* 탭 줄은 kakao/studio.js 가 늦게 만들 수 있어, 생기는 순간에도 맞춤(느린 곳에서 모든 탭이 보이던 문제) */
+let shown='';
+new MutationObserver((m,ob)=>{if(shown&&document.querySelector('.ps-side .ps-seg')){ob.disconnect();showTabs(shown)}}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
+function showTabs(id){shown=id;const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=(TABS[id]||['화면','기본']).slice();if(id==='hd-post'&&document.querySelector('#pics input'))L.push('사진');let lost=0;[...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 window.SCRP=function(api){
   const $=i=>document.getElementById(i),base=$('hdBase'),deco=$('hdDeco'),pics=$('hdPics'),post=$('hdPost'),cms=$('hdCms'),vid=$('hdVid'),chat=$('hdChat'),set=$('hdSet'),id=api.cur.c.id;
   $('common').hidden=id==='hd-room';
   [base,deco,pics,post,cms,vid,chat,set].forEach(b=>b.innerHTML='');
   showTabs(id);setTimeout(()=>showTabs(api.now().c.id),60);
-  if(!TABS[id])return;
+  if(id==='hd-post')return;
   api.texts.innerHTML='';$('pics').innerHTML='';
   const redraw=()=>{api.keep();api.later()},again=()=>{api.keep();api.fields();api.later()};
   const input=(name,o,k,num,type,ph)=>{const l=el('label','',name),i=el('input');if(type)i.type=type;i.value=o[k];if(ph)i.placeholder=ph;i.setAttribute('data-nokeep','');i.autocomplete='off';if(num)i.inputMode='numeric';i.oninput=()=>{if(num)i.value=i.value.replace(/\D/g,'').slice(0,num);o[k]=i.value;redraw()};l.append(i);return l};
   const select=(name,o,k,list,re)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const x=el('option','',p[1]);x.value=p[0];s.append(x)});s.value=o[k];s.onchange=()=>{o[k]=s.value;re?again():redraw()};l.append(s);return l};
   const check=(name,o,k,re)=>{const l=el('label','xk'),i=el('input');i.type='checkbox';i.checked=!!o[k];i.setAttribute('data-nokeep','');i.onchange=()=>{o[k]=i.checked;re?again():redraw()};l.append(i,' '+name);return l};
   const card=(box,rows)=>{const d=el('div','xc');rows.forEach(r=>r&&d.append(r));box.append(d);return d};
+  /* 같은 묶음은 제목 + 네모(사용자 요청) */
+  const group=(box,title,rows)=>{box.append(el('h4','',title));return card(box,rows)};
+  const pair=(a,b)=>{const d=el('div','dcr c2');d.append(a,b);return d};
   /* 더하고 빼는 목록. 카드 아래 한 줄: ↑ ↓ ✕ 삭제 (다른 화면들의 .ops 모양) */
   const list=(box,title,arr,max,rows,make,drop)=>{box.append(el('h4','',title+(max?' ('+arr.length+'/'+max+')':' ('+arr.length+')')));
     arr.forEach((it,i)=>{const ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);if(a!=='x')k.setAttribute('aria-label',a==='u'?'위로':'아래로');
@@ -176,7 +185,9 @@ window.SCRP=function(api){
   if(id==='hd-room'){const C=H.cam,names=()=>[['you',C.you||'상대'],['me',H.nick||'나'],['sys','안내 글']];
     const who=()=>chat.querySelectorAll('select[data-who]').forEach(s=>names().forEach((p,i)=>{s.options[i].textContent=p[1]}));
     const named=(name,o,k)=>{const l=input(name,o,k),i=l.querySelector('input'),f=i.oninput;i.oninput=()=>{f();who()};return l};
-    base.append(check('화상채팅 창 띄우기',C,'pop',1),named('상대 이름',C,'you'),input('상대 상태 메시지',C,'msg'),named('내 이름',H,'nick'),check('카메라 켜짐',C,'cam'),check('마이크 켜짐',C,'mic'));
+    group(base,'화상채팅 창',[check('화상채팅 창 띄우기',C,'pop',1),check('카메라 켜짐',C,'cam'),check('마이크 켜짐',C,'mic')]);
+    group(base,'상대',[named('이름',C,'you'),input('상태 메시지',C,'msg')]);
+    group(base,'나',[named('내 이름',H,'nick')]);
     list(base,'화상채팅방 목록',C.rooms,0,r=>[input('방 이름',r,'n'),select('그림',r,'ic',[['talk','말풍선'],['mic','마이크']]),input('참여자 수',r,'c')],()=>({n:'새 방',c:'1/8',ic:'talk'}));
     list(chat,'채팅',C.chat,0,m=>{const s=select('보낸 사람',m,'w',names());s.querySelector('select').setAttribute('data-who','');return[s,input('내용',m,'x')]},()=>({w:'me',x:''}));
     pics.append(api.file('rm-hd-cpf','상대 프로필 사진'),api.file('rm-hd-cyou','상대 화상화면'),api.file('rm-hd-cme','내 화상화면'));
@@ -184,12 +195,12 @@ window.SCRP=function(api){
     if(C.pop)set.append(range('창 위치 (가로)','x',440),range('창 위치 (세로)','y',160),select('마우스 화살표 (영상)',C,'mouse',[['','보이기'],['n','숨기기']]));
     else{const o={f:api.S.frame?'1':''},s=select('인터넷 창 틀',o,'f',[['','숨기기'],['1','보이기']]);s.querySelector('select').addEventListener('change',()=>{api.S.frame=!!o.f;redraw()});set.append(s)}
     return}
-  /* 기본: 몇 칸 안 되므로 네모로 묶지 않음(사용자 요청) */
-  base.append(input('검색창 입력',H,'q'),input('인기 검색어',H,'kw'));
+  group(base,'검색',[input('검색창 입력',H,'q'),input('인기 검색어',H,'kw')]);
   if(id==='hd-open'){
-    base.append(check('로그인한 상태 (로그아웃 단추)',H,'login',1));
-    if(H.login)base.append(input('닉네임',H,'nick'),api.file('rm-hd-me','내 사진'),input('쪽지',H,'memo',4),input('접속중 친구',H,'friends',4),input('오늘 방문',H,'today',7));
-    else base.append(input('아이디',H,'uid'),input('비밀번호',H,'pw',0,'password'));
+    const lg=[check('로그인한 상태 (로그아웃 단추)',H,'login',1)];
+    if(H.login)lg.push(input('닉네임',H,'nick'),api.file('rm-hd-me','내 사진'),input('쪽지',H,'memo',4),input('접속중 친구',H,'friends',4),input('오늘 방문',H,'today',7));
+    else lg.push(input('아이디',H,'uid'),input('비밀번호',H,'pw',0,'password'));
+    group(base,'로그인',lg);
     list(deco,'인기 사용자 TOP 8',H.top,8,u=>[input('이름',u,'n'),input('토탈 방문자',u,'v',9)],()=>({n:'새 친구',g:'',v:'0'}));
     list(deco,'지금 접속중',H.on,0,u=>[input('이름',u,'n')],()=>({n:'새 친구',g:''}));
     deco.append(el('h4','','공지사항'));card(deco,H.notice.map((n,i)=>input('공지 '+(i+1),H.notice,i)));
@@ -199,11 +210,12 @@ window.SCRP=function(api){
     pics.append(el('h4','','오늘의 얼짱'));card(pics,rows(H.star));
     list(pics,'인기 캠 사진',H.pop,6,rows,make,drop);
     list(pics,'새로 등록된 캠 사진',H.nw,10,rows,make,drop);return}
-  if(id==='hd-read')base.append(input('내 이름',H,'nick'));
-  const a=H.al;base.append(input('닉네임',a,'nick'),api.file('rm-hd-pf','프로필 사진'),input('상태 메시지',a,'msg'),select('성별',a,'sex',[['여자','여자'],['남자','남자']]),input('나이',a,'age',3),input('지역',a,'area'),input('취미',a,'hobby'),input('투데이',a,'today',6),input('토탈',a,'total',9));
+  if(id==='hd-read')group(base,'나',[input('내 이름',H,'nick')]);
+  const a=H.al;group(base,'프로필',[input('닉네임',a,'nick'),api.file('rm-hd-pf','프로필 사진'),input('상태 메시지',a,'msg'),select('성별',a,'sex',[['여자','여자'],['남자','남자']]),input('나이',a,'age',3),input('지역',a,'area'),input('취미',a,'hobby'),pair(input('투데이',a,'today',6),input('토탈',a,'total',9))]);
   if(id==='hd-album'){list(pics,'사진',H.ph,0,e=>[input('코멘트',e,'s'),input('조회수',e,'v',8),input('추천수',e,'rc',8),file(e,'사진')],()=>({id:++H.seq,s:'새 사진',v:'0',rc:'0',def:''}),drop);return}
   const d=H.rd,V=H.vid;
-  post.append(input('제목',d,'title',0,'','사진첩 첫 사진 코멘트'),input('설명',d,'text'),input('날짜',d,'date'),input('조회수',d,'v',8),input('추천수',d,'rc',8),input('댓글수',d,'cc',8,'','댓글 개수대로'));
+  group(post,'글',[input('제목',d,'title',0,'','사진첩 첫 사진 코멘트'),input('설명',d,'text'),input('날짜',d,'date')]);
+  group(post,'숫자',[input('조회수',d,'v',8),input('추천수',d,'rc',8),input('댓글수',d,'cc',8,'','댓글 개수대로')]);
   list(post,'메인 사진',d.photos,0,e=>[file(e,'사진')],()=>({id:++H.seq,def:''}),drop);
   list(cms,'댓글',d.cms,0,c=>[input('이름',c,'n'),input('코멘트',c,'x'),input('시간·날짜',c,'d'),check('답글',c,'re')],()=>({n:'새 친구',g:'',x:'',d:'12.29 15:20',re:false}));
   vid.append(select('시작',V,'from',[['album','사진첩에서 눌러 들어가기'],['post','게시물에서 스크롤만']]),select('누를 단추',V,'btn',[['rc','추천하기'],['save','내 컴퓨터에 저장'],['both','둘 다'],['none','안 누르기']]),select('댓글',V,'write',[['y','쓰기'],['n','안 쓰기']],1));
