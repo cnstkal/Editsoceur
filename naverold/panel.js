@@ -1,9 +1,6 @@
-/* 옛 네이버 편집 탭(사용자 요청): 문구를 '기사 제목'처럼 이름 붙인 칸으로, 묶음은 네모로. '영상' 탭에서 화면을 담아 이어붙인다.
-   값은 shell.js 의 S.edit(원래 문구 → 바꾼 문구)에 저장하고, 영상 설정은 S.nv. ready.js 다음, shell.js 앞에 불러온다. */
+/* 옛 네이버 편집 칸과 영상 이어붙이기 설정(사용자 요청). 공용 부분은 ../oldweb/edit.js. */
 (function(){
-const {G,tw}=K,R=RMO,Z=NVMO,D=OND,X=Z.X0;
-const TABS=['화면','기본','게시글','댓글','목록','사진','영상','설정'];
-const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const {tw}=K,D=OND,X=NVMO.X0;
 const news=y=>D.N.filter(n=>n.y===y);
 
 /* ── 화면별 칸: [탭, 묶음 이름, [[이름, 원래 문구, 긴 글]…], [[사진 이름, 자리]…]] ── */
@@ -68,77 +65,19 @@ const SPEC={
   ['목록','많이 본 뉴스',F('기사 제목',[4,1,20,8,17,11,5].map(i=>L[i].t))],
   ...[['연예',20],['스포츠',23]].map(c=>['목록',c[0]+' 뉴스',[['기사 제목',L[c[1]].t]],[[c[0]+' 사진','rm-'+L[c[1]].id]]])]}};
 
-/* ── 영상: 화면을 담아 이어붙임. 앞 화면에서 다음 화면으로 가는 글자를 마우스로 눌러 넘어간다 ── */
-const NAMES={'nv-home':'첫 화면','nv-search':'검색 결과','nv-kin':'지식iN','nv-cafe':'카페','nv-blog':'블로그','nv-mail':'메일','nv-news':'뉴스 기사'};
-let S={nv:{}};
-const film=()=>(S.nv.film||['nv-home','nv-search','nv-news']).filter(id=>NAMES[id]),mouseOn=()=>S.nv.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id);
 /* 창 안 자리 = (3+가로, 113+세로) */
 const at=(x,y)=>[3+x,113+y],word=(line,w,x,y)=>at(x+tw(line.slice(0,line.indexOf(w)),13,400)+tw(w,13,400)/2,y-4);
 const BAR='네이버 홈 | 메일 | 카페 | 블로그 | 지식iN | 뉴스 | 사전 | 지식쇼핑';
 const WORD={'nv-home':'네이버 홈','nv-search':'네이버 홈','nv-kin':'지식iN','nv-cafe':'카페','nv-blog':'블로그','nv-mail':'메일','nv-news':'뉴스'};
-function link(from,to){
-  if(from==='nv-home'){const y=S.opt&&(S.opt['nv-home@첫 화면']||{}).y;if(y)return at(X+430,79);
+function link(from,to,o){
+  if(from==='nv-home'){if(o.y)return at(X+430,79);
     /* 첫 화면은 끝에서 260 만큼 내려가 있음 */
     return {'nv-search':at(X+330,20),'nv-kin':at(X+75,62),'nv-mail':at(X+308,62),'nv-cafe':at(X+336,62),'nv-blog':at(X+370,62),'nv-news':at(X+510,34)}[to]||at(X+330,20)}
   if(from==='nv-search'){const s='네이버 | 메일 | 카페 | 블로그 | 포토 | 뉴스 | 쇼핑',x=X+770-tw(s,13,400);return to==='nv-kin'?at(X+500,272):word(s,to==='nv-home'?'네이버':WORD[to],x,31)}
   return word(BAR,WORD[to],X,17)}
-/* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
-let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM){const s=FROM.s;p=[[s,...FROM.at]].concat(p.filter(k=>k[0]>s))}if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
-function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
-  try{c.draw(t,c.box&&c.box[0]||977,c.box&&c.box[1]||581)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}
-const MOVE=1.2;
-/* 화면마다 시작·끝 시각. 첫 화면은 주소를 치는 모습부터 또는 다 뜬 모습부터, 뒤에 나오면 불러오는 모습부터 */
-function timeline(){const L=film(),T=[];let t=0;L.forEach((id,i)=>{const c=clipOf(id),s=id==='nv-home'?i?1.55:S.nv.load==='on'?3.5:0:0,len=c.dur-s,move=i<L.length-1?MOVE:0;T.push({id,at:t,s,len,move});t+=len+move});return{T,total:t}}
-const rate=()=>({slow:.75,mid:1,fast:1.35})[K.O.opt.spd]||1;
-(function(){const base=clipOf('nv-home'),n=Object.assign({},base,{id:'nv-film',name:'이어붙인 영상',opts:[],shown:null});
-  Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
-  n.plan=()=>Math.max(1,timeline().total/rate());
-  n.draw=t=>{const {T,total}=timeline();if(!T.length)return;let now=Math.min(t*rate(),total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].len+T[i].move)i++;
-    const g=T[i],u=now-g.at,end=g.s+g.len,from=i?{s:g.s,at:link(T[i-1].id,g.id)}:null;
-    if(!g.move||u<g.len){scene(g.id,Math.min(g.s+u,end),from,1);return}
-    const v=u-g.len,cap={};
-    /* 뉴스 기사는 아래로 내려가 있어서 먼저 위로 올린 뒤 누름 */
-    const top=g.id==='nv-news'&&v>.2;scene(g.id,top?3.9:end,from,0,cap);
-    if(mouseOn()){const keep=K.O.opt,l=link(g.id,T[i+1].id);K.O.opt={mc:''};G({dx:20,dy:14},()=>m0(v,[[0,...(cap.at||[560,420])],[.8,...l,1]]));K.O.opt=keep}};
-  K.clips.push(n)})();
-const FILM=()=>({c:clipOf('nv-film'),k:'nv-film@film',o:{video:1,fps:30},t:0,n:'이어붙인 영상'});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#saveMp4'),on=document.querySelector('.ps-side .ps-seg button.on');
-  if(!b||!on||on.textContent!=='영상'||!film().length)return;e.stopImmediatePropagation();e.preventDefault();IOS26.clip(FILM())},true);
-
-/* ── 편집칸 ── */
-let shown=['화면','기본'];
-function showTabs(){const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return false;let lost=0;[...bar.children].forEach(b=>{const ok=shown.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click();return true}
-new MutationObserver((m,ob)=>{if(showTabs())ob.disconnect()}).observe(document.querySelector('.ps-side'),{childList:true,subtree:true});
-window.SCRP=function(api){
-  S=api.S;const cur=api.cur,id=cur.c.id,keep=()=>{api.keep();api.later()},again=()=>{api.keep();api.fields();api.later()};
-  const box={};['기본','게시글','댓글','목록','사진'].forEach(t=>{box[t]=document.getElementById('nv-'+t);box[t].innerHTML=''});
-  const opt=()=>S.opt[cur.k]=S.opt[cur.k]||{};
-  const select=(name,value,list,on)=>{const l=el('label','',name),s=el('select');s.setAttribute('data-nokeep','');list.forEach(p=>{const o=el('option','',p[1]);o.value=p[0];s.append(o)});s.value=value;s.onchange=()=>on(s.value);l.append(s);return l};
-  /* 해·할 일은 기본 탭 맨 위로(설정 탭에서는 뺌) */
-  const top=el('div','xc'),pull=(cur.c.opts||[]).filter(o=>o.k==='do'||o.k==='y');
-  pull.forEach(o=>top.append(select(o.n,opt()[o.k]||'',o.l,v=>{opt()[o.k]=v;again()})));
-  if(pull.length){box['기본'].append(top);[...document.querySelectorAll('#opts label,#opts .sc-opt')].forEach(e=>{if(pull.some(o=>e.textContent.startsWith(o.n)))e.remove()})}
-  const texts=api.texts,pics=document.getElementById('pics');
-  /* 2003·2005 첫 화면은 문구가 달라서 화면에서 찾은 칸을 그대로 씀 */
-  const other=id==='nv-home'&&opt().y;
-  texts.hidden=!other;pics.hidden=!other;
-  const used=new Set(),field=(name,key,area)=>{if(used.has(key))return null;used.add(key);const l=el('label','',name),i=el(area?'textarea':'input');i.value=S.edit[key]!=null?S.edit[key]:key;if(area)i.rows=Math.max(2,key.split('\n').length);i.setAttribute('data-nokeep','');i.autocomplete='off';
-    i.oninput=()=>{if(i.value===key)delete S.edit[key];else S.edit[key]=i.value;
-      /* 뉴스 첫 화면의 요약은 앞 두 문단 */
-      const n=news(4)[0];if(key===n.b[0]||key===n.b[1]){const k=n.b[0]+' '+n.b[1],v=(S.edit[n.b[0]]!=null?S.edit[n.b[0]]:n.b[0])+' '+(S.edit[n.b[1]]!=null?S.edit[n.b[1]]:n.b[1]);if(v===k)delete S.edit[k];else S.edit[k]=v}keep()};l.append(i);return l};
-  if(!other)SPEC[id]().forEach(([tab,title,rows,ph])=>{const fs=rows.map(r=>field(...r)).filter(Boolean);
-    if(fs.length){const d=el('div','xc');fs.forEach(f=>d.append(f));box[tab].append(el('h4','',title),d)}
-    if(ph&&ph.length){const d=el('div','xc');ph.forEach(([name,k])=>d.append(api.file(k,name)));box['사진'].append(el('h4','',title),d)}});
-  /* 영상 탭 */
-  const v=document.getElementById('nvVid');v.innerHTML='';const H=S.nv,set=el('div','xc');
-  set.append(select('첫 화면 시작',H.load||'',[['','주소 치는 것부터'],['on','다 떠 있는 것부터']],x=>{H.load=x;keep()}),select('마우스 화살표',H.mouse||'',[['','보이기'],['n','숨기기']],x=>{H.mouse=x;keep()}));
-  v.append(el('h4','','영상 설정'),set,el('h4','','화면 담기'));const grid=el('div','sc-grid');v.append(grid);
-  Object.keys(NAMES).forEach(x=>{const b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+NAMES[x]);b.onclick=()=>{H.film=film().concat(x);again()};grid.append(b);
-    setTimeout(()=>{const s=window.IOS26&&IOS26.ALL.find(s=>s.c.id===x);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},300)});
-  const L=film();v.append(el('h4','','영상 순서 ('+L.length+')'));
-  L.forEach((x,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
-      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=x}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[x]),ops);v.append(d)});
-  v.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'));
-  shown=TABS.filter(t=>t==='화면'||t==='영상'||t==='설정'||t==='기본'||box[t]&&box[t].children.length||other&&t==='사진');showTabs()};
-window.SCRP.init=s=>{S=s;if(!s.nv)s.nv={}};
+OLDEDIT({spec:SPEC,names:{'nv-home':'첫 화면','nv-search':'검색 결과','nv-kin':'지식iN','nv-cafe':'카페','nv-blog':'블로그','nv-mail':'메일','nv-news':'뉴스 기사'},def:['nv-home','nv-search','nv-news'],link,
+/* 첫 화면은 주소를 치는 것부터 또는 다 뜬 것부터, 뒤에 나오면 불러오는 것부터 */
+start:(id,i,load)=>id==='nv-home'?i?1.55:load==='on'?3.5:0:0,top:{'nv-news':3.9},other:(id,o)=>id==='nv-home'&&o.y,
+/* 뉴스 첫 화면의 요약은 앞 두 문단 */
+derive:(key,val,set)=>{const n=news(4)[0];if(key===n.b[0]||key===n.b[1])set(n.b[0]+' '+n.b[1],val(n.b[0])+' '+val(n.b[1]))}});
 })();
