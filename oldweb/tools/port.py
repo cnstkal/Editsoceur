@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).resolve().parents[2]
 lib = root / 'oldweb' / 'lib'
 SKIP = ('nozoom', 'prores', 'mp4-muxer', 'sound', 'seq', 'edit.js', 'app.js')
 shutil.rmtree(lib, ignore_errors=True)
-for app in ('cyworld', 'yahoo', 'chollian', 'haduri', 'damoim', 'naverold', 'blind'):
+for app in ('cyworld', 'yahoo', 'chollian', 'haduri', 'damoim', 'naverold', 'blind', 'pc2004'):
     html = (src / app / 'index.html').read_text(encoding='utf-8')
     for u in re.findall(r'<script src="([^"]+)"', html):
         p = u.split('?')[0]
