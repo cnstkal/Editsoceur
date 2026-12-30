@@ -21,8 +21,11 @@ function defaults(){
   d.rd={title:'',text:mine[0].x,date:'04.12.29 14:20',v:String(mine[0].v+1),rc:String(mine[0].rc),cc:'',photos:[{id:++no,def:''}],
     cms:[['별빛소녀','f','퍼가요~♡','12.29 14:41'],['★테리우스★','m','헉 연예인인줄 -_-;;','12.29 15:02'],['귀여운토끼','f','눈이 진짜 크다 @_@','12.29 15:10']].map(c=>({n:c[0],g:c[1],x:c[2],d:c[3],re:false}))};
   d.vid={from:'album',btn:'rc',write:'y',x:'와~ 넘 이뻐여 ^^b 추천 꾸욱!!',re:'감사합니당~ ^^* 답방 갈게여!!'};
+  d.cam={pop:true,you:'귀여운토끼',msg:user('bunny').dm,cam:true,mic:true,x:226,y:126,mouse:'',
+    rooms:D.R.map(r=>({n:r[1],c:r[3].length+'/'+r[4],ic:r[2]==='화상'?'mic':'talk'})),
+    chat:[['sys','화상채팅을 신청했습니다. 상대방의 응답을 기다립니다.'],['sys','화상채팅이 연결되었습니다.'],['you','오 캠 켜졌당!! ㅎㅇㅎㅇ'],['me','하이룽~ 화면 잘 보여여??'],['you','넹 완전 잘보여여~ 브이 해주세염!'],['me','ㅋㅋㅋ 님두 브이~!']].map(c=>({w:c[0],x:c[1]}))};
   d.seq=no;return d}
-function init(s){S=s;if(!s.hd||!s.hd.rd)s.hd=Object.assign(defaults(),s.hd);H=s.hd}
+function init(s){S=s;if(!s.hd||!s.hd.rd||!s.hd.cam)s.hd=Object.assign(defaults(),s.hd);H=s.hd}
 
 /* ── 그림 ── */
 const who=(n,g,x,y,a,m)=>{let w=tw(n,12,700);if(m)w=Math.min(w,m);if(a==='center')x-=(w+11)/2;if(g)M.ic(g,x,y-10);q(n,x+11,y,12,700,LK,'left',m)};
@@ -112,13 +115,50 @@ register('hd-read','사진 보기·댓글',()=>lay(rowsNow()).h,()=>{const q=tim
   const P=[[0,560,430]],e=c.L.e;if(tr>0)P.push([tr,558,e+65-c.A,1]);if(tsv>0)P.push([tsv,670,e+65-c.A,1]);
   if(c.w)P.push([c.T3+.3,480,c.L.input+11-c.dist,1],[c.reg,788,c.L.input+11-c.dist,1],[c.reg+1,660,440]);M.mouse(s,P)});
 
+/* ── 화상채팅: 뒤는 방 목록, 앞은 화상채팅 창(끄고 켜기·위치) ── */
+const roomsH=()=>Math.max(581,168+Math.max(0,H.cam.rooms.length-1)*30+40);
+function rooms(){M.bx('화상채팅',8,99,152,150,0);['전체 방','화상 방','수다 방','게임 방','음악 방','지역 방'].forEach((s,i)=>{M.ic('arr',16,133+i*20);q(s,24,141+i*20,12,i?400:700,i?LK:'#c24a00')});lb(()=>{rr(172,120,796,2,0,BU);rr(172,122,796,24,0,'#dcebfb')});q('화상채팅',172,114,12,700,NV);q('방 제목',240,138,12,700,NV);
+  H.cam.rooms.forEach((r,i)=>{const y=168+i*30;M.ic(r.ic,184,y-11);q(r.n,240,y,12,400,LK,'left',540);q(r.c,820,y,12,400,TL,'center',70);M.b('입장',890,y-15,50,0)})}
+/* 긴 말은 여러 줄로 */
+const wrap=(s,first,rest)=>{const L=[];let cur='',w=first;for(const ch of s){if(cur&&tw(cur+ch,12,400)>w){L.push(cur);cur=ch;w=rest}else cur+=ch}L.push(cur);return L};
+/* o: on 연결됨, n 보인 말 수, typed 입력칸 글, ty 상대가 치는 중, p 보내기 눌림, sec, po 내 자세, t */
+function vwin(o){const C=H.cam,t=o.t;lb(()=>{K.shade(14,6,'rgba(0,0,0,.3)',()=>rr(0,0,560,560,0,'#0831d9'));const g=K.c().createLinearGradient(0,0,0,29);[[0,'#0997ff'],[.4,'#0050ee'],[.88,'#0066ff'],[1,'#003dd7']].forEach(a=>g.addColorStop(...a));rr(0,0,560,29,0,g);rr(3,29,554,528,0,'#eaf2fb')});
+  M.ic('talk',9,10);q('화상채팅 -',28,20,13,700,'#fff');q(C.you,32+tw('화상채팅 -',13,700),20,13,700,'#fff','left',380);lu(()=>{rr(534,5,20,20,3,'#e04b28','#fff',1);line([[539,10],[549,20]],'#fff',2);line([[549,10],[539,20]],'#fff',2)});
+  photo({id:'cpf',def:'bunny1'},10,36,44,33);q(C.you,62,49,12,700,TL,'left',470);q(C.msg,62,65,12,400,GY,'left',470);
+  [[9,0],[284,1]].forEach(([X,my])=>{lb(()=>{rr(X,76,267,201,0,'#5a7bab');rr(X+2,78,263,197,0,'#0d1018')});
+    if(my){if(C.cam)M.cam('me',X+2,78,263,197,t+1,{s:{k:'v',p:'star',pose:o.po},mir:1,lg:0},['hd-cme','내 화상화면']);else q('카메라가 꺼져 있습니다',X+133,180,12,400,'#8fa0c0','center')}
+    else if(o.on)M.cam('you',X+2,78,263,197,t,{s:{k:'v',p:'bunny',pose:''},lg:0},['hd-cyou','상대 화상화면']);else q('호출하는 중입니다'+'.'.repeat(1+Math.floor(t*2.5)%3),X+133,180,12,400,'#8fa0c0','center');
+    q(my?'나':C.you,X,292,12,400,'#000','left',84);const v=my?C.mic:o.on,w=v?48*Math.abs(Math.sin(t*5.8+my)*Math.sin(t*2.3+my*2)):0;bx(X+90,284,50,7,'#fff','#8ba7cf');lb(()=>rr(X+90,284,w,7,0,'#3fae3a'))});
+  M.b(C.cam?'카메라 켜짐':'카메라 꺼짐',10,301,86,0,C.cam?'on':'');M.b(C.mic?'마이크 켜짐':'마이크 꺼짐',104,301,86,0,C.mic?'on':'');M.b('캡처',198,301,46,0);M.b('화상채팅 종료',252,301,96,0,'red');q(o.on?'00:'+String(Math.floor(o.sec)%60).padStart(2,'0'):'연결중',548,316,12,400,'#e8352c','right');
+  bx(10,332,540,166,'#fff','#8ba7cf');
+  /* 입력칸 가까이(아래)부터 쌓임 */
+  let y=490;const L=C.chat.slice(0,o.n);for(let i=L.length-1;i>=0&&y>=346;i--){const m=L[i],sys=m.w==='sys',n=sys?'':m.w==='me'?H.nick:C.you,nw=sys?0:Math.min(150,tw(n,12,700))+8,lines=wrap(m.x,524-nw,524);
+    for(let j=lines.length-1;j>=0&&y>=346;j--){q(lines[j],j?18:18+nw,y,12,400,sys?'#19903a':TL);if(!j&&!sys)q(n,18,y,12,700,m.w==='me'?'#e84a8a':NV,'left',150);y-=18}}
+  if(o.ty)q('메시지를 입력하고 있습니다...',14,512,12,400,GY);bx(10,520,460,25,'#fff','#8ba7cf');if(o.typed!=null){q(o.typed,16,537,12,400,'#000','left',444);if(t%1<.55)lu(()=>rr(17+Math.min(444,tw(o.typed,12,400)),525,1,14,0,'#000'))}M.b('보내기',480,520,68,o.p||0,'blu')}
+/* 영상 시간표: 말마다 나타나는 때. 내 말은 입력칸에 치고 보내기 */
+const RATE={slow:1.4,mid:1,fast:.7};
+function talk(){const k=RATE[(K.O.opt||{}).spd]||1;let t=.3,on=null;const L=H.cam.chat.map(m=>{const it={};if(m.w!=='sys'&&on==null){on=Math.max(t,1.6*k);t=on}
+  if(m.w==='me'){const d=Math.min(2.2,Math.max(.7,m.x.length*.08))*k;it.a=t+.5*k;it.send=it.a+d+.2;it.at=it.send+.15}else if(m.w==='you'){it.ty=t+.3*k;it.at=t+1.5*k}else it.at=t+.4*k;t=it.at+.3*k;return it});
+  if(on==null)on=1.6*k;return{L,on,end:t+1.8}}
+(function(){const base=K.clips.find(x=>x.id==='hd-view'),n=Object.assign({},base,{id:'hd-room',name:'화상채팅',opts:[],shown:null});
+  Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
+  n.plan=()=>H.cam.pop?talk().end:2.2+(roomsH()-VIEW)/speed();
+  Object.defineProperty(n,'box',{get:()=>H.cam.pop||window.OLDWEB_FRAME?[1040,760]:[977,n.vid?VIEW+1:roomsH()],set(){},configurable:true});
+  n.draw=t=>G({dx:20,dy:14},()=>{const C=H.cam,v=n.vid,pop=C.pop;if(pop)window.OLDWEB_FRAME=true;const full=!v&&!window.OLDWEB_FRAME,h=roomsH(),y=v&&!pop?Math.max(0,Math.min(h-VIEW,(t-1)*speed())):0;
+    R.win({t:'화상채팅 - 하두리',u:M.HM+'chat',ld:1,sy:y/Math.max(1,h-VIEW),nb:1,h:full?h+139:undefined},()=>G({dy:-y},()=>{M.head(4,'my');rooms()}));
+    if(!pop)return;const T=talk(),P=[[0,840,640]];let o={t:v?t:4.6,on:true,n:C.chat.length,sec:8,po:'v'};
+    if(v){o={t,on:t>=T.on,n:0,sec:Math.max(0,t-T.on),po:''};T.L.forEach((it,i)=>{const m=C.chat[i];if(t>=it.at)o.n=i+1;if(m.w==='me'){if(t>=it.a&&t<it.at)o.typed=m.x.slice(0,Math.floor(Math.min(1,(t-it.a)/Math.max(.1,it.send-it.a-.2))*m.x.length));o.p=Math.max(o.p||0,press(t,it.send));P.push([it.a,C.x+240,C.y+533],[it.send,C.x+514,C.y+533,1])}else if(it.ty&&t>=it.ty&&t<it.at)o.ty=true});if(t>T.end-2.2)o.po='v'}
+    G({dx:C.x,dy:C.y},()=>vwin(o));if(v&&C.mouse!=='n')R.mouse(t,P)});
+  K.clips.push(n)})();
+
 /* ── 탭 ── */
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const TABS={'hd-open':['기본','꾸미기','사진'],'hd-album':['기본','사진'],'hd-read':['기본','게시글','댓글','영상']};
+const TABS={'hd-open':['기본','꾸미기','사진'],'hd-album':['기본','사진'],'hd-read':['기본','게시글','댓글','영상'],'hd-room':['기본','채팅','사진','설정']};
 function showTabs(id){const bar=document.querySelector('.ps-side .ps-seg');if(!bar)return;const L=TABS[id]||['기본','꾸미기','사진'];let lost=0;[...bar.children].forEach(b=>{const ok=L.includes(b.textContent);b.style.setProperty('display',ok?'':'none',ok?'':'important');if(!ok&&b.classList.contains('on'))lost=1});if(lost)bar.firstChild.click()}
 window.SCRP=function(api){
-  const $=i=>document.getElementById(i),base=$('hdBase'),deco=$('hdDeco'),pics=$('hdPics'),post=$('hdPost'),cms=$('hdCms'),vid=$('hdVid'),id=api.cur.c.id;
-  [base,deco,pics,post,cms,vid].forEach(b=>b.innerHTML='');
+  const $=i=>document.getElementById(i),base=$('hdBase'),deco=$('hdDeco'),pics=$('hdPics'),post=$('hdPost'),cms=$('hdCms'),vid=$('hdVid'),chat=$('hdChat'),set=$('hdSet'),id=api.cur.c.id;
+  $('common').hidden=id==='hd-room';
+  [base,deco,pics,post,cms,vid,chat,set].forEach(b=>b.innerHTML='');
   showTabs(id);setTimeout(()=>showTabs(api.now().c.id),60);
   if(!TABS[id])return;
   api.texts.innerHTML='';$('pics').innerHTML='';
@@ -132,6 +172,17 @@ window.SCRP=function(api){
     arr.forEach((it,i)=>{const x=el('button','xb','✕ 삭제');x.type='button';x.onclick=()=>{arr.splice(i,1);if(drop)drop(it);again()};card(box,rows(it,i).concat(x))});
     if(!max||arr.length<max){const a=el('button','addc','+ 추가');a.type='button';a.onclick=()=>{arr.push(make());again()};box.append(a)}};
   const drop=e=>api.drop('rm-hd-'+e.id),file=(e,name)=>api.file('rm-hd-'+e.id,name);
+  if(id==='hd-room'){const C=H.cam,names=()=>[['you',C.you||'상대'],['me',H.nick||'나'],['sys','안내 글']];
+    const who=()=>chat.querySelectorAll('select[data-who]').forEach(s=>names().forEach((p,i)=>{s.options[i].textContent=p[1]}));
+    const named=(name,o,k)=>{const l=input(name,o,k),i=l.querySelector('input'),f=i.oninput;i.oninput=()=>{f();who()};return l};
+    base.append(check('화상채팅 창 띄우기',C,'pop',1),named('상대 이름',C,'you'),input('상대 상태 메시지',C,'msg'),named('내 이름',H,'nick'),check('카메라 켜짐',C,'cam'),check('마이크 켜짐',C,'mic'));
+    list(base,'화상채팅방 목록',C.rooms,0,r=>[input('방 이름',r,'n'),select('그림',r,'ic',[['talk','말풍선'],['mic','마이크']]),input('참여자 수',r,'c')],()=>({n:'새 방',c:'1/8',ic:'talk'}));
+    list(chat,'채팅',C.chat,0,m=>{const s=select('보낸 사람',m,'w',names());s.querySelector('select').setAttribute('data-who','');return[s,input('내용',m,'x')]},()=>({w:'me',x:''}));
+    pics.append(api.file('rm-hd-cpf','상대 프로필 사진'),api.file('rm-hd-cyou','상대 화상화면'),api.file('rm-hd-cme','내 화상화면'));
+    const range=(name,k,max)=>{const l=el('label','sc-rg',name),i=el('input');i.type='range';i.min=0;i.max=max;i.value=C[k];i.setAttribute('data-nokeep','');i.oninput=()=>{C[k]=+i.value;redraw()};l.append(i);return l};
+    if(C.pop)set.append(range('창 위치 (가로)','x',440),range('창 위치 (세로)','y',160),select('마우스 화살표 (영상)',C,'mouse',[['','보이기'],['n','숨기기']]));
+    else{const o={f:api.S.frame?'1':''},s=select('인터넷 창 틀',o,'f',[['','숨기기'],['1','보이기']]);s.querySelector('select').addEventListener('change',()=>{api.S.frame=!!o.f;redraw()});set.append(s)}
+    return}
   /* 기본: 몇 칸 안 되므로 네모로 묶지 않음(사용자 요청) */
   base.append(input('검색창 입력',H,'q'),input('인기 검색어',H,'kw'));
   if(id==='hd-open'){
