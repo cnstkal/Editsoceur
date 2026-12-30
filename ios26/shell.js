@@ -13,7 +13,7 @@ function phone(c){var b=box(c);return b[0]===393&&b[1]===852}
 function pos(s){return S.pos[s.k]!=null?S.pos[s.k]:s.t<0?-s.t*s.c.dur:s.t}
 /* 여백 없이 딱 맞게 그림. px = 가로 1pt 를 몇 픽셀로 */
 var tmp=document.createElement('canvas').getContext('2d');
-function draw(cv,s,t,px,bg){sync(s);var c=s.c,w=box(c)[0],h=box(c)[1],W=Math.round(w*px),H=Math.round(h*px),x=cv.getContext('2d');
+function draw(cv,s,t,px,bg){if(s.film){s.film(cv,t,px,bg);return}sync(s);var c=s.c,w=box(c)[0],h=box(c)[1],W=Math.round(w*px),H=Math.round(h*px),x=cv.getContext('2d');
   if(c.full){w=393;h=852;W=Math.round(w*px);H=Math.round(h*px);cv.width=W;cv.height=H;K.render(x,c,t,{exit:false,bg:bg});return}
   var m=Math.max(1/.9,180*1.001/Math.min(w,h)),bw=Math.ceil(W*m),bh=Math.ceil(H*m);tmp.canvas.width=bw;tmp.canvas.height=bh;K.render(tmp,c,t,{exit:false,bg:bg});cv.width=W;cv.height=H;x.drawImage(tmp.canvas,-(bw-W)/2,-(bh-H)/2)}
 var cv=$('cv');
@@ -24,7 +24,10 @@ function run(){if(!A.anim){show();return}if(matchMedia('(prefers-reduced-motion:
 function halt(){play=null}
 /* 지금 장면의 문구·사진. 조각 페이지는 Edit_video 의 kit 이라 시각 대신 구간을 받음 */
 function scanNow(){var t=pos(cur);return K.scan(cur.c,K.scanA&&/-pieces$/.test(A.key)&&!/^(phone|music|map|calendar)-/.test(A.key)?{a:t,b:t+.002}:t)}
-var tl;function later(){halt();show();clearTimeout(tl);tl=setTimeout(function(){thumbs();emo().then(function(){if(!play&&!busy)show()})},400)}
+/* 글을 치는 동안에는 그리지 않고 잠깐 멈추면 그림(싸이월드 입력 렉, 사용자 요청) */
+var tl,sl;function typing(){var a=document.activeElement;return!!a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&/^(text|number|search)$/.test(a.type))}
+function later(){var ty=typing();halt();clearTimeout(tl);clearTimeout(sl);if(ty)sl=setTimeout(function(){if(!play&&!busy)show()},220);else show();
+  tl=setTimeout(function(){thumbs();emo().then(function(){if(!play&&!busy)show()})},ty?1100:400)}
 /* 화면 목록 */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var s=e.target.s;draw(e.target,s,pos(s),phone(s.c)||s.c.full?.55:A.pc?Math.min(2,360/box(s.c)[0]):.9);sync(cur)}})},{rootMargin:'150px'});
 function thumbs(){[].forEach.call(document.querySelectorAll('.sc-list canvas'),function(c){io.unobserve(c);io.observe(c)})}

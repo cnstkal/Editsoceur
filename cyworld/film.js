@@ -4,6 +4,11 @@ const {G,press}=K,M=CYMO,R=RMO;
 const NAMES={'cy-open':'미니홈피','cy-guest':'방명록·일촌평','cy-photo':'사진첩','cy-diary':'다이어리','cy-note':'쪽지','cy-ilchon':'일촌 맺기'};
 /* 누르면 그 화면으로 가는 곳(창 안 좌표): 오른쪽 메뉴, 아래 '일촌 신청'·'쪽지 보내기' */
 const LINK={'cy-open':[815,119],'cy-diary':[815,181],'cy-photo':[815,212],'cy-guest':[815,274],'cy-ilchon':[130,608],'cy-note':[215,608]};
+/* 미니홈피에서 넘어갈 때 누를 곳(사용자 요청): '새 소식'의 그 종류 글, 글 숫자칸, 오른쪽 메뉴. 홈 오른쪽 칸의 왼쪽 위는 (248,111) */
+const KIND={'cy-diary':['dy',0,'일기','다이어리'],'cy-photo':['pt',1,'사진','사진첩'],'cy-guest':['gb',3,'방명','방명록']};
+const newsAt=id=>(CYX.H.news||[]).slice(0,5).findIndex(n=>n.k===KIND[id][0]);
+function via(prev,id){if(prev!=='cy-open'||!KIND[id])return'tab';const v=(CYX.H.via||{})[id]||'news';return v==='news'&&newsAt(id)<0?'tab':v}
+function spot(prev,id){const v=via(prev,id);if(v==='news')return[318,130+newsAt(id)*20];if(v==='cnt'){const i=KIND[id][1];return[578+(i%2)*110,140+Math.floor(i/2)*28]}return LINK[id]}
 const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(id=>NAMES[id]),mouseOn=()=>CYX.H.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id);
 /* 처음부터 떠 있기: 순서대로 뜨는 조건을 뺌 */
 const flat=o=>CYX.H.load==='on'&&o&&o.ld?{...o,ld:undefined}:o,hp=M.hp,home=M.home;M.hp=(u,t,o)=>hp(u,t,flat(o));M.home=(u,t,o)=>home(u,t,flat(o));
@@ -20,10 +25,10 @@ function timeline(){const L=film(),T=[];let at=0;L.forEach((id,i)=>{const len=le
   Object.defineProperty(n,'dur',{value:8,writable:true,configurable:true,enumerable:true});
   n.plan=()=>Math.max(1,timeline().total/rate());
   n.draw=t=>{const {T,total}=timeline();if(!T.length)return;let s=Math.min(t*rate(),total),i=0;while(i<T.length-1&&s>=T[i].at+T[i].len+T[i].move)i++;
-    const g=T[i],u=s-g.at,from=i?LINK[g.id]:null;
+    const g=T[i],u=s-g.at,from=i?spot(T[i-1].id,g.id):null;
     if(!g.move||u<g.len){scene(g.id,Math.min(u,g.len),from,1);return}
     /* 끝난 화면에서 다음 메뉴를 눌러 넘어감 */
-    const cap={};scene(g.id,g.len,from,0,cap);if(mouseOn()){const keep=K.O.opt;K.O.opt={mc:''};G(CYX.noframe()?{dx:-3,dy:-29}:{dx:20,dy:20},()=>m0(u-g.len,[[0,...(cap.at||[560,420])],[.75,...LINK[T[i+1].id],1]]));K.O.opt=keep}};
+    const cap={};scene(g.id,g.len,from,0,cap);if(mouseOn()){const keep=K.O.opt;K.O.opt={mc:''};G(CYX.noframe()?{dx:-3,dy:-29}:{dx:20,dy:20},()=>m0(u-g.len,[[0,...(cap.at||[560,420])],[.75,...spot(g.id,T[i+1].id),1]]));K.O.opt=keep}};
   K.clips.push(n)})();
 const FILM=()=>({c:clipOf('cy-film'),k:'cy-film@film',o:{video:1,fps:30},t:0,n:'이어붙인 영상'});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#saveMp4'),on=document.querySelector('.ps-side .ps-seg button.on');
@@ -38,6 +43,9 @@ window.CYFILM=api=>{const box=document.getElementById('cyVid');box.innerHTML='';
     setTimeout(()=>{const s=window.IOS26&&IOS26.ALL.find(s=>s.c.id===id);if(s&&b.isConnected)IOS26.draw(cv,s,s.t<0?-s.t*s.c.dur:s.t,.25)},250)});
   const L=film();box.append(el('h4','','영상 순서 ('+L.length+')'));
   L.forEach((id,i)=>{const d=el('div','xc'),ops=el('div','ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(([a,s])=>{const k=el('button','xb',s);k.type='button';k.setAttribute('data-a',a);
-      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);box.append(d)});
+      k.onclick=()=>{const n=film();if(a==='x')n.splice(i,1);else{const j=a==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=id}H.film=n;again()};ops.append(k)});d.append(el('b','',(i+1)+'. '+NAMES[id]),ops);
+    if(i&&L[i-1]==='cy-open'&&KIND[id]){const [, ,tag,menu]=KIND[id],l=el('label','','누를 곳'),se=el('select');se.setAttribute('data-nokeep','');
+      (newsAt(id)<0?[]:[['news',"새 소식의 '"+tag+"' 글"]]).concat([['cnt',"'"+menu+"' 숫자칸"],['tab',"오른쪽 '"+menu+"' 메뉴"]]).forEach(p=>{const o=el('option','',p[1]);o.value=p[0];se.append(o)});
+      se.value=via('cy-open',id);se.onchange=()=>{H.via=Object.assign({},H.via,{[id]:se.value});keep()};l.append(se);d.append(l)}box.append(d)});
   box.append(el('p','sc-hint',L.length?"이 탭에서 아래 '영상 저장'을 누르면 위 순서대로 이어서 저장돼요.":'화면을 눌러 담아 주세요.'))};
 })();
