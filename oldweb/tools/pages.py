@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""하두리·다모임·옛 네이버·블라인드 화면 페이지 만들기. 화면 목록은 아래 P 에 적는다.
+"""다모임·옛 네이버·블라인드 화면 페이지 만들기(하두리는 haduri/index.html·panel.js 를 손으로 고침). 화면 목록은 아래 P 에 적는다.
    python3 -I oldweb/tools/pages.py <Edit_video 폴더>   (port.py 다음에)"""
 import json, pathlib, re, sys
 src = pathlib.Path(sys.argv[1]).resolve()
@@ -9,10 +9,6 @@ V = '1'
 M = {'mp4': 1}
 # (파일, 앱, 이름, 직접 써보기, 뒤로, SCR 설정, 묶음). 시각이 음수면 길이에 대한 비율
 P = [
- ('haduri/index.html', 'haduri', '하두리', 'haduri/live.html', '../index.html', dict(pc=1, fast=1, frame=1), [
-  ('메인·촬영', [('hd-open', 4.6, '하두리 메인'), ('hd-shot', -.8, '캠 촬영')]),
-  ('사진', [('hd-view', 1, '사진첩'), ('hd-view', -.85, '사진 보기·댓글'), ('hd-deco', -.85, '사진 꾸미기')]),
-  ('채팅·게시판', [('hd-cam', -.85, '화상채팅', {'fix': 1}), ('hd-post', -.95, '게시판')])]),
  ('damoim/index.html', 'damoim', '다모임', 'damoim/live.html', '../index.html', dict(pc=1, fast=1, frame=1), [
   ('첫 화면·학교', [('dm-home', -.6, '첫 화면'), ('dm-class', -.9, '우리 반 게시판')]),
   ('꾸미기', [('dm-style', -.9, '아이스타일'), ('dm-dress', -.7, '아바타')]),
@@ -51,15 +47,12 @@ for f, app, name, live, back, cfg, groups in P:
     h = T.replace('야후! 코리아', name).replace('href="../index.html">‹ 뒤로', 'href="%s">‹ 뒤로' % back)
     h = re.sub(r'<script src="\.\./oldweb/lib/ios/kit\.js.*?</script>\n(?=<script>window\.SCR)', lambda _: ''.join('<script src="%s"></script>' % u for u in js) + '\n', h, count=1, flags=re.S)
     h = re.sub(r'window\.SCR=.*?;\n', lambda _: 'window.SCR=' + json.dumps(s, ensure_ascii=False, separators=(',', ':')) + ';\n', h, count=1)
-    if app == 'haduri':
-        h = h.replace('<style>', '<style>@font-face{font-family:HDJua;src:url(../oldweb/font/HDJua.woff2);font-weight:400 700}@font-face{font-family:HDPen;src:url(../oldweb/font/Gaegu-Bold.woff2)}', 1)
-        h = h.replace("document.fonts.load('700 13px Galmuri11','가A')", "document.fonts.load('700 13px Galmuri11','가A'),document.fonts.load('700 20px HDJua','가A'),document.fonts.load('20px HDPen','가A')")
     if app == 'blind':
         h = re.sub(r'<style>@font-face.*?(?=body\.studio)', '<style>', h, count=1)
         if cfg.get('anim'):
             h = h.replace('.sc-stage canvas{width:100%;height:auto!important}', '')
-        h = re.sub(r'/\* 도트 글꼴.*?</script>', lambda _: '</script>\n<script src="../ios26/shell.js?v=23"></script><script src="../kakao/studio.js"></script>', h, count=1, flags=re.S)
-    h = h.replace('shell.js?v=22', 'shell.js?v=23')
+        h = re.sub(r'/\* 도트 글꼴.*?</script>', lambda _: '</script>\n<script src="../ios26/shell.js?v=24"></script><script src="../kakao/studio.js"></script>', h, count=1, flags=re.S)
+    h = h.replace('shell.js?v=22', 'shell.js?v=24')
     h = h.replace('<script src="../cache-clear.js?v=9"></script>', '<script src="../cache-clear.js?v=9"></script><script src="../try.js?v=2" data-a="%s"></script>' % live)
     (R / f).parent.mkdir(exist_ok=True)
     (R / f).write_text(h, 'utf8')
