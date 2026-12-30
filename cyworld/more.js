@@ -35,7 +35,7 @@ const wrote=()=>{const L=writes();return L.length?L[L.length-1].end+.3:lastAt()}
 /* 사진첩은 창을 띄우지 않고 미니홈피 안쪽이 사진첩 화면으로 바뀜(사용자 요청). x·y·w 는 안쪽 화면 자리 */
 const ph=screen('cy-photo','photo',[0,0,WW,WH],t=>{const u=U0,p=X.ph,L=picsOf(),N=flips();let i=0;while(i<N&&t>clickAt(i+1)+.1)i++;
   const k=i?E(t,clickAt(i)+.1,.35):1,W=writes(),S0=wrote(),still=!ph.vid,sc=p.scrap&&t>S0+.1&&t<S0+1.62,done=p.scrap&&t>S0+1.65;
-  const page=(x,y,w,C)=>{M.h4('사진첩',x,y,w,C,'전체 '+(+p.total||1));['전체 보기',...D.FD].forEach((f,n)=>q(f,x,y+28+n*22,12.5,n?400:700,n?TL:C));bx(x+88,y+16,1,436,'#e0e4e6');const X0=x+102,V=w-102;
+  const page=(x,y,w,C)=>{M.h4('사진첩',x,y,w,C,'전체 '+(+p.total||1));['전체 보기',...(p.fd?p.fd.map(e=>String(e.n||'')):D.FD)].forEach((f,n)=>tl(f,x,y+28+n*22,12.5,n?400:700,n?TL:C,'left',82));bx(x+88,y+16,1,436,'#e0e4e6');const X0=x+102,V=w-102;
     bx(X0,y+14,V,24,'#f2f5f6','#d3dbdf');tl(p.title,X0+8,y+30,13,700,TL,'left',V-60);q(counter(i),X0+V-8,y+30,12,400,GY,'right');
     clip(X0,y+44,V,224,0,()=>{if(k<1)shot(L[i-1],X0-V*k,y+44,V,224);shot(L[i],X0+V*(1-k),y+44,V,224)});
     if(N)[['◀',X0+4],['▶',X0+V-30]].forEach((b,j)=>{const on=j&&i<N&&press(t,clickAt(i+1))>.4;G({a:j?(i>=N?.35:1):(i?1:.35)},()=>{lb(()=>rr(b[1],y+135,26,42,0,on?'#ddd':'#fff','#ccc',1));q(b[0],b[1]+13,y+161,13,400,TL,'center')})});
