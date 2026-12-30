@@ -17,9 +17,9 @@ const film=()=>(CYX.H.film||['cy-open','cy-photo']).filter(have),mouseOn=()=>CYX
 const flat=o=>CYX.H.load==='on'&&o&&o.ld?{...o,ld:undefined}:o,hp=M.hp,home=M.home;M.hp=(u,t,o)=>hp(u,t,flat(o));M.home=(u,t,o)=>home(u,t,flat(o));
 /* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
 let FROM=null,CAP=null;
-/* 싸이월드 마우스: 조금 작게, 누를 때 동그라미가 퍼짐(사용자 요청) */
-const A0=K.ptr,small=(x,y,k)=>G({s:.78-.14*(k||0),x,y},()=>A0(x,y,0));
-const m0=(t,p)=>{if(IG.opt('mc')==='n')return;p.forEach(q=>{const d=t-q[0];if(q[3]&&d>=0&&d<.45)IG.lu(()=>{const g=K.c();g.save();g.globalAlpha*=1-d/.45;g.beginPath();g.arc(q[1],q[2],5+d*48,0,7);g.lineWidth=4.5;g.strokeStyle='#fff';g.stroke();g.lineWidth=2.5;g.strokeStyle='#f07818';g.stroke();g.restore()})});K.mouse(t,p,small,.6,press)};
+/* 싸이월드 마우스: 조금 작게, 누를 때는 작아졌다 커지기만(사용자 요청, 퍼지는 효과 없음) */
+const A0=K.ptr,small=(x,y,k)=>G({s:.78-.26*(k||0),x,y},()=>A0(x,y,0));
+const m0=(t,p)=>{if(IG.opt('mc')!=='n')K.mouse(t,p,small,.6,press)};
 R.mouse=(t,p)=>{if(FROM)p=[[p[0][0],...FROM]].concat(p.slice(1));if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
 /* 화면 하나를 그 화면의 설정대로 t 초 모습으로 */
 function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,CYX.S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
@@ -48,7 +48,7 @@ const secs=id=>Math.round(lengthOf(id)/rate()*10)/10;
 function addAlbum(api){const X=CYX.X,n=[2,3,4].find(k=>!albums().includes(k));if(!n)return;
   const cur=api.now().c.id,from=base(cur)==='cy-photo'?cur:'cy-photo',P=JSON.parse(JSON.stringify(X['ph'+from.slice(8)]||X.ph)),id='cy-photo'+n;
   const renew=(list,key)=>(list||[]).forEach(e=>{const o=e.id;e.id=++X.seq;if(key)api.copy(key+o,key+e.id)});
-  renew(P.pics,'cy-ph-');renew(P.lst,'cy-ls-');P.first='list';X['ph'+n]=P;X.own[id]=JSON.parse(JSON.stringify(X.own[from]||{}));
+  renew(P.pics,'cy-ph-');renew(P.lst,'cy-ls-');P.first='only';if(!P.sel){const f=(P.fd||[])[1];if(f)P.sel=String(f.id)}X['ph'+n]=P;X.own[id]=JSON.parse(JSON.stringify(X.own[from]||{}));
   api.copy('cy-'+from.slice(3)+'-me','cy-'+id.slice(3)+'-me');X.al=albums().concat(n);api.keep();buttons(api);IOS26.pick(IOS26.ALL.find(s=>s.c.id===id),1)}
 function buttons(api){const all=[...document.querySelectorAll('.sc-grid button')].filter(b=>b.s&&base(b.s.c.id)==='cy-photo');if(!all.length)return;
   all.forEach(b=>{const id=b.s.c.id,ok=have(id);b.style.display=ok?'':'none';if(ok){b.s.n=label(id);b.lastChild.textContent=b.s.n}});

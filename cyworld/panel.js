@@ -132,20 +132,22 @@ window.SCRP=function(api){
       del.onclick=()=>{if(!confirm('이 사진첩을 지울까요?'))return;Z.al=(Z.al||[]).filter(k=>k!==n);delete Z['ph'+n];delete Z.own[id];H.film=(H.film||['cy-open','cy-photo']).filter(k=>k!==id);H.hold=[];api.keep();IOS26.pick(IOS26.ALL.find(s=>s.c.id==='cy-photo'),1)};post.append(del)}
 
     if(!P.fd)P.fd=D.FD.map(n=>({id:++Z.seq,n}));
-    if(!P.lst)P.lst=[{id:91,t:'하늘',def:'f71'},{id:92,t:'오늘의 셀카',def:'b9'}];if(!P.first)P.first='post';
+    if(!P.lst)P.lst=[];if(!P.first)P.first='post';if(id!=='cy-photo'&&P.first==='list')P.first='only';
     /* 기본 탭(사용자 요청): 제목 옆 '전체 N' 숫자와, 왼쪽에서 고른 카테고리 */
     const fd=P.fd||(P.fd=D.FD.map(n=>({id:++Z.seq,n})));
     if(P.all==null)P.all=P.total;
     group(base,'사진첩',[input('전체 숫자',P,'all',4),select('카테고리',P,'sel',[['','전체 보기']].concat(fd.map(e=>[String(e.id),e.n||'(이름 없음)'])))]);
     base.prepend(base.lastChild.previousSibling,base.lastChild);
     if(!fd.some(e=>String(e.id)===P.sel))P.sel='';
-    group(post,'처음 화면',[select('사진첩 열면',P,'first',[['post','글 바로'],['list','목록부터']])]);
-    group(post,'글',[input('게시글 제목',P,'title'),pair(input('번호',P,'no',4),input('장수',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
+    const cats=fd.map(e=>[String(e.id),e.n||'(이름 없음)']),c0=cats[0]?cats[0][0]:'',c1=cats[1]?cats[1][0]:c0;
+    if(!P.cat)P.cat=c0;P.lst.forEach(e=>{if(!e.cat)e.cat=c1});
+    group(post,'처음 화면',[select('사진첩 열면',P,'first',id==='cy-photo'?[['post','글 바로'],['list','목록 뒤에 글'],['only','목록만']]:[['only','목록만'],['post','글 바로']])]);
+    group(post,'글',[input('게시글 제목',P,'title'),select('카테고리',P,'cat',cats),pair(input('번호',P,'no',4),input('장수',P,'total',4)),input('내용',P,'body',0,true),check('마지막에 스크랩 누르기 (영상)',P,'scrap')]);
     list(post,'사진',P.pics,e=>[api.file('cy-ph-'+e.id,'사진')],()=>({id:++Z.seq,def:''}));
     /* 내 댓글(사용자 요청): 영상에서 직접 치고, 등록하거나 등록 직전에 지움 */
     list(post,'댓글',P.cms,c=>{const mine=check('내 댓글 (영상에서 직접 치기)',c,'me'),box=mine.querySelector('input'),on=box.onchange;box.onchange=()=>{on();again()};if(c.me&&!c.end)c.end='add';if(c.me&&c.n==='새 친구')c.n='';
       return c.me?[mine,nm(c),select('치고 나서',c,'end',[['add','등록하기'],['del','지우기']]),input('댓글',c,'x')]:[mine,input('이름',c,'n'),input('댓글',c,'x')]},()=>({n:'새 친구',x:''}),4);
-    list(post,'목록의 다른 칸',P.lst,e=>[input('제목',e,'t'),api.file('cy-ls-'+e.id,'작은 사진')],()=>({id:++Z.seq,t:'',def:''}),8);
+    list(post,'목록의 다른 칸',P.lst,e=>[input('제목',e,'t'),select('카테고리',e,'cat',cats),api.file('cy-ls-'+e.id,'작은 사진')],()=>({id:++Z.seq,t:'',def:'',cat:P.sel||c1}),8);
     list(post,'폴더',P.fd,e=>[input('폴더 이름',e,'n')],()=>({id:++Z.seq,n:'새 폴더'}),12)}
   else if(id==='cy-diary'){const d=Z.dy,nums=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[String(a+i),(a+i)+u]);d.d=String(Math.min(+d.d,CYX.dim(+d.y,+d.m)));
     group(dyb,'날짜',[select('년도',d,'y',nums(2000,2010,'년'),1),select('월',d,'m',nums(1,12,'월'),1),select('날짜',d,'d',nums(1,CYX.dim(+d.y,+d.m),'일'))]);
