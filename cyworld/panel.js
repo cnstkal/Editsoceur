@@ -4,10 +4,10 @@
 (function(){
 const {G,rr,cir,line,tw,clip}=K,I=IG,{lb,lu,tl}=IG,{T,im,bx,q}=RMO,D=CYD,M=CYMO,TL='#444',GY='#999',BU=M.BU,MY='haneul81',U0=D.U[0];
 const NAV=['홈','프로필','다이어리','사진첩','게시판','방명록'],RK=[[30,'#ef6a78'],[20000,'#6cb06a'],[100,'#5fa9ad'],[12,'#666'],[30,'#d9b310']];
-const defaults=()=>({skin:'sky',today:'17',total:'8431',tt:'하늘이네 다락방',td:'flutter',it:'오늘도 하늘 한 번 보기.\n느리게 걸어도 괜찮아 ^-^',n:'이하늘',sx:'여',by:'1985.04.12',link:'http://www.cyworld.com/haneul81',
+const defaults=()=>({skin:'sky',today:'43',total:'3230',tt:'u._.u',td:'sad',it:'기분 안좋음\n건들 ㄴ',n:'정윤호',sx:'남',by:'1999.03.23',link:'http://www.cyworld.com/haneul81',
   cnt:{dy:['1','4'],pt:['0','5'],bd:['0','3'],gb:['1','6']},
-  news:[{k:'dy',x:'첫눈이 왔다.',n:true},{k:'gb',x:'하늘아~ 들렀다 간다!',n:true},{k:'gb',x:'방명록 1등 놓쳤네.',n:false},{k:'pt',x:'거품 눈사람 라떼',n:false},{k:'gb',x:'언니 이번 주에 시간 돼요?',n:false}],
-  frame:'',bgm:'읽지 않은 쪽지 - 서연우',rank:[{n:'액티브',v:'12'},{n:'페이머스',v:'8431'},{n:'프렌들리',v:'46'},{n:'카르마',v:'3'},{n:'카인드',v:'5'}],scrap:'5',fav:'4'});
+  news:[{k:'dy',x:'우울하다',n:false},{k:'dy',x:'너무 우울하다',n:false},{k:'gb',x:'예뻐염^^',n:false},{k:'pt',x:'입맛이 없다',n:false},{k:'gb',x:'이번 주에 시간 돼요?',n:false}],
+  frame:'n',bgm:'Loveholic - 러브홀릭',rank:[{n:'액티브',v:'12'},{n:'페이머스',v:'8431'},{n:'프렌들리',v:'46'},{n:'카르마',v:'3'},{n:'카인드',v:'5'}],scrap:'5',fav:'4'});
 let H=defaults(),W=H,GUEST=false;
 const FRIEND=D.U[1],copy=v=>JSON.parse(JSON.stringify(v));
 const guests=()=>({own:{},seq:10,
