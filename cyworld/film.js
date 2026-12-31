@@ -20,7 +20,7 @@ let FROM=null,CAP=null;
 /* 싸이월드 마우스: 조금 작게, 누를 때는 작아졌다 커지기만(사용자 요청, 퍼지는 효과 없음) */
 const A0=K.ptr,small=(x,y,k)=>G({s:.78-.26*(k||0),x,y},()=>A0(x,y,0));
 const m0=(t,p)=>{if(IG.opt('mc')!=='n')K.mouse(t,p,small,.6,press)};
-R.mouse=(t,p)=>{if(FROM)p=[[p[0][0],...FROM]].concat(p.slice(1));if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
+R.mouse=(t,p)=>{if(FROM){const o=p[0];p=[[o[0],...FROM]].concat(p.slice(1).filter(k=>!(!k[3]&&k[1]===o[1]&&k[2]===o[2])))}if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
 /* 화면 하나를 그 화면의 설정대로 t 초 모습으로 */
 function scene(id,t,from,mouse,cap){const s=IOS26.ALL.find(s=>s.c.id===id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,CYX.S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
   try{c.draw(t,1064,688)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}

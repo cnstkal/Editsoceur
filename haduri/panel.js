@@ -168,6 +168,8 @@ const endY=id=>id==='hd-open'?dist():id==='hd-album'?albumH()-VIEW:id==='hd-read
 /* 화면 하나를 t 초 모습으로. o 는 OV */
 function scene(id,t,o,mouse){const c=clipOf(id);c.vid=true;OV=o;K.O.opt.mc=mouse?'':'n';try{c.draw(t,1000,720)}finally{OV=null;c.vid=false;K.O.opt.mc=''}}
 const pointer=(t,P)=>G({dx:20,dy:14},()=>M.mouse(t,P));
+/* 영상: 화면이 따로 그리는 마우스도 앞 화면에서 멈춘 자리부터(화면 좌표는 쪽 좌표 + [3,113]) */
+const km=K.mouse;K.mouse=function(t,p,...a){if(OV&&OV.from&&p&&p.length){const o=p[0];p=[[o[0],OV.from[0]+3,OV.from[1]+113]].concat(p.slice(1).filter(k=>!(!k[3]&&k[1]===o[1]&&k[2]===o[2])))}return km.call(this,t,p,...a)};
 /* 그 화면이 끝났을 때 커서 자리(쪽 좌표, 스크롤 뺀 값) */
 function cursorEnd(id,from){if(id==='hd-read'){const q=time();if(q.w)return[660,440];if(q.V.save)return[636,q.L.e+65-q.A];if(q.V.rc)return[523,q.L.e+65-q.A];return from}
   if(id==='hd-room'&&H.cam.pop&&H.cam.chat.some(m=>m.w==='me'))return[H.cam.x+511,H.cam.y+420];if(id==='hd-post')return[660,400];return from}

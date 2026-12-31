@@ -10,7 +10,7 @@ const NAMES=cfg.names,home=Object.keys(NAMES)[0];
 let S={nv:{},opt:{}};
 const film=()=>(S.nv.film||cfg.def).filter(id=>NAMES[id]),mouseOn=()=>S.nv.mouse!=='n',clipOf=id=>K.clips.find(c=>c.id===id),screen=id=>IOS26.ALL.find(s=>s.c.id===id),optOf=id=>{const s=window.IOS26&&screen(id);return s&&S.opt[s.k]||{}};
 /* 마우스: 앞 화면에서 누른 자리부터 이어지게 하고, 끝 자리를 기억 */
-let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM){const s=FROM.s;p=[[s,...FROM.at]].concat(p.filter(k=>k[0]>s))}if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
+let FROM=null,CAP=null;const m0=R.mouse;R.mouse=(t,p)=>{if(FROM){const s=FROM.s,o=p.filter(k=>k[0]<=s).pop()||p[0];p=[[s,...FROM.at]].concat(p.filter(k=>k[0]>s&&!(!k[3]&&k[1]===o[1]&&k[2]===o[2])))}if(CAP){const z=p[p.length-1];CAP.at=[z[1],z[2]]}m0(t,p)};
 function scene(id,t,from,mouse,cap){const s=screen(id),c=s.c,keep=K.O.opt;K.O.opt=Object.assign({},s.o,S.opt[s.k],{bg:'',mc:mouse&&mouseOn()?'':'n',play:1});FROM=from;CAP=cap||null;c.vid=true;
   try{c.draw(t,977,581)}finally{K.O.opt=keep;FROM=CAP=null;c.vid=false}}
 const MOVE=1.2;

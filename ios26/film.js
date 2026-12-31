@@ -24,42 +24,63 @@ function size(c){var b=typeof c.box==='function'?c.box():c.box;return b.map(func
 var probe=document.createElement('canvas'),off=document.createElement('canvas');
 function info(s){var c=s.c,keep=c.dur,d,b;s.vid=1;try{IOS26.draw(probe,s,0,.2);d=c.plan?c.plan():c.dur;b=size(c)}finally{s.vid=0;c.dur=keep}return{d:d,w:b[0],h:b[1]}}
 /* 마우스: 끝 자리를 기억하고, 다음 화면은 누른 자리에서 시작 */
-var FROM=null,CAP=null;
-if(window.K&&K.mouse){var m0=K.mouse;K.mouse=function(t,p){if((FROM||CAP)&&p&&p.length){var x=K.c(),M=x.getTransform?x.getTransform():null;if(M){var cw=x.canvas.width,ch=x.canvas.height;
-      if(FROM){var q=M.inverse().transformPoint(new DOMPoint(FROM.fx*FROM.W+(cw-FROM.W)/2,FROM.fy*FROM.H+(ch-FROM.H)/2)),s=p[0][0];p=[[s,q.x,q.y]].concat(p.filter(function(k){return k[0]>s}))}
-      if(CAP){var z=p[p.length-1],r=M.transformPoint(new DOMPoint(z[1],z[2]));CAP.p={x:r.x,y:r.y,cw:cw,ch:ch}}}}
-    var a=[t,p].concat([].slice.call(arguments,2));return m0.apply(this,a)}}
+var FROM=null,CAP=null,HIT=false,CUR=null,ON=false;
+/* 버디버디: 창마다 크기가 달라서 마우스는 창 안이 아니라 영상 위에 그림(잘리거나 튀지 않게) */
+window.FILMCUR=function(x,y,k,c){if(!ON||!c.getTransform)return false;var r=c.getTransform().transformPoint(new DOMPoint(x,y));HIT=true;CUR={x:r.x,y:r.y,k:k,cw:c.canvas.width,ch:c.canvas.height};return true};
+/* 화면이 마우스를 그리기 직전에 거침: 시작 자리를 앞 화면에서 멈춘 자리로 바꾸고, 멈춘 자리를 기억 */
+window.FILMHOOK=function(p){if((FROM||CAP)&&p&&p.length){var x=K.c(),M=x.getTransform?x.getTransform():null;if(M){var cw=x.canvas.width,ch=x.canvas.height;HIT=true;
+    if(FROM){var q=M.inverse().transformPoint(new DOMPoint(FROM.fx*FROM.W+(cw-FROM.W)/2,FROM.fy*FROM.H+(ch-FROM.H)/2)),o0=p[0],s=o0[0];
+      /* 처음 자리에서 기다리던 점은 빼야 마우스가 그리로 되돌아가지 않음 */
+      p=[[s,q.x,q.y]].concat(p.filter(function(k){return k[0]>s&&!(!k[3]&&k[1]===o0[1]&&k[2]===o0[2])}))}
+    if(CAP){var z=p[p.length-1],r=M.transformPoint(new DOMPoint(z[1],z[2]));CAP.p={x:r.x,y:r.y,cw:cw,ch:ch}}}}
+  return p};
+if(window.K&&K.mouse){var m0=K.mouse;K.mouse=function(t,p){var a=[t,window.FILMHOOK(p)].concat([].slice.call(arguments,2));return m0.apply(this,a)}}
 /* 화면 s 를 t 초 모습으로 off 에 그림. px = 가로 1pt 픽셀 */
 function paint(T,t,px,bg,from,hide,cap){var s=T.s,c=s.c,keep=c.dur,o=S.all.opt[s.k],had=o&&'mc'in o,old=had&&o.mc;
   if(hide){o=S.all.opt[s.k]=o||{};o.mc='n'}s.vid=1;c.dur=T.d;
   /* 창 화면은 뜨기 전 빈 곳에 바탕색이 보이게 */if(A.key==='buddy')bg=undefined;
   FROM=from?{fx:from[0],fy:from[1],W:Math.round(T.w*px),H:Math.round(T.h*px)}:null;CAP=cap||null;
-  try{IOS26.draw(off,s,Math.min(t,T.d),px,bg)}finally{FROM=CAP=null;s.vid=0;c.dur=keep;if(hide){if(had)o.mc=old;else delete o.mc}}}
+  CUR=null;ON=true;
+  try{IOS26.draw(off,s,Math.min(t,T.d),px,bg)}finally{ON=false;FROM=CAP=null;s.vid=0;c.dur=keep;if(hide){if(had)o.mc=old;else delete o.mc}}}
 function plan(){var L=list().map(byKey),T=[],at=0;L.forEach(function(s,i){var n=info(s),move=i<L.length-1?(s.c.id==='bd-login-open'?OPEN:mouseOn()&&GO[A.key]?MOVE:FADE):0;var w=(+(S.fm.hold||[])[i]||0)*rate();T.push({s:s,at:at,d:n.d,wait:w,w:n.w,h:n.h,move:move});at+=n.d+w+move});
   var W=Math.max.apply(null,T.map(function(q){return q.w}).concat(1)),H=Math.max.apply(null,T.map(function(q){return q.h}).concat(1));return{T:T,total:at,W:W,H:H}}
 var P=null;
+/* 마우스 자리는 영상 전체 좌표(pt)로 이어 감 */
+function rect(q){var g=geo();return{x:(g[0]-q.w)/2,y:(g[1]-q.h)/2,w:q.w,h:q.h}}
+function clicky(){return mouseOn()&&GO[A.key]}
+function fromOf(i){if(!i||!clicky())return null;var e=endOf(i-1),r=rect(P.T[i]),c=function(v){return A.key==='buddy'?v:Math.max(0,Math.min(.97,v))};return[c((e[0]-r.x)/r.w),c((e[1]-r.y)/r.h)]}
+/* i 번째 화면에서 다음으로 넘어갈 때 마우스가 있는 자리 */
+function endOf(i){var q=P.T[i];if(q.end)return q.end;var r=rect(q),n=P.T[i+1],f=fromOf(i);
+  if(q.s.c.id==='bd-login-open'){var cap={};paint(q,q.d,1,undefined,f,false,cap);
+    if(cap.p)return q.end=[r.x+r.w*(cap.p.x-(cap.p.cw-off.width)/2)/off.width,r.y+r.h*(cap.p.y-(cap.p.ch-off.height)/2)/off.height]}
+  var to=n?GO[A.key](q.s.c.id,n.s.c.id):[.55,.7];return q.end=[r.x+r.w*to[0],r.y+r.h*to[1]]}
 function rate(){return({slow:.75,mid:1,fast:1.35})[(S.all.opt[FILM.k]||{}).spd]||1}
 /* 크기가 다른 화면은 가운데에. 창 화면(버디버디)은 바탕색 둘레를 둠 */
 function geo(){var m=A.key==='buddy'?1.25:1;return[Math.round(P.W*m),Math.round(P.H*m)]}
 function place(x,cv,T,px){var k=Math.min(1,cv.width/(T.w*px),cv.height/(T.h*px)),w=off.width*k,h=off.height*k;x.drawImage(off,(cv.width-w)/2,(cv.height-h)/2,w,h);return{x:(cv.width-w)/2,y:(cv.height-h)/2,w:w,h:h}}
-function arrow(x,px,py,k,z){x.save();x.translate(px,py);if(k>0&&k<1&&A.key!=='buddy'){x.strokeStyle='rgba(0,0,0,'+(1-k)+')';x.lineWidth=1.4*z;x.beginPath();x.arc(0,0,4*z+14*z*k,0,7);x.stroke()}x.scale(z,z);x.beginPath();[[0,0],[0,16],[1,16],[4,13],[5,13],[7,18],[9,18],[9,17],[7,12],[11,12],[11,11]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=1.2;x.strokeStyle='#000';x.stroke();x.restore()}
+function arrow(x,px,py,k,z){x.save();x.translate(px,py);if(k>0&&k<1&&A.key!=='buddy'){x.strokeStyle='rgba(0,0,0,'+(1-k)+')';x.lineWidth=1.4*z;x.beginPath();x.arc(0,0,4*z+14*z*k,0,7);x.stroke()}x.scale(z,z);x.beginPath();(A.key==='buddy'?[[0,0],[0,16.5],[3.8,13],[6.3,19],[9,17.9],[6.5,12],[11.6,12]]:[[0,0],[0,16],[1,16],[4,13],[5,13],[7,18],[9,18],[9,17],[7,12],[11,12],[11,11]]).forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=A.key==='buddy'?1:1.2;x.strokeStyle='#000';x.stroke();x.restore()}
 function ease(v){return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
 function film(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
   if(bg!=='none'){x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H)}var T=P.T;if(!T.length)return;
   var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].wait+T[i].move)i++;
-  var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=i&&click?go(T[i-1].s.c.id,q.s.c.id):null;
-  if(!q.move||u<=q.d+q.wait){paint(q,u,px,bg,from,hide);place(x,cv,q,px);return}
+  var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=fromOf(i),size=A.key==='buddy'?1:1.25;
+  /* 마우스를 그리지 않는 화면에서도 앞에서 온 자리에 남김 */
+  function still(){HIT=false;paint(q,Math.min(u,q.d),px,bg,from,hide);var r=place(x,cv,q,px);
+    if(CUR)arrow(x,r.x+(CUR.x-(CUR.cw-off.width)/2)*r.w/off.width,r.y+(CUR.y-(CUR.ch-off.height)/2)*r.h/off.height,0,px*(1-.1*Math.max(0,Math.min(1,CUR.k))));
+    else if(from&&!HIT)arrow(x,r.x+r.w*from[0],r.y+r.h*from[1],0,size*px)}
+  if(!q.move||u<=q.d+q.wait){still();return}
   var v=u-q.d-q.wait,n=T[i+1];
   /* 버디버디 로그인 다음: 로그인 창이 사라지며 다음 창이 톡 커지며 열림(로그인 단추를 또 누르지 않음) */
-  if(q.s.c.id==='bd-login-open'){var m1=Math.min(1,v/OPEN),e=1-Math.pow(1-m1,3);
-    paint(q,q.d,px,bg,from,hide);x.globalAlpha=Math.max(0,1-m1*2);place(x,cv,q,px);
-    paint(n,0,px,bg,click?go(q.s.c.id,n.s.c.id):null,hide);var z=.86+.14*e;x.save();x.globalAlpha=Math.min(1,m1*1.6);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);place(x,cv,n,px);x.restore();return}
+  if(q.s.c.id==='bd-login-open'){var m1=Math.min(1,v/OPEN),e=1-Math.pow(1-m1,3),at=click?endOf(i):null;
+    paint(q,q.d,px,bg,from,click||hide);x.globalAlpha=Math.max(0,1-m1*2);place(x,cv,q,px);
+    paint(n,0,px,bg,null,click||hide);var z=.86+.14*e;x.save();x.globalAlpha=Math.min(1,m1*1.6);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);place(x,cv,n,px);x.restore();x.globalAlpha=1;
+    if(at)arrow(x,at[0]*px,at[1]*px,0,size*px);return}
   if(!click){paint(q,q.d,px,bg,from,hide);place(x,cv,q,px);var a=Math.min(1,v/q.move);paint(n,0,px,bg,null,hide);x.globalAlpha=a;place(x,cv,n,px);x.globalAlpha=1;return}
   /* 앞 화면의 마우스가 멈춘 자리를 알아낸 뒤, 마우스 없는 끝 모습 위에서 다음 곳을 누름 */
-  var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:[.55,.7];
+  var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:from||[.55,.7];
   paint(q,end,px,bg,from,true);var r=place(x,cv,q,px),to=go(q.s.c.id,n.s.c.id),m=ease(Math.min(1,v/.75));
-  st=[Math.max(0,Math.min(1,st[0])),Math.max(0,Math.min(1,st[1]))];
-  arrow(x,r.x+r.w*(st[0]+(to[0]-st[0])*m),r.y+r.h*(st[1]+(to[1]-st[1])*m),(v-.8)/.35,1.25*r.w/q.w)}
+  if(A.key!=='buddy')st=[Math.max(0,Math.min(1,st[0])),Math.max(0,Math.min(1,st[1]))];
+  arrow(x,r.x+r.w*(st[0]+(to[0]-st[0])*m),r.y+r.h*(st[1]+(to[1]-st[1])*m),(v-.8)/.35,size*r.w/q.w)}
 var FILM={k:'film@film',o:{video:1,fps:30},t:0,n:'이어붙인 영상',film:film,c:{id:'film',dur:8,plan:function(){P=plan();return Math.max(1,P.total/rate())},box:function(){if(!P)P=plan();return geo()}}};
 /* ── 편집칸 ── */
 var acts=document.querySelector('.ps-acts'),btn=document.getElementById('saveMp4'),made=!btn;
