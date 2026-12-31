@@ -5,7 +5,7 @@ const on=k=>!!(O.opt||{})[k],sec=()=>[on('ck0')?1:0,on('ck1')?1:0,on('ck2')?1:0]
 /* 안내 창(문구·모양 고정) */
 failbox=(t,p)=>msgbox(270,136,'버디버디','os-warn','비밀번호가 맞지 않습니다.\n다시 확인해 주세요.',['확인'],p?{pb:[p]}:null),
 /* 재시도 아이디·비밀번호(비우면 처음 것과 같음) */
-vals=()=>{const o=O.opt||{},id=T('buddy'),pw=T('love1004');return{id,pw,rid:o.rid||id,rpw:o.rpw||pw}},len=s=>Array.from(s).length,
+vals=()=>{const o=O.opt||{},id=T('zizonesh'),pw=T('yhs2!!');return{id,pw,rid:o.rid||id,rpw:o.rpw||pw}},len=s=>Array.from(s).length,
 plan=()=>{const v=vals(),f={slow:1.4,mid:1,fast:.7}[(O.opt||{}).spd||'mid'],P=[[0,215,10],[.35,215,10]],q={v,P};let c=.35;
  const click=(gap,x,y)=>{c+=gap*f;P.push([c,x,y,1]);return c},
  /* 칸을 누르고 글자를 침 */
@@ -30,6 +30,6 @@ V(1,'login-open','로그인 창',LW,LH,3,'로그인 창|아이디 → 비밀번�
  if(err)G({dx:7,dy:150},()=>show(t,q.err,270,136,()=>failbox(t,q.ok!=null?pr(t,q.ok):0)));mouse(t,q.P)},{mc:1,th:0});
 K.clips.find(c=>c.id==='bd-login-open').plan=()=>plan().dur;
 V(1,'login-failbox','비밀번호 틀림 창',270,136,1,'안내 창|그대로|그대로|그대로|그대로',0,failbox,{th:0});
-V(1,'login-go','로그인하고 메인 창 열기',MW,MH,5.2,'로그인 단추 → 메인 창|누름 → 접속중 → 바뀜|메인 창이 톡 커지며 나타남|메인 창이 머무름|그대로',2,t=>{const x=(MW-LW)/2,y=(MH-LH)/2;if(t<2.6)G({dx:x,dy:y},()=>show(t,-1,LW,LH,()=>login({p:{go:pr(t,.9)},busy:t>1.05,pw:Array.from(T('love1004')).length},t),2.35));if(t<1.6)mouse(t,[[0,x+150,y+230],[.9,x+LP.go[0],y+LP.go[1],1]]);show(t,2.6,MW,MH,()=>mainw({},t))},{mc:1,op:1});
+V(1,'login-go','로그인하고 메인 창 열기',MW,MH,5.2,'로그인 단추 → 메인 창|누름 → 접속중 → 바뀜|메인 창이 톡 커지며 나타남|메인 창이 머무름|그대로',2,t=>{const x=(MW-LW)/2,y=(MH-LH)/2;if(t<2.6)G({dx:x,dy:y},()=>show(t,-1,LW,LH,()=>login({p:{go:pr(t,.9)},busy:t>1.05,pw:Array.from(T('yhs2!!')).length},t),2.35));if(t<1.6)mouse(t,[[0,x+150,y+230],[.9,x+LP.go[0],y+LP.go[1],1]]);show(t,2.6,MW,MH,()=>mainw({},t))},{mc:1,op:1});
 V(1,'login-check','체크 칸 누르기',LW,LH,3.4,'체크 칸|몰래 입장 → 저장 → 자동 로그인|하나씩 체크|체크된 채|그대로',2,t=>{const k=a=>c01((t-a)/.12),N={'':[[.7,0],[1.5,2],[2.3,1]],0:[[.9,0]],2:[[.9,2]]}[opt('ck')],ck=[0,opt('ck')?0:0,opt('ck')==='0'?1:0];N.forEach(q=>ck[q[1]]=k(q[0]));login({ck},t);const P=[[0,210,250]];N.forEach(q=>P.push([q[0],...[LP.c0,LP.c1,LP.c2][q[1]].map((v,i)=>v+i*4),1]));mouse(t,P)},{mc:1,th:0,opts:[seg('ck','누를 칸',[['','세 칸 모두'],['0','친구 몰래 입장'],['2','비밀번호 저장']])]});
 })();

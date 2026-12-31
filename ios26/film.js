@@ -14,7 +14,7 @@ var GO={
   buddy:function(a,b){if(a==='bd-main-open')return b==='bd-note-in'?[.14,.975]:b==='bd-chat-room'?[.62,.22]:b==='bd-hompy-open'?[.8,.4]:b==='bd-login-open'?[.95,.025]:[.3,.45];
     if(a==='bd-login-open')return[.82,.76];return[.96,.035]},
   'blind-pc':function(a,b){return b==='bl-pc-post'?[.4,.4]:[.1,.07]}};
-var MOVE=1.15,FADE=.4;
+var MOVE=1.15,FADE=.4,OPEN=.55;
 function screens(){return IOS26.ALL}
 function byKey(k){return screens().filter(function(s){return s.k===k})[0]}
 function list(){var L=(S.fm.film||screens().slice(0,3).map(function(s){return s.k})).filter(byKey);return L}
@@ -35,7 +35,7 @@ function paint(T,t,px,bg,from,hide,cap){var s=T.s,c=s.c,keep=c.dur,o=S.all.opt[s
   /* 창 화면은 뜨기 전 빈 곳에 바탕색이 보이게 */if(A.key==='buddy')bg=undefined;
   FROM=from?{fx:from[0],fy:from[1],W:Math.round(T.w*px),H:Math.round(T.h*px)}:null;CAP=cap||null;
   try{IOS26.draw(off,s,Math.min(t,T.d),px,bg)}finally{FROM=CAP=null;s.vid=0;c.dur=keep;if(hide){if(had)o.mc=old;else delete o.mc}}}
-function plan(){var L=list().map(byKey),T=[],at=0;L.forEach(function(s,i){var n=info(s),move=i<L.length-1?(mouseOn()&&GO[A.key]?MOVE:FADE):0;var w=(+(S.fm.hold||[])[i]||0)*rate();T.push({s:s,at:at,d:n.d,wait:w,w:n.w,h:n.h,move:move});at+=n.d+w+move});
+function plan(){var L=list().map(byKey),T=[],at=0;L.forEach(function(s,i){var n=info(s),move=i<L.length-1?(s.c.id==='bd-login-open'?OPEN:mouseOn()&&GO[A.key]?MOVE:FADE):0;var w=(+(S.fm.hold||[])[i]||0)*rate();T.push({s:s,at:at,d:n.d,wait:w,w:n.w,h:n.h,move:move});at+=n.d+w+move});
   var W=Math.max.apply(null,T.map(function(q){return q.w}).concat(1)),H=Math.max.apply(null,T.map(function(q){return q.h}).concat(1));return{T:T,total:at,W:W,H:H}}
 var P=null;
 function rate(){return({slow:.75,mid:1,fast:1.35})[(S.all.opt[FILM.k]||{}).spd]||1}
@@ -50,6 +50,10 @@ function film(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Mat
   var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=i&&click?go(T[i-1].s.c.id,q.s.c.id):null;
   if(!q.move||u<=q.d+q.wait){paint(q,u,px,bg,from,hide);place(x,cv,q,px);return}
   var v=u-q.d-q.wait,n=T[i+1];
+  /* 버디버디 로그인 다음: 로그인 창이 사라지며 다음 창이 톡 커지며 열림(로그인 단추를 또 누르지 않음) */
+  if(q.s.c.id==='bd-login-open'){var m1=Math.min(1,v/OPEN),e=1-Math.pow(1-m1,3);
+    paint(q,q.d,px,bg,from,hide);x.globalAlpha=Math.max(0,1-m1*2);place(x,cv,q,px);
+    paint(n,0,px,bg,click?go(q.s.c.id,n.s.c.id):null,hide);var z=.86+.14*e;x.save();x.globalAlpha=Math.min(1,m1*1.6);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);place(x,cv,n,px);x.restore();return}
   if(!click){paint(q,q.d,px,bg,from,hide);place(x,cv,q,px);var a=Math.min(1,v/q.move);paint(n,0,px,bg,null,hide);x.globalAlpha=a;place(x,cv,n,px);x.globalAlpha=1;return}
   /* 앞 화면의 마우스가 멈춘 자리를 알아낸 뒤, 마우스 없는 끝 모습 위에서 다음 곳을 누름 */
   var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:[.55,.7];
