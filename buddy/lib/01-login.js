@@ -18,12 +18,13 @@ plan=()=>{const v=vals(),f={slow:1.4,mid:1,fast:.7}[(O.opt||{}).spd||'mid'],P=[[
   else{c=q.err;q.dur=q.err+2.2}}
  else q.dur=q.go+1.8;return q},
 /* 지금까지 친 글 */
-typed=(t,x)=>t<x.a?'':ty(t,x.a,x.d,x.s),dots=(t,x)=>Math.round(c01((t-x.a)/x.d)*len(x.s));
-V(1,'login-open','로그인 창',LW,LH,3,'로그인 창|아이디 → 비밀번호 → 체크 → 로그인|한 글자씩|점으로 가려짐|그대로',2,t=>{
+typed=(t,x)=>t<x.a?'':ty(t,x.a,x.d,x.s),/* 치는 중인 글자만 보이고, 다음 글자를 치면 앞 글자는 *. 다 치고 조금 뒤에는 모두 * */
+dots=(t,x)=>{if(t<x.a)return'';const c=Array.from(x.s),step=x.d/c.length,n=Math.min(c.length,Math.floor((t-x.a)/step)+1);return t<x.a+x.d+.35?'*'.repeat(n-1)+c[n-1]:'*'.repeat(n)};
+V(1,'login-open','로그인 창',LW,LH,3,'로그인 창|아이디 → 비밀번호 → 체크 → 로그인|한 글자씩|* 로 가려짐|그대로',2,t=>{
  if(!on('play')){const v=vals();login({id:v.id,pw:len(v.pw),ck:sec()},t);if(on('fail'))G({dx:7,dy:150},()=>failbox(t));return}
  const q=plan(),closed=q.ok!=null&&t>q.ok+.12,err=q.err!=null&&t>q.err&&!closed,busy=(t>q.go+.15&&(q.err==null||t<q.err))||(q.go2!=null&&t>q.go2+.15);
  let id=typed(t,q.id),pw=dots(t,q.pw),f=0;
- if(closed){pw=t<q.pw2.a?0:dots(t,q.pw2);if(q.id2&&t>q.id2.k)id=typed(t,q.id2)}
+ if(closed){pw=dots(t,q.pw2);if(q.id2&&t>q.id2.k)id=typed(t,q.id2)}
  const boxes=[[q.id,1],[q.pw,2],[q.id2,1],[q.pw2,2]];boxes.forEach(b=>{if(b[0]&&t>=b[0].k)f=b[1]});if((t>q.go&&!closed)||(q.go2!=null&&t>q.go2))f=0;
  login({id,pw,f,ck:q.ck.map(a=>a==null?0:c01((t-a)/.12)),p:{go:Math.max(pr(t,q.go),q.go2!=null?pr(t,q.go2):0)},busy},t);
  if(err)G({dx:7,dy:150},()=>show(t,q.err,270,136,()=>failbox(t,q.ok!=null?pr(t,q.ok):0)));mouse(t,q.P)},{mc:1,th:0});
