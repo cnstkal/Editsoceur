@@ -42,10 +42,10 @@ function rate(){return({slow:.75,mid:1,fast:1.35})[(S.all.opt[FILM.k]||{}).spd]|
 /* 크기가 다른 화면은 가운데에. 창 화면(버디버디)은 바탕색 둘레를 둠 */
 function geo(){var m=A.key==='buddy'?1.25:1;return[Math.round(P.W*m),Math.round(P.H*m)]}
 function place(x,cv,T,px){var k=Math.min(1,cv.width/(T.w*px),cv.height/(T.h*px)),w=off.width*k,h=off.height*k;x.drawImage(off,(cv.width-w)/2,(cv.height-h)/2,w,h);return{x:(cv.width-w)/2,y:(cv.height-h)/2,w:w,h:h}}
-function arrow(x,px,py,k,z){x.save();x.translate(px,py);if(k>0&&k<1){x.strokeStyle='rgba(0,0,0,'+(1-k)+')';x.lineWidth=1.4*z;x.beginPath();x.arc(0,0,4*z+14*z*k,0,7);x.stroke()}x.scale(z,z);x.beginPath();[[0,0],[0,16],[1,16],[4,13],[5,13],[7,18],[9,18],[9,17],[7,12],[11,12],[11,11]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=1.2;x.strokeStyle='#000';x.stroke();x.restore()}
+function arrow(x,px,py,k,z){x.save();x.translate(px,py);if(k>0&&k<1&&A.key!=='buddy'){x.strokeStyle='rgba(0,0,0,'+(1-k)+')';x.lineWidth=1.4*z;x.beginPath();x.arc(0,0,4*z+14*z*k,0,7);x.stroke()}x.scale(z,z);x.beginPath();[[0,0],[0,16],[1,16],[4,13],[5,13],[7,18],[9,18],[9,17],[7,12],[11,12],[11,11]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=1.2;x.strokeStyle='#000';x.stroke();x.restore()}
 function ease(v){return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
 function film(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
-  x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H);var T=P.T;if(!T.length)return;
+  if(bg!=='none'){x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H)}var T=P.T;if(!T.length)return;
   var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].wait+T[i].move)i++;
   var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=i&&click?go(T[i-1].s.c.id,q.s.c.id):null;
   if(!q.move||u<=q.d+q.wait){paint(q,u,px,bg,from,hide);place(x,cv,q,px);return}
