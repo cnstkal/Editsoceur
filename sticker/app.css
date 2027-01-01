@@ -1,3 +1,4 @@
+@font-face{font-family:"Black Han Sans";src:url(font/black-han-sans-korean.woff2)}@font-face{font-family:"Black Han Sans";src:url(font/black-han-sans-latin.woff2);unicode-range:U+20-FF,U+2000-206F}@font-face{font-family:"Single Day";src:url(font/single-day-korean.woff2)}@font-face{font-family:"Nanum Brush Script";src:url(font/nanum-brush-script-korean.woff2)}@font-face{font-family:"Nanum Brush Script";src:url(font/nanum-brush-script-latin.woff2);unicode-range:U+20-FF,U+2000-206F}@font-face{font-family:"Poor Story";src:url(font/poor-story-korean.woff2)}@font-face{font-family:"Poor Story";src:url(font/poor-story-latin.woff2);unicode-range:U+20-FF,U+2000-206F}@font-face{font-family:"Pacifico";src:url(font/pacifico-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
 @font-face{font-family:Jua;src:url(font/jua-korean.woff2)}@font-face{font-family:Jua;src:url(font/jua-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
 @font-face{font-family:"Bagel Fat One";src:url(font/bagel-fat-one-korean.woff2)}@font-face{font-family:"Bagel Fat One";src:url(font/bagel-fat-one-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
 @font-face{font-family:Gaegu;font-weight:700;src:url(font/gaegu-korean.woff2)}@font-face{font-family:Gaegu;font-weight:700;src:url(font/gaegu-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
@@ -77,3 +78,16 @@ input[type=text],textarea{width:100%;min-height:42px;padding:8px 12px;border:2px
 @media(prefers-reduced-motion:reduce){.lp i,.b.go{animation:none}}
 .fx1{margin-top:0}.fx1+.ln{margin-top:18px}.pn .g4 .fl{padding-bottom:5px}#app h2+.fg{margin:14px 0 26px}.gal .gg{grid-template-columns:repeat(4,1fr)}
 @media(min-width:901px){.fg{grid-template-columns:repeat(6,1fr)}}@media(max-width:900px){.fg{grid-template-columns:repeat(3,1fr);gap:14px}.gal .gg{grid-template-columns:1fr 1fr}}
+
+/* 프레임·글씨 고르기 */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;align-items:end}.fm .sheet,.fm i{display:block;width:100%;height:150px;object-fit:contain;box-shadow:none;border-radius:6px;background:#ffd7e8;margin-bottom:5px}.fm span{display:block;overflow:hidden;text-overflow:ellipsis}.wait{display:block;background:var(--p2);border-radius:6px;width:100%}.gi.tall .wait{width:72%;margin:auto}
+.gal .gg,.fg{align-items:center}.gal .gg{grid-auto-flow:dense}
+.wsg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.wsg button,.wsl button{border:2px solid var(--p2);border-radius:10px;background:#ffdcea;padding:2px;min-height:42px}.wsg canvas{width:100%;display:block}.wsg .on,.wsl .on,.lets .on{border-color:var(--p);background:#ffb9d6}
+.wsl{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:6px}.wsl button{flex:none}.wsl button:first-child{padding:0 12px;font-size:15px}.wsl canvas{width:52px;height:36px;display:block}
+.selb .sub{margin:6px 0}.selb+.selb{margin-top:0}.fts button{white-space:nowrap;padding:0 4px}.pre button{background:#ffe3ef;border-color:var(--p2)}.pre span{display:block;font-size:14px;padding-bottom:4px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.quick button,.lets button{min-height:36px;padding:0 11px;border:2px solid var(--b2);border-radius:10px;background:#fff;font-size:15px}.lets{display:flex;flex-wrap:wrap;gap:6px}.lets button{min-width:40px;font-size:18px;border-color:var(--p2)}
+.each{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}.each button{flex:none;border:2px solid var(--p2);border-radius:10px;background:#fff;padding:4px;font-size:14px}.each canvas{height:96px;width:auto;display:block;border-radius:5px;margin-bottom:3px}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:16px;padding:0 2px;white-space:nowrap}
+@media(max-width:900px){.tabs button{padding:0 14px}.fm .sheet,.fm i{height:130px}}
+.out>*,.op,.win,.each{min-width:0;max-width:100%}.edit .b.sm,.b.sm{white-space:nowrap}
+@media(max-width:900px){.g5{grid-template-columns:repeat(4,1fr)}.fl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}}

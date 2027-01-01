@@ -1,0 +1,6 @@
+/* 그림 다시 뽑기: node sticker/tools/gen.js [이름…] (Playwright 필요). 결과는 sticker/a/*.webp */
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});await p.goto('file://'+path.join(__dirname,'art.html'));
+const want=process.argv.slice(2),K=(await p.evaluate(()=>Object.keys(ART))).filter(k=>!want.length||want.includes(k));
+await Promise.all([0,1,2,3].map(async n=>{const p=await b.newPage();await p.goto('file://'+path.join(__dirname,'art.html'));for(const k of K.filter((_,i)=>i%4===n)){const u=await p.evaluate(async k=>{const Z=600,c=document.createElement('canvas');c.width=c.height=Z;const g=c.getContext('2d');g.scale(Z/112,Z/112);g.translate(6,6);g.lineJoin=g.lineCap='round';ART[k](g);const d=document.createElement('canvas');const n=/^(bear|panda|bunny|puppy|kitty|wing|rain$|crown|tiara|xpalm|bhot|bpink|bred)/.test(k)?600:440;d.width=d.height=n;const q=d.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(c,0,0,n,n);return d.toDataURL('image/webp',.88)},k).catch(e=>{console.error(k,e.message);process.exitCode=1});if(u)fs.writeFileSync(path.join(root,'a',k+'.webp'),Buffer.from(u.split(',')[1],'base64'))}}));
+console.log(K.length,'개');await b.close()})();

@@ -4,16 +4,19 @@
 const SP=window.SP;
 /* sm 피부결, tgt 얼굴 밝기 목표, ct 대비, sat 채도, tmp 색온도, tint [r,g,b,세기], wh 피부 톤, glow 빛 번짐, fade 어두운 곳 띄우기, flash 플래시, sharp 선명, vig 가장자리, noise 노이즈, grain 필름 */
 SP.FL={
-ppo:['뽀샤시','피부는 매끈하게, 빛은 부드럽게',{tmp:-.1,sm:.78,tgt:.7,ct:-.06,sat:-.07,wh:.5,glow:.42,fade:.035,tint:[255,236,244,.1]}],
-milky:['밀키','우유처럼 뽀얗고 맑게',{tmp:-.08,sm:.72,tgt:.75,ct:-.14,sat:-.22,wh:.55,glow:.34,fade:.07,tint:[255,250,240,.16]}],
-pink:['핑크','하얀 피부에 분홍빛',{sm:.66,tgt:.7,ct:-.04,sat:.04,wh:.4,glow:.34,fade:.02,tint:[255,190,218,.24]}],
-soft:['소프트','경계를 풀어 은은하게',{sm:.6,tgt:.68,ct:-.2,sat:-.12,wh:.3,glow:.55,fade:.05,blur:.12}],
-flash:['플래시','정면 플래시가 터진 느낌',{sm:.42,tgt:.74,ct:.2,sat:.02,wh:.45,glow:.16,flash:.75,vig:.3,tmp:-.05,sharp:.2}],
-glow:['글로우','은은하게 번지는 빛',{sm:.55,tgt:.7,ct:-.04,sat:.03,wh:.32,glow:.95,fade:.02,tint:[255,240,226,.08]}],
-retro:['레트로','2000년대 디카 색감',{sm:.24,tgt:.63,ct:.12,sat:-.04,tmp:.1,fade:.07,noise:.16,sharp:.5,vig:.3,glow:.12,tint:[214,255,226,.09]}],
-puri:['프리쿠라','아주 하얗고 또렷하게',{tmp:-.12,sm:.95,tgt:.8,ct:.12,sat:.1,wh:.8,glow:.36,fade:.01,sharp:.35,tint:[255,222,238,.1]}],
-cool:['쿨톤','노란기를 빼고 맑게',{sm:.52,tgt:.69,ct:.03,sat:-.1,tmp:-.3,wh:.45,glow:.24,fade:.02}],
-nat:['내추럴','티 안 나게 정돈',{sm:.3,tgt:.63,ct:.02,sat:.03,wh:.16,glow:.1}]};
+ppo:['핑크 뽀샤시','뽀얗고 매끈하게, 은은한 분홍빛',{tmp:-.04,sm:.78,tgt:.67,ct:.06,sat:.16,wh:.4,glow:.3,fade:.01,tint:[255,226,240,.08]}],
+milky:['밀키 화이트','우유처럼 뽀얗고 맑게',{tmp:-.06,sm:.74,tgt:.74,ct:-.08,sat:-.08,wh:.52,glow:.34,fade:.05,tint:[255,250,240,.14]}],
+pink:['캔디 핑크','하얀 피부에 진한 분홍빛',{sm:.66,tgt:.68,ct:.05,sat:.2,wh:.4,glow:.34,fade:.02,tint:[255,176,212,.24]}],
+sky:['블루 스카이','맑고 시원한 하늘빛',{sm:.62,tgt:.69,ct:.06,sat:.12,tmp:-.28,wh:.42,glow:.28,tint:[196,232,255,.16]}],
+purp:['퍼플 드림','몽롱한 보랏빛',{sm:.66,tgt:.67,ct:.02,sat:.1,tmp:-.12,wh:.4,glow:.55,fade:.03,tint:[226,196,255,.24]}],
+glit:['글리터 플래시','플래시 위로 반짝이가 톡톡',{sm:.6,tgt:.72,ct:.14,sat:.16,wh:.45,glow:.4,flash:.5,glt:1}],
+retro:['레트로 디카','2000년대 디카 색감',{sm:.24,tgt:.62,ct:.2,sat:.12,tmp:.1,fade:.04,noise:.16,sharp:.5,vig:.3,glow:.14,tint:[214,255,226,.08]}],
+puri:['일본 프리쿠라','아주 하얗고 또렷하게',{tmp:-.1,sm:.95,tgt:.79,ct:.16,sat:.2,wh:.78,glow:.34,sharp:.35,tint:[255,222,238,.08]}],
+nat:['내추럴','티 안 나게 정돈',{sm:.3,tgt:.62,ct:.04,sat:.06,wh:.16,glow:.1}],
+flash:['정면 플래시','플래시가 터진 느낌',{sm:.42,tgt:.72,ct:.22,sat:.1,wh:.45,glow:.16,flash:.75,vig:.3,tmp:-.05,sharp:.2}],
+soft:['소프트','경계를 풀어 은은하게',{sm:.6,tgt:.68,ct:-.12,sat:0,wh:.3,glow:.55,fade:.04,blur:.12}],
+glow:['글로우','은은하게 번지는 빛',{sm:.55,tgt:.69,ct:0,sat:.1,wh:.32,glow:.95,fade:.02,tint:[255,240,226,.08]}],
+cool:['쿨톤','노란기를 빼고 맑게',{sm:.52,tgt:.68,ct:.06,sat:0,tmp:-.3,wh:.45,glow:.24,fade:.02}]};
 SP.FLK=Object.keys(SP.FL);
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 /* 네모 흐림(가로·세로 한 번씩). 크기와 상관없이 같은 빠르기 */
@@ -56,4 +59,6 @@ SP.fx=(cv,P,F,quick)=>{const w=cv.width,h=cv.height,N=w*h;if(!N)return cv;const 
   if(on(P.flash)){const f=F.length?F.reduce((a,b)=>b.w>a.w?b:a):{x:w*.3,y:h*.2,w:w*.4,h:h*.4},x=f.x+f.w/2,y=f.y+f.h/2,R=Math.max(w,h)*.78,g=c.createRadialGradient(x,y,0,x,y,R),k=P.flash;c.save();g.addColorStop(0,`rgba(255,253,250,${.4*k})`);g.addColorStop(.4,`rgba(255,253,250,${.2*k})`);g.addColorStop(1,'rgba(255,255,255,0)');c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(0,0,w,h);const d=c.createRadialGradient(x,y,R*.4,x,y,R*1.05);d.addColorStop(0,'rgba(20,20,45,0)');d.addColorStop(1,`rgba(20,20,45,${.38*k})`);c.globalCompositeOperation='source-over';c.fillStyle=d;c.fillRect(0,0,w,h);c.restore()}
   if(on(P.vig)){const g=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.36,w/2,h/2,Math.hypot(w,h)*.56);g.addColorStop(0,'rgba(40,10,35,0)');g.addColorStop(1,`rgba(40,10,35,${cl(P.vig*.8,0,1)})`);c.fillStyle=g;c.fillRect(0,0,w,h)}
   if(on(P.noise)||on(P.grain)){const z=nz(),i2=c.getImageData(0,0,w,h),e=i2.data,st=420/w,n1=(P.noise||0)*70,g1=(P.grain||0)*62;for(let y=0,j=0;y<h;y++){const a=((y*st)|0)&255,b=((y*st*.62)|0)&255;for(let x=0;x<w;x++,j+=4){const u=((x*st)|0)&255,i=a<<8|u,v=z[((b*131)&255)<<8|(((x*st*.62)|0)&255)]*g1;e[j]+=z[i]*n1+v;e[j+1]+=z[i+37&65535]*n1*.8+v;e[j+2]+=z[i+91&65535]*n1*1.15+v}}c.putImageData(i2,0,0)}
+  /* 글리터: 얼굴을 피해 밝은 반짝이를 흩는다 */
+  if(on(P.glt)){let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,m=Math.min(w,h);for(let i=0;i<150;i++){const x=R()*w,y=R()*h,q=R();if(F.some(f=>x>f.x-f.w*.1&&x<f.x+f.w*1.1&&y>f.y-f.h*.2&&y<f.y+f.h*1.1))continue;if(i<16&&SP.ST['3tw'])SP.put(c,'3tw',x,y,m*(.05+q*.1),0);else{c.fillStyle=['#fff','#ffd6ee','#fff3c0','#d6ecff'][i%4];c.globalAlpha=.5+q*.5;c.beginPath();c.arc(x,y,m*(.0015+q*.004),0,7);c.fill()}}c.globalAlpha=1}
   return cv}})();

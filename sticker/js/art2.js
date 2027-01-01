@@ -59,10 +59,13 @@ chain:['체인',g=>strip(6,(q,x,i)=>{q.strokeStyle='#8d8797';q.lineWidth=i%2?3.5
 web:['거미줄',g=>{let d='';for(let i=0;i<5;i++){const a=i*Math.PI/8;d+=`M4 4L${4+92*Math.cos(a)} ${4+92*Math.sin(a)}`}for(const r of[26,46,66,86])for(let i=0;i<4;i++){const a=i*Math.PI/8,b=a+Math.PI/8,m=(a+b)/2;d+=`M${4+r*Math.cos(a)} ${4+r*Math.sin(a)}Q${4+r*.86*Math.cos(m)} ${4+r*.86*Math.sin(m)} ${4+r*Math.cos(b)} ${4+r*Math.sin(b)}`}p(g,d,0,'#2c2733',2.400)}]});
 /* 이름과 크기마다 한 번만 그려 둔다. 0~100 그림을 폭 px 에 맞추고 흰 테두리를 두른다 */
 const mem=new Map(),PAD=.09;
-SP.stk=(k,px,ol)=>{const s=ST[k];if(!s)return null;px=Math.max(12,Math.min(1400,Math.round(px/ (px>200?40:12))*(px>200?40:12)));const o=ol==null?s.o!==0:ol,id=k+'|'+px+'|'+(o?1:0);let c=mem.get(id);if(c)return c;
+let SA=0;SP.stk=(k,px,ol)=>{const s=ST[k];if(!s)return null;if(s.src){if(!s.im)return null;if(px*1.12>s.im.naturalWidth*.9)return s.im;px=Math.max(8,Math.ceil(px/(px>120?24:px>40?8:4))*(px>120?24:px>40?8:4));const id=k+'|'+px;let c=mem.get(id);if(c)return c;c=document.createElement('canvas');c.width=c.height=Math.ceil(px*1.12);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s.im,0,0,c.width,c.height);keep(id,c);return c}px=Math.max(12,Math.min(1400,Math.round(px/ (px>200?40:12))*(px>200?40:12)));const o=ol==null?s.o!==0:ol,id=k+'|'+px+'|'+(o?1:0);let c=mem.get(id);if(c)return c;
   const w=Math.ceil(px*(1+2*PAD)),a=document.createElement('canvas');a.width=a.height=w;const g=a.getContext('2d');g.translate(px*PAD,px*PAD);g.scale(px/100,px/100);s.f(g);c=a;
   if(o){c=document.createElement('canvas');c.width=c.height=w;const q=c.getContext('2d'),r=px*.034;for(let i=0;i<20;i++)q.drawImage(a,Math.cos(i*T/20)*r,Math.sin(i*T/20)*r);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,w,w);q.globalCompositeOperation='source-over';q.drawImage(a,0,0)}
-  if(mem.size>420)mem.delete(mem.keys().next().value);mem.set(id,c);return c};
+  keep(id,c);return c};
+const keep=(id,c)=>{mem.set(id,c);SA+=c.width*c.height;while(SA>9e6&&mem.size>1){const k=mem.keys().next().value,v=mem.get(k);SA-=v.width*v.height;mem.delete(k)}};
 /* 그림판 단위로 가운데 (x,y), 폭 s. k 는 그림판 배율 */
-SP.put=(c,k,x,y,s,r,o)=>{o=o||{};const m=c.getTransform(),z=Math.hypot(m.a,m.b)||1,im=SP.stk(k,s*z,o.ol);if(!im)return;const w=s*(1+2*PAD);c.save();c.translate(x,y);if(r)c.rotate(r);if(o.fx)c.scale(-1,1);if(o.a!=null)c.globalAlpha*=o.a;if(o.sh!==0){c.shadowColor='rgba(120,50,90,.28)';c.shadowBlur=s*z*.035;c.shadowOffsetY=s*z*.018}c.drawImage(im,-w/2,-w/2,w,w);c.restore()};
+SP.put=(c,k,x,y,s,r,o)=>{o=o||{};const m=c.getTransform(),z=Math.hypot(m.a,m.b)||1,im=SP.stk(k,s*z,o.ol);if(!im)return;const pic=ST[k].src,w=s*(pic?1.12:1+2*PAD);c.save();c.translate(x,y);if(r)c.rotate(r);if(o.fx)c.scale(-1,1);if(o.a!=null)c.globalAlpha*=o.a;if(o.sh!==0&&!pic){c.shadowColor='rgba(120,50,90,.28)';c.shadowBlur=s*z*.035;c.shadowOffsetY=s*z*.018}c.imageSmoothingQuality='high';c.drawImage(im,-w/2,-w/2,w,w);c.restore()};
+/* 입체 그림(a/*.webp, tools/art.js 로 만듦)은 이름 앞에 3 을 붙인다 */
+SP.p3=(c,k,...a)=>SP.put(c,ST['3'+k]?'3'+k:k,...a);
 SP.inn=inn})();
