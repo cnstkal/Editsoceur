@@ -2,7 +2,7 @@
 body.cm{overflow:visible!important}
 .cm [hidden]{display:none!important}
 .cm-view{position:relative;height:calc(100vh - 290px);min-height:360px;overflow:hidden;border-radius:14px;background:#e6e6e6}
-html body #cv,html body #refCv,html body #curve{touch-action:none!important}
+html body #cv{touch-action:pan-y!important}html body #cv.z,html body.full #cv,html body #refCv,html body #curve{touch-action:none!important}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ln{position:absolute;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
 #ln::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;color:#17181c;font:700 15px/34px sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.3)}
@@ -40,9 +40,9 @@ html body.cm .ps-side:not(#_) .st .ops{display:grid!important;grid-template-colu
 .ana{display:grid;grid-template-columns:92px 1fr;gap:9px 10px;margin:0;font-size:13px}.ana dt{color:#50555e;font-weight:600}.ana dd{margin:0;font-variant-numeric:tabular-nums}
 .sws{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sws div{text-align:center;font-size:11px;color:#50555e;word-break:keep-all}.sws i{display:block;height:40px;margin-bottom:5px;border-radius:10px;background:#f2f3f5}
 .bt div{display:flex;align-items:center;gap:8px;height:28px;font-size:13px}.bt i{width:12px;height:12px;border-radius:50%}.bt em{margin-left:auto;font-style:normal;color:#50555e;font-variant-numeric:tabular-nums}
-/* 고치는 동안 사진이 계속 보이게 미리보기를 붙여 둔다 */
-@media(min-width:1100px){html body.cm .ps-main:not(#_){position:sticky!important;top:24px;align-self:start}html body.cm .ps-side:not(#_) .ps-acts{position:sticky;bottom:0;padding:12px 0!important;z-index:5}}
-@media(max-width:1099px){html body.cm .ps-main:not(#_){position:sticky!important;top:0!important;z-index:6!important;background:#fff!important}.cm-view{height:42vh;min-height:0;border-radius:0}.cm-tool{margin:0;padding:8px 16px 0}.cm-tool :is(button,select){min-width:38px}}
+/* 미리보기는 스크롤하면 같이 올라간다(사용자 요청: 따라오지 않게) */
+@media(min-width:1100px){html body.cm .ps-main:not(#_){position:relative!important;top:auto!important;align-self:start}html body.cm .ps-side:not(#_) .ps-acts{position:sticky;bottom:0;padding:12px 0!important;z-index:5}}
+@media(max-width:1099px){html body.cm .ps-main:not(#_){background:#fff!important}.cm-view{height:42vh;min-height:0;border-radius:0}.cm-tool{margin:0;padding:12px 16px 16px}.cm-tool :is(button,select){min-width:38px}}
 html body.cm.full .ps-main:not(#_):not(#_){position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:60!important;margin:0!important;padding:0!important;border-radius:0!important;display:flex!important;flex-direction:column;background:#fff!important}.full .ps-main>:is(.ps-lbl,h2){display:none!important}html body.full .cm-view{flex:1;height:auto;min-height:0;border-radius:0}.full .cm-tool{margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
 html body.full .ps-side:not(#_){display:none!important}
 .cm-tool :is(#undo,#redo){font-size:20px}

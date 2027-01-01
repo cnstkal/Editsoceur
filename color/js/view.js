@@ -30,6 +30,7 @@ CM.View=function(cv,onZoom){
       else{put(me.hold?small.o:small.r,g.x,g.y,[0,0,W,H]);if(me.mode==='split'){line=split(g);put(small.o,g.x,g.y,[0,0,line,H])}}
     }
     me.onDraw&&me.onDraw({line:line==null?null:line/me.d,y0:Math.max(0,g.y)/me.d,y1:Math.min(H,g.y+im.h*g.s)/me.d,side:me.mode==='side',vert:W>H});
+    cv.classList.toggle('z',!!z);/* 확대했을 때만 손가락 이동을 사진이 가져감. 아니면 화면 스크롤 */
     onZoom(Math.round(g.s*100),!z);
   }
   function split(g){var a=Math.max(0,g.x),b=Math.min(cv.width,g.x+im.w*g.s);return a+(b-a)*sp}
