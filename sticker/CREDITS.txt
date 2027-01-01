@@ -12,7 +12,7 @@ s8.jpg · 猫、魎皇鬼 · muo1417 · https://www.flickr.com/photos/121004196@
 s9.jpg · 나는 이 결혼 반댈세 · Kay Kim · https://www.flickr.com/photos/kaykim/3952093157 · https://creativecommons.org/licenses/by/2.0/
 s10.jpg · IMG_2660 · tetchang · https://www.flickr.com/photos/tetchang/4428164407 · https://creativecommons.org/licenses/by/2.0/
 
-글꼴 (font/) : Jua, Bagel Fat One, Gaegu, Cute Font, Gamja Flower, Dongle, NeoDunggeunmo. 모두 SIL Open Font License 1.1 (https://openfontlicense.org)
+글꼴 (font/) : Jua, Bagel Fat One, Gaegu, Cute Font, Gamja Flower, Dongle, NeoDunggeunmo, Nanum Brush Script, Black Han Sans, Single Day, Poor Story, Pacifico. 모두 SIL Open Font License 1.1 (https://openfontlicense.org)
 
 얼굴 찾기·사람 오려 내기 (lib/) : MediaPipe Tasks Vision 0.10.14 와 BlazeFace(short range)·Selfie Segmenter 모델, Google. Apache License 2.0 (lib/LICENSE)
 
