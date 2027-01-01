@@ -16,6 +16,7 @@ P.chat=n=>{const all=n===0,s=all?null:P.seat(n);if(!all&&s.st!=='use')return;if(
  v.w=w;v.title=()=>w.setTitle(nm(),`PC ${v.n}번`);w.el.addEventListener('pointerdown',e=>{if(!e.target.closest('.cw1'))shut();if(v.n){P.read(v.n);hot(v.n,0)}});draw();if(n)P.read(n);inp.focus();return w};
 const hot=(n,o)=>{const w=V[n]&&V[n].w;if(w&&w.hot!==o){w.hot=o;w.el.classList.toggle('hot',!!o);P.bar()}};
 P.on('msg',(n,w)=>{const v=V[n];if(!v)return;v.draw();if(w==='g'){if(P.seen(n))setTimeout(()=>P.read(n));else hot(n,1)}});
+P.redraw=n=>V[n]&&V[n].draw();
 P.on('gone',n=>V[n]&&V[n].w.close());
 P.on('moved',(a,b)=>{const v=V[a];if(!v)return;V[b]=v;delete V[a];P.W.delete('c'+a);v.w.id='c'+b;P.W.set('c'+b,v.w);v.n=b;v.title();const c=v.w.close;v.w.close=()=>{P.W.delete('c'+b);v.w.el.remove();delete V[v.n];P.bar()}});
 /* 자주 쓰는 메시지 설정: 열 줄 고정, 단축키 /0~/9 */

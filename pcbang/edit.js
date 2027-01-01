@@ -1,0 +1,43 @@
+/* PC방 수정창: 아이프레임 안 프로그램(PB)의 값을 바로 고친다 */
+(()=>{const fr=document.getElementById('pb'),st=document.getElementById('stage'),$=i=>document.getElementById(i);let P,D,seat=1,lock=0;
+/* PC 에서는 프로그램을 늘 PC 크기(폭 1040 이상)로 그리고 칸에 맞춰 줄임 */
+const fit=()=>{const w=st.clientWidth,h=st.clientHeight,pc=w>=560,k=pc?Math.min(1,w/1040):1;fr.style.width=w/k+'px';fr.style.height=h/k+'px';fr.style.transform=k<1?`scale(${k})`:''};addEventListener('resize',fit);fit();
+const h=(t,a,...c)=>{const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value'||k==='checked')e[k]=v;else e.setAttribute(k,v===true?'':v)}e.append(...c.flat(9).filter(x=>x!=null&&x!==false));return e};
+const F=(n,v,f,o)=>h('label',{},n,h('input',Object.assign({type:'text',value:v==null?'':v,oninput:e=>mine(()=>f(e.target.value))},o)));
+const N=(n,v,f,max)=>F(n,v,x=>f(Math.min(max||9999999,Math.max(0,Math.round(+x.replace(/[^0-9]/g,'')||0)))),{inputmode:'numeric'});
+const SE=(n,v,L,f)=>{const s=h('select',{onchange:e=>f(e.target.value)},L.map(([a,b])=>h('option',{value:a},b)));s.value=String(v);return h('label',{},n,s)};
+const SW=(n,v,f)=>h('div',{class:'ps-tg'},h('span',{},n),h('label',{class:'sw'},h('input',{type:'checkbox',checked:!!v,'aria-label':n,onchange:e=>f(e.target.checked)}),h('i')));
+/* 수정창에서 고친 것이 다시 수정창을 그리지 않게 */
+const mine=f=>{lock++;try{f();P.save()}finally{lock--}};
+const ops=(A,i,draw,after)=>{const go=f=>()=>{mine(f);mine(after);draw()};return h('div',{class:'ops'},h('button',{type:'button','aria-label':'위로',onclick:go(()=>{if(i)A.splice(i-1,0,A.splice(i,1)[0])})},'↑'),h('button',{type:'button','aria-label':'아래로',onclick:go(()=>{if(i<A.length-1)A.splice(i+1,0,A.splice(i,1)[0])})},'↓'),h('button',{type:'button','data-a':'x',onclick:go(()=>A.splice(i,1))},'✕ 삭제'))};
+const seats=f=>D.S.filter(f||(()=>1)).map(s=>[s.n,`${s.n}번 ${s.st==='free'?'빈자리':s.name}`]);
+const upd=()=>{P.touch(P.seat(seat));P.repaint()};
+function base(){const c=D.cfg;$('e0').replaceChildren(F('프로그램 이름',c.title,v=>{c.title=v;P.setCfg()}),N('시간당 요금',c.rate,v=>{c.rate=v;P.setCfg()}),N('오늘 매출',D.sale,v=>{D.sale=v;P.repaint()}),SE('시간 빠르기',D.opt.spd,[[1,'그대로'],[10,'10배'],[60,'60배']],v=>mine(()=>D.opt.spd=+v)),SW('손님이 먼저 말 걸기',D.opt.auto,v=>mine(()=>D.opt.auto=v?1:0)),SW('알림 소리',D.opt.snd,v=>mine(()=>D.opt.snd=v?1:0)),
+ h('h3',{},'좌석 색'),h('div',{class:'card'},Object.keys(P.ST).map(k=>h('label',{},P.ST[k],h('input',{type:'color',value:c.col[k],oninput:e=>mine(()=>{c.col[k]=e.target.value;P.setCfg()})})))))}
+function seatEd(){const s=P.seat(seat),u=s.st==='use',m=v=>Math.round(v/60);$('e1').replaceChildren(SE('좌석',seat,seats(),v=>{seat=+v;mine(()=>P.pick(seat));seatEd();talk()}),
+ SE('상태',s.st,[['free','빈자리'],['use','사용 중'],['rsv','예약']],v=>{mine(()=>{const nm=s.name||'김민수';if(v==='free'){P.emit('gone',seat);P.wipe(s)}else if(v==='rsv'){P.emit('gone',seat);P.wipe(s);Object.assign(s,{st:'rsv',name:nm,rt:'19:00'})}else Object.assign(s,{st:'use',name:nm,mem:true,used:0,left:3600,due:0,paid:P.RATE,app:'인터넷',warn:0});upd();P.emit('order')});seatEd();talk()}),
+ s.st!=='free'&&F('손님 이름',s.name,v=>{s.name=v;upd();const o=$('e1').querySelector('select').selectedOptions[0];if(o)o.textContent=`${s.n}번 ${v}`},{maxlength:8}),s.st==='rsv'&&F('예약 시각',s.rt,v=>{s.rt=v;upd()},{type:'time'}),
+ u&&[N('사용 시간(분)',m(s.used),v=>{s.used=v*60;upd()},5999),s.left!=null&&N('남은 시간(분)',m(s.left),v=>{s.left=v*60;s.warn=v*60<=0?2:v*60<=P.SOON?1:0;upd()},5999),N('미결제 금액',s.due||0,v=>{s.due=v;upd()}),F('실행 중',s.app,v=>{s.app=v;upd()}),SW('회원',s.mem,v=>mine(()=>{s.mem=v;upd()})),SW('후불',s.left==null,v=>{mine(()=>{s.left=v?null:3600;s.warn=0;upd()});seatEd()})])}
+function talk(){const L=seats(s=>s.st==='use');if(!L.length)return $('e2').replaceChildren(h('p',{},'사용 중인 좌석이 없습니다.'));const s=P.seat(seat).st==='use'?P.seat(seat):null,A=s?s.chat:[],done=()=>{s.un=Math.min(s.un||0,A.length);P.redraw(seat);upd()};
+ $('e2').replaceChildren(SE('좌석',s?seat:'',[...(s?[]:[['','좌석 고르기']]),...L],v=>{if(!v)return;seat=+v;mine(()=>{P.pick(seat);P.chat(seat)});seatEd();talk()}),
+ ...A.map((m,i)=>h('div',{class:'card it'},SE('보낸 사람',m.w,[['g','손님'],['c','카운터'],['s','안내']],v=>mine(()=>{m.w=v;done()})),F('내용',m.t,v=>{m.t=v;done()},{maxlength:200}),F('시간',m.at,v=>{m.at=v;done()},{maxlength:8}),ops(A,i,talk,done))),
+ s&&h('button',{type:'button',class:'addc',onclick:()=>{mine(()=>{const l=A[A.length-1];A.push({w:l&&l.w==='g'?'c':'g',t:'',at:P.now()});P.chat(seat);done()});talk();const I=$('e2').querySelectorAll('.card');I[I.length-1].querySelector('input').focus()}},'+ 메시지 추가'))}
+function mac(){$('e3').replaceChildren(...D.mac.map((t,i)=>F('/'+i,t,v=>{D.mac[i]=v},{maxlength:80})))}
+function menu(){const A=D.cfg.menu,rows=()=>P.emit('order');$('e4').replaceChildren(...A.map((m,i)=>{const mv=to=>()=>{mine(()=>P.moveMenu(i,to));menu()};return h('div',{class:'card it'},F('상품',m[0],v=>{m[0]=v;rows()},{maxlength:14}),N('가격',m[1],v=>{m[1]=v;rows()}),h('div',{class:'ops'},h('button',{type:'button','aria-label':'위로',onclick:mv(i-1)},'↑'),h('button',{type:'button','aria-label':'아래로',onclick:mv(i+1)},'↓'),h('button',{type:'button','data-a':'x',onclick:mv(-9)},'✕ 삭제')))}),h('button',{type:'button',class:'addc',onclick:()=>{mine(()=>A.push(['새 상품',1000]));menu()}},'+ 상품 추가'))}
+const all=()=>{base();seatEd();talk();mac();menu()};
+const boot=()=>{P=fr.contentWindow.PB;if(!P||!P.sel)return;D=P.D;seat=P.sel();all();const typing=()=>document.activeElement&&document.activeElement.closest('.editor')&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ /* 프로그램에서 바뀐 것을 수정창에 옮김. 치는 중이면 기다림 */
+ P.on('pick',n=>{if(lock||n===seat)return;seat=n;seatEd();talk()});let t;const later=()=>{if(lock)return;clearTimeout(t);t=setTimeout(function go(){if(typing()){t=setTimeout(go,800);return}seatEd();talk()},150)};
+ P.on('seat',n=>n===seat&&later());P.on('msg',n=>n===seat&&later());P.on('cfg',()=>{if(!lock)all()})};
+fr.addEventListener('load',()=>{boot();fit()});if(fr.contentDocument&&fr.contentDocument.readyState==='complete')boot();
+$('reset').onclick=()=>{if(confirm('좌석·대화·주문과 수정한 내용을 모두 처음 상태로 되돌릴까요?'))P.reset()};
+/* PNG: 지금 프로그램 화면 그대로(열린 창 포함) */
+const b64=async u=>{const b=await(await fetch(u)).blob();return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};let css;
+const shot=async()=>{const w=fr.contentWindow,d=w.document,W=w.innerWidth,H=w.innerHeight;if(!css){css=await(await fetch('pc.css?v=5')).text();for(const m of new Set(css.match(/url\(\.\.\/[^)]+\)/g)))css=css.split(m).join(`url(${await b64(m.slice(4,-1))})`)}
+ const c=d.body.cloneNode(true);c.querySelectorAll('script,.mn').forEach(x=>x.remove());const A=d.body.querySelectorAll('input,select'),B=c.querySelectorAll('input,select');A.forEach((x,i)=>{const y=B[i];if(!y)return;if(x.tagName==='SELECT')[...y.options].forEach((o,k)=>k===x.selectedIndex?o.setAttribute('selected',''):o.removeAttribute('selected'));else{y.setAttribute('value',x.value);x.checked?y.setAttribute('checked',''):y.removeAttribute('checked')}});
+ const sc=[...d.body.querySelectorAll('.hist,#ls,.map,.wk')],sb=[...c.querySelectorAll('.hist,#ls,.map,.wk')];sc.forEach((x,i)=>{if(x.scrollTop&&sb[i]){const k=h('div',{style:`margin-top:${-x.scrollTop}px`});k.append(...sb[i].childNodes);sb[i].append(k);sb[i].style.overflow='hidden'}});
+ const box=document.createElement('div');box.setAttribute('xmlns','http://www.w3.org/1999/xhtml');const col=d.getElementById('pbcol'),s=document.createElement('style');s.textContent=css.replace(/html,body\{/g,'.pbx{').replace(/(^|[}\s])body\{/g,'$1.pbx{')+(col?col.textContent:'')+'.pbx *{animation:none!important;caret-color:transparent}';const inn=h('div',{class:'pbx',style:`width:${W}px;height:${H}px`});inn.append(...c.childNodes);box.append(s,inn);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(box)}</foreignObject></svg>`,im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();await new Promise(r=>setTimeout(r,250));
+ const k=W<700?3:2,cv=h('canvas',{width:W*k,height:H*k}),x=cv.getContext('2d');x.scale(k,k);x.drawImage(im,0,0,W,H);return new Promise(r=>cv.toBlob(r,'image/png'))};
+$('savePng').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const u=URL.createObjectURL(await shot()),a=h('a',{href:u,download:'pcbang.png'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(x){console.error(x);alert('그림으로 저장하지 못했어요. 다시 눌러 주세요.')}b.disabled=false};
+})();

@@ -67,3 +67,7 @@ footer{display:flex;flex:none;background:#e9ebef;margin:0 7px 6px;padding:1px}fo
 :is(input[type=text],input[type=number]):focus-visible{outline:0}
 .win[aria-label="자주 쓰는 메시지 설정"] .tt{height:24px;font-size:11px}
 @media(max-width:900px){.st{aspect-ratio:auto;height:76px}}
+
+/* 눌러도 확대되지 않게: 터치 화면의 입력칸은 16px(nozoom.js), 마우스 쓰는 PC 는 원래 작은 글씨 */
+@media(hover:hover) and (pointer:fine){#desk :is(input,select):not([type=radio]){font-size:12px!important}#desk .mk td input{font-size:12px!important}}
+#desk .win>.tt{touch-action:none!important}
