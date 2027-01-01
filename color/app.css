@@ -12,10 +12,9 @@ body.cm{display:flex;flex-direction:column;background:#fff;color:#17181c;font-fa
 .cm button:disabled{opacity:.35;cursor:default}
 .cm :is(button,input,select,a):focus-visible{outline:2px solid #e8457a;outline-offset:1px}
 .cm-grid{flex:1;min-height:0;display:grid;grid-template:"l s t" auto "l s r" minmax(0,1fr) "l b r" auto/300px minmax(0,1fr) 340px}
-.cm-left{grid-area:l}.cm-right{grid-area:r}.cm-stage{grid-area:s}.cm-bar{grid-area:b}#tabs{grid-area:t}
+.cm-left{grid-area:l}.cm-right{grid-area:r}.cm-stage{grid-area:s}.cm-bar{grid-area:b}.cm-tabs{grid-area:t}
 html body.cm .ps-side:not(#_){position:static!important;width:auto!important;max-width:none!important;min-width:0;max-height:none!important;height:auto!important;margin:0!important;padding:4px 16px 24px!important;overflow:hidden auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
-html body.cm #tabs:not(#_){margin:0 16px 12px!important}
-html body.cm #tabs:not(#_)>button{font-size:15px!important;height:44px!important}
+html body.cm .cm-tabs:not(#_):not(#_){padding:0 16px!important}
 .cm-stage{position:relative;min-width:0;min-height:0;background:#e6e6e6}
 .cm-view{position:absolute;inset:0;overflow:hidden}
 html body #cv,html body #refCv,html body #curve{touch-action:none!important}
@@ -62,7 +61,7 @@ html body.cm .ps-side:not(#_) .editor .card :is(input:not([type=range],[type=col
 .ana{display:grid;grid-template-columns:110px 1fr;gap:9px 10px;margin:0;font-size:13px}.ana dt{color:#74757d}.ana dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .sws{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sws div{text-align:center;font-size:11px;color:#50555e;word-break:keep-all}.sws i{display:block;height:40px;margin-bottom:5px;border-radius:10px;background:#f2f3f5}
 .bt div{display:flex;align-items:center;gap:8px;height:28px;font-size:13px}.bt i{width:12px;height:12px;border-radius:50%}.bt em{margin-left:auto;font-style:normal;color:#50555e;font-variant-numeric:tabular-nums}
-@media(min-width:1100px){html body.cm #tabs:not(#_)>.m{display:none!important}}
+@media(min-width:1100px){html body.cm .ps-side:not(#_) #tabs>.m{display:none!important}}
 @media(max-width:1380px) and (min-width:1100px){.cm-grid{grid-template-columns:300px minmax(0,1fr) 320px}.cm-bar .save{margin-left:0}}
 @media(max-width:1099px){
   .cm-top{height:46px;padding:0 12px;gap:10px}.cm-top h1{font-size:15px}.cm-hist{gap:0}.cm-hist button{padding:0 8px;font-size:13px}
@@ -70,10 +69,10 @@ html body.cm .ps-side:not(#_) .editor .card :is(input:not([type=range],[type=col
   .cm-left,.cm-right{grid-area:p}.cm-left .pn:not(.on){display:none}.cm-left .pn+.pn{margin-top:0}
   .cm-grid:is([data-on=사진],[data-on=필터],[data-on=스타일]) .cm-right,.cm-grid:not([data-on=사진],[data-on=필터],[data-on=스타일]) .cm-left{display:none}
   .cm-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:10px;padding:5px 10px}.cm-bar>*{flex:none}.cm-bar .save{order:-1;margin:0}.cm-bar button{height:36px;padding:0 10px;font-size:13px}
-  html body.cm #tabs:not(#_){margin:0 12px 6px!important}html body.cm .ps-side:not(#_){padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+  html body.cm :is(.cm-left,.cm-right):not(#_){padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
   .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}#curve{max-width:340px;margin:auto}
 }
-.full .cm-top,.full .ps-side,.full #tabs{display:none!important}.full .cm-grid{grid-template:"s" minmax(0,1fr) "b" auto/minmax(0,1fr)}.full .cm-stage{background:#e6e6e6}
+.full .cm-top,.full .ps-side,.full .cm-tabs{display:none!important}.full .cm-grid{grid-template:"s" minmax(0,1fr) "b" auto/minmax(0,1fr)}.full .cm-stage{background:#e6e6e6}
 html body.cm .ps-side:not(#_) .st .ops{display:grid!important;grid-template-columns:1fr 1fr}html body.cm .ps-side:not(#_) .editor .st .hd>input{flex:1 1 0!important;width:0!important}
 html body.cm .ps-side:not(#_) .editor .ops>button{min-width:0!important;white-space:nowrap!important}
 @media(max-width:1099px){#toast{top:58px;bottom:auto}}

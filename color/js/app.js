@@ -85,7 +85,7 @@ function build(){
   CM.BANDS.forEach(function(q){var x=btn('',function(){band=q[0];panels()});x.dataset.b=q[0];x.style.setProperty('--c',q[3]);x.append(el('i'),el('span','',q[1]));$('bandPick').append(x)});
   ['색조','채도','밝기'].forEach(function(n,i){add($('bandSl'),slider(n,-100,100,1,0,function(){return S.P.hsl[band][i]},function(v){S.P.hsl[band][i]=v}))});
   curve=new CM.Curve($('curve'),{input:live,commit:commit});
-  $('cvPick').onclick=function(e){var c=e.target.dataset.c;if(!c)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===e.target)});curve.channel(c)};
+  $('cvPick').onchange=function(){curve.channel(this.value)};
   $('ptDel').onclick=function(){curve.remove()};$('cvReset').onclick=function(){curve.reset()};
   $('bandReset').onclick=function(){CM.BANDS.forEach(function(q){S.P.hsl[q[0]]=[0,0,0]});commit();refresh()};
   var s=$('fxAdd');s.append(new Option('＋ 효과 더하기',''));CM.FXT.forEach(function(t){s.append(new Option(CM.FX[t][0],t))});
@@ -99,7 +99,7 @@ function panels(){
 }
 function histo(s){var h=[0,1,2].map(function(){return new Array(64).fill(0)});for(var i=0;i<s.rgb.length;i++)h[i%3][Math.min(63,s.rgb[i]*64|0)]++;return h}
 function fx(){
-  var L=$('fxList'),a=S.P.fx;L.textContent='';if(!a.length)L.append(el('p','hint','걸린 효과가 없어요. 필터를 누르거나 아래에서 더해 주세요. 위에서부터 차례로 걸려요.'));
+  var L=$('fxList'),a=S.P.fx;L.textContent='';if(!a.length)L.append(el('p','hint','걸린 효과가 없어요.'));
   a.forEach(function(f,i){
     var c=el('div','card'+(f.on?'':' off')),h=el('div','hd');h.append(el('b','',(i+1)+'. '+CM.FX[f.t][0]));c.append(h);
     if(f.t==='layer'){var q=el('div','two'),col=el('input'),m=el('select');col.type='color';col.value=f.color;col.setAttribute('aria-label','레이어 색');col.oninput=function(){f.color=col.value;live()};col.onchange=commit;
@@ -127,7 +127,7 @@ function ana(){
   [['어두운 곳',0,.25],['중간',2,.5],['밝은 곳',4,.85]].forEach(function(z){var o=CM.fromLab(Math.cbrt(CM.dec(z[2])),p.z[z[1]].a,p.z[z[1]].b,[0,0,0]);sq(z[0]+' 색 기운',o,1)});
   b.append(el('h3','','피부·배경·명암별 색'),sw,el('h3','','색상별 채도·밝기'));
   var t=el('div','bt');CM.BANDS.forEach(function(q,i){var x=p.bands[i],r=el('div'),d=el('i');d.style.background=q[3];r.append(d,el('span','',q[1]),el('em','',x.w<.01?'거의 없음':'채도 '+Math.round(Math.min(1,x.c/.25)*100)+' · 밝기 '+Math.round(x.l*100)+' · '+Math.round(x.w*100)+'%'));t.append(r)});b.append(t);
-  b.append(el('h3','','분석값 수정'),el('p','hint','참고 사진의 분석 결과를 다듬으면 보정값을 다시 계산해요. 직접 고친 값은 새로 계산한 값으로 바뀝니다.'));
+  b.append(el('h3','','분석값 수정'));
   CM.TWEAK.forEach(function(k){var s=slider(k[1],-100,100,1,0,function(){return S.tweak[k[0]]||0},function(v){S.tweak[k[0]]=v;clearTimeout(tw);tw=setTimeout(function(){tw=0;retweak()},60)}),a=s.children;
     a[1].onchange=a[2].onchange=function(){if(tw){clearTimeout(tw);tw=0}retweak();commit()};a[0].onclick=function(){S.tweak[k[0]]=0;retweak();commit()};b.append(s);anaShows.push(s)});
   table(p);
@@ -149,7 +149,7 @@ function make(f){var p=CM.defaults();p.fx=CM.clone(f.fx);p.bloom=f.bloom||0;retu
 /* ── 스타일 ── */
 function styles(){
   return CM.store.all().then(function(a){
-    var L=$('styles');L.textContent='';if(!a.length)L.append(el('p','hint','저장한 스타일이 없어요. ‘저장’을 누른 것만 이 기기에 남습니다.'));
+    var L=$('styles');L.textContent='';if(!a.length)L.append(el('p','hint','저장한 스타일이 없어요.'));
     a.forEach(function(s){
       var c=el('div','card st'),i=el('img'),h=el('div','hd'),n=el('input'),o=el('div','ops');i.alt='';i.src=s.thumb;n.value=s.name;n.maxLength=30;n.setAttribute('aria-label','스타일 이름');
       n.onchange=function(){s.name=n.value.trim()||s.name;n.value=s.name;CM.store.put(s).catch(fail)};h.append(i,n);

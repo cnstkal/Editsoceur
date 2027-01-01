@@ -6,7 +6,7 @@
 <title>색감 보정</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body class="cm">
 <header class="cm-top">
@@ -20,10 +20,10 @@
       <label>원본 사진<input type="file" accept="image/*" id="iSrc"></label>
       <h3>참고 사진</h3>
       <label>색감 참고 사진<input type="file" accept="image/*" id="iRef"></label>
-      <div id="refBox" hidden><canvas id="refCv" aria-label="참고 사진. 끌어서 분석할 부분을 고릅니다"></canvas><p class="hint" id="refHint">사진 위를 끌면 그 부분의 색감만 분석해요. 캡처 화면이면 사진 부분만 골라 주세요.</p>
+      <div id="refBox" hidden><canvas id="refCv" aria-label="참고 사진. 끌어서 분석할 부분을 고릅니다"></canvas><p class="hint">사진 위를 끌어 분석할 부분을 골라요.</p>
       <div class="ops"><button type="button" id="refAll">전체로</button><button type="button" id="apply" class="main">색감 맞추기</button></div></div>
     </div>
-    <div class="pn" data-p="필터"><h3>필터</h3><div id="filters" class="thumbs"></div><p class="hint">누르면 적용되고, 값은 ‘효과’ 탭에서 고쳐요.</p></div>
+    <div class="pn" data-p="필터"><h3>필터</h3><div id="filters" class="thumbs"></div></div>
     <div class="pn" data-p="스타일"><h3>내 스타일</h3><div class="ops"><input id="stName" type="text" maxlength="30" placeholder="스타일 이름" aria-label="스타일 이름"><button type="button" id="stSave" class="main">저장</button></div><div id="styles"></div></div>
   </div></div></section>
 
@@ -37,22 +37,22 @@
     <div class="grp seg" id="modes" role="group" aria-label="비교 방식"><button type="button" data-m="after" aria-pressed="true">보정본</button><button type="button" data-m="split" aria-pressed="false">비교</button><button type="button" data-m="side" aria-pressed="false">나란히</button></div>
     <button type="button" id="hold">누르는 동안 원본</button>
     <div class="grp"><button type="button" id="zOut" aria-label="축소">−</button><button type="button" id="zPct" aria-label="실제 크기로">–</button><button type="button" id="zIn" aria-label="확대">＋</button><button type="button" id="zFit">맞춤</button><button type="button" id="full">전체화면</button></div>
-    <div class="grp save"><button type="button" id="savePng">PNG 저장</button><button type="button" id="saveJpg" class="main">JPG 저장</button></div>
+    <div class="grp save"><button type="button" id="savePng" class="main">PNG 저장</button><button type="button" id="saveJpg" class="main">JPG 저장</button></div>
   </footer>
 
-  <nav class="ps-seg" id="tabs" aria-label="편집 탭"></nav>
+  <div class="ps-side cm-tabs"><nav class="ps-seg" id="tabs" aria-label="편집 탭"></nav></div>
 
   <section class="ps-side cm-right" aria-label="보정값"><div class="ps-edwrap"><div class="editor">
     <div class="pn" data-p="기본" id="pBasic"></div>
     <div class="pn" data-p="색상별"><div id="bandPick" class="bands"></div><div id="bandSl"></div><div class="ops"><button type="button" id="bandReset">색상별 값 모두 0으로</button></div></div>
-    <div class="pn" data-p="커브"><div id="cvPick"><button type="button" class="on" data-c="rgb">RGB</button><button type="button" data-c="r">빨강</button><button type="button" data-c="g">초록</button><button type="button" data-c="b">파랑</button></div><canvas id="curve" aria-label="색상 커브"></canvas><p class="hint">눌러서 점을 더하고 끌어서 옮겨요.</p><div class="ops"><button type="button" id="ptDel">고른 점 삭제</button><button type="button" id="cvReset">이 커브 초기화</button></div></div>
+    <div class="pn" data-p="커브"><label>커브<select id="cvPick"><option value="rgb">RGB 전체</option><option value="r">빨강</option><option value="g">초록</option><option value="b">파랑</option></select></label><canvas id="curve" aria-label="색상 커브"></canvas><div class="ops"><button type="button" id="ptDel">고른 점 삭제</button><button type="button" id="cvReset">이 커브 초기화</button></div></div>
     <div class="pn" data-p="효과"><div id="fxList"></div><div class="ops"><select id="fxAdd" aria-label="효과 더하기"></select></div></div>
     <div class="pn" data-p="분석" id="pAna"></div>
   </div></div></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/space.js?v=1"></script><script src="js/params.js?v=1"></script><script src="js/filters.js?v=1"></script><script src="js/engine.js?v=1"></script><script src="js/gl.js?v=1"></script><script src="js/analyze.js?v=1"></script><script src="js/match.js?v=1"></script><script src="js/store.js?v=1"></script><script src="js/curve.js?v=1"></script><script src="js/view.js?v=1"></script><script src="js/export.js?v=1"></script><script src="js/app.js?v=1"></script>
-<script src="../upl.js?v=7"></script>
+<script src="js/space.js?v=2"></script><script src="js/params.js?v=2"></script><script src="js/filters.js?v=2"></script><script src="js/engine.js?v=2"></script><script src="js/gl.js?v=2"></script><script src="js/analyze.js?v=2"></script><script src="js/match.js?v=2"></script><script src="js/store.js?v=2"></script><script src="js/curve.js?v=2"></script><script src="js/view.js?v=2"></script><script src="js/export.js?v=2"></script><script src="js/app.js?v=2"></script>
+<script src="../upl.js?v=6"></script>
 <script src="../save-preview.js?v=5"></script>
 <link rel="stylesheet" href="../ps-clean.css?v=10">
 </body>
