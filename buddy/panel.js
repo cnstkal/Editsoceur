@@ -67,12 +67,13 @@ function talk(api,box,chat){var D=api.S.talk,redraw=function(){api.keep();api.la
   card(box,'광고 · 시간',[input('광고 문구',D.ad,set(D,'ad')),input('시작 시간',D.tm,function(v){D.tm=v;redraw();hints()})]);
   /* 채팅 탭 */
   var who=[['0','나']].concat([D.name].concat(D.group?D.members:[]).map(function(n,i){return[String(i+1),n||'상대']}));
-  var times=[];function hints(){var t=BD.talkTimes(Object.assign({},D,{msgs:D.msgs.map(function(m){return m})}));times.forEach(function(q,i){q.placeholder=t[i]})}
+  var times=[];function hints(){var t=BD.talkTimes(Object.assign({},D,{msgs:D.msgs.filter(function(m,i){var a=BD.talkAct(D,i);return a!=='del'&&a!=='stay'})}));times.forEach(function(q,i){q.placeholder=t[i]})}
   D.msgs.forEach(function(m,i){var c=el('div','xc'),l=el('label','','내용'),ta=el('textarea');ta.rows=2;ta.value=m.x;ta.setAttribute('data-nokeep','');ta.oninput=function(){m.x=ta.value;redraw();hints()};l.append(ta);
-    var tl=input('도착 시간',m.tm,function(v){m.tm=v;redraw();hints()});times.push(tl.querySelector('input'));
+    var act=BD.talkAct(D,i),gone=act==='del'||act==='stay',tl=!gone&&input('도착 시간',m.tm,function(v){m.tm=v;redraw();hints()});if(tl)times.push(tl.querySelector('input'));
     var f=api.file('bd-tk-m'+m.id,'사진 첨부',function(has){m.img=has;redraw()});
-    c.append(select('보낸 사람',who,m.w?Math.min(m.w,who.length-1):0,function(v){m.w=+v;again()}),l,f,tl);
-    if(!m.w)c.append(check('직접 치기 (영상)',m.type,set(m,'type')));
+    c.append(select('보낸 사람',who,m.w?Math.min(m.w,who.length-1):0,function(v){m.w=+v;again()}),l);
+    if(!gone)c.append(f,tl);
+    if(!m.w){var acts=[['','바로 올라옴'],['type','직접 치고 보내기'],['del','치고 나서 지우기']];if(i===D.msgs.length-1)acts.push(['stay','입력창에만 남기기']);c.append(select('영상에서',acts,act,function(v){m.act=v;m.type=v==='type';again()}))}
     var x=el('button','xb','✕ 삭제');x.type='button';x.onclick=function(){api.drop('bd-tk-m'+m.id);D.msgs.splice(i,1);again()};c.append(x);chat.append(c)});
   var add=el('button','addc','+ 말풍선 추가');add.type='button';add.onclick=function(){var last=D.msgs[D.msgs.length-1];D.msgs.push({id:++D.seq,w:last&&!last.w?1:0,x:'',img:false});again()};chat.append(add);hints()}
 function panel(api){var cur=api.cur,box=api.texts,fr=document.getElementById('friends');if(!fr)return;fr.innerHTML='';
