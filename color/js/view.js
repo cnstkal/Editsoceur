@@ -37,7 +37,6 @@ CM.View=function(cv,onZoom){
     if(cx==null){cx=g.a[0]/2;cy=g.a[1]/2}else if(me.mode==='side'){if(cv.width>cv.height)cx%=cv.width/2;else cy%=cv.height/2}
     var ix=(cx-g.x)/g.s,iy=(cy-g.y)/g.s;z=n;px=(ix*n-(cx-g.a[0]/2))/(im.w*n);py=(iy*n-(cy-g.a[1]/2))/(im.h*n);if(Math.abs(n/g.f-1)<.02&&f<1){z=0}me.draw()};
   me.fit=function(){z=0;px=py=.5;me.draw()};
-  me.full=function(){if(im){z=1;me.draw()}};
   me.setMode=function(m){me.mode=m;me.draw()};
   me.nudge=function(d){sp=clamp(sp+d,0,1);me.draw()};
   function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*me.d,(e.clientY-r.top)*me.d]}

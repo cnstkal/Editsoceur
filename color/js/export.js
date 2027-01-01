@@ -34,14 +34,13 @@ function bigPng(bmp,k,bm,prog){
     return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',h),chunk('sRGB',new Uint8Array(1)),chunk('IDAT',new Uint8Array(a)),chunk('IEND',new Uint8Array(0))],{type:'image/png'})});
 }
 function fits(W,H){try{var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.fillStyle='#f00';g.fillRect(W-1,H-1,1,1);return g.getImageData(W-1,H-1,1,1).data[0]===255?c:null}catch(e){return null}}
-CM.exportImage=function(file,type,k,small,prog){
+CM.exportImage=function(file,k,small,prog){
   return createImageBitmap(file).then(function(bmp){
     var bm=CM.bloomMap(small,k),c=CM._forceBig?null:fits(bmp.width,bmp.height),p;
-    if(!c){if(type==='png')p=bigPng(bmp,k,bm,prog);else p=Promise.reject(new Error('이 기기에서는 이 크기를 JPG 로 만들 수 없습니다. PNG 로 저장해 주세요'))}
+    if(!c)p=bigPng(bmp,k,bm,prog);
     else{var g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
       p=tiles(bmp,k,bm,function(d,ox,oy,x,y,w,h){g.putImageData(d,x-ox,y-oy,ox,oy,w,h)},prog).then(function(){
-        if(type==='jpg'){g.globalCompositeOperation='destination-over';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}
-        return new Promise(function(ok,no){c.toBlob(function(b){c.width=c.height=1;b?ok(b):no(new Error('이미지를 만들지 못했습니다'))},type==='jpg'?'image/jpeg':'image/png',1)})})}
+        return new Promise(function(ok,no){c.toBlob(function(b){c.width=c.height=1;b?ok(b):no(new Error('이미지를 만들지 못했습니다'))},'image/png')})})}
     return p.finally(function(){bmp.close&&bmp.close()});
   });
 };

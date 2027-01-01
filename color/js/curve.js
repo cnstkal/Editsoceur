@@ -10,7 +10,7 @@ CM.Curve=function(cv,o){
   me.remove=function(){var a=P.curve[ch];if(me.sel>0&&me.sel<a.length-1){a.splice(me.sel,1);me.sel=-1;paint();o.input();o.commit()}};
   me.reset=function(){P.curve[ch]=[[0,0],[1,1]];me.sel=-1;paint();o.input();o.commit()};
   function paint(){
-    c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,S,S);c.fillStyle='#f2f3f5';c.fillRect(0,0,S,S);
+    c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,S,S);c.fillStyle='#f7f8fa';c.fillRect(0,0,S,S);
     if(hist){['r','g','b'].forEach(function(k,i){if(ch!=='rgb'&&ch!==k)return;var h=hist[i],m=Math.max.apply(0,h.slice(1,63))||1;c.beginPath();c.moveTo(X(0),Y(0));h.forEach(function(v,j){c.lineTo(X(j/63),Y(Math.min(1,v/m)*.75))});c.lineTo(X(1),Y(0));c.globalAlpha=.16;c.fillStyle=COL[k];c.fill();c.globalAlpha=1})}
     c.strokeStyle='#d9dbe0';c.lineWidth=1;c.beginPath();for(var i=0;i<=4;i++){c.moveTo(X(i/4),Y(0));c.lineTo(X(i/4),Y(1));c.moveTo(X(0),Y(i/4));c.lineTo(X(1),Y(i/4))}c.stroke();
     if(!P)return;
