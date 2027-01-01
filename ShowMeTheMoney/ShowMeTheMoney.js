@@ -5,40 +5,42 @@ function cur(){return $('md').value==='1'?$('ov2'):ov}
 function fit(){var st=$('st'),o=cur(),k=Math.min(AM?4:1,(st.clientWidth-24)/o.offsetWidth);$('fit').style.transform='scale('+k+')';st.style.minHeight=cur()===$('ov2')?'0px':'';st.style.height=o.offsetHeight*k+24+'px'}
 function stk(el,on,w){if(!on||!(w>0)){el.style.textShadow='none';return}var r=w*.012,s=[];for(var i=0;i<8;i++){var t=i*Math.PI/4;s.push((Math.cos(t)*r).toFixed(3)+'em '+(Math.sin(t)*r).toFixed(3)+'em 0 #000')}el.style.textShadow=s.join(',')}
 function render(){
-// 좌표는 방송 원본 캡처의 픽셀 기준 (로고 폭 156.7px = 20em)
-var t=+$('ty').value,f=$('fs').value/100,op=$('op').value/100,px=16,U=20/156.7,
-X=function(x){return .5+(x-6.3)*U},Y=function(y){return .5+(y-19.7)*U};
+// 좌표는 시즌 12 세미파이널 방송 캡처(사용자 사진)의 픽셀 그대로. 로고 폭 426px = 19.77em
+var t=+$('ty').value,f=$('fs').value/100,op=$('op').value/100,px=16,U=1/21.55,
+X=function(x){return .73+(x-148)*U},Y=function(y){return .268+(y-118)*U};
 ov.className='ov';ov.style.fontSize=px+'px';ov.style.fontFamily=FF();
-var a=$('x1'),b=$('x2'),mw=0,hs=$('bh').value/100,d=(hs-1)*17,T=function(y){return +(y-d).toFixed(2)},L=function(y){return +(y+d).toFixed(2)};
+// 배너 높이를 바꾸면 위로는 로고 윗선까지만, 나머지는 아래로 늘어남
+var a=$('x1'),b=$('x2'),mw=0,hs=$('bh').value/100,d=(hs-1)*76,up=Math.min(d,8),dn=2*d-up,T=function(y){return +(y-up).toFixed(2)},L=function(y){return +(y+dn).toFixed(2)};
 a.textContent=$('t1').value;b.textContent=t?$('t2').value:'';
 a.style.color=$('c1').value;b.style.color=$('c2').value;stk(a,$('sk1').checked,+$('sw1').value);stk(b,$('sk1').checked,+$('sw1').value);b.style.display=t?'':'none';
-[[a,t?10*Math.min(1,hs):19.05*Math.min(1,hs+.1)],[b,10*Math.min(1,hs)]].forEach(function(q){q[0].style.fontSize=q[1]*U*f+'em';if(q[0].style.display!=='none')mw=Math.max(mw,q[0].offsetWidth/px/U)});
-var R=Math.max(215,180.5+mw+22+($('bw').value-46.7)*3);
-var tw=R-202.5,tx=$('tx');
-[a,b].forEach(function(e){var s=parseFloat(e.style.fontSize);while(e.offsetWidth>(tw+14)*U*px&&s>.4){s-=.03;e.style.fontSize=s+'em'}});
-tx.style.left=X(180.5-20)+ +$('tp').value+'em';tx.style.width=(tw+40)*U+'em';
-tx.style.top=Y(T(35))+'em';tx.style.height=(25+2*d)*U+'em';tx.style.right=tx.style.bottom='auto';
-var W=R+4,w=W*U,h=80*U,bs=$('bs');
-bs.style.left=X(0)+'em';bs.style.top=Y(0)+'em';bs.style.width=w+'em';bs.style.height=h+'em';
+var k=Math.min(1,hs);b.style.letterSpacing='.012em';
+[[a,t?52:76],[b,49]].forEach(function(q){q[0].style.fontSize=q[1]*k*U*f+'em';q[0].style.lineHeight=t?58.5*k*U*px*Math.max(1,f)+'px':'1.25';if(q[0].style.display!=='none')mw=Math.max(mw,q[0].offsetWidth/px/U)});
+// 글은 로고 오른쪽 47px 뒤에서 시작하고 오른쪽 끝까지 104px 남음
+var R=Math.max(760,621+mw+104+($('bw').value-46.7)*8),B=R-82,tw=R-104-621,tx=$('tx');
+[a,b].forEach(function(e){var z=parseFloat(e.style.fontSize);while(e.offsetWidth>(tw+38)*U*px&&z>.4){z-=.03;e.style.fontSize=z+'em'}});
+tx.style.left=X(621-60)+ +$('tp').value+'em';tx.style.width=(tw+120)*U+'em';
+tx.style.top=Y(T(145))+'em';tx.style.height=(147+2*d)*U+'em';tx.style.right=tx.style.bottom='auto';
+var x0=400,y0=100,W=R+6-x0,w=W*U,H=240,h=H*U,bs=$('bs');
+bs.style.left=X(x0)+'em';bs.style.top=Y(y0)+'em';bs.style.width=w+'em';bs.style.height=h+'em';
 function G(id,x1,y1,x2,y2,st){return '<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'">'+st.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'" stop-opacity="'+(s[2]===undefined?1:s[2])+'"/>'}).join('')+'</linearGradient>'}
 function P(p,fill,ex){return '<polygon points="'+p+'" fill="'+fill+'" '+(ex||'')+'/>'}
-var at=function(x){return (x-150)/(R-150)},B=R-15.5;
-bs.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*12+'" height="960" viewBox="0 0 '+W+' 80" preserveAspectRatio="none"><defs>'
-+G('smm-t',150,0,R,0,[[0,'#050101'],[at(170),'#0b0501'],[at(183),'#a96c00'],[at(197),'#ff8c00'],[at(209),'#ff9430'],[at(228),'#f4581a'],[at(256),'#d23826'],[1,'#c42c1f']])
-+G('smm-b',150,0,B,0,[[0,'#c9301c'],[at(165)*(R-150)/(B-150),'#f2703f'],[.3,'#ff9a58'],[.55,'#ffd17b'],[.8,'#ffcf70'],[1,'#ffe6b0']])
-+G('smm-r',R,T(30),B,L(64),[[0,'#d8461f'],[.5,'#f08a2a'],[1,'#ffcf70']])
+var at=function(x){return (x-574)/(R-574)},am=function(u){return at(750+(R-750)*u)};
+bs.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*3+'" height="'+H*3+'" viewBox="'+x0+' '+y0+' '+W+' '+H+'" preserveAspectRatio="none"><defs>'
+// 윗선: 로고 옆 어두운 올리브 → 노랑 → 주황 → 빨강
++G('smm-t',574,0,R,0,[[0,'#3a2c04',0],[at(588),'#4a3606',.35],[at(608),'#7a5a08',.85],[at(626),'#b9820c'],[at(645),'#e39f12'],[at(670),'#f8920c'],[at(692),'#f07812'],[at(750),'#e75013'],[am(.28),'#e2330e'],[am(.66),'#de1810'],[1,'#dc0308']])
+// 아랫선: 로고 밑 갈색 → 빨강 → 주황 → 노랑
++G('smm-b',410,0,B,0,[[0,'#6b3a10'],[.06,'#86481a'],[.12,'#a54a17'],[.19,'#cf2e13'],[.31,'#d83a19'],[.5,'#dc5a19'],[.68,'#e8752a'],[.87,'#e6942a'],[1,'#eda234']])
++G('smm-r',0,T(139),0,L(291),[[0,'#d8060e'],[.14,'#c01038'],[.24,'#c22434'],[.36,'#cc5a2a'],[.55,'#d98a30'],[1,'#eda234']])
 +'</defs>'
-// 본체(입체 효과 없이 평면)
-+P('140,'+T(30)+' '+(R-.2)+','+T(30)+' '+B+','+L(64)+' 140,'+L(64),'#1c1c22','fill-opacity="'+op+'"')
-// 윗선(왼쪽이 두껍고 207px에서 꺾임)
-+P('140,'+T(29.8)+' '+(R-.1)+','+T(29.8)+' '+(R-1.4)+','+T(32.5)+' 208.2,'+T(32.5)+' 206,'+T(34.4)+' 140,'+T(34.4),'url(#smm-t)')
-// 아랫선
-+P('140,'+L(61.5)+' '+(B+1.1)+','+L(61.5)+' '+(B-.2)+','+L(63.9)+' 140,'+L(63.9),'url(#smm-b)')
-// 오른쪽 사선(얇게)
-+'<line x1="'+(R-.5)+'" y1="'+T(30.2)+'" x2="'+(B-.1)+'" y2="'+L(63.7)+'" stroke="url(#smm-r)" stroke-width=".7"/>'
++P('415,'+T(139)+' '+R+','+T(139)+' '+(R-.5)+','+T(165)+' '+B+','+L(291)+' 415,'+L(291),'#05080a','fill-opacity="'+op+'"')
+// 윗선은 로고 쪽이 두껍고 690px 에서 비스듬히 꺾인 뒤 서서히 얇아짐
++P('574,'+T(138.8)+' '+(R+1.2)+','+T(138.8)+' '+(R+1.2)+','+T(147)+' 768,'+T(147)+' 692,'+T(150)+' 682,'+T(155.6)+' 574,'+T(155.6),'url(#smm-t)')
++P('410,'+L(282.9)+' '+(B+5.4)+','+L(282.9)+' '+(B+.6)+','+L(291.2)+' 410,'+L(291.2),'url(#smm-b)')
+// 오른쪽: 짧게 내려오다 꺾이는 얇은 선
++'<polyline points="'+(R-.3)+','+T(146)+' '+(R-.8)+','+T(165)+' '+(B+.6)+','+L(289.6)+'" fill="none" stroke="url(#smm-r)" stroke-width="3" stroke-linejoin="round"/>'
 +'</svg>';
 var s=bs.firstChild;s.style.width=w+'em';s.style.height=h+'em';
-ov.style.width=X(R)+.8+'em';ov.style.height=.5+85.5*U+.5+'em';
+ov.style.width=X(R)+.8+'em';ov.style.height=11.92+'em';
 $('st').className='smm-st b-chk';
 fit();
 }
