@@ -11,4 +11,4 @@ SP.GAL=[
 {t:'수첩 미니',ly:'nm',mx:'mini',p:['s9','s4','s1','s8','s6','s3','s10','s5','s7','s2'],dt:'2003.12.19',bk:'k'},
 {t:'계절 한 바퀴',ly:'g6',ds:['saku','sea','hallo','xmas','val','birth'],p:['s10','s5','s1','s4','s9','s3'],dt:'2004.12.25'},
 {t:'단짝 네 컷',ly:'v4',ds:['zebra','girlz','hearts','leop'],p:['s4','s9','s1','s8'],dt:'2004.05.23'}];
-SP.mkS=o=>{const S={id:'',ly:o.ly,pr:'auto',n:o.n||0,mx:o.mx||'all',ds:o.ds||null,sd:0,cut:1,bk:o.bk||'b',bd2:0,fl:o.fl||'ppo',st:o.st==null?.85:o.st,pf:{},fx:{},ph:o.p.slice(),cells:[],it:[],dt:o.dt||''},z=SP.S;SP.S=S;SP.fill();SP.S=z;return S}})();
+SP.mkS=o=>{const S={id:'',fm:o.fm||'',top:1,ly:o.ly,pr:'auto',n:o.n||0,mx:o.mx||'all',ds:o.ds||(o.fm?SP.FR[o.fm].ds:null),sd:0,cut:1,bk:o.bk||'b',bd2:0,fl:o.fl||'ppo',st:o.st==null?.85:o.st,pf:{},fx:{},ph:o.p.slice(),cells:[],it:[],dt:o.dt||''},z=SP.S;SP.S=S;SP.fill();SP.S=z;return S}})();
