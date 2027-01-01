@@ -28,10 +28,10 @@ function esc(t){return t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&l
 
 function editor(){
 var h='';
-for(var i=0;i<S.np;i++)h+='<div class="pe"><b>인원 '+(i+1)+'</b><input data-n="'+i+'" value="'+esc(S.pp[i].n)+'"><input type="file" accept="image/*" data-a="'+i+'"></div>';
+for(var i=0;i<S.np;i++)h+='<div class="pe"><b>인원 '+(i+1)+'</b><input data-n="'+i+'" value="'+esc(S.pp[i].n)+'"><label>사진<input type="file" accept="image/*" data-a="'+i+'"></label></div>';
 $('pEd').innerHTML=h;
 }
-function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function rd(f,cb){if(!f){cb('');return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 $('iCnt').oninput=function(){S.cnt=Math.max(1,parseInt(this.value)||1);render()};
 $('iNp').oninput=function(){S.np=Math.min(5,Math.max(0,parseInt(this.value)||0));editor();render()};
 $('iLoc').oninput=function(){S.loc=this.value;render()};

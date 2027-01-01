@@ -20,7 +20,7 @@ function render(){
  bu.classList.toggle('nb',!S.bnOn);
  $('vTitle').textContent=S.title;
  $('vBanner').textContent=S.dday?'D-'+S.ddayNum:'우리 다시 만날 수 있겠지?';
- $('subOn').classList.toggle('on',!!S.dday);$('subOff').classList.toggle('on',!S.dday);$('subSeg').hidden=!S.bnOn;$('ddayRow').hidden=!(S.bnOn&&S.dday);
+ $('subSel').value=S.dday?'on':'off';$('subSeg').hidden=!S.bnOn;$('ddayRow').hidden=!(S.bnOn&&S.dday);
  $('bn').classList.toggle('off',!S.bnOn);
  var h='';
  S.items.forEach(function(it){
@@ -67,8 +67,8 @@ $('iTitle').addEventListener('input',function(){S.title=this.value;render()});
 $('iDdayNum').addEventListener('input',function(){S.ddayNum=this.value;render()});
 $('iBnOn').addEventListener('change',function(){S.bnOn=this.checked;render()});
 $('iArt').addEventListener('change',function(){S.art=this.checked;S.round=this.checked;render()});
-$('subOn').onclick=function(){S.dday=true;render()};
-$('subOff').onclick=function(){S.dday=false;render()};
+$('subSel').onchange=function(){S.dday=this.value==='on';render()};
+
 $('iAvatar').addEventListener('change',function(){rd(this.files[0],function(d){S.avatar=d;render()})});
 $('clearImg').onclick=function(){S.avatar='';$('iAvatar').value='';render()};
 [['iBg','bg'],['iMe','me'],['iOther','other'],['iRing','ring']].forEach(function(p){$(p[0]).addEventListener('input',function(){S[p[1]]=this.value;render()})});

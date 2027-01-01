@@ -8,11 +8,11 @@ html body .ps-side:not(#_) hr{display:none}
 html body .ps-side:not(#_){padding:14px 16px 0!important;box-shadow:none!important;border-radius:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important}}
 
 /* 탭: 밑줄 없이 알약 */
-html body .ps-side:not(#_) .ps-seg:not(:has(>button:nth-child(2))){display:none!important}
-html body .ps-side:not(#_) .ps-seg{display:flex!important;gap:2px!important;margin:0 0 12px!important;padding:3px!important;border:0!important;border-radius:14px!important;background:var(--f)!important;box-shadow:none!important;overflow-x:auto}
-html body .ps-side:not(#_) .ps-seg button{flex:1 0 auto!important;height:36px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--m)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
-html body .ps-side:not(#_) .ps-seg button::after,html body .ps-side:not(#_) .ps-seg button::before{display:none!important}
-html body .ps-side:not(#_) .ps-seg button.on{background:#fff!important;color:var(--t)!important;font-weight:700!important;box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
+html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs):not(:has(>button:nth-child(2))){display:none!important}
+html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs){display:flex!important;gap:2px!important;margin:0 0 12px!important;padding:3px!important;border:0!important;border-radius:14px!important;background:var(--f)!important;box-shadow:none!important;overflow-x:auto}
+html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs) button{flex:1 0 auto!important;height:36px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--m)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
+html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs) button::after,html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs) button::before{display:none!important}
+html body .ps-side:not(#_) :is(.ps-seg,.sub-seg,.edit-tabs) button.on{background:#fff!important;color:var(--t)!important;font-weight:700!important;box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
 /* 창 안의 작은 고르기(팔로우/팔로잉, 구독중/종료 등) */
 html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:not(.ps-seg):not(.row):not(.ops):not(.adds):has(>button.on):not(:has(>:not(button))):not(:has(img)):not(:has(canvas)){display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 16px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html body .ps-side:not(#_) :is(.ps-edwrap,.editor) div:not(.ps-seg):not(.row):not(.ops):not(.adds):has(>button.on):not(:has(>:not(button))):not(:has(img)):not(:has(canvas))>button{flex:1 1 auto;min-width:56px;height:40px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:11px!important;background:var(--f)!important;color:var(--l)!important;font-size:14px!important;font-weight:600!important}

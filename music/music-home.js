@@ -19,10 +19,10 @@ $('ra').innerHTML=S.R.map(function(x){return '<img src="'+x.i+'">'}).join('');
 $('sp').style.height=Math.max(480,$('ra').offsetTop+$('ra').offsetHeight+14)+'px';
 }
 function ed(){
-$('edP').innerHTML=S.P.map(function(x,i){return '<div class="it"><b>'+(i+1)+'</b><input data-i="'+i+'" value="'+e(x.t)+'"><input type="file" accept="image/*" data-g="P" data-i="'+i+'"></div>'}).join('');
-$('edR').innerHTML=S.R.map(function(x,i){return '<div class="it"><b>'+(i+1)+'</b><input type="file" accept="image/*" data-g="R" data-i="'+i+'"></div>'}).join('');
+$('edP').innerHTML=S.P.map(function(x,i){return '<div class="it"><b>'+(i+1)+'</b><input data-i="'+i+'" value="'+e(x.t)+'"><label>사진<input type="file" accept="image/*" data-g="P" data-i="'+i+'"></label></div>'}).join('');
+$('edR').innerHTML=S.R.map(function(x,i){return '<div class="it"><b>'+(i+1)+'</b><label>사진<input type="file" accept="image/*" data-g="R" data-i="'+i+'"></label></div>'}).join('');
 }
-function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function rd(f,cb){if(!f){cb('');return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 $('iT').oninput=function(){S.t=this.value;draw()};
 $('iH').oninput=function(){S.h=this.value;draw()};
 $('fAv').onchange=function(){rd(this.files[0],function(d){S.av=d;draw()})};
