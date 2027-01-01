@@ -6,7 +6,7 @@
 @font-face{font-family:Dongle;font-weight:700;src:url(font/dongle-korean.woff2)}@font-face{font-family:Dongle;font-weight:700;src:url(font/dongle-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
 @font-face{font-family:"Cute Font";src:url(font/cute-font-korean.woff2)}@font-face{font-family:"Cute Font";src:url(font/cute-font-latin.woff2);unicode-range:U+20-FF,U+2000-206F}
 @font-face{font-family:NeoDunggeunmo;src:url(font/NeoDunggeunmo.woff2)}
-/* 2004년 스티커사진 기계: 분홍·하늘·연보라 플라스틱, 도트와 체크. 요즘 앱 모양으로 바꾸지 않는다 */
+/* 2004년 스티커사진 기계: 분홍·하늘·연보라 플라스틱, 도트와 체크. 첫 화면만. 편집 화면 모양은 clean.css */
 :root{--p:#f0418a;--p1:#ff8fc0;--p2:#ffc3dc;--p3:#ffe6f0;--b:#8fd4ff;--b2:#d9f1ff;--v:#8b5fe0;--v2:#e4d6ff;--ink:#5a2f56}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.45 Jua,sans-serif;color:var(--ink);background:#ffd7e8;background-image:radial-gradient(#fff 3px,transparent 3.4px),radial-gradient(#ffb7d3 3px,transparent 3.4px);background-size:34px 34px;background-position:0 0,17px 17px;-webkit-tap-highlight-color:transparent;word-break:keep-all}
