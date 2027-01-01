@@ -18,7 +18,7 @@
 #ov3{display:none;position:relative;width:660px;height:190px}#cv{display:block;width:660px;height:190px}
 .am #ov3{display:block}.am .ov{visibility:hidden!important;position:absolute!important;left:0;top:0}
 .am-b{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.am-b button,.fb{border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;background:#eef0f4;color:#111;cursor:pointer}
-.ait{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;margin:6px 0;border-radius:10px;background:#f4f5f8}.ait input:not([type=checkbox]):not([type=file]){width:100%;min-width:0}.ait>span:first-child,.ait>input[type=file],.ait>span:last-child{grid-column:span 2}
+
 /* ===== 화면 구성(카카오 16:9 편집기 스타일) ===== */
 body.studio{margin:0;background:#f5f6f8;color:#111;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.02em}
 .ps-wrap{max-width:1280px;margin:0 auto;padding:18px 24px 40px}
@@ -64,3 +64,7 @@ body.studio{margin:0;background:#f5f6f8;color:#111;font-family:Pretendard,'Apple
 .ps-main .hint[hidden]{display:none}
 .ps-main .hint{font-size:12px;color:#8a8f98;margin:10px 0 0}
 #aPause[hidden]{display:none!important}
+#aSave[hidden]{display:none!important}
+.ps-acts.v3{grid-template-columns:1fr 1fr 1fr!important}
+#reset{order:0}#savePng{order:1}#aSave{order:2;background:#e8457a!important;color:#fff!important}.v3 #savePng{background:#fde8ef!important;color:#e8457a!important}
+#aPause{height:40px;border:0;border-radius:12px;background:#f2f3f5;color:#17181c;font:inherit;font-size:14px;font-weight:700}
