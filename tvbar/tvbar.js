@@ -1,0 +1,36 @@
+/* 예능 타이틀바 공용: 값 저장·칸 연결·PNG. 그림은 각 화면의 window.BAR.draw(g, S, T) 가 그림.
+   좌표는 사용자가 준 방송 캡처의 픽셀 그대로 */
+(function () {
+'use strict';
+var B = window.BAR, KEY = 'editsoceur-tvbar-' + B.id, $ = function (i) { return document.getElementById(i); }, S, IM = {}, cv = $('cv'), R = 2;
+var T = {};
+/* 글자를 하나씩 놓음. k(글자) = 가로 비율, f(글자) = 글꼴 */
+T.run = function (g, t, o) { var x = 0, a = []; Array.from(t).forEach(function (h) { g.font = o.font(h); var k = o.k ? o.k(h) : 1, w = h === ' ' ? o.sp : g.measureText(h).width * k; a.push({ h: h, x: x, k: k, f: g.font }); x += w + (o.ls || 0); }); if (o.cell) o.cell(a, g, t, function (e) { x = e; }); return { a: a, w: Math.max(0, x - (o.ls || 0)) }; };
+T.put = function (g, r, x, y, how) { r.a.forEach(function (c) { if (c.h === ' ') return; g.save(); g.translate(x + c.x, y); g.scale(c.k, 1); g.font = c.f; how(g, c.h); g.restore(); }); };
+T.cv = function (w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
+/* 그림 둘레에 두께 r 의 테두리: 색칠한 그림을 둥글게 여러 번 찍음 */
+T.ring = function (src, r, col) { var c = T.cv(src.width, src.height), g = c.getContext('2d'), m = T.cv(src.width, src.height), q = m.getContext('2d'), i, n = Math.max(60, Math.ceil(r * 2.2)), k; q.drawImage(src, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, m.width, m.height);
+  for (k = r; k > 0; k -= r / 7) for (i = 0; i < n; i++) g.drawImage(m, Math.cos(i / n * Math.PI * 2) * k, Math.sin(i / n * Math.PI * 2) * k); g.drawImage(m, 0, 0); return c; };
+T.img = function (u) { if (!u) return null; var i = IM[u]; if (!i) { i = IM[u] = new Image(); i.onload = draw; i.src = u; } return i.complete && i.naturalWidth ? i : null; };
+/* 누끼 사진: 투명한 가장자리를 잘라 냄. 투명한 곳이 없으면 cut=false */
+T.trim = function (i) { if (i._t) return i._t; var k = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * k, i.naturalHeight * k), g = c.getContext('2d', { willReadFrequently: true }), d, x, y, a = 1e9, b = 1e9, e = -1, f = -1, n = 0; g.drawImage(i, 0, 0, c.width, c.height); d = g.getImageData(0, 0, c.width, c.height).data;
+  for (y = 0; y < c.height; y++) for (x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) { a = Math.min(a, x); b = Math.min(b, y); e = Math.max(e, x); f = Math.max(f, y); } else n++;
+  return i._t = e < a ? null : { c: c, x: a, y: b, w: e - a + 1, h: f - b + 1, cut: n > c.width * c.height * .03 }; };
+function paint(c, r) { var g = c.getContext('2d'), z = B.size(g, S, T); c.width = Math.ceil(z.w * r); c.height = Math.ceil(z.h * r); g.setTransform(r, 0, 0, r, -z.x * r, -z.y * r); g.textBaseline = 'alphabetic'; B.draw(g, S, T, r); return c; }
+var q = 0;
+function draw() { if (q) return; q = requestAnimationFrame(function () { q = 0; paint(cv, R); }); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load() { S = JSON.parse(JSON.stringify(B.def)); try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {} }
+function fill() { [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { if (e.type !== 'file') e.value = S[e.dataset.k]; }); }
+load();
+[].forEach.call(document.querySelectorAll('[data-k]'), function (e) { var k = e.dataset.k;
+  if (e.type === 'file') e.addEventListener('change', function () { var f = e.files[0]; if (!f) { S[k] = ''; save(); draw(); return; } var r = new FileReader(); r.onload = function () { var i = new Image(); i.onload = function () { var m = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * m, i.naturalHeight * m); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); S[k] = c.toDataURL('image/png'); save(); draw(); }; i.src = r.result; }; r.readAsDataURL(f); });
+  else e.addEventListener('input', function () { S[k] = e.value; save(); draw(); }); });
+$('reset').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} load(); fill(); [].forEach.call(document.querySelectorAll('input[type=file]'), function (e) { e.value = ''; }); draw(); });
+$('savePng').addEventListener('click', function () { paint(T.cv(1, 1), 3).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = B.id + '.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 6e4); }); });
+fill(); draw();
+/* 저장해 둔 사진을 카드에도 보여 줌 */
+window.addEventListener('load', function () { setTimeout(function () { [].forEach.call(document.querySelectorAll('.upl'), function (c) { var e = c.querySelector('input[data-k]'), i = c.querySelector('.upl-th img'), s = c.querySelector('.upl-th span'); if (e && S[e.dataset.k] && i) { i.src = S[e.dataset.k]; s.hidden = true; } }); }, 120); });
+if (document.fonts) { Promise.all(B.fonts.map(function (f) { return document.fonts.load(f, '가나다 Mr.?'); })).then(draw, draw); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', draw); }
+window.BARDRAW = draw;
+})();
