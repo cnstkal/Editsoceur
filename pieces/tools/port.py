@@ -8,13 +8,13 @@ out = root / 'pieces'
 data = json.loads((out / 'tools' / 'list.json').read_text(encoding='utf-8'))
 NAMES = {'bereal': 'BeReal', 'bubble': '버블', 'buddy': '버디버디', 'chatgpt': 'ChatGPT', 'cyworld': '싸이월드',
          'daangn': '당근', 'discord': '디스코드', 'everytime': '에브리타임', 'facebook': '페이스북', 'fromm': '프롬',
-         'google': '구글', 'insta': '인스타그램', 'kakao': '카카오톡', 'naver': '네이버', 'netflix': '넷플릭스',
+         'google': '구글', 'insta': '인스타그램', 'kakao': '카카오톡', 'kin': '지식iN', 'naver': '네이버', 'netflix': '넷플릭스',
          'notes': '메모', 'pinterest': '핀터레스트', 'safari': 'Safari', 'soundcloud': '사운드클라우드',
          'spotify': '스포티파이', 'youtube': '유튜브', 'tiktok': '틱톡', 'tinder': '틴더', 'weverse': '위버스', 'x': '트위터(X)', 'zoom': '줌'}
 SKIP = ('nozoom', 'prores', 'mp4-muxer', 'ios/sound', 'ios/seq', 'edit.js', 'app.js', 'zz-old')
 # 앱마다 그림을 받는 부름(각 index.html 의 것과 같게)
 BOOT = {a: v + '.ready()' for a, v in dict(daangn='DX', discord='DM', google='GX', netflix='NX', pinterest='PI',
-                                            soundcloud='SC', spotify='PX', zoom='ZM').items()}
+                                            soundcloud='SC', spotify='PX', zoom='ZM', kin='KINP').items()}
 page_src = (src / 'buddy' / 'index.html').read_text(encoding='utf-8')
 BOOT['buddy'] = 'BD.ready(' + page_src[page_src.index(",n='") + 3:page_src.index(";\nwindow.APP")] + ')'
 FONT = '<style>@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11.woff2);font-weight:400}@font-face{font-family:Galmuri11;src:url(../buddy/font/Galmuri11-Bold.woff2);font-weight:700}</style>'
