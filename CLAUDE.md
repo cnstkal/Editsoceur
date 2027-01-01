@@ -5,7 +5,7 @@
 
 | 곳 | 고정값 |
 |---|---|
-| 불러오기 | `instagram/studio.css` → `ps-editor.css?v=15` → 화면 CSS → `</body>` 바로 앞에 `ps-clean.css`, `upl.js?v=6` |
+| 불러오기 | `instagram/studio.css` → `ps-editor.css?v=15` → 화면 CSS → `</body>` 바로 앞에 `ps-clean.css`, `upl.js?v=7` |
 | 색 | 글 `#17181c`, 이름 `#50555e`, 흐린 글 `#868c96`, 칸 `#f2f3f5`, 분홍 `#e8457a`, 옅은 분홍 `#fde8ef`, 삭제 `#d61f55` |
 | 글꼴 | Pretendard, 자간 -0.02em |
 | 탭(`.ps-seg`) | 알약 모양: 회색 통(`#f2f3f5`, 둥글기 14px) 안에 높이 36px·14px, 고른 것은 흰색+옅은 그림자. 밑줄 아님 |

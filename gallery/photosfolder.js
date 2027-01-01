@@ -23,13 +23,13 @@ var h='';
 ['M','P','A'].forEach(function(g){
 h+='<div class="g"><h3>'+N[g]+'</h3>';
 S[g].forEach(function(x,i){
-h+='<div class="it"><b>'+(i+1)+'</b><input data-g="'+g+'" data-i="'+i+'" data-k="t" value="'+e(x.t)+'" placeholder="문구">'+(g==='M'?'<input data-g="M" data-i="'+i+'" data-k="u" value="'+e(x.u)+'" placeholder="부제">':'')+'<input type="file" accept="image/*" data-g="'+g+'" data-i="'+i+'"></div>';
+h+='<div class="it"><b>'+(i+1)+'</b><input data-g="'+g+'" data-i="'+i+'" data-k="t" value="'+e(x.t)+'" placeholder="문구">'+(g==='M'?'<input data-g="M" data-i="'+i+'" data-k="u" value="'+e(x.u)+'" placeholder="부제">':'')+'<label>사진<input type="file" accept="image/*" data-g="'+g+'" data-i="'+i+'"></label></div>';
 });
 h+='</div>';
 });
 $('ed').innerHTML=h;
 }
-function rd(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function rd(f,cb){if(!f){cb('');return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
 $('iT').oninput=function(){S.t=this.value;draw()};
 $('iS').oninput=function(){S.s=this.value;draw()};
 $('iSOn').onchange=function(){S.sOn=this.checked;draw()};
