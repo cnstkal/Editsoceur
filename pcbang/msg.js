@@ -1,7 +1,9 @@
 /* 메시지 보내기 창 · 자주 쓰는 메시지 설정 */
 (()=>{const P=PB,{h,btn,D}=P,V={};
 P.seen=n=>{const w=P.W.get('c'+n);if(w&&!w.min&&P.cur===w&&document.hasFocus())return 1;return 0};
-const line=m=>h('p',{class:m.w},h('u',{},`[${m.at}]`),h('b',{},m.w==='c'?'카운터':m.w==='s'?'안내':m.nm||'손님',' : '),m.tag?h('i',{},m.tag+' '):null,h('span',{},m.t));
+const line=m=>h('p',{class:m.w},h('u',{},`[${m.at}]`),h('b',{},m.w==='c'?'카운터':m.w==='s'?'안내':m.nm||'손님',' : '),m.tag?h('i',{},m.tag+' '):null,h('span',{},m.t),m.img?h('img',{src:m.img,alt:'보낸 사진'}):null);
+/* 영상에서만 나오는 글(치고 나서 지우기·입력창에만 남기기)은 대화에 안 올라감 */
+P.off=m=>m.w==='c'&&(m.act==='del'||m.act==='stay');P.view=n=>V[n];
 P.chat=n=>{const all=n===0,s=all?null:P.seat(n);if(!all&&s.st!=='use')return;if(P.W.has('c'+n)){const w=P.win({id:'c'+n});P.read(n);hot(n,0);V[n]&&V[n].inp.focus();return w}
  const box=h('div',{class:'hist',role:'log','aria-label':'대화 내용',tabindex:0}),inp=h('input',{type:'text',maxlength:80,autocomplete:'off','aria-label':'보낼 메시지'}),sg=h('div',{class:'sg',hidden:true}),one=h('input',{type:'radio',name:'to'+n,checked:!all,disabled:all}),ev=h('input',{type:'radio',name:'to'+n,checked:all}),lab=h('span',{},''),
  v=V[n]={inp,box,n},put=t=>{inp.value=t;inp.focus();inp.setSelectionRange(t.length,t.length);sug()};
@@ -9,14 +11,14 @@ P.chat=n=>{const all=n===0,s=all?null:P.seat(n);if(!all&&s.st!=='use')return;if(
  const cl=h('div',{class:'cl',hidden:true}),cb=h('button',{type:'button',class:'cb','aria-haspopup':'listbox','aria-expanded':'false',onclick:()=>{const o=cl.hidden;if(o){const M=D.mac.filter(Boolean);cl.replaceChildren(...(M.length?M.map(t=>h('button',{type:'button',onclick:()=>{shut();put(t)}},t)):[h('p',{},'등록된 메시지가 없습니다.')]))}cl.hidden=!o;cb.setAttribute('aria-expanded',String(o))}},'자주 쓰는 메시지 가져오기'),shut=()=>{cl.hidden=true;cb.setAttribute('aria-expanded','false')};
  /* 입력칸에 / 를 치면 단축키 목록, /번호 까지 치면 바로 그 메시지 */
  let at=0;const pickS=()=>[...sg.querySelectorAll('button')],sug=()=>{const t=inp.value,m=/^\/(\d?)$/.exec(t);if(m&&m[1]!==''&&D.mac[+m[1]]){sg.hidden=true;return put(D.mac[+m[1]])}if(!m){sg.hidden=true;return}at=0;const L=D.mac.map((x,i)=>x&&h('button',{type:'button',tabindex:-1,onclick:()=>put(x)},`/${i} ${x}`)).filter(Boolean);sg.replaceChildren(...L);sg.hidden=!L.length||m[1]!==''};inp.addEventListener('input',e=>sug());inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp&&!sg.contains(document.activeElement))sg.hidden=true},150));sg.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
- const draw=()=>{const L=v.n?P.seat(v.n).chat:D.all||[];box.replaceChildren(...L.map(line));box.scrollTop=1e9};v.draw=draw;
+ const draw=()=>{const L=(v.n?P.seat(v.n).chat:D.all||[]).filter(m=>!P.off(m));box.replaceChildren(...L.map(line));box.scrollTop=1e9};v.draw=draw;
  const send=()=>{const t=inp.value.trim();if(!t)return inp.focus();const to=ev.checked?P.using().map(s=>s.n):[v.n];if(!to.length)return P.ask('메시지보내기','받을 손님이 없습니다.');to.forEach(x=>P.say(x,t,'c',ev.checked?'[전체]':''));if(ev.checked){(D.all=D.all||[]).push({w:'c',at:P.now(),t,tag:'[전체]'});if(D.all.length>200)D.all.shift();P.save()}draw();inp.value='';inp.focus()};
  inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(!sg.hidden){const B=pickS();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?(B.some(b=>b.classList.contains('on'))?1:0):B.length-1))%B.length;B.forEach((b,i)=>b.classList.toggle('on',i===at));B[at].scrollIntoView({block:'nearest'});return}if(e.key==='Enter'){const b=B.find(b=>b.classList.contains('on'));if(b){e.preventDefault();b.click();return}}if(e.key==='Escape'){e.stopPropagation();sg.hidden=true;return}}if(e.key==='Enter'){e.preventDefault();send()}});
  const nm=()=>{lab.textContent=v.n?'좌석번호 '+v.n:'좌석번호';return v.n?`메시지보내기 - PC ${v.n}번`:'메시지보내기 - 전체손님'},w=P.win({id:'c'+n,title:nm(),short:v.n?`PC ${v.n}번`:'전체손님',ic:'msg',w:497,h:418,x:P.chatX||330,y:64,onclose:()=>delete V[v.n],body:()=>h('div',{class:'chat'},h('div',{class:'cw1'},cb,cl),box,h('div',{class:'op'},h('label',{},one,lab),h('label',{class:'r'},ev,'전체손님과 대화'),btn('자주 쓰는 메시지 설정',()=>P.macros(),{class:'set'})),h('div',{class:'in'},h('div',{class:'iw'},inp,sg),btn('보내기',send,{class:'def snd'}),btn('닫기',()=>w.close(),{class:'cls'})))});
- v.w=w;v.title=()=>w.setTitle(nm(),`PC ${v.n}번`);w.el.addEventListener('pointerdown',e=>{if(!e.target.closest('.cw1'))shut();if(v.n){P.read(v.n);hot(v.n,0)}});draw();if(n)P.read(n);inp.focus();return w};
+ if(n){const l=s.chat[s.chat.length-1];if(l&&l.act==='stay'&&l.w==='c')inp.value=l.t}v.w=w;v.title=()=>w.setTitle(nm(),`PC ${v.n}번`);w.el.addEventListener('pointerdown',e=>{if(!e.target.closest('.cw1'))shut();if(v.n){P.read(v.n);hot(v.n,0)}});draw();if(n)P.read(n);inp.focus();return w};
 const hot=(n,o)=>{const w=V[n]&&V[n].w;if(w&&w.hot!==o){w.hot=o;w.el.classList.toggle('hot',!!o);P.bar()}};
 P.on('msg',(n,w)=>{const v=V[n];if(!v)return;v.draw();if(w==='g'){if(P.seen(n))setTimeout(()=>P.read(n));else hot(n,1)}});
-P.redraw=n=>V[n]&&V[n].draw();
+P.redraw=n=>{const v=V[n];if(!v)return;v.draw();const l=P.seat(n).chat.slice(-1)[0],st=l&&l.w==='c'&&l.act==='stay'?l.t:'';if(st||v.stay)v.inp.value=st;v.stay=st};
 P.on('gone',n=>V[n]&&V[n].w.close());
 P.on('moved',(a,b)=>{const v=V[a];if(!v)return;V[b]=v;delete V[a];P.W.delete('c'+a);v.w.id='c'+b;P.W.set('c'+b,v.w);v.n=b;v.title();const c=v.w.close;v.w.close=()=>{P.W.delete('c'+b);v.w.el.remove();delete V[v.n];P.bar()}});
 /* 자주 쓰는 메시지 설정: 열 줄 고정, 단축키 /0~/9 */

@@ -15,10 +15,12 @@ const fresh=()=>{const R=rnd(20040523),S=[];let k=0;const free=[5,9,16,17,26,31,
  c(1,14,['저기요.','네, 말씀하세요.','마우스가 안 움직여요.','확인해 드리겠습니다.']);c(12,9,['라면 하나 주문할게요.','네, 가져다드리겠습니다.']);c(23,6,['시간 1시간 추가해주세요.','네, 추가해 드렸습니다.']);c(7,3,['자리 옮겨도 되나요?']);S[6].un=1;c(33,2,['헤드셋 소리가 한쪽만 나와요.']);S[32].un=1;
  const o=(n,id,i,q,st,m,pd)=>{S[n-1].ord.push({id,i,q,st,at:ago(m),pd});if(!pd)S[n-1].due+=P.MENU[i][1]*q};o(12,1,0,1,1,9,0);o(3,2,8,2,2,31,1);o(28,3,6,1,2,40,1);o(41,4,4,1,0,4,0);o(41,5,9,1,0,4,0);
  return{S,oid:6,sale:184500,mac:['안녕하세요.','피카라이브 담당자입니다.','잠시만 기다려 주세요.','주문하신 상품 가져다드리겠습니다.','이용 시간이 종료되었습니다.','자리 확인 부탁드립니다.','','','',''],log:[],opt:{auto:1,snd:1,spd:1}}};
-let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D||!D.S||D.S.length!==60)D=fresh();P.D=D;D.cfg=Object.assign(CF(),D.cfg);D.cfg.col=Object.assign(CF().col,D.cfg.col);P.RATE=D.cfg.rate;P.MENU=D.cfg.menu;
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D||!D.S||!D.S.length)D=fresh();P.D=D;D.cfg=Object.assign(CF(),D.cfg);D.cfg.col=Object.assign(CF().col,D.cfg.col);P.RATE=D.cfg.rate;P.MENU=D.cfg.menu;
 P.setCfg=()=>{P.RATE=D.cfg.rate;P.MENU=D.cfg.menu;P.emit('cfg')};
 /* 상품 자리 바꾸기·지우기(to 가 음수면 지움): 이미 한 주문이 가리키는 번호도 같이 맞춤 */
-P.moveMenu=(i,to)=>{const M=D.cfg.menu;if(to===-9){if(M.length<2)return;D.S.forEach(s=>s.ord.filter(o=>o.i===i).forEach(o=>P.cancel(s.n,o.id)));M.splice(i,1);D.S.forEach(s=>s.ord.forEach(o=>{if(o.i>i)o.i--}))}else{if(to<0||to>=M.length)return;M.splice(to,0,M.splice(i,1)[0]);D.S.forEach(s=>s.ord.forEach(o=>{o.i=o.i===i?to:o.i===to?i:o.i}))}P.emit('order')};
+P.moveMenu=(i,to)=>{const M=D.cfg.menu;if(to===-9){if(M.length<2)return;(D.ex||[]).forEach(s=>s.ord=[]);D.S.forEach(s=>s.ord.filter(o=>o.i===i).forEach(o=>P.cancel(s.n,o.id)));M.splice(i,1);D.S.forEach(s=>s.ord.forEach(o=>{if(o.i>i)o.i--}))}else{if(to<0||to>=M.length)return;M.splice(to,0,M.splice(i,1)[0]);D.S.forEach(s=>s.ord.forEach(o=>{o.i=o.i===i?to:o.i===to?i:o.i}))}P.emit('order')};
+/* 좌석 수: 줄이면 뒤쪽 좌석은 따로 두었다가 다시 늘릴 때 그대로 돌려줌 */
+P.MAX=200;P.resize=n=>{n=Math.max(1,Math.min(P.MAX,Math.round(+n)||1));const S=D.S,X=D.ex=D.ex||[];while(S.length>n){const s=S.pop();P.emit('gone',s.n);X.push(s)}while(S.length<n)S.push(X.pop()||{n:S.length+1,st:'free',chat:[],ord:[],un:0});P.emit('size');P.emit('order')};
 let tm;P.save=()=>{clearTimeout(tm);tm=setTimeout(P.flush,300)};P.flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};addEventListener('pagehide',()=>P.flush());
 P.reset=()=>{clearTimeout(tm);P.flush=()=>{};localStorage.removeItem(KEY);location.reload()};
 const L={};P.on=(e,f)=>(L[e]=L[e]||[]).push(f);P.emit=(e,...a)=>(L[e]||[]).forEach(f=>f(...a));

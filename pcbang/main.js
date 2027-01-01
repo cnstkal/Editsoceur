@@ -19,7 +19,7 @@ let sig='';const side=()=>{const s=P.seat(sel),u=s.st==='use',k=P.look(s),g=[sel
  $('inf').replaceChildren(h('div',{class:'hd'},h('b',{},`PC ${sel}번`),h('span',{id:'i0'})),h('table',{class:'kv'},row('손님','i1'),row(s.st==='rsv'?'예약 시각':'사용 시간','i2'),row('남은 시간','i3'),row('결제','i4'),row('실행 중','i5')),
  h('div',{class:'bs'},u?[h('div',{class:'tm'},btn('+30분',()=>A.add(30),{disabled:s.left==null}),btn('+1시간',()=>A.add(60),{disabled:s.left==null}),btn('-30분',()=>A.add(-30),{disabled:s.left==null}),btn('-1시간',()=>A.add(-60),{disabled:s.left==null})),btn('메시지 보내기',A.msg),btn('주문 내역',A.ord),btn('좌석 이동',A.move),btn('결제',A.pay,{id:'ipay'}),btn('이용 종료',A.end,{class:'wd'})]:[btn('이용 시작',A.open),btn(s.st==='rsv'?'예약 취소':'예약',A.rsv)]))}
  const t=(i,v)=>set($(i),v);t('i0',P.ST[k]);$('i0').className=k;t('i1',s.st==='free'?'-':s.name+(u?s.mem?' (회원)':' (비회원)':''));t('i2',u?P.hms(s.used):s.rt||'-');t('i3',u?s.left==null?'후불':P.hms(s.left):'-');t('i4',P.pay(s)||'-');t('i5',u?s.app:'-');if($('ipay'))$('ipay').disabled=!P.owe(s)};
-const sum=()=>{const c={free:0,rsv:0,use:0,soon:0,over:0};D.S.forEach(s=>c[P.look(s)]++);set($('sm'),`전체 60   사용 ${c.use+c.soon+c.over}   빈자리 ${c.free}   예약 ${c.rsv}   종료 임박 ${c.soon+c.over}`);set($('sl'),'오늘 매출 '+P.won(D.sale));const d=new Date();set($('ck'),d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})+' '+P.now()+':'+String(d.getSeconds()).padStart(2,'0'))};
+const sum=()=>{const c={free:0,rsv:0,use:0,soon:0,over:0};D.S.forEach(s=>c[P.look(s)]++);set($('sm'),`전체 ${D.S.length}   사용 ${c.use+c.soon+c.over}   빈자리 ${c.free}   예약 ${c.rsv}   종료 임박 ${c.soon+c.over}`);set($('sl'),'오늘 매출 '+P.won(D.sale));const d=new Date();set($('ck'),d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})+' '+P.now()+':'+String(d.getSeconds()).padStart(2,'0'))};
 /* 아래 목록: 새 메시지·주문·기록 */
 let tab='msg';const list=()=>{const u=D.S.filter(s=>s.un),o=D.S.flatMap(s=>s.ord.filter(x=>x.st<2).map(x=>({s,x}))),T=[['msg',`새 메시지 (${u.length})`],['ord',`주문 (${o.length})`],['log','기록']],r=(a,b,c,f,cl)=>h('button',{type:'button',class:'lr '+(cl||''),onclick:f},h('u',{},a),h('b',{},b),h('span',{},c));
  $('tb').replaceChildren(...T.map(t=>h('button',{type:'button',role:'tab','aria-selected':String(tab===t[0]),class:tab===t[0]?'on':'',onclick:()=>{tab=t[0];list()}},t[1])));
@@ -32,13 +32,15 @@ const MB=[['파일',()=>[['처음 상태로 되돌리기',()=>P.ask('처음 상�
 P.repaint=()=>{D.S.forEach(s=>paint(s.n));side();sum();list()};
 /* 이름·좌석 색은 수정창 값 */
 const skin=()=>{$('pbt').textContent=D.cfg.title;let e=$('pbcol');if(!e)document.head.append(e=h('style',{id:'pbcol'}));e.textContent=Object.keys(D.cfg.col).map(k=>`.st.${k},.lg .${k}{background:${D.cfg.col[k]}}`).join('')};
+/* 좌석이 몇 개든 한 화면에 다 들어오게 칸 수와 글자 크기를 정함 */
+const lay=()=>{const g=document.querySelector('.bks'),m=g.parentNode;if(innerWidth<=900){g.style.cssText='';return}const W=m.clientWidth-2,H=m.clientHeight-m.firstChild.offsetHeight-3,n=D.S.length;let c=Math.ceil(W/150);while(c<n&&Math.ceil(n/c)*W/c*.775>H)c++;const w=W/c;g.style.cssText=`grid-template-columns:repeat(${c},${w}px);font-size:${Math.max(6,Math.min(20,w*.152))}px`};
 const ui=()=>{const S=D.S.map(cell);
  const tl=(t,i,f)=>h('button',{type:'button',onclick:f},h('i',{class:'ic '+i}),h('span',{},t));
  $('desk').append(h('main',{id:'app'},h('div',{class:'tt'},h('b',{id:'pbt'})),h('nav',{class:'mb'},MB.map(m=>h('button',{type:'button',onclick:e=>{const r=e.currentTarget.getBoundingClientRect();P.menu(r.left,r.bottom,m[1]())}},m[0]))),
  h('div',{class:'tl'},tl('메시지','msg',A.msg),tl('전체 메시지','all',()=>P.chat(0)),tl('자주 쓰는 메시지','key',()=>P.macros()),h('hr'),tl('주문 내역','ord',()=>P.orders(0)),tl('결제','won',A.pay),h('hr'),tl('시간 추가','clk',()=>A.add(60)),tl('좌석 이동','mov',A.move),tl('이용 종료','end',A.end)),
  h('div',{class:'wk'},h('section',{class:'map','aria-label':'좌석'},h('div',{class:'lg'},Object.keys(P.ST).map(k=>h('span',{},h('i',{class:k}),P.ST[k]))),h('div',{class:'bks'},S)),h('aside',{},h('div',{id:'inf'}),h('div',{id:'tb',role:'tablist'}),h('div',{id:'ls'}))),
  h('footer',{},h('span',{id:'sb'},'준비'),h('span',{id:'sm'}),h('span',{id:'sl'}),h('span',{id:'ck'}))),h('div',{id:'bals','aria-live':'polite'}),h('div',{id:'task'}))};
-P.start=()=>{ui();skin();P.on('cfg',()=>{skin();side()});D.S.forEach(s=>paint(s.n));side();sum();list();P.bar();
+P.start=()=>{ui();skin();lay();addEventListener('resize',lay);P.on('size',()=>{mv=0;if(sel>D.S.length)sel=D.S.length;document.querySelector('.bks').replaceChildren(...D.S.map(cell));sig='';lay();P.repaint();P.emit('pick',sel)});P.on('cfg',()=>{skin();side()});D.S.forEach(s=>paint(s.n));side();sum();list();P.bar();
  P.on('seat',n=>{paint(n);if(n===sel)side();sum();list()});P.on('order',list);P.on('log',()=>{if(tab==='log')list()});
  P.on('tick',()=>{D.S.forEach(s=>paint(s.n));side();sum()});
  P.on('msg',(n,w,t)=>{if(w==='g'&&!P.seen(n)){P.beep();pop(n,`PC ${n}번 ${P.seat(n).name}님`,t,()=>{pick(n);P.chat(n)})}});
