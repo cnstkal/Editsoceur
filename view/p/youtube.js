@@ -25,7 +25,7 @@ y.num=function(v){return String(v==null?'':v).replace(/^조회수\s*/,'').replac
 y.prog=function(x,t,w,h,p){p=Math.max(0,Math.min(100,+p||0))/100;if(!p)return;K.clip(x,t,w,h,11,function(){K.rr(x,t+h-4,w,4,0,'rgba(140,140,140,.85)');K.rr(x,t+h-4,w*p,4,0,'#ff0033')})};
 /* 옆으로 넘기는 둥근 > 단추 */
 y.arrow=function(x,t,r){K.G({},function(){K.cir(x,t,r+1,'rgba(0,0,0,.12)');K.cir(x,t,r,'#fff')});ic('caret-right',x,t,r,I)};
-y.cursor=function(x,t){var g=K.c();g.save();g.translate(x,t);g.scale(1.25,1.25);var p=new Path2D('M0 0V17.5L4.2 13.6L7 20L10 18.7L7.2 12.4H13Z');g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke(p);g.fillStyle='#000';g.fill(p);g.restore()};
+y.cursor=function(x,t){var g=K.c();g.save();g.translate(x,t);var cs=window.CURSOR_K?CURSOR_K():1;g.scale(1.25*cs,1.25*cs);var p=new Path2D('M0 0V17.5L4.2 13.6L7 20L10 18.7L7.2 12.4H13Z');g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke(p);g.fillStyle='#000';g.fill(p);g.restore()};
 /* PC 머리·왼쪽. 왼쪽 메뉴의 맨 아래 y 를 돌려줌 */
 y.pc=function(o){if(o.nobg){K.rr(0,0,1280,56,0,'#fff');K.rr(0,56,o.slim?72:240,20000,0,'#fff')}else K.rr(0,0,1280,9000,0,'#fff');
  ic('list',36,28,24,I);K.rr(68,16.5,32,23,7,'#ff0033');ic('play',84,28,13,'#fff',1);y.b('YouTube',106,16,24,20,800);

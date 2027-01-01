@@ -7,7 +7,7 @@ var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 function strokes(s){var out=[''],done='';Array.from(s).forEach(function(c){var n=c.charCodeAt(0)-0xAC00;if(n>=0&&n<11172){var a=Math.floor(n/588),b=Math.floor(n%588/28);out.push(done+CHO[a]);out.push(done+String.fromCharCode(0xAC00+a*588+b*28));if(n%28)out.push(done+c)}else out.push(done+c);done+=c});return out}
 /* 화면 좌표(폭 1200): 검색창 가운데 (600,255), 목록 i 번째 줄 y = 290+i*42 */
 var rowY=function(i){return 290+i*42+21};
-function arrow(x,y,press){var g=K.c();g.save();g.translate(x,y);var s=1.5*(1-.14*press);g.scale(s,s);g.beginPath();[[0,0],[0,17],[4,13.3],[6.8,19.6],[9.6,18.4],[6.9,12.3],[12.3,12.2]].forEach(function(q,i){g[i?'lineTo':'moveTo'](q[0],q[1])});g.closePath();g.fillStyle='#111';g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke();g.restore()}
+function arrow(x,y,press){var g=K.c();g.save();g.translate(x,y);var s=1.5*(1-.3*press)*(window.CURSOR_K?CURSOR_K():1);g.scale(s,s);g.beginPath();[[0,0],[0,17],[4,13.3],[6.8,19.6],[9.6,18.4],[6.9,12.3],[12.3,12.2]].forEach(function(q,i){g[i?'lineTo':'moveTo'](q[0],q[1])});g.closePath();g.fillStyle='#111';g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke();g.restore()}
 var bump=function(u,at){var x=(u-at+.12)/.24;return x>0&&x<1?Math.sin(x*Math.PI):0};
 /* 시각 u 의 모습 */
 function scene(a){var u=a.u,q=a.q,st={open:u>=q.click,text:'',caret:false,hl:-1,cx:900,cy:560,press:bump(u,q.click)};

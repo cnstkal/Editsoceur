@@ -52,3 +52,8 @@ for f in glob.glob(D+'/*/live.html'):
     t=open(f,encoding='utf-8').read()
     t=t.replace('href="../index.html">‹ 뒤로','href="../../index.html">‹ 뒤로').replace('모션 ›','영상 만들기 ›').replace('· Edit Video','· 에딧소스')
     open(f,'w',encoding='utf-8').write(t)
+# 마우스 화살표 크기(이 저장소의 cursor.js)
+for f in glob.glob(D+'/**/*.html',recursive=True):
+    t=open(f,encoding='utf-8').read()
+    u,k=re.subn(r'(<script src="[^"]*nozoom\.js[^"]*"></script>)',r'\1<script src="%s?v=2"></script>'%os.path.relpath(os.path.dirname(D)+'/cursor.js',os.path.dirname(f)),t,count=1)
+    if k and 'cursor.js' not in t: open(f,'w',encoding='utf-8').write(u)
