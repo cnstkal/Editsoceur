@@ -1,0 +1,48 @@
+/* 색감 보정: 틀·탭·칸·저장 줄은 다른 앱과 같은 공통 CSS(ps-*.css). 여기에는 미리보기와 이 화면에만 있는 것만 둔다 */
+body.cm{overflow:visible!important}
+.cm [hidden]{display:none!important}
+.cm-view{position:relative;height:calc(100vh - 290px);min-height:360px;overflow:hidden;border-radius:14px;background:#e6e6e6}
+html body #cv{touch-action:pan-y!important}html body #cv.z,html body.full #cv,html body #refCv,html body #curve{touch-action:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ln{position:absolute;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+#ln::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;color:#17181c;font:700 15px/34px sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.tg{position:absolute;top:12px;left:12px;padding:5px 9px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;pointer-events:none}.tg.r{left:auto;right:12px}.tg.b{top:calc(50% + 12px)}
+.cm-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:#50555e}
+#busy{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 14px;border-radius:10px;background:#17181c;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.cm-tool{display:flex;gap:6px;margin-top:10px}
+.cm-tool :is(button,select){height:38px;min-width:40px;padding:0 10px;border:0;border-radius:11px;background:#f2f3f5;color:#17181c;font:600 15px Pretendard,sans-serif;cursor:pointer}
+.cm-tool select{flex:1;min-width:0;-webkit-appearance:none;appearance:none;padding-right:30px;font-size:14px!important;background:#f2f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350555e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.cm-tool #zFit{font-size:14px}.cm button:disabled{opacity:.35;cursor:default}
+#toast{position:fixed;left:50%;top:70px;z-index:50;transform:translate(-50%,-8px);max-width:86vw;padding:11px 16px;border-radius:12px;background:#17181c;color:#fff;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s}#toast.on{opacity:1;transform:translate(-50%,0)}
+/* 막대 한 줄: 이름 92px | 막대 | 숫자 */
+.sl{display:grid;grid-template-columns:92px minmax(0,1fr) 58px;align-items:center;gap:10px;height:42px;margin-bottom:4px}
+.sl>span{color:#50555e;font-size:13px;font-weight:600;cursor:pointer}
+html body.cm .ps-side:not(#_) .editor .sl>input[type=number]{height:36px!important;padding:0 4px!important;text-align:center;font-size:14px!important;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.sl>input::-webkit-inner-spin-button{display:none}
+html body.cm .ps-side:not(#_) .ops{display:flex!important;gap:8px!important;margin:8px 0 12px!important}
+html body.cm .ps-side:not(#_) .ops>button{flex:1 1 0!important;min-width:0!important;padding:0 6px!important;white-space:nowrap!important}
+html body.cm .ps-side:not(#_) .ops>input{flex:1 1 0!important;width:0!important}html body.cm .ps-side:not(#_) .ops>input+button{flex:0 0 72px!important}
+.card{margin:0 0 10px;padding:12px;border-radius:14px;background:#f7f8fa}.card.off>:not(.ops){opacity:.4}
+.card .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px}.card .hd img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+html body.cm .ps-side:not(#_) .card .ops{margin:6px 0 0!important}
+html body.cm .ps-side:not(#_) .editor .card :is(input:not([type=range],[type=color]),select){background-color:#fff!important}
+html body.cm .ps-side:not(#_) .st .ops{display:grid!important;grid-template-columns:1fr 1fr}html body.cm .ps-side:not(#_) .editor .st .hd>input{flex:1 1 0!important;width:0!important}
+.two{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center}
+.cm .hint{margin:0 0 12px;color:#868c96;font-size:13px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-bottom:16px}
+.th{display:block;padding:0;border:0;background:none;text-align:center;color:#50555e;cursor:pointer}
+.th canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.th span{display:block;margin-top:5px;font-size:12px;font-weight:600}
+.th[aria-pressed=true] canvas{box-shadow:0 0 0 2px #fff,0 0 0 4px #e8457a}.th[aria-pressed=true] span{color:#e8457a}
+#refCv{display:block;width:100%;height:auto;max-height:320px;margin-bottom:10px;object-fit:contain;border-radius:12px;cursor:crosshair;background:#f2f3f5}
+#curve{display:block;width:100%;max-width:360px;margin:0 auto 10px;aspect-ratio:1;border-radius:12px;cursor:crosshair}
+.pal{display:flex;height:42px;border-radius:12px;overflow:hidden}.pal i{flex:1 1 0}
+.his{display:block;width:100%;height:80px;border-radius:12px;background:#f7f8fa}
+.ana{display:grid;grid-template-columns:92px 1fr;gap:9px 10px;margin:0;font-size:13px}.ana dt{color:#50555e;font-weight:600}.ana dd{margin:0;font-variant-numeric:tabular-nums}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sws div{text-align:center;font-size:11px;color:#50555e;word-break:keep-all}.sws i{display:block;height:40px;margin-bottom:5px;border-radius:10px;background:#f2f3f5}
+.bt div{display:flex;align-items:center;gap:8px;height:28px;font-size:13px}.bt i{width:12px;height:12px;border-radius:50%}.bt em{margin-left:auto;font-style:normal;color:#50555e;font-variant-numeric:tabular-nums}
+/* 미리보기는 스크롤하면 같이 올라간다(사용자 요청: 따라오지 않게) */
+@media(min-width:1100px){html body.cm .ps-main:not(#_){position:relative!important;top:auto!important;align-self:start}html body.cm .ps-side:not(#_) .ps-acts{position:sticky;bottom:0;padding:12px 0!important;z-index:5}}
+@media(max-width:1099px){html body.cm .ps-main:not(#_){background:#fff!important}.cm-view{height:42vh;min-height:0;border-radius:0}.cm-tool{margin:0;padding:12px 16px 16px}.cm-tool :is(button,select){min-width:38px}}
+html body.cm.full .ps-main:not(#_):not(#_){position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:60!important;margin:0!important;padding:0!important;border-radius:0!important;display:flex!important;flex-direction:column;background:#fff!important}.full .ps-main>:is(.ps-lbl,h2){display:none!important}html body.full .cm-view{flex:1;height:auto;min-height:0;border-radius:0}.full .cm-tool{margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+html body.full .ps-side:not(#_){display:none!important}
+.cm-tool :is(#undo,#redo){font-size:20px}
