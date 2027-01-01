@@ -152,6 +152,10 @@
 - `pc2004`(2004년 컴퓨터, 사용자 요청): Edit_video 의 '마루 2004'에서 중요한 장면 9개만 둔다. 전부 옮기지 않는다. 이름·아이콘·배경은 새로 지은 것이라 실제 윈도우·메신저 로고로 바꾸지 않는다. 사람 사진은 `haduri/p`(그린 가상 인물).
 - 야후는 익스플로러 창 틀 없이 페이지만 그림(`oldweb/noframe.js`, 설정의 '인터넷 창 틀'로 켬, 사용자 요청). 세 화면은 `SCR.fast` 로 문구 보임 검사(`seen`)를 건너뜀: 검사가 화면을 수백 번 다시 그려 렉이 걸렸음.
 
+## pcbang (PC방 카운터, 사용자 요청)
+- 편집 화면이 아니라 실제로 움직이는 윈도우 XP 프로그램. 참고는 사용자가 준 `photo.pcbang.com` 그림 4장(좌석 관리·메시지 보내기·자주 쓰는 메시지 설정·단축키). 현대적인 대시보드·카드 모양으로 바꾸지 않는다. 공통 수정창 규칙(ps-clean 등)을 쓰지 않는다.
+- `data.js` 자료·저장(이 기기 localStorage)·요금, `win.js` 창 틀·메뉴, `main.js` 좌석 화면, `msg.js` 메시지 창·자주 쓰는 메시지(최대 10개, 단축키는 `e.code`), `order.js` 주문, `guest.js` 손님이 먼저 말 걸기·손님 PC 화면. 파일을 고치면 `index.html`의 `?v=`를 올린다.
+
 ## haduri · damoim · naverold · blind 폴더 (사용자 요청)
 - Edit_video 모션의 중요한 장면만 고른 것. 그리기 파일은 위와 같은 `oldweb/lib/`를 쓴다. `blind/index.html`만 카드 메뉴(모바일 `app.html`, PC `pc.html`).
 - 페이지는 손으로 고치지 않는다. 장면은 `oldweb/tools/pages.py`의 `P`에 적고 `port.py` 다음에 `python3 -I oldweb/tools/pages.py <Edit_video>`를 돌린다. 그리기 파일이 바뀌면 그 안의 `?v=`를 올린다.

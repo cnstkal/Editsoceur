@@ -1,0 +1,11 @@
+/* 주문 내역 창: n 이 0 이면 전체 */
+(()=>{const P=PB,{h,btn,D}=P;
+P.orders=n=>{if(n&&P.seat(n).st!=='use')n=0;const id='o'+n;if(P.W.has(id))return P.win({id});let on=0;const tb=h('tbody'),tot=h('b',{}),L=()=>D.S.filter(s=>n?s.n===n:1).flatMap(s=>s.ord.map(o=>({s,o}))).sort((a,b)=>b.o.id-a.o.id),cur=()=>L().find(x=>x.o.id===on);
+ const it=h('select',{'aria-label':'상품'},P.MENU.map((m,i)=>h('option',{value:i},`${m[0]}  ${P.won(m[1])}`))),q=h('input',{type:'number',min:1,max:20,value:1,'aria-label':'수량'}),pc=h('input',{type:'number',min:1,max:60,value:n||P.sel(),disabled:!!n,'aria-label':'좌석 번호'});
+ const B={go:btn('다음 단계로',()=>{const x=cur();if(!x)return;x.o.st=Math.min(2,x.o.st+1);P.note(`PC ${x.s.n}번 ${P.MENU[x.o.i][0]} ${P.OS[x.o.st]}`);P.touch(x.s);P.emit('order')}),del:btn('주문 취소',()=>{const x=cur();if(x)P.ask('주문 취소',`PC ${x.s.n}번 ${P.MENU[x.o.i][0]} ${x.o.q}개 주문을 취소합니다.`,()=>P.cancel(x.s.n,x.o.id),{yes:'주문 취소'})})};
+ const draw=()=>{const A=L();if(!A.some(x=>x.o.id===on))on=0;tb.replaceChildren(...A.map(({s,o})=>h('tr',{class:(o.id===on?'on ':'')+'o'+o.st,onclick:()=>{on=o.id;draw()}},h('td',{},o.at),h('td',{},s.n+'번'),h('td',{},P.MENU[o.i][0]),h('td',{},o.q),h('td',{},P.won(P.MENU[o.i][1]*o.q)),h('td',{},P.OS[o.st]),h('td',{},o.pd?'결제':'미결제'))));if(!A.length)tb.append(h('tr',{},h('td',{colspan:7},'주문 내역이 없습니다.')));tot.textContent='합계 '+P.won(A.reduce((a,x)=>a+P.MENU[x.o.i][1]*x.o.q,0));const c=cur();B.go.disabled=!c||c.o.st>1;B.del.disabled=!c;B.go.textContent=c&&c.o.st===1?'전달 완료로':'준비 시작'};
+ const w=P.win({id,title:n?`주문 내역 - PC ${n}번`:'주문 내역 - 전체',short:n?`주문 ${n}번`:'전체 주문',ic:'ord',w:480,x:360,y:110,body:()=>h('div',{class:'od'},h('div',{class:'tw'},h('table',{class:'gr'},h('thead',{},h('tr',{},['시각','좌석','상품','수량','금액','상태','결제'].map(t=>h('th',{},t)))),tb)),h('div',{class:'ad'},h('label',{},'좌석',pc),it,h('label',{},'수량',q),btn('주문 추가',()=>{const k=+pc.value,c=Math.round(+q.value);if(!(k>=1&&k<=60)||P.seat(k).st!=='use')return P.ask('주문 추가','사용 중인 좌석 번호를 적어 주세요.');if(!(c>=1&&c<=20))return P.ask('주문 추가','수량은 1개부터 20개까지입니다.');P.order(k,+it.value,c)})),h('div',{class:'bt'},tot,B.go,B.del,btn('닫기',()=>w.close())))});
+ w.draw=draw;w.n=n;draw();return w};
+P.on('order',()=>P.W.forEach(w=>w.draw&&w.draw()));
+['gone','moved'].forEach(e=>P.on(e,n=>{const w=P.W.get('o'+n);w&&w.close();const g=P.W.get('g'+n);g&&g.close()}));
+})();
