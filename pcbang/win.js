@@ -7,7 +7,7 @@ const front=w=>{w.el.style.zIndex=++z;W.forEach(x=>x.el.classList.toggle('act',x
 const bar=()=>{const b=document.getElementById('task');if(!b)return;b.replaceChildren(...[...W.values()].filter(w=>!w.modal).map(w=>h('button',{type:'button',class:'tk'+(P.cur===w&&!w.min?' on':'')+(w.hot?' hot':''),onclick:()=>{if(w.min){w.min=0;w.el.hidden=false;front(w)}else if(P.cur===w){w.min=1;w.el.hidden=true;P.cur=null;bar()}else front(w)}},h('i',{class:'ic '+(w.ic||'msg')}),h('span',{},w.short||w.title))))};P.bar=bar;
 /* o: id title short ic w h x y modal body onclose */
 P.win=o=>{const old=W.get(o.id);if(old){old.min=0;old.el.hidden=false;front(old);return old}
- const w=Object.assign({},o),t=h('b',{},o.title),x=h('button',{type:'button',class:'wb x','aria-label':'닫기',onclick:()=>w.close()}),m=!o.modal&&h('button',{type:'button',class:'wb m','aria-label':'최소화',onclick:()=>{w.min=1;el.hidden=true;P.cur=null;bar()}}),tb=h('div',{class:'tt'},h('i',{class:'ic '+(o.ic||'msg')}),t,m,x),bd=h('div',{class:'bd'}),el=h('div',{class:'win',role:'dialog','aria-label':o.title},tb,bd);
+ const w=Object.assign({},o),t=h('b',{},o.title),tb=h('div',{class:'tt'},t),bd=h('div',{class:'bd'}),el=h('div',{class:'win',role:'dialog','aria-label':o.title},tb,bd);
  w.el=el;w.bd=bd;w.setTitle=(s,sh)=>{t.textContent=w.title=s;el.setAttribute('aria-label',s);if(sh)w.short=sh;bar()};
  w.close=()=>{if(!W.has(o.id))return;W.delete(o.id);el.remove();cover&&cover.remove();o.onclose&&o.onclose();bar()};
  const cover=o.modal&&h('div',{class:'cover',onpointerdown:()=>{el.classList.remove('blink');void el.offsetWidth;el.classList.add('blink')}}),desk=document.getElementById('desk');

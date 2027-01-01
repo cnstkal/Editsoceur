@@ -1,5 +1,5 @@
 /* PC방 카운터: 좌석·손님·대화·주문 자료와 저장(이 기기 안에만) */
-window.PB=(()=>{const P={},KEY='pcbang-1';
+window.PB=(()=>{const P={},KEY='pcbang-2';
 P.RATE=1200;P.SOON=600;
 P.MENU=[['신라면',4000],['짜파게티',4500],['치즈라면',4800],['김치볶음밥',6500],['제육덮밥',7000],['핫도그',2800],['감자튀김',3500],['만두',4000],['콜라',1500],['사이다',1500],['아이스티',2500],['아메리카노',2500],['이온음료',1800],['과자',1500]];
 P.APP=['롤플레잉','총싸움 게임','축구 게임','인터넷','동영상','카드 게임','레이싱 게임','문서 작업'];
@@ -14,7 +14,7 @@ const fresh=()=>{const R=rnd(20040523),S=[];let k=0;const free=[5,9,16,17,26,31,
  const c=(n,m,L)=>S[n-1].chat=L.map((t,i)=>({w:i%2?'c':'g',t,at:ago(m-Math.floor(i/2))}));
  c(1,14,['저기요.','네, 말씀하세요.','마우스가 안 움직여요.','확인해 드리겠습니다.']);c(12,9,['라면 하나 주문할게요.','네, 가져다드리겠습니다.']);c(23,6,['시간 1시간 추가해주세요.','네, 추가해 드렸습니다.']);c(7,3,['자리 옮겨도 되나요?']);S[6].un=1;c(33,2,['헤드셋 소리가 한쪽만 나와요.']);S[32].un=1;
  const o=(n,id,i,q,st,m,pd)=>{S[n-1].ord.push({id,i,q,st,at:ago(m),pd});if(!pd)S[n-1].due+=P.MENU[i][1]*q};o(12,1,0,1,1,9,0);o(3,2,8,2,2,31,1);o(28,3,6,1,2,40,1);o(41,4,4,1,0,4,0);o(41,5,9,1,0,4,0);
- return{S,oid:6,sale:184500,mac:[['안녕하세요.',1],['피카라이브 담당자입니다.',2],['잠시만 기다려 주세요.',3],['주문하신 상품 가져다드리겠습니다.',4],['이용 시간이 종료되었습니다.',5],['자리 확인 부탁드립니다.',6]].map(([t,k])=>({t,k:'Alt+'+k})),log:[],opt:{auto:1,snd:1,spd:1}}};
+ return{S,oid:6,sale:184500,mac:['안녕하세요.','피카라이브 담당자입니다.','잠시만 기다려 주세요.','주문하신 상품 가져다드리겠습니다.','이용 시간이 종료되었습니다.','자리 확인 부탁드립니다.','','','',''],log:[],opt:{auto:1,snd:1,spd:1}}};
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D||!D.S||D.S.length!==60)D=fresh();P.D=D;
 let tm;P.save=()=>{clearTimeout(tm);tm=setTimeout(P.flush,300)};P.flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};addEventListener('pagehide',()=>P.flush());
 P.reset=()=>{clearTimeout(tm);P.flush=()=>{};localStorage.removeItem(KEY);location.reload()};
