@@ -10,7 +10,8 @@ BD.talkTimes=D=>{let cur=D.tm;return D.msgs.map((m,i)=>{if(m.tm)return cur=m.tm;
 /* 내 글을 보내는 방법(사용자 요청): '' 바로 · type 치고 보내기 · del 치고 지우기 · stay 입력칸에만(맨 마지막 글만). del·stay 는 대화에 안 올라감 */
 BD.talkAct=(D,i)=>{const m=D.msgs[i];if(m.w)return'';const a=m.act!=null?m.act:m.type?'type':'';return a==='stay'&&i!==D.msgs.length-1?'type':a};
 const unsent=a=>a==='del'||a==='stay';
-const data=()=>Object.assign(BD.talkDef(),BD.O.talk),
+/* 이어붙인 영상에서 친구 목록 다음이면, 이름을 안 바꾼 상대는 누른 친구(window.FILMWHO) */
+const data=()=>{const D=Object.assign(BD.talkDef(),BD.O.talk);if(window.FILMWHO&&D.name===BD.talkDef().name)D.name=window.FILMWHO;return D},
 /* 영상: 글이 하나씩 딱딱 올라옴. 내 글에 '직접 치기'를 켰으면 입력칸에 치고 보내기를 누름 */
 plan=()=>{const D=data(),f={slow:1.5,mid:1,fast:.65}[(BD.O.opt||{}).spd||'mid'],P=[[0,215,8],[.35,215,8]];let c=.6;
  const L=D.msgs.map((m,i)=>{const n=Array.from(m.x||'').length,act=BD.talkAct(D,i);if(act&&n){const k=c+.6*f,a=k+.2*f,d=Math.max(.3,n*.13)*f;P.push([k,...TP.inp,1]);

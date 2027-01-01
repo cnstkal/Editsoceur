@@ -2,7 +2,7 @@
 (function(){const {V,E,S,T,G,c01,lerp,NW,NH,NP,note,AW,AH,AP,ani,BW,BH,boxw,stage,box,show,pr,ty,mouse,seg,opt,WHO,who,nm}=BD;
 /* 쪽지(사용자 요청): 한 화면. 받은 쪽지/쪽지 쓰기는 수정창(O.note)에서. 고정 문구는 바꾸지 않음 */
 BD.noteDef=()=>({mode:'in',name:'솜사탕ㅎㅎ',tm:'12-25 18:23:06',in:'오늘 학교 끝나고 떡볶이 먹으러 갈래??\n대답 안하면 삐짐 (메롱)',out:'콜!! 정문에서 만나~ 늦으면 니가 쏘는거 ㅋㅋ (사랑)',ad:'버디빈 새 이모티콘 24종 등장!!',type:true});
-const data=()=>Object.assign(BD.noteDef(),BD.O.note),
+const data=()=>{const D=Object.assign(BD.noteDef(),BD.O.note);/* 영상: 이름을 안 바꾼 상대는 누른 친구 */if(window.FILMWHO&&D.name===BD.noteDef().name)D.name=window.FILMWHO;return D},
 /* 영상(쪽지 쓰기): 글칸 누름 → 치기 → 보내기 → 창 닫힘 */
 plan=()=>{const D=data(),f={slow:1.5,mid:1,fast:.65}[(BD.O.opt||{}).spd||'mid'],n=Array.from(D.out||'').length,P=[[0,215,8],[.35,215,8]];
  if(D.type&&n){const k=.4+.6*f,a=k+.2*f,d=Math.max(.3,n*.13)*f,go=a+d+.55*f;P.push([k,...NP.txt,1],[go,...NP.send,1]);return{P,a,d,go,dur:go+1.3}}
