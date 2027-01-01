@@ -1,5 +1,5 @@
 /* 썸원: Edit_video 썸원 모션을 그대로 그림(view/lib/sumone). 편집칸 값은 window.SO 가 원래 글을 바꿔 끼움 */
-(function(){var d=VW.d,K=d.K,F='view/lib/sumone/font/',R=VIEW_ROOT+'sumone/font/';
+(function(){var d=VW.d,K=d.K,F='view/lib/sumone/font/',R=VIEW_ROOT+'lib/sumone/font/';
 [['GB','gowun-batang-korean-400-normal',400],['GB','gowun-batang-korean-700-normal',700],['GB','gowun-batang-latin-400-normal',400,'U+0000-00FF,U+2013-2026'],['GB','gowun-batang-latin-700-normal',700,'U+0000-00FF,U+2013-2026'],['MK','marck-script-latin-400-normal',400],['KS','kaushan-script-latin-400-normal',400]].forEach(function(f){
  var o={weight:String(f[2])};if(f[3])o.unicodeRange=f[3];var ff=new FontFace(f[0],'url('+R+f[1]+'.woff2)',o);document.fonts.add(ff);ff.load().then(function(){VW.redraw()},function(){})});
 window.SOPAGE=function(id){var c=K.clips.filter(function(c){return c.id==='so-'+id})[0];

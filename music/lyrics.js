@@ -12,7 +12,7 @@
     function av(a){return a[3]?[a[0]/a[3],a[1]/a[3],a[2]/a[3]]:[90,90,90]}
     var t=hsl.apply(0,av(T)),b=hsl.apply(0,av(B)),a=hsl.apply(0,av(A));
     cb([hex(t[0],Math.min(.55,Math.max(.15,t[1])),Math.min(.36,Math.max(.18,t[2]*.7))),hex(b[0],Math.min(.5,Math.max(.12,b[1])),Math.min(.22,Math.max(.1,b[2]*.5))),hex(a[0],Math.min(.6,Math.max(.25,a[1])),Math.min(.42,Math.max(.25,a[2]*.8)))])};im.src=url}
-  function auto(){if(!S.auto||!S.art)return;pal(S.art,function(p){S.c1=p[0];S.c2=p[1];S.c3=p[2];$('iC1').value=p[0];$('iC2').value=p[1];$('iC3').value=p[2];persist();render()})}
+  function auto(){if(!S.auto||!S.art)return;pal(S.art,function(p){S.c1=p[0];S.c2=p[1];S.c3=p[2];persist();render();if(window.VW)VW.redraw()})}
   function render(){
     $('mf').style.background='radial-gradient(90% 55% at 100% 62%,'+S.c3+' 0%,transparent 70%),linear-gradient(180deg,'+S.c1+' 0%,'+S.c2+' 100%)';
     $('mT').textContent=S.title;$('mA').textContent=S.artist;

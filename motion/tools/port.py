@@ -37,6 +37,8 @@ for f in glob.glob(D+'/**/*.js',recursive=True)+[D+'/'+a+'/index.html' for a in 
     if f.endswith('.min.js'): continue
     t=open(f,encoding='utf-8').read()
     if 'edit-video' in t: open(f,'w',encoding='utf-8').write(t.replace('edit-video','editsource-kb'))
+a=f'{D}/audio/index.html'; t=open(a,encoding='utf-8').read()
+open(a,'w',encoding='utf-8').write(t.replace('href="../index.html">‹ 뒤로','href="../../index.html">‹ 뒤로'))
 # 메뉴로 돌아가기, 직접 써보기는 '직접 체험하기' 단추로, 영상은 미리보기 뒤에 저장
 for app,(back,live) in APPS.items():
     f=f'{D}/{app}/index.html'; t=open(f,encoding='utf-8').read()
