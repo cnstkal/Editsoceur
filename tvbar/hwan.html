@@ -18,10 +18,13 @@ html body .ps-side:not(#_):not(#__) .ps-edwrap textarea{height:auto!important;pa
 <section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>환승연애</h2>
 <div class="ps-stage"><canvas id="cv" role="img" aria-label="미리보기"></canvas></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>내용 수정</h2><div class="ps-edwrap"><section class="editor">
-<label>종류<select data-k="m"><option value="name">이름 자막</option><option value="box">문구 상자 검정</option><option value="box2">문구 상자 분홍</option><option value="mail">편지 봉투</option></select></label>
+<label>종류<select data-k="m"><option value="name">이름 자막</option><option value="talk">말자막바</option><option value="box">문구 상자 검정</option><option value="box2">문구 상자 분홍</option><option value="mail">편지 봉투</option></select></label>
 <label data-on="name">이름<input data-k="a"></label>
 <label data-on="name">대사<input data-k="b"></label>
 <label data-on="name">색<input type="color" data-k="c"></label>
+<label data-on="talk">이름<input data-k="a3"></label>
+<label data-on="talk">대사<input data-k="b3"></label>
+<label data-on="talk">색<select data-k="g3"><option value="orange">주황</option><option value="pink">분홍</option><option value="blue">파랑</option></select></label>
 <label data-on="box">문구<textarea data-k="t" rows="3"></textarea></label>
 <label data-on="box2">문구<textarea data-k="t2" rows="3"></textarea></label>
 <label data-on="mail">이름<input data-k="e"></label>
@@ -31,6 +34,6 @@ html body .ps-side:not(#_):not(#__) .ps-edwrap textarea{height:auto!important;pa
 </section></div>
 <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="saveVid" type="button" data-on="box box2 mail">영상 저장</button></div></section>
 </div></div>
-<script src="hwan-mail.js?v=1"></script><script src="hwan.js?v=4"></script><script src="tvbar.js?v=5"></script><script src="../ios26/lib/ios/mp4-muxer.min.js"></script><script src="../motion/ios/prores.js?v=4"></script><script src="film.js?v=1"></script>
+<script src="hwan-mail.js?v=1"></script><script src="hwan-talk.js?v=1"></script><script src="hwan.js?v=5"></script><script src="tvbar.js?v=5"></script><script src="../ios26/lib/ios/mp4-muxer.min.js"></script><script src="../motion/ios/prores.js?v=4"></script><script src="film.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../save-preview.js"></script><script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=12"><script src="../upl.js?v=7" defer></script>
 </body></html>

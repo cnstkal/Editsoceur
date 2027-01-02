@@ -31,10 +31,10 @@ function drawBox(g, S, T, r, v) { var b = box(g, S, T), x = b.x, y = b.y, X = x 
   pencil(q, b, v);
   b.L.forEach(function (l, i) { T.put(q, l, x + (b.W - l.w) / 2 + 1, 82 + b.up + i * 67, function (z, h) { z.fillText(h, 0, 0); z.lineWidth = 1.5; z.lineJoin = 'round'; z.strokeText(h, 0, 0); }); });
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(c, 0, 0); g.restore(); }
-window.BAR = { id: 'hwan', def: { m: 'name', sec: '3', t2: '"당신의 X는\n당신을 선택했습니다"', e: '창진', n: '1', c2: '#5c8682', t: '"당신의 X는\n당신을 선택하지 않았습니다"', a: '유식', b: '뭘 알려줘야 되지?', c: '#dae6ea' }, fonts: ['700 81px HWN', '400 77px HWT', '700 52px HWB'].concat(HWANMAIL.fonts),
-  size: function (g, S, T) { if (S.m === 'mail') return HWANMAIL.size(); if (/^box/.test(S.m)) { var b = box(g, S, T); return { x: b.x - 15, y: -14, w: b.W + 30, h: b.H + 30 }; } return { x: 130, y: 6, w: parts(g, S, T).end + 15 - 130, h: 138 }; },
+window.BAR = { id: 'hwan', def: { m: 'name', sec: '3', t2: '"당신의 X는\n당신을 선택했습니다"', e: '창진', n: '1', c2: '#5c8682', a3: '김환승', b3: '이것은 환승연애 말자막바입니다', g3: 'orange', t: '"당신의 X는\n당신을 선택하지 않았습니다"', a: '유식', b: '뭘 알려줘야 되지?', c: '#dae6ea' }, fonts: ['700 81px HWN', '400 77px HWT', '700 52px HWB'].concat(HWANMAIL.fonts),
+  size: function (g, S, T) { if (S.m === 'talk') return HWANTALK.size(g, S, T); if (S.m === 'mail') return HWANMAIL.size(); if (/^box/.test(S.m)) { var b = box(g, S, T); return { x: b.x - 15, y: -14, w: b.W + 30, h: b.H + 30 }; } return { x: 130, y: 6, w: parts(g, S, T).end + 15 - 130, h: 138 }; },
   film: { n: 6, fps: 8 },
-  draw: function (g, S, T, r, v) { if (S.m === 'mail') return HWANMAIL.draw(g, S, T, r, v); if (/^box/.test(S.m)) return drawBox(g, S, T, r, v); var p = parts(g, S, T), d = p.d;
+  draw: function (g, S, T, r, v) { if (S.m === 'talk') return HWANTALK.draw(g, S, T); if (S.m === 'mail') return HWANMAIL.draw(g, S, T, r, v); if (/^box/.test(S.m)) return drawBox(g, S, T, r, v); var p = parts(g, S, T), d = p.d;
     g.strokeStyle = line(S.c); g.lineWidth = 4.6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(145, 24); g.lineTo(274 + d, 24); g.bezierCurveTo(312 + d, 24, 325 + d, 42, 337 + d, 70); g.bezierCurveTo(351 + d, 103, 363 + d, 129, 412 + d, 129); g.lineTo(p.end, 129); g.stroke();
     [[p.n, 171, 109, S.c, 1.6], [p.t, 388 + d, 99, '#fff', 1.1]].forEach(function (t) {
       [[7, .55], [3, .5]].forEach(function (s) { g.save(); g.shadowColor = 'rgba(20,20,28,' + s[1] + ')'; g.shadowBlur = s[0] * r; g.shadowOffsetX = g.shadowOffsetY = 1 * r; T.put(g, t[0], t[1], t[2], function (x, h) { x.fillStyle = t[3]; x.fillText(h, 0, 0); }); g.restore(); });
