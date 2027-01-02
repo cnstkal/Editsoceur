@@ -1,0 +1,95 @@
+// 환승연애 프리미어 템플릿(.mogrt) 만들기. make.js 가 __DATA__ 를 채워 jsx 로 저장함. 손으로 고치는 곳은 이 파일.
+// ExtendScript(ES3)라 화살표 함수·let·JSON 을 쓰지 않음. 한글 애프터이펙트에서도 되게 속성은 matchName 이나 번호로만 부름
+(function () {
+var D = __DATA__;
+var W = 1920, H = 1080, FPS = 29.97, SEC = 10;
+var made = [], folder, file, i;
+function rgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+function comp(name) { var c = app.project.items.addComp(name, W, H, 1, SEC, FPS); c.motionGraphicsTemplateName = name; return c; }
+function text(c, id, str, o) { var l = c.layers.addText(str), p, d; l.name = id; p = l.property('ADBE Text Properties').property('ADBE Text Document'); d = p.value; d.resetCharStyle(); d.font = o.font; d.fontSize = o.size; d.applyFill = true; d.fillColor = o.color; d.applyStroke = !!o.stroke; if (o.stroke) { d.strokeColor = o.strokeColor || o.color; d.strokeWidth = o.stroke; d.strokeOverFill = !o.strokeColor; } d.tracking = o.track || 0; d.justification = o.center ? ParagraphJustification.CENTER_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY; if (o.lead) { try { d.autoLeading = false; } catch (e) {} d.leading = o.lead; } p.setValue(d); return l; }
+function tr(l, k) { return l.property('ADBE Transform Group').property(k); }
+function place(l, x, y, kx, ky) { tr(l, 'ADBE Position').setValue([x, y]); tr(l, 'ADBE Scale').setValue([kx * 100, (ky || 1) * 100]); }
+function expr(p, e) { p.expression = e; }
+function shadow(l, op, dir, dist, soft) { var f = l.property('ADBE Effect Parade').addProperty('ADBE Drop Shadow'); f.property(1).setValue([0, 0, 0]); f.property(2).setValue(op * 255); f.property(3).setValue(dir); f.property(4).setValue(dist); f.property(5).setValue(soft); }
+function color(l, name, v) { var f = l.property('ADBE Effect Parade').addProperty('ADBE Color Control'); f.name = name; f.property(1).setValue(v); }
+/* 도형 층: 안의 좌표는 방송 캡처의 픽셀, 층 크기와 자리로 1920 화면에 맞춤 */
+function shape(c, id, x, y, s) { var l = c.layers.addShape(); l.name = id; tr(l, 'ADBE Anchor Point').setValue([0, 0]); place(l, x, y, s, s); return l; }
+function group(l, name) { var g = l.property('ADBE Root Vectors Group').addProperty('ADBE Vector Group'); g.name = name; return g; }
+function poly(g, a) { var q = new Shape(), v = [], k; for (k = 0; k < a.length; k += 2) v.push([a[k] / 10, a[k + 1] / 10]); q.vertices = v; q.closed = true; g.property('ADBE Vectors Group').addProperty('ADBE Vector Shape - Group').property('ADBE Vector Shape').setValue(q); }
+function path(g, e) { expr(g.property('ADBE Vectors Group').addProperty('ADBE Vector Shape - Group').property('ADBE Vector Shape'), e); }
+function fill(g, col, op, e) { var f = g.property('ADBE Vectors Group').addProperty('ADBE Vector Graphic - Fill'); f.property('ADBE Vector Fill Color').setValue(col); f.property('ADBE Vector Fill Opacity').setValue(op); if (e) expr(f.property('ADBE Vector Fill Color'), e); }
+function stroke(g, col, op, w, dash, e) { var f = g.property('ADBE Vectors Group').addProperty('ADBE Vector Graphic - Stroke'), d; f.property('ADBE Vector Stroke Color').setValue(col); f.property('ADBE Vector Stroke Opacity').setValue(op); f.property('ADBE Vector Stroke Width').setValue(w); if (e) expr(f.property('ADBE Vector Stroke Color'), e); if (dash) { d = f.property('ADBE Vector Stroke Dashes'); d.addProperty('ADBE Vector Stroke Dash 1').setValue(dash[0]); d.addProperty('ADBE Vector Stroke Gap 1').setValue(dash[1]); } }
+/* 꼬물거림: 그림 6장을 1초에 8번 번갈아 보여 줌 */
+function pose(g, k) { expr(g.property('ADBE Vector Transform Group').property('ADBE Vector Group Opacity'), 'Math.floor(time*8+0.001)%6==' + k + '?100:0'); }
+function egText(c, l, name) { l.property('ADBE Text Properties').property('ADBE Text Document').addToMotionGraphicsTemplateAs(c, name); }
+function egColor(c, l, name) { l.property('ADBE Effect Parade').property(name).property(1).addToMotionGraphicsTemplateAs(c, name); }
+/* 글자 폭(캡처 픽셀) */
+function wide(id, s) { return '(function(){var l=thisComp.layer("' + id + '"),r=l.sourceRectAtTime(time,false);return r.width*Math.abs(l.transform.scale[0])/100/' + s + ';})()'; }
+
+function nameBar() {
+  var c = comp('환승연애 이름 자막'), s = D.ns, ox = 0, oy = 742, L, n, t, d = 'var d=' + wide('name', s) + '-' + D.nameInk + '+' + D.nameD + ';';
+  L = shape(c, 'line', ox, oy, s); color(L, '색', rgb('#dae6ea'));
+  var g = group(L, 'line'); path(g, d + 'var w=' + wide('talk', s) + ';var e=Math.max(470+d,388+d+w+32);createPath([[145,24],[274+d,24],[337+d,70],[412+d,129],[e,129]],[[0,0],[0,0],[-12,-28],[-49,0],[0,0]],[[0,0],[38,0],[14,33],[0,0],[0,0]],false)');
+  stroke(g, [1, 1, 1], 93, 4.6, null, 'var k=thisLayer("ADBE Effect Parade")(1)(1);[k[0]*.885,k[1]*.9,k[2]*.945,1]');
+  n = text(c, 'name', '유식', { font: 'NanumSquareRoundB', size: 81 * s, color: [1, 1, 1] }); place(n, ox + 171 * s, oy + 109 * s, .83);
+  /* 글자 색을 선 색과 같게: 칠 효과 */
+  var f = n.property('ADBE Effect Parade').addProperty('ADBE Fill'); expr(f.property('ADBE Fill-0002'), 'thisComp.layer("line")("ADBE Effect Parade")(1)(1)');
+  t = text(c, 'talk', '뭘 알려줘야 되지?', { font: 'NanumSquareR', size: 77 * s, color: [1, 1, 1], stroke: 1.1 * s }); place(t, ox + 388 * s, oy + 99 * s, 1.07);
+  expr(tr(t, 'ADBE Position'), d + '[value[0]+d*' + s + ',value[1]]');
+  expr(tr(t, 'ADBE Scale'), d + 'var m=Math.min(1,(715-d)/Math.max(1,sourceRectAtTime(time,false).width*1.07/' + s + '));[107*m,100*m]');
+  shadow(n, .55, 135, 2, 9); shadow(n, .5, 135, 2, 4); shadow(t, .55, 135, 2, 9); shadow(t, .5, 135, 2, 4);
+  egText(c, n, '이름'); egText(c, t, '대사'); egColor(c, L, '색'); return c; }
+
+function talkBar(o) {
+  var c = comp('환승연애 말자막바 ' + o.n), oy = 180, L, g, n, t, K = 35.5 * .5523, d = 'var d=Math.max(-60,' + wide('name', 1) + '-' + D.talkInk + ');var w=' + wide('talk', 1) + ';var e=Math.max(1674,492+d+w+90);';
+  L = shape(c, 'bar', 0, oy, 1);
+  g = group(L, 'line'); path(g, d + 'var k=' + K + ';createPath([[436+d,692],[282.5,692],[247,727.5],[282.5,763],[403+d,763],[449+d,727.5],[492+d,692],[e-35.5,692],[e,727.5],[e-35.5,763],[462+d,763]],[[0,0],[0,0],[0,-k],[-k,0],[0,0],[-6,16.5],[-29,0],[0,0],[0,-k],[k,0],[0,0]],[[0,0],[-k,0],[0,k],[0,0],[31,0],[6,-17.5],[0,0],[k,0],[0,k],[0,0],[0,0]],false)'); stroke(g, rgb(o.l), 100, 1.8, [18, 8.5]);
+  g = group(L, 'pill'); path(g, d + 'var k=' + K + ';createPath([[282.5,692],[e-35.5,692],[e,727.5],[e-35.5,763],[282.5,763],[247,727.5]],[[-k,0],[0,0],[0,-k],[k,0],[0,0],[0,k]],[[0,0],[k,0],[0,k],[0,0],[-k,0],[0,-k]],true)'); fill(g, rgb(o.f), 55);
+  n = text(c, 'name', '김환승', { font: 'NanumSquareRoundB', size: 58, color: rgb(o.t) }); place(n, 291, oy + 746, .76);
+  t = text(c, 'talk', '이것은 환승연애 말자막바입니다', { font: 'NanumSquareR', size: 54, color: [0, 0, 0], stroke: .7, center: true }); place(t, 1069, oy + 745, 1.02);
+  expr(tr(t, 'ADBE Position'), d + '[(464+d+e)/2,value[1]]'); expr(tr(t, 'ADBE Scale'), 'var d=Math.max(-60,' + wide('name', 1) + '-' + D.talkInk + '),m=Math.min(1,(1310-d)/Math.max(1,sourceRectAtTime(time,false).width*1.02));[102*m,100*m]');
+  egText(c, n, '이름'); egText(c, t, '대사'); return c; }
+
+function box(o) {
+  var c = comp('환승연애 문구 상자 ' + o.n), s = D.bs, b = D.box, L, F, t, k, j, g, P,
+    sc = 'var l=thisComp.layer("text"),r=l.sourceRectAtTime(time,false),w=r.width*l.transform.scale[0]/100/' + s + ',h=r.height/' + s + ';var x=Math.max(1,(w+270)/' + b.w + '),y=Math.max(1,(h+78)/' + b.h + ');[value[0]*x,value[1]*y]';
+  F = shape(c, 'back', W / 2, H / 2, s); g = group(F, 'back'); poly(g, [(16 - b.w / 2) * 10, (14 - b.h / 2) * 10, (b.w / 2 - 1) * 10, (14 - b.h / 2) * 10, (b.w / 2 - 1) * 10, (b.h / 2 - 1) * 10, (16 - b.w / 2) * 10, (b.h / 2 - 1) * 10]); fill(g, rgb(o.f), o.o); expr(tr(F, 'ADBE Scale'), sc);
+  L = shape(c, 'border', W / 2, H / 2, s);
+  for (k = 0; k < 6; k++) { P = b.p[k]; g = group(L, 'pose' + k); for (j = 0; j < P.length; j++) poly(g, P[j]); fill(g, rgb(o.c), 100); pose(g, k); }
+  expr(tr(L, 'ADBE Scale'), sc); shadow(L, .45, 135, 0, 9);
+  t = text(c, 'text', o.s, { font: 'NanumSquareB', size: 52 * s, color: rgb(o.c), stroke: 1.5 * s, center: true, lead: 67 * s }); place(t, W / 2 + s, H / 2 + s, 1.07);
+  expr(tr(t, 'ADBE Anchor Point'), 'var r=sourceRectAtTime(time,false);[r.left+r.width/2,r.top+r.height/2]'); shadow(t, .45, 135, 0, 9);
+  egText(c, t, '문구'); return c; }
+
+function mail() {
+  var c = comp('환승연애 편지 봉투'), s = D.ms, ox = W / 2 - 732 * s, oy = H / 2 - 498 * s, m = D.mail, L, g, n, b, z, q, j, f;
+  L = shape(c, 'paper', ox, oy, s); color(L, '색', rgb('#5c8682')); g = group(L, 'paper'); poly(g, m.paper); fill(g, [1, 1, 1], 100, 'thisLayer("ADBE Effect Parade")(1)(1)');
+  L = shape(c, 'lines', ox, oy, s); for (j = 0; j < m.lines.length; j++) { g = group(L, 'line' + j); poly(g, m.lines[j]); fill(g, rgb('#dce2e2'), 100); }
+  n = text(c, 'name', '창진', { font: 'LINESeedSansKR-Bold', size: 226 * s, color: rgb('#f6f9f9'), track: 98, center: true }); place(n, ox + 630 * s, oy + D.nameY * s, .9);
+  expr(tr(n, 'ADBE Anchor Point'), 'var r=sourceRectAtTime(time,false);[r.left+r.width/2,r.top+r.height/2]');
+  var w = 'var w=sourceRectAtTime(time,false).width*.9/' + s + ',m=Math.min(1,660/Math.max(1,w));';
+  expr(tr(n, 'ADBE Scale'), w + '[90*m,100*m]'); expr(tr(n, 'ADBE Position'), w + '[' + ox + '+Math.min(630,885-w*m/2)*' + s + ',value[1]]'); shadow(n, .6, 140, 17 * s, 14 * s);
+  b = shape(c, 'badge', ox, oy, s); g = group(b, 'badge'); poly(g, m.badge); fill(g, rgb('#b9b9b8'), 100); shadow(b, .28, 135, 0, 24 * s);
+  q = text(c, 'num', '1', { font: 'BMJUA', size: 300 * s, color: [1, 1, 1], stroke: 13 * s, center: true }); place(q, ox + 1124 * s, oy + 671 * s, 1);
+  expr(tr(q, 'ADBE Anchor Point'), 'var r=sourceRectAtTime(time,false);[r.left+r.width/2,r.top+r.height/2]');
+  expr(tr(q, 'ADBE Scale'), 'var r=sourceRectAtTime(time,false),k=Math.min(' + 242 * s + '/Math.max(1,r.height),' + 332 * s + '/Math.max(1,r.width))*100;[k,k]');
+  f = q.property('ADBE Effect Parade').addProperty('ADBE Fill'); expr(f.property('ADBE Fill-0002'), 'var k=thisComp.layer("paper")("ADBE Effect Parade")(1)(1);[Math.min(1,k[0]*1.28),Math.min(1,k[1]*1.28),Math.min(1,k[2]*1.28),1]');
+  expr(tr(b, 'ADBE Opacity'), 'thisComp.layer("num").sourceRectAtTime(time,false).width<1?0:100');
+  /* 아래로 갈수록 어두움: 그림이 있는 곳에만 곱하기 */
+  z = c.layers.addSolid([1, 1, 1], 'shade', W, H, 1); f = z.property('ADBE Effect Parade').addProperty('ADBE Ramp'); f.property(1).setValue([W / 2, oy + 340 * s]); f.property(2).setValue([1, 1, 1]); f.property(3).setValue([W / 2, oy + 850 * s]); f.property(4).setValue([.64, .64, .64]); z.blendingMode = BlendingMode.MULTIPLY; z.preserveTransparency = true;
+  egText(c, n, '이름'); egText(c, q, '숫자'); egColor(c, c.layer('paper'), '색'); return c; }
+
+function missing() { var c = app.project.items.addComp('font', 100, 100, 1, 1, 30), l = c.layers.addText('a'), p = l.property('ADBE Text Properties').property('ADBE Text Document'), out = [], k, d, ok; for (k = 0; k < D.fonts.length; k++) { ok = true; if (app.fonts && app.fonts.getFontsByPostScriptName) ok = app.fonts.getFontsByPostScriptName(D.fonts[k][0]).length > 0; else { try { d = p.value; d.font = D.fonts[k][0]; p.setValue(d); ok = p.value.font === D.fonts[k][0]; } catch (e) { ok = false; } } if (!ok) out.push(D.fonts[k][1]); } c.remove(); return out; }
+
+if (parseFloat(app.version) < 16.1) { alert('애프터이펙트 CC 2019(16.1)보다 새 버전이 필요합니다.'); return; }
+folder = Folder.selectDialog('템플릿(.mogrt)을 저장할 폴더를 고르세요'); if (!folder) return;
+file = new File(folder.fsName + '/hwan_test.txt'); if (!file.open('w')) { alert('설정 > 스크립트 및 표현식에서 "스크립트의 파일 쓰기 및 네트워크 접근 허용"을 켠 뒤 다시 실행하세요.'); return; } file.close(); file.remove();
+if (app.project.numItems > 0 && !app.newProject()) return; if (!app.project) app.newProject();
+var miss = missing(); if (miss.length) { alert('글꼴을 먼저 설치한 뒤 애프터이펙트를 껐다 켜세요:\n' + miss.join('\n')); return; }
+var JOB = [nameBar, function () { return talkBar(D.talk[0]); }, function () { return talkBar(D.talk[1]); }, function () { return talkBar(D.talk[2]); }, function () { return box(D.boxes[0]); }, function () { return box(D.boxes[1]); }, mail], bad = [];
+for (i = 0; i < JOB.length; i++) { try { made.push(JOB[i]()); } catch (e) { bad.push((i + 1) + '번째: ' + e.toString() + ' (줄 ' + e.line + ')'); } }
+app.project.save(new File(folder.fsName + '/환승연애 템플릿.aep'));
+for (i = 0; i < made.length; i++) { try { made[i].exportAsMotionGraphicsTemplate(true, folder.fsName); } catch (e) { bad.push(made[i].name + ': ' + e.toString()); } }
+app.project.save();
+alert(bad.length ? '안 된 것이 있습니다. 이 글을 그대로 보내 주세요.\n' + bad.join('\n') : made.length + '개를 만들었습니다.\n' + folder.fsName);
+})();
