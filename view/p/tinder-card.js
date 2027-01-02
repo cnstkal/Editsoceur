@@ -82,8 +82,10 @@ function matchScreen(o,t){var m=o.m,p=o.p;as(p,function(){K.G({a:clamp((t-m)/.25
 function roomScreen(o,t){var u=t-o.c,M=[],ty=0;o.msg.forEach(function(x){if(x.ty!=null&&u>=x.ty&&u<x.at)ty=Math.min(1,(u-x.ty)/.15);if(u>=x.at)M.push([x.me?1:0,x.t,out((u-x.at)/.3)])});
  as(o.p,function(){T.room({u:1,m:M,b:44+VH-66,intro:0,ty:ty,t:t});var day=new Date();if(M.length<5)d.mid((day.getMonth()+1)+'월 '+day.getDate()+'일에 매치되었어요',196.5,176,14,500,T.sb())})}
 function film(an){var t=an.u,l=an.q.l,i=0;while(i<l.length-1&&t>=l[i].end)i++;var o=l[i],next=l[i+1];
- if(o.m!=null&&t>=o.m){if(o.msg.length&&t>=o.c){var k=out((t-o.c)/.35);if(k<1)matchScreen(o,o.c);K.G({dx:393*(1-k)},function(){K.rr(0,44,393,808,0,T.bgc());roomScreen(o,t)})}else matchScreen(o,t);return}
- K.rr(0,44,393,808,0,BG);if(t<o.go-.1){card(o.p,VH);chrome(VH)}else swipe(o,next,t)}
+ if(o.m!=null&&t>=o.m){/* 까맣게 끊기지 않게 넘기던 화면 위로 매치가 떠오름 */if(t<o.m+.26){K.rr(0,44,393,808,0,BG);swipe(o,next,t)}if(o.msg.length&&t>=o.c){var k=out((t-o.c)/.35);if(k<1)matchScreen(o,o.c);K.G({dx:393*(1-k)},function(){K.rr(0,44,393,808,0,T.bgc());roomScreen(o,t)})}else matchScreen(o,t);return}
+ K.rr(0,44,393,808,0,BG);if(t<o.go-.1){card(o.p,VH);chrome(VH)}else swipe(o,next,t);
+ /* 매치·대화방에서 다음 사람으로: 대화방은 오른쪽으로 닫히고 매치 화면은 사라짐 */
+ var b=i&&l[i-1],q=b&&b.m!=null?(t-o.a)/.4:1;if(q<1){if(b.msg.length)K.G({dx:393*out(q)},function(){K.rr(0,44,393,808,0,T.bgc());roomScreen(b,b.end)});else K.G({a:1-clamp(q)},function(){matchScreen(b,b.end)})}}
 VW.page({el:'#fit',name:'tinder',vw:1080,vh:VH,bg:'#000',video:video,draw:function(){var an=d.anim;
  if(an&&an.q){film(an);return 852}
  K.rr(0,44,393,808,0,BG);card(TDNOW(),808);chrome(808);return 852}});
