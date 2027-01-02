@@ -12,13 +12,14 @@ function ratio(){var side=document.querySelector('.ps-side');if(!side)return;
   if(pane.firstElementChild!==b)pane.insertBefore(b,pane.firstChild);
   [].forEach.call(pane.querySelectorAll('.pso'),function(c){if(c.children.length<2)c.remove()})} /* 제목만 남은 묶음은 지움 */
 /* 좋아요와 댓글(답댓글) 수 칸은 언제나 한 줄, 좋아요 먼저(사용자 요청) */
-var LK=/^좋아요( ?수)?$/,CM=/^(답?댓글|답글)( ?수)?$/;
+var LK=/^좋아요( ?수)?$/,CM=/^(답?댓글|답글)( ?수)?$/,RP=/^리포스트( ?수)?$/,SH=/^공유( ?수)?$/; /* 리포스트와 공유도 한 줄(사용자 요청) */
 function title(l){var s='';[].forEach.call(l.childNodes,function(n){if(n.nodeType===3||n.tagName==='SPAN'||n.tagName==='B')s+=n.textContent});return s.trim()}
-function duo(){var side=document.querySelector('.ps-side');if(!side)return;
+function duo(){pair(LK,CM);pair(RP,SH)}
+function pair(A,B){var side=document.querySelector('.ps-side');if(!side)return;
   [].forEach.call(side.querySelectorAll('label'),function(a){
-    if(!LK.test(title(a))||!a.querySelector('input:not([type=checkbox],[type=file],[type=range])')||a.closest('.ps-duo'))return;
+    if(!A.test(title(a))||!a.querySelector('input:not([type=checkbox],[type=file],[type=range])')||a.closest('.ps-duo'))return;
     var up=a.closest('.it,.pe,.ec,.card,.ps-pn,.editor')||side;
-    var b=[].filter.call(up.querySelectorAll('label'),function(l){return l!==a&&!l.closest('.ps-duo')&&CM.test(title(l))&&l.querySelector('input:not([type=checkbox],[type=file])')})[0];
+    var b=[].filter.call(up.querySelectorAll('label'),function(l){return l!==a&&!l.closest('.ps-duo')&&B.test(title(l))&&l.querySelector('input:not([type=checkbox],[type=file])')})[0];
     if(!b)return;
     if(!document.getElementById('duo-css')){var st=document.createElement('style'),q='html body .ps-side.ps-side:not(#_):not(#__) .ps-duo.ps-duo';st.id='duo-css';st.textContent=q+'{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0 0 8px!important;padding:0!important}'+q+'>label{display:grid!important;grid-template-columns:var(--lw,80px) minmax(0,1fr)!important;align-items:center;gap:10px!important;margin:0!important;padding:0!important;width:100%!important;min-width:0!important;text-align:left!important}'+q+'>label:last-child{grid-template-columns:auto minmax(0,1fr)!important}'+q+'>label>input{width:100%!important;min-width:0!important;margin:0!important}';document.head.appendChild(st)}
     var up2=a.parentNode;if(up2===b.parentNode&&up2.children.length===2){up2.classList.add('ps-duo');up2.insertBefore(a,b)}

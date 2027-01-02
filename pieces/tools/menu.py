@@ -23,7 +23,7 @@ head = (root / 'call' / 'index.html').read_text(encoding='utf-8')
 head = head[:head.index('<main>')].replace('<title>전화</title>', '<title>조각 모음</title>')
 cards = [card(a + '.html', n + ' 조각', i, '../') for a, n, i, _ in APPS] + [card(h, n + ' 조각', i, '../') for h, n, i in OTHER]
 (root / 'pieces' / 'index.html').write_text(head + '<main>\n<a class="back" href="../index.html">‹ 뒤로</a>\n<h1>조각 모음</h1>\n<nav class="list">\n'
-    + '\n'.join(cards) + '\n</nav>\n</main>\n<script src="../cache-clear.js?v=9"></script></body></html>\n', encoding='utf-8')
+    + '\n'.join(cards) + '\n</nav>\n</main>\n<script src="../cache-clear.js?v=11"></script></body></html>\n', encoding='utf-8')
 for app, name, icon, folder in APPS:
     if not folder:
         continue
