@@ -154,9 +154,13 @@ async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getC
   q=P.video&&P.video(d);if(q&&q.err)q=null;Hh=W>500?P.vh||Math.min(H,W*9/16):P.vh||808;if(W>500&&!q&&!P.vh)Hh=Math.round(W*9/16);
   if(!q&&W<=500&&H<Hh-40)Hh=H;if(!q&&P.hdr!=null&&H>Hh+40&&(p=parts()))q=d.scroll(H-Hh);
   c.width=W>500?1600:886;c.height=Math.round(c.width*Hh/W/2)*2;
-  return{sec:q?q.sec:2.5,frame:async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
+  /* 아래 탭이 있는 화면(P.tab): 막대를 뺀 그림(bare)과, 두 화면을 민 그림 위에 막대만 얹는 것(mix) */
+  var out={sec:q?q.sec:2.5};if(P.tab!=null&&W<=500)out.tab={at:P.tab,bare:async function(t){VW.bare=1;try{var r=await out.frame(t);return{c:r,k:VW.navk||0}}finally{VW.bare=0}},
+    /* 릴스의 막대도 홈의 내 사진·안읽은 DM 을 씀(넘어갈 때 바뀌어 보이지 않게) */give:function(){return window.IGM?{me:IGM.me,bd:IGM.bd}:null},take:async function(s){VW.tabS=s;for(var n=0;n<30&&s.me&&!d.pic(s.me);n++)await new Promise(function(r){setTimeout(r,50)})},
+    mix:function(m){VW.mix=m;try{one(x,Hh,bg)}finally{VW.mix=null}return c}};
+  out.frame=async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
     if(p){var s=p.full.width/W,z=c.width/W,hd=p.hdr,b=p.bar,o=an.off;x.drawImage(p.full,0,(hd+o)*s,W*s,(Hh-hd)*s,0,hd*z,c.width,(Hh-hd)*z);if(hd)x.drawImage(p.full,0,0,W*s,hd*s,0,0,c.width,hd*z);if(b)x.drawImage(p.full,0,(H-b)*s,W*s,b*s,0,(Hh-b)*z,c.width,b*z);return c}
-    d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null&&!OVER){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c}}}
+    d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null&&!OVER){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c};return out}
 window.VW={pf:pf,d:d,redraw:redraw,save:save,cv:cv,hush:function(){mo&&mo.takeRecords()},
  /* 지금 모습 한 장 + 줄(d.it) 자리 */
  snap:function(w){if(!P||OFF)return null;d.its=[];var c=shot(w),its=d.its;d.its=null;return{c:c,H:H,its:its,TOP:TOP,W:P.w||393}},
