@@ -221,7 +221,7 @@ async function build(step){
     if(kind==='pager'){var qa=q.r.tab,na=n.r.tab,dir=na.at>qa.at?1:-1,a=await qa.bare(q.r.sec),ka=a.k;await full(A,q,0,a.c);var b=await na.bare(0),kb=b.k;await full(B,n,0,b.c);M=M||mk();var mx=M.getContext('2d'),sl=1-Math.pow(1-u,4)*(1+3*u);
       mx.drawImage(A,-dir*W*sl,0);mx.drawImage(B,dir*W*(1-sl),0);
       /* 표시는 화면보다 조금 먼저 움직이고 살짝 지나쳤다가 멈춤 */var pu=Math.min(1,u*1.15),ps=pu>=1?1:1-Math.exp(-7.5*pu)*Math.cos(6.2*pu)*(1-pu*pu*pu),dk=function(t){return t.at===1?1:0},own=qa.at===1?na:qa;
-      x.drawImage(own.mix({src:M,at:qa.at+(na.at-qa.at)*ps,k:ka+(kb-ka)*k,dk:dk(qa)+(dk(na)-dk(qa))*sl,pr:[na.at,Math.sin(Math.PI*Math.min(1,u*2.2))]}),0,0,W,H);return}
+      x.drawImage(own.mix({src:M,at:qa.at+(na.at-qa.at)*ps,k:ka+(kb-ka)*k,dk:dk(qa)+(dk(na)-dk(qa))*sl,pr:[na.at,Math.sin(Math.PI*Math.min(1,u*2.2)),qa.at]}),0,0,W,H);return}
     await scene(A,q,1e9);await scene(B,n,0);if(kind==='soft'){x.drawImage(A,0,0);var so=u*u*(3-2*u),z0=.985+.015*so;x.globalAlpha=so;x.drawImage(B,W*(1-z0)/2,H*(1-z0)/2,W*z0,H*z0);x.globalAlpha=1;return}
     var back=bk?B:A,front=bk?A:B;
     if(kind==='fade'){x.drawImage(A,0,0);x.globalAlpha=u;x.drawImage(B,0,0);x.globalAlpha=1;return}

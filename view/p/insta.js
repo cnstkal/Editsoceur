@@ -22,9 +22,11 @@ function nav(S,at,k,by,dk,pr){dk=Math.max(0,Math.min(1,dk||0));k=Math.max(0,Math
   if(dk<.98){/* 그림자는 막대 바깥에만 */g.save();g.globalAlpha*=1-dk;g.shadowColor='rgba(0,0,0,.14)';g.shadowBlur=18*(g.getTransform().a||1);g.shadowOffsetY=4;g.beginPath();g.rect(-10,y-60,420,h+120);g.roundRect?g.roundRect(x,y,w,h,h/2):g.rect(x,y,w,h);g.clip('evenodd');K.rr(x,y,w,h,h/2,'#fff');g.restore()}
   glass(x,y,w,h,dk);
   /* 옮겨 가는 동안 표시가 살짝 길어짐 */
-  var PW=sw+10*mv,PX=Math.max(x+2,Math.min(x+w-2-PW,x+p+at*st-5*mv));K.rr(PX,y+p,PW,h-2*p,(h-2*p)/2,col([40,41,44],[255,255,255],dk,lp(.17,.18,dk)));
+  var PW=sw+6*mv,PX=Math.max(x+2,Math.min(x+w-2-PW,x+p+at*st-3*mv));K.rr(PX,y+p,PW,h-2*p,(h-2*p)/2,col([40,41,44],[255,255,255],dk,lp(.17,.18,dk)));
   K.rr(x+.9,y+.9,w-1.8,h-1.8,h/2-.9,null,'rgba(255,255,255,'+lp(.75,.2,dk)+')',1);K.rr(x,y,w,h,h/2,null,'rgba(0,0,0,.45)',.5);
-  for(var i=0;i<5;i++)(function(i){var X=x+p+sw/2+i*st,Y=y+h/2,on=Math.max(0,Math.min(1,1-Math.abs(at-i)*1.6)),s=pr&&pr[0]===i?1-.16*pr[1]:1;
+  /* 아이콘은 표시가 거의 다 갔을 때 채워짐(사용자가 준 영상의 대표 장면) */
+  var to=pr?pr[0]:at,fr=pr?pr[2]:-1,ch=pr?Math.max(0,Math.min(1,((at-fr)/(to-fr)-.75)/.2)):1;
+  for(var i=0;i<5;i++)(function(i){var X=x+p+sw/2+i*st,Y=y+h/2,on=i===to?ch:i===fr?1-ch:0,s=pr&&pr[0]===i?1-.16*pr[1]:1;
     K.G({s:s,x:X,y:Y},function(){
     if(i===4){face(S.me,X,Y,12*z);if(on>0)K.G({a:on},function(){K.cir(X,Y,14.300*z,null,C,1.500)});return}
     if(i===3){ic('find',X,Y,29*z,{c:C,w:lp(1.9,2.7,on)});return}
