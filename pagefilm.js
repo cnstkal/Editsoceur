@@ -81,6 +81,8 @@ function secOf(id){try{return+localStorage.getItem(sk(id))||0}catch(e){return 0}
 function setSec(id,v){try{localStorage.setItem(sk(id),v)}catch(e){}}
 function stale(e){if(!e.isTrusted||!e.target.closest||e.target.closest('.pf,.pf-pv,.ps-seg'))return;var h='pfsec:'+APP+':'+curKey();try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(h+':')===0||k.indexOf(h+'~:')===0)localStorage.removeItem(k)})}catch(x){}}
 ['input','change','click'].forEach(function(n){document.addEventListener(n,stale,true)});
+/* DM 다음의 영상 통화는 '전화 거는 중'만큼 길어짐 */
+function extra(i){var L=film();return APP==='instagram'&&L[i]==='videocall'&&L[i-1]==='dm'?3.2:0}
 function free(id){var o=frames[id];if(!o)return;try{o.f.contentWindow.PFFREE&&o.f.contentWindow.PFFREE()}catch(e){}o.f.remove();delete frames[id]}
 /* 담은 순서대로 [틀 이름 또는 '' (돌아온 화면)] */
 function slots(){return moves(film()).map(function(m,i){return m.same>=0?'':film()[i]+(i&&m.kind==='sheet'&&!m.back?'~':'')})}
@@ -113,7 +115,7 @@ function render(){grab();box.innerHTML='';
   SCREENS.forEach(function(s){var b=el('button');b.type='button';b.append(thumb(s.k),'+ '+s.n);b.onclick=function(){var a=(S.hold||[]).slice(0,film().length);a[film().length]=0;S.hold=a;S.film=film().concat(s.k);keep();list()};grid.append(b)});
   var rest=el('div');box.append(rest);
   var heads=[];
-  function names(){var q=slots();film().forEach(function(k,i){var v=q[i]?secOf(q[i]):1.2;if(heads[i])heads[i].textContent=(i+1)+'. '+byKey(k).n+(v?' · 기본 '+Math.round(v/(S.spd||1)*10)/10+'초':'')})}
+  function names(){var q=slots();film().forEach(function(k,i){var v=q[i]?secOf(q[i]):1.2;if(q[i]&&v)v+=extra(i);if(heads[i])heads[i].textContent=(i+1)+'. '+byKey(k).n+(v?' · 기본 '+Math.round(v/(S.spd||1)*10)/10+'초':'')})}
   function list(){var L=film();heads=[];rest.innerHTML='';rest.append(el('h4','','영상 순서 ('+L.length+')'));
     L.forEach(function(k,i){var d=el('div','pf-card'),ops=el('div','pf-ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(function(a){var x=el('button',a[0]==='x'?'x':'',a[1]);x.type='button';
         x.onclick=function(){var n=film();var h=film().map(function(_,q){return +(S.hold||[])[q]||0});if(a[0]==='x'){n.splice(i,1);h.splice(i,1)}else{var j=a[0]==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=k;var t=h[i];h[i]=h[j];h[j]=t}S.film=n;S.hold=h;keep();list()};ops.append(x)});d.append(heads[i]=el('b'),ops);{const hl=el('label','','머무는 시간(초)'),hs=el('input');hs.type='text';hs.inputMode='decimal';hs.autocomplete='off';hs.placeholder='0';hs.setAttribute('data-nokeep','');hs.value=(S.hold||[])[i]||'';hs.oninput=function(){const t=hs.value.replace(/[^\d.]/g,'');if(t!==hs.value)hs.value=t;const a=(S.hold||[]).slice();a[i]=Math.min(600,parseFloat(t)||0);S.hold=a;keep()};hl.append(hs);d.append(hl)};rest.append(d)});
@@ -150,9 +152,9 @@ if(document.readyState==='complete')start();else document.addEventListener('DOMC
 /* ── 앱마다 실제로 화면이 바뀌는 모습(사용자 요청: 아무 모션이나 넣지 않는다) ──
    화면: [깊이, 여는 모습, 누를 자리(가로·세로 비율)]. 깊이 0 은 아래 탭이라 바로 바뀌고, 얕은 화면으로 가면 연 모습을 거꾸로 해서 닫힘.
    push 오른쪽에서 밀려 들어옴 / sheet 아래에서 올라와 뒤 화면이 비치는 창 / modal 아래에서 올라와 다 덮음 / part 윗부분(재생 중인 영상)은 그대로 두고 아래만 올라옴
-   zoom 누른 자리에서 커짐 / pager 아래 탭끼리 옆으로 이어져 밀리고 유리 막대는 제자리에서 표시만 미끄러짐(인스타) / soft 폰 앱의 나머지 아래 탭: 짧게 겹치며 바뀜 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
+   zoom 누른 자리에서 커짐 / call 제자리에서 0.2초 겹쳐 바뀜(인스타 영상 통화, 사용자 녹화를 잰 것) / pager 아래 탭끼리 옆으로 이어져 밀리고 유리 막대는 제자리에서 표시만 미끄러짐(인스타) / soft 폰 앱의 나머지 아래 탭: 짧게 겹치며 바뀜 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
 var MO={
-  instagram:{home:[0,'pager',[.165,.936]],reels:[0,'pager',[.33,.936]],dmlist:[0,'pager',[.5,.936]],search:[0,'pager',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'modal',[.93,.05]]},
+  instagram:{home:[0,'pager',[.165,.936]],reels:[0,'pager',[.33,.936]],dmlist:[0,'pager',[.5,.936]],search:[0,'pager',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'call',[.928,.046]]},
   twitter:{timeline:[0,'cut',[.1,.94]],search:[0,'cut',[.3,.94]],notify:[0,'cut',[.7,.94]],tweet:[1,'push',[.5,.4]],profile:[1,'push',[.1,.25]],dm:[1,'push',[.9,.94]]},
   tiktok:{feed:[0,'cut',[.1,.94]],comments:[1,'sheet',[.93,.6]],live:[1,'push',[.08,.05]]},
   youtube:{home:[0,'cut',[.1,.94]],channel:[1,'push',[.08,.5]],detail:[2,'modal',[.5,.3]],comments:[3,'part',[.5,.52]]},
@@ -179,7 +181,7 @@ var MO={
   telegram:{list:[0,'push',[.1,.05]],chat:[1,'push',[.45,.44]],call:[2,'fade',[.84,.09]],pc:[0,'cut',[.5,.5]]},
   '위챗':{chats:[0,'cut',[.125,.955]],contacts:[0,'cut',[.375,.955]],chat:[1,'push',[.45,.3]]},
   bereal:{time0:[0,'fade',[.5,.8]],time1:[0,'fade',[.5,.08]],time2:[1,'zoom',[.5,.08]],feed0:[2,'push',[.1,.05]],feed1:[2,'push',[.1,.05]],feed2:[3,'push',[.5,.4]],rm0:[3,'cut',[.8,.62]],rm1:[3,'cut',[.8,.62]],cm0:[4,'push',[.2,.65]],cm1:[4,'push',[.2,.65]],pr0:[3,'push',[.93,.05]],pr1:[3,'push',[.1,.13]],mem0:[4,'push',[.5,.6]],mem1:[5,'zoom',[.5,.4]],mem2:[5,'modal',[.5,.9]]}};
-var DUR={push:.5,sheet:.5,modal:.5,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24},REST=.35;
+var DUR={push:.5,sheet:.5,modal:.5,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24,call:.2},REST=.35;
 function how(k){return(MO[APP]||{})[k]||[0,'fade',[.5,.5]]}
 /* 지나온 화면(stack)을 보고 여는 것인지 닫는 것인지 정함 */
 function moves(L){var st=[];return L.map(function(k,i){var h=how(k).slice();if(i&&h[3]&&h[3][L[i-1]])h[2]=h[3][L[i-1]];var m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
@@ -198,6 +200,7 @@ async function build(step){
   var T=[],L=film(),M=moves(L),done=0;
   var rs=await Promise.all(L.map(function(k,i){if(M[i].same>=0)return null;return load(k,M[i].kind==='sheet'&&!M[i].back).then(function(r){step&&step(++done,L.length);return r},function(e){e.screen=byKey(k).n;throw e})}));
   var gv=rs.map(function(r){return r&&r.tab&&r.tab.give()}).filter(Boolean)[0];if(gv)await Promise.all(rs.map(function(r){return r&&r.tab&&!r.tab.give()&&r.tab.take(gv)}));
+  L.forEach(function(k,i){if(rs[i]&&extra(i))rs[i].dial(rs.filter(function(r,j){return r&&L[j]==='dm'})[0].who(),extra(i))});
   for(var i=0;i<L.length;i++){var m=M[i],o=m.same>=0?T[m.same]:null,r=o?o.r:rs[i],f=await r.frame(0);
     /* 닫고 돌아온 화면은 떠날 때 모습 그대로 */
     T.push({k:L[i],r:r,m:m,still:!!o,sec:o?1.2:r.sec,sheet:o?o.sheet:i&&m.kind==='sheet'&&!m.back,under:o?o.under:i-1,hold:+(S.hold||[])[i]||0,w:f.width,h:f.height})}
@@ -224,7 +227,7 @@ async function build(step){
       x.drawImage(own.mix({src:M,at:qa.at+(na.at-qa.at)*ps,k:ka+(kb-ka)*k,dk:dk(qa)+(dk(na)-dk(qa))*sl,pr:[na.at,Math.sin(Math.PI*Math.min(1,u*2.2)),qa.at]}),0,0,W,H);return}
     await scene(A,q,1e9);await scene(B,n,0);if(kind==='soft'){x.drawImage(A,0,0);var so=u*u*(3-2*u),z0=.985+.015*so;x.globalAlpha=so;x.drawImage(B,W*(1-z0)/2,H*(1-z0)/2,W*z0,H*z0);x.globalAlpha=1;return}
     var back=bk?B:A,front=bk?A:B;
-    if(kind==='fade'){x.drawImage(A,0,0);x.globalAlpha=u;x.drawImage(B,0,0);x.globalAlpha=1;return}
+    if(kind==='fade'||kind==='call'){x.drawImage(A,0,0);x.globalAlpha=u;x.drawImage(B,0,0);x.globalAlpha=1;return}
     if(kind==='load'){x.drawImage(A,0,0);x.fillStyle='#ff0033';x.fillRect(0,0,W*(1-Math.pow(1-u,2)),Math.max(3,H*.004));return}
     if(kind==='push'){x.drawImage(back,-W*.3*e,0);x.fillStyle='rgba(0,0,0,'+.12*e+')';x.fillRect(0,0,W,H);x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=W*.03;x.drawImage(front,W*(1-e),0);x.restore();return}
     x.drawImage(back,0,0);
@@ -233,7 +236,7 @@ async function build(step){
       x.save();x.globalAlpha=Math.min(1,e*5);x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.clip();x.drawImage(front,X,Y,w,h);x.restore();return}
     /* modal */x.fillStyle='rgba(0,0,0,'+.35*e+')';x.fillRect(0,0,W,H);x.drawImage(front,0,H*(1-e))}
   async function draw(x,t){var i=0;while(i<T.length-1&&t>=T[i+1].at)i++;var q=T[i],u=t-q.at,stay=q.sec+q.wait+q.rest;
-    if(!q.move||u<=stay){await scene(A,q,Math.min(u,q.r.sec));x.drawImage(A,0,0)}else await change(x,q,T[i+1],(u-stay)/q.move)}
+    if(!q.move||u<=stay){await scene(A,q,Math.min(u,q.r.sec));x.drawImage(A,0,0);var nx=T[i+1];if(nx&&nx.m.kind==='call'&&!nx.m.back&&stay-u<.22){var pk=Math.min(1,(.22-stay+u)/.08),pp=nx.m.tap;x.fillStyle='rgba(128,128,134,'+.28*pk+')';x.beginPath();x.arc(pp[0]*W,pp[1]*H,W*.056,0,7);x.fill()}}else await change(x,q,T[i+1],(u-stay)/q.move)}
   /* 터치 표시(기본 꺼짐): 다음 화면으로 넘어가기 직전에 그 화면으로 가는 곳을 누름 */
   function tap(x,t){if(!window.TOUCH||!TOUCH.on())return;T.forEach(function(q,i){var n=T[i+1];if(!n||q.w>q.h)return;var at=q.at+q.sec+q.wait+(q.rest?q.rest*.6:0);if(t<at-.5||t>at+.4)return;var p=n.m.tap;TOUCH.hit(x,t,at-.03,p[0]*W,p[1]*H,W/393)})}
   /* 머무는 시간은 빠르기와 상관없이 실제 초 */
@@ -246,7 +249,7 @@ async function preview(){
   [[.75,'느리게'],[1,'보통'],[1.35,'빠르게']].forEach(function(p){var b=el('button',rate===p[0]?'on':'',p[1]);b.type='button';b.onclick=function(){if(saving)return;rate=S.spd=p[0];if(F)F.use(rate);keep();t0=0;[].forEach.call(spd.children,function(q){q.className=q===b?'on':''});say()};spd.append(b)});
   function say(){if(F)info.textContent='영상 길이 약 '+(F.sec/rate).toFixed(1)+'초'}
   try{drop();var first=thumb(film()[0]);first.onload=function(){if(F||closed)return;cv.width=first.naturalWidth;cv.height=first.naturalHeight;cv.getContext('2d').drawImage(first,0,0)};
-    F=await build(function(a,b){if(!closed)info.textContent='화면을 불러오는 중... '+a+'/'+b});F.use(rate);slots().forEach(function(id,i){if(id&&F.T[i])setSec(id,F.T[i].sec)})}catch(e){if(closed)return;console.error(e);info.textContent=(e.screen?"'"+e.screen+"' ":'')+'화면을 불러오지 못했어요. 닫고 다시 눌러 주세요.';return}
+    F=await build(function(a,b){if(!closed)info.textContent='화면을 불러오는 중... '+a+'/'+b});F.use(rate);slots().forEach(function(id,i){if(id&&F.T[i])setSec(id,F.T[i].sec-extra(i))})}catch(e){if(closed)return;console.error(e);info.textContent=(e.screen?"'"+e.screen+"' ":'')+'화면을 불러오지 못했어요. 닫고 다시 눌러 주세요.';return}
   if(closed)return;cv.width=F.W;cv.height=F.H;var x=cv.getContext('2d');ok.disabled=false;say();
   var off=el('canvas'),ox=off.getContext('2d');off.width=F.W;off.height=F.H;
   (async function loop(){while(!closed){if(!saving){var n=performance.now();t0=t0||n;var t=((n-t0)/1000)%(F.sec/rate+.6);try{await F.draw(ox,Math.min(F.sec,t*rate))}catch(e){if(closed)return;console.error(e);info.textContent='영상을 그리지 못했어요. 닫고 다시 눌러 주세요.';return}if(!saving&&!closed)x.drawImage(off,0,0)}await new Promise(requestAnimationFrame)}})();

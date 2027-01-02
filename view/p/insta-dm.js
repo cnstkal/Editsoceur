@@ -15,7 +15,7 @@ function items(){var out=[],prev=null;d.all('#chat > *').forEach(function(m){
     if(hrt){var hx=me?x+w-22:x+20;K.rr(hx-17,y+h-10,34,26,13,'#efefef','#fff',2.5);KY.emj('❤️',hx,y+h+3,15)}};
   out.push(o)});return out}
 d.u2=function(e){return e?d.u(e):''};
-VW.page({el:'#dm',name:'instagram-dm',scroll:'채팅 속도',video:function(){return d.steps(items().map(function(i){return i.len}))},draw:function(){var bg=d.u('#dm'),sb=I.sb();
+VW.page({el:'#dm',/* 영상 통화로 이어질 때 쓰는 상대 */who:function(){return{nick:d.t('#vNick'),pic:d.u('#vHav')}},name:'instagram-dm',scroll:'채팅 속도',video:function(){return d.steps(items().map(function(i){return i.len}))},draw:function(){var bg=d.u('#dm'),sb=I.sb();
  return d.chat({top:112,bot:80,items:items(),bg:function(B){K.rr(0,0,393,B,0,I.bgc());if(bg)d.img(bg,0,44,393,B-44)},
   head:function(){if(!bg)K.rr(0,0,393,112,0,I.bgc());I.ib('back',26,82,26);d.av(d.u('#vHav'),64,82,17);var n=d.t('#vNick');K.txt(d.cut(n,180,16,600),90,80,16,600,PH.ink());I.q('chev',90+Math.min(180,K.tw(n,16,600))+9,75,11,sb,{w:2.6});K.txt(d.cut(d.t('#vId'),190,12.5),90,98,12.5,400,sb);I.ib('call',322,82,26);I.ib('vid',365,82,28)},
   foot:function(Y){var bt=Y+4;K.rr(12,bt,369,46,23,'#fff',I.LN(),1.2);K.cir(35,bt+23,17.5,'#3b6cf6');I.q('cam',35,bt+23,20,'#fff',{w:2.1});var t=/typed/.test(d.q('#vPh').className);K.txt(d.cut(d.t('#vPh'),t?230:180,16),64,bt+29,16,400,t?PH.ink():sb);if(t){K.rr(332,bt+7,42,32,16,'#3b6cf6');I.q('send',352,bt+23,18,'#fff',{f:'#fff'})}else[['mic',256],['img',292],['stk',328],['plus',360]].forEach(function(e){I.ib(e[0],e[1],bt+23,24)})}})}})})();

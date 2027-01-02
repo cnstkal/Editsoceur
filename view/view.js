@@ -158,6 +158,7 @@ async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getC
   var out={sec:q?q.sec:2.5};if(P.tab!=null&&W<=500)out.tab={at:P.tab,bare:async function(t){VW.bare=1;try{var r=await out.frame(t);return{c:r,k:VW.navk||0}}finally{VW.bare=0}},
     /* 릴스의 막대도 홈의 내 사진·안읽은 DM 을 씀(넘어갈 때 바뀌어 보이지 않게) */give:function(){return window.IGM?{me:IGM.me,bd:IGM.bd}:null},take:async function(s){VW.tabS=s;for(var n=0;n<30&&s.me&&!d.pic(s.me);n++)await new Promise(function(r){setTimeout(r,50)})},
     mix:function(m){VW.mix=m;try{one(x,Hh,bg)}finally{VW.mix=null}return c}};
+  /* DM → 영상 통화: 상대 이름·사진을 넘겨 '전화 거는 중'부터 */if(P.who)out.who=P.who;if(P.dial)out.dial=function(w,more){q=P.dial(w,more);out.sec=q.sec};
   out.frame=async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
     if(p){var s=p.full.width/W,z=c.width/W,hd=p.hdr,b=p.bar,o=an.off;x.drawImage(p.full,0,(hd+o)*s,W*s,(Hh-hd)*s,0,hd*z,c.width,(Hh-hd)*z);if(hd)x.drawImage(p.full,0,0,W*s,hd*s,0,0,c.width,hd*z);if(b)x.drawImage(p.full,0,(H-b)*s,W*s,b*s,0,(Hh-b)*z,c.width,b*z);return c}
     d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null&&!OVER){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c};return out}
