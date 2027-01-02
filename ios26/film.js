@@ -85,6 +85,26 @@ function tap(a,b){if(A.key==='facetime')return a==='facetime-incoming'?[.8,.87]:
   if(A.key==='blind'){if(a==='bl-scroll'&&b==='bl-open')return[.45,.45];if(a==='bl-open'&&b==='bl-comment')return[.45,.93]}return[.5,.5]}
 function film(cv,t,px,bg){film0(cv,t,px,bg);if(!TOUCH[A.key]||A.key==='chollian'||!window.TOUCH||!window.TOUCH.on())return;
   var x=cv.getContext('2d'),now=Math.min(t*rate(),P.total),g=geo();P.T.forEach(function(q,i){var n=P.T[i+1];if(!n)return;var p=tap(q.s.c.id,n.s.c.id),r=rect(q);window.TOUCH.hit(x,now,q.at+q.d+q.wait-.03,(r.x+r.w*p[0])*px,(r.y+r.h*p[1])*px,px)})}
+/* ── 지도(사용자 요청: 실제 앱의 움직임) ── 지도는 뒤에 그대로 있고 아래 판만 내려가거나 올라오고, 판에서 판으로는 높이가 바뀌며 이어짐. 안내 카드는 위에서 내려옴.
+   [처음 판 위치, 끝 판 위치, 안내 카드(1 안내 중)]: 0 은 판 없음. 좌표는 lib/maps 의 sheet·eta·guide */
+var HO=770,ETA=752,MY={launch:[0,HO],'layer-change':[HO,HO],satellite:[HO,HO],'3d-view':[HO,HO],'overlay-toggle':[HO,HO],'current-location':[HO,HO],'search-open':[HO,58],'search-type':[58,58],'search-result':[0,440],'search-pins':[0,0],'pin-select':[0,0],'place-card-open':[0,560],'place-card-expand':[560,64],'place-share':[560,420],'saved-places':[0,64],'directions-open':[560,402],'directions-input':[402,64],'route-alternatives':[0,0],'route-traffic':[402,402],'stop-add':[402,352],'route-mode':[402,446],'route-options':[402,400],'navigation-drive':[ETA,ETA,1,1],'navigation-turn':[ETA,ETA,1,1],'navigation-overview':[ETA,ETA,1,1],'navigation-recalculate':[ETA,ETA,1,1],'navigation-arrival':[ETA,650,1,1],'walking-navigation':[446,ETA,0,1],'transit-route':[0,446],'transit-steps':[0,330],'transit-board':[0,0]};
+function mapGo(x,cv,q,n,u,px,bg){
+  var id=function(z){return z.s.c.id.replace('maps-','')},a=MY[id(q)],b=MY[id(n)],W=cv.width,H=cv.height,g=W/393,h=H/g,D=window.K&&K.O&&K.O.dark;u=Math.max(0,Math.min(1,u));
+  var cA=mapGo.a=mapGo.a||document.createElement('canvas'),cB=mapGo.b=mapGo.b||document.createElement('canvas');
+  [[cA,q,q.d],[cB,n,0]].forEach(function(o){paint(o[1],o[2],px,bg,null,true);o[0].width=W;o[0].height=H;place(o[0].getContext('2d'),o[0],o[1],px)});
+  var sm=u*u*(3-2*u),k=u===1?1:1-(1+9*u)*Math.exp(-9*u);
+  if(!a||!b||id(n)==='launch'){x.drawImage(cA,0,0);x.globalAlpha=sm;x.drawImage(cB,0,0);x.globalAlpha=1;return}
+  var ya=a[1],yb=b[0],na=a[3],nb=b[2],morph=ya&&yb&&!!na===!!nb,mix=function(p,r){return p+(r-p)*k};
+  var shape=function(y,nav){var f=nav?0:Math.max(0,Math.min(1,(150-y)/60)),l=nav?9:7-7*f,r=nav?40:42-6*f,bt=nav?845:845+55*f;return[l,y,393-2*l,bt-y,r]};
+  var box=function(r){x.roundRect(r[0]*g,r[1]*g,r[2]*g,Math.max(0,r[3]*g),r[4]*g)},part=function(r,f,sh){x.save();if(sh){x.save();x.shadowColor='rgba(0,0,0,.16)';x.shadowBlur=18*g;x.shadowOffsetY=3*g;x.fillStyle=D?'#1f2024':'#f5f5f8';x.beginPath();box(r);x.fill();x.restore()}x.beginPath();box(r);x.clip();f();x.restore()};
+  var GD=[9,56,375,104,32];
+  /* 바탕: 앞 지도 위에 다음 지도를 겹침. 따로 올라올 판·안내 카드 자리는 빼고 겹침 */
+  x.drawImage(cA,0,0);x.save();x.beginPath();x.rect(0,0,W,H);if(yb&&!ya)box(shape(yb,nb));if(nb&&!na)box(GD);x.clip('evenodd');x.globalAlpha=sm;x.drawImage(cB,0,0);x.restore();
+  if(morph){if(ya!==yb||na){var y=mix(ya,yb),sp=shape(y,na);part(shape(ya,na),function(){x.drawImage(cB,0,0)});
+      part(sp,function(){x.globalAlpha=1-Math.min(1,u*1.8);x.drawImage(cA,0,(y-ya)*g);x.globalAlpha=Math.min(1,Math.max(0,u*1.8-.3));x.drawImage(cB,0,(y-yb)*g);x.globalAlpha=1},1)}}
+  else{if(ya){/* 앞 판은 아래로 내려감 */part(shape(ya,na),function(){x.drawImage(cB,0,0)});var dy=(h-ya+20)*k,s0=shape(ya,na);s0[1]+=dy;part(s0,function(){x.drawImage(cA,0,dy*g)})}
+    else if(yb){var d1=(h-yb+20)*(1-k),s1=shape(yb,nb);s1[1]+=d1;part(s1,function(){x.drawImage(cB,0,d1*g)})}}
+  if(!!na!==!!nb){var gy=-190*(na?k:1-k),gr=[GD[0],GD[1]+gy,GD[2],GD[3],GD[4]],src=na?cA:cB;if(na)part(GD,function(){x.drawImage(cB,0,0)});part(gr,function(){x.drawImage(src,0,gy*g)},1)}}
 function film0(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
   if(bg!=='none'){x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H)}var T=P.T;if(!T.length)return;
   var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].wait+T[i].move)i++;
@@ -113,6 +133,7 @@ function film0(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Ma
       if(hi.s.c.id==='bl-write'){/* 글쓰기는 아래에서 올라오고 아래로 닫힘 */paint(lo,bk?0:lo.d,px,bg,null,hide);place(x,cv,lo,px);x.fillStyle='rgba(0,0,0,'+.35*e1+')';x.fillRect(0,0,W,H);paint(hi,bk?hi.d:0,px,bg,null,hide);x.save();x.translate(0,H*(1-e1));place(x,cv,hi,px);x.restore();return}
       paint(lo,bk?0:lo.d,px,bg,null,hide);x.save();x.translate(-W*.3*e1,0);place(x,cv,lo,px);x.restore();x.fillStyle='rgba(0,0,0,'+.12*e1+')';x.fillRect(0,0,W,H);
       paint(hi,bk?hi.d:0,px,bg,null,hide);x.save();x.translate(W*(1-e1),0);place(x,cv,hi,px);x.restore();return}}
+  if(A.key==='map'){mapGo(x,cv,q,n,v/q.move,px,bg);return}
   if(!click){paint(q,q.d,px,bg,from,hide);place(x,cv,q,px);var a=Math.min(1,v/q.move);paint(n,0,px,bg,null,hide);x.globalAlpha=a;place(x,cv,n,px);x.globalAlpha=1;return}
   /* 앞 화면의 마우스가 멈춘 자리를 알아낸 뒤, 마우스 없는 끝 모습 위에서 다음 곳을 누름 */
   var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:from||[.55,.7];

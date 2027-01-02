@@ -141,7 +141,7 @@ run(false);
 }
 $('aRec').onclick=openAnim;
 /* 이어붙인 영상(pagefilm.js)에서 부름 */
-window.PF=function(){return new Promise(function(r,j){var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait'),vb=svg.viewBox.baseVal,im=new Image();im.onerror=j;im.onload=function(){var c=document.createElement('canvas');c.width=vb.width;c.height=vb.height;c.getContext('2d').drawImage(im,0,0);r({sec:2.5,frame:function(){return c}})};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))})};
+window.PF=function(){return new Promise(function(r,j){var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait'),vb=svg.viewBox.baseVal,im=new Image();im.onerror=j;im.onload=function(){var c=document.createElement('canvas');c.width=vb.width;c.height=vb.height;c.getContext('2d').drawImage(im,0,0);r({sec:2.5,box:(function(){var p=svg.querySelector('.ph'),q=function(k){return +p.getAttribute(k)||0};return q('width')?[[q('x')/vb.width,q('y')/vb.height,q('width')/vb.width,q('height')/vb.height]]:[]})(),frame:function(){return c}})};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))})};
 var pv=$('pvBtn');pv.onclick=function(){var on=document.body.classList.toggle('pvmode');this.textContent=on?'편집 모드':'미리보기 모드'};
 $('save').onclick=function(){
 var svg=document.querySelector(RATIO==='wide'?'.sc.wide':'.sc.portrait');
@@ -153,6 +153,6 @@ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer(
 })();
 </script>
 
-<script src="../pagefilm.js?v=32"></script><script src="../cache-clear.js?v=11"></script><script src="../upl.js?v=7" defer></script><link rel="stylesheet" href="../ps-clean.css?v=12">
+<script src="../pagefilm.js?v=33"></script><script src="../cache-clear.js?v=11"></script><script src="../upl.js?v=7" defer></script><link rel="stylesheet" href="../ps-clean.css?v=12">
 </body>
 </html>

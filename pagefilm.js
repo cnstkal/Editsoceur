@@ -20,7 +20,7 @@ if(/[?&]pf=1/.test(location.search)){
       return{sec:m.sec,frame:function(t){return shot(m.anim(Math.min(t,m.sec)))}}}
     if(window.IOS26){var s=IOS26.ALL[+id||0],cv=document.createElement('canvas');await sleep(900);var d=s.c.dur;
       return{sec:d+.6,frame:function(t){s.vid=1;try{IOS26.draw(cv,s,Math.min(t,d),886/393,'#000000')}finally{s.vid=0}return cv}}}
-    if(window.html2canvas){await sleep(700);var e=document.querySelector('#cap,#snap,#shot,.ps-frame,.ps-stage>*'),h=await html2canvas(e,{scale:Math.min(4,1080/e.offsetWidth),useCORS:true,backgroundColor:'#fff',logging:false});return{sec:2.5,frame:function(){return h}}}
+    if(window.html2canvas){await sleep(700);var e=document.querySelector('#cap,#snap,#shot,.ps-frame,.ps-stage>*'),h=await html2canvas(e,{scale:Math.min(4,1080/e.offsetWidth),useCORS:true,backgroundColor:'#fff',logging:false});/* 사진 앱: 누르는 사진 칸·크게 보는 사진의 자리 */var er=e.getBoundingClientRect(),bx=[].map.call(e.querySelectorAll('.portrait image.ph,.row.mem>*'),function(n){var r=n.getBoundingClientRect();return[(r.left-er.left)/er.width,(r.top-er.top)/er.height,r.width/er.width,r.height/er.height]}).filter(function(r){return r[2]>0});return{sec:2.5,box:bx,frame:function(){return h}}}
     throw new Error('pf')};
   return;
 }
@@ -56,7 +56,7 @@ var APPS={
   pinterest:B([['home','홈','home.html'],['detail','핀 상세','detail.html']]),
   daangn:B([['main','메인','main.html'],['detail','상품 상세','detail.html'],['chat','채팅','chat.html']]),
   webtoon:B([['main','메인','main.html'],['detail','작품 상세','detail.html'],['viewer','뷰어','viewer.html']]),
-  gallery:B([['photos','사진','photos.html'],['gallery','갤러리','gallery.html'],['folder','앨범','photosfolder.html'],['detail','사진 상세','detail.html']])};
+  gallery:B([['photos','사진','photos.html'],['gallery','공유','gallery.html'],['folder','폴더','photosfolder.html'],['detail','사진 상세','detail.html']])};
 var PATH=decodeURIComponent(location.pathname).split('/'),DIR=PATH[PATH.length-2],FILE=PATH[PATH.length-1],pg=function(s){return s.p.split('?')[0]};
 var APP=Object.keys(APPS).filter(function(k){return k.split('/')[0]===DIR&&APPS[k].some(function(s){return pg(s)===FILE})})[0],SCREENS=APPS[APP];
 if(!SCREENS)return;
@@ -154,6 +154,7 @@ if(document.readyState==='complete')start();else document.addEventListener('DOMC
 /* ── 앱마다 실제로 화면이 바뀌는 모습(사용자 요청: 아무 모션이나 넣지 않는다) ──
    화면: [깊이, 여는 모습, 누를 자리(가로·세로 비율)]. 깊이 0 은 아래 탭이라 바로 바뀌고, 얕은 화면으로 가면 연 모습을 거꾸로 해서 닫힘.
    push 오른쪽에서 밀려 들어옴 / sheet 아래에서 올라와 뒤 화면이 비치는 창 / modal 아래에서 올라와 다 덮음 / mini 보던 영상이 오른쪽 아래 작은 창으로 줄어들고 다른 영상을 열 때까지 떠 있음(유튜브) / grow 아래 작은 재생 막대 자리에서 한 화면으로 커짐(음악) / art 앨범 커버가 왼쪽 위로 작아지며 가사로 바뀜(음악) / dark 까맣게 됐다가 재생 화면이 나옴(넷플릭스) / part 윗부분(재생 중인 영상)은 그대로 두고 아래만 올라옴
+   photo 사진 앱: 누른 사진 칸만 커져 큰 사진이 됨(나머지 화면은 서서히) /
    zoom 누른 자리에서 커짐 / call 제자리에서 0.2초 겹쳐 바뀜(인스타 영상 통화, 사용자 녹화를 잰 것) / pager 아래 탭끼리 옆으로 이어져 밀리고 유리 막대는 제자리에서 표시만 미끄러짐(인스타) / tab 유리 탭바는 제자리, 아이콘만 바뀌고 화면은 짧게 겹침(X) / soft 폰 앱의 나머지 아래 탭: 짧게 겹치며 바뀜 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
 var MO={
   instagram:{home:[0,'pager',[.165,.936]],reels:[0,'pager',[.33,.936]],dmlist:[0,'pager',[.5,.936]],search:[0,'pager',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'call',[.928,.046]]},
@@ -178,16 +179,16 @@ var MO={
   google:{search:[0,'cut',[.5,.5]],robot:[0,'cut',[.5,.5]]},naver:{search:[0,'cut',[.07,.05]],profile:[1,'cut',[.4,.2]]},chatgpt:{chat:[0,'cut',[.5,.5]],pc:[0,'cut',[.5,.5]]},
   postype:{main:[0,'cut',[.25,.872]],search:[0,'cut',[.585,.957]],detail:[1,'push',[.5,.3]],comments:[2,'modal',[.43,.854]]},
   pinterest:{home:[0,'zoom',[.5,.5]],detail:[1,'zoom',[.26,.3]]},
-  daangn:{main:[0,'cut',[.1,.94]],detail:[1,'push',[.5,.25]],chat:[2,'push',[.8,.94]]},
+  daangn:{main:[0,'cut',[.1,.94]],detail:[1,'push',[.5,.25]],chat:[2,'push',[.8,.94],{main:[.69,.94]}]},
   webtoon:{main:[0,'cut',[.1,.94]],detail:[1,'push',[.2,.4]],viewer:[2,'push',[.4,.65]]},
-  gallery:{photos:[0,'cut',[.15,.94]],folder:[0,'cut',[.5,.94]],gallery:[0,'cut',[.5,.5]],detail:[1,'zoom',[.3,.4]]},
+  gallery:{photos:[0,'cut',[.15,.94]],folder:[0,'cut',[.5,.94]],gallery:[2,'sheet',[.132,.884]],detail:[1,'photo',[.5,.4]]},
   kakao:{friends:[0,'cut',[.1,.935]],chats:[0,'cut',[.3,.935]],profile:[1,'modal',[.4,.5]],myprofile:[1,'modal',[.15,.05]],chat:[1,'push',[.45,.3],{profile:[.23,.82]}],voice:[2,'modal',[.785,.045]],face:[2,'modal',[.785,.045]]},
   telegram:{list:[0,'push',[.1,.05]],chat:[1,'push',[.45,.44]],call:[2,'fade',[.935,.045]],pc:[0,'cut',[.5,.5]]},
   '위챗':{chats:[0,'cut',[.125,.955]],contacts:[0,'cut',[.375,.955]],chat:[1,'push',[.45,.3]]},
   bereal:{time0:[0,'fade',[.5,.8]],time1:[0,'fade',[.5,.08]],time2:[1,'zoom',[.5,.8],{time1:[.5,.08]}],feed0:[2,'soft',[.5,.5]],feed1:[2,'soft',[.5,.5]],feed2:[3,'push',[.5,.4]],rm0:[3,'panel',[.57,.847]],rm1:[3,'panel',[.84,.8]],cm0:[4,'push',[.3,.847]],cm1:[4,'push',[.3,.94]],pr0:[3,'push',[.93,.1]],pr1:[3,'push',[.07,.1]],mem0:[4,'push',[.88,.5]],mem1:[5,'zoom',[.49,.53]],mem2:[5,'modal',[.94,.1]]}};
 /* 비리얼 장면은 앞 화면에서 스스로 열리는 모습이 들어 있음: 앞이 그 화면이면 그대로 이어 붙임(또 밀지 않음). PN: 반응 판이 시작하는 높이 */
 var FROM=APP==='bereal'?{feed2:'feed0',rm0:'feed0',rm1:'feed0',cm0:'feed0',cm1:'cm0',pr0:'feed0',mem0:'pr0',mem1:'mem0'}:{},PN={rm0:.753,rm1:.45};
-var DUR={join:0,panel:.4,push:.5,sheet:.5,modal:.5,mini:.5,grow:.55,art:.45,dark:.55,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24,call:.2,tab:.24},REST=.35;
+var DUR={join:0,panel:.4,push:.5,sheet:.5,modal:.5,mini:.5,photo:.45,grow:.55,art:.45,dark:.55,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24,call:.2,tab:.24},REST=.35;
 function how(k){return(MO[APP]||{})[k]||[0,'fade',[.5,.5]]}
 /* 지나온 화면(stack)을 보고 여는 것인지 닫는 것인지 정함 */
 function moves(L){var st=[];return L.map(function(k,i){var h=how(k).slice();if(i&&h[3]&&h[3][L[i-1]])h[2]=h[3][L[i-1]];var m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
@@ -263,6 +264,12 @@ async function build(step){
     x.drawImage(back,0,0);
     if(kind==='panel'){/* 반응 판만 아래로 내려가고 뒤 피드가 다시 밝아짐 */var pk=(bk?q:n).k,y0=H*(PN[pk]||.5),dy=(H-y0)*(1-e),pr=W*.06;x.fillStyle='rgba(0,0,0,'+.55*e+')';x.fillRect(0,0,W,H);x.save();x.beginPath();x.moveTo(0,H+pr);x.lineTo(0,y0+dy+pr);x.arcTo(0,y0+dy,pr,y0+dy,pr);x.arcTo(W,y0+dy,W,y0+dy+pr,pr);x.lineTo(W,H+pr);x.clip();x.drawImage(front,0,dy);x.restore();return}
     if(kind==='grow'){/* 작은 재생 막대(좌우 20, 높이 48) → 한 화면 */var gs=W/393,gx=20*gs*(1-e),gw=W-2*gx,gy=(H-142*gs)*(1-e),gh=48*gs+(H-48*gs)*e,gr=(24+20*Math.sin(Math.PI*e))*gs*(1-e*e*e)+.01;x.fillStyle='rgba(0,0,0,'+.3*e+')';x.fillRect(0,0,W,H);x.save();x.globalAlpha=Math.min(1,e*6);x.beginPath();x.moveTo(gx+gr,gy);x.arcTo(gx+gw,gy,gx+gw,gy+gh,gr);x.arcTo(gx+gw,gy+gh,gx,gy+gh,gr);x.arcTo(gx,gy+gh,gx,gy,gr);x.arcTo(gx,gy,gx+gw,gy,gr);x.clip();x.drawImage(front,gx,gy,gw,gw*H/W);x.restore();return}
+    if(kind==='photo'){/* 사진 앱: 누른 사진 칸이 그 자리에서 커져 큰 사진이 되고, 나머지 화면은 서서히 바뀜. 닫을 때는 거꾸로 */
+      var fr=function(p,cv){var s=Math.min(W/p.w,H/p.h),w=p.w*s,h=p.h*s,ox=(W-w)/2,oy=(H-h)/2;return(p.r.box||[]).map(function(b){return[ox+b[0]*w,oy+b[1]*h,b[2]*w,b[3]*h]})},lo=bk?n:q,hi=bk?q:n,to=fr(hi)[0],ls=fr(lo).filter(function(b){return b[1]>=0&&b[1]+b[3]<=H*.9}),ce=ls[Math.min(ls.length-1,ls.length>6?4:0)];
+      if(!to||!ce){x.globalAlpha=e;x.drawImage(front,0,0);x.globalAlpha=1;return}
+      M=M||mk();M.getContext('2d').drawImage(front,0,0);var fg=front.getContext('2d');fg.fillStyle='#fff';fg.fillRect(to[0],to[1],to[2],to[3]);var mxx=function(i){return ce[i]+(to[i]-ce[i])*e},bX=mxx(0),bY=mxx(1),bW=mxx(2),bH=mxx(3);x.fillStyle='#fff';x.fillRect(ce[0],ce[1],ce[2],ce[3]);x.globalAlpha=Math.max(0,Math.min(1,e*1.3-.1));x.drawImage(front,0,0);
+      var fit=function(src,r){/* r 자리의 그림을 지금 칸에 꽉 차게 잘라 그림 */var kk=Math.max(bW/r[2],bH/r[3]),sw=bW/kk,sh=bH/kk;x.drawImage(src,r[0]+(r[2]-sw)/2,r[1]+(r[3]-sh)/2,sw,sh,bX,bY,bW,bH)};
+      x.globalAlpha=1;fit(back,ce);x.globalAlpha=Math.max(0,Math.min(1,e*2.2-.2));fit(M,to);x.globalAlpha=1;return}
     if(kind==='part'){var y=Math.round(H*231/808);x.drawImage(front,0,y,W,H-y,0,y+(H-y)*(1-e),W,H-y);return}
     if(kind==='zoom'){var p=n.m.at||[.5,.5],z=.12+.88*e,cx=p[0]*W+(W/2-p[0]*W)*e,cy=p[1]*H+(H/2-p[1]*H)*e,w=W*z,h=H*z,X=cx-w/2,Y=cy-h/2,r=W*.09*(1-e);x.fillStyle='rgba(0,0,0,'+.6*e+')';x.fillRect(0,0,W,H);
       x.save();x.globalAlpha=Math.min(1,e*5);x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.clip();x.drawImage(front,X,Y,w,h);x.restore();return}
