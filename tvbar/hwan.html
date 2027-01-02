@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../instagram/studio.css?ig=1">
 <link rel="stylesheet" href="../ps-editor.css?v=15">
-<style>@font-face{font-family:HWN;src:url(font/NanumSquareRoundB.woff2);font-weight:700}@font-face{font-family:HWB;src:url(font/NanumSquareB.woff2);font-weight:700}@font-face{font-family:HWT;src:url(font/NanumSquareR.woff2);font-weight:400}
+<style>@font-face{font-family:HWN;src:url(font/NanumSquareRoundB.woff2);font-weight:700}@font-face{font-family:WGM2K;src:url(font/LINESeedKR-Bd.woff2);font-weight:700}@font-face{font-family:HWJ;src:url(../sticker/font/jua-latin.woff2)}@font-face{font-family:HWB;src:url(font/NanumSquareB.woff2);font-weight:700}@font-face{font-family:HWT;src:url(font/NanumSquareR.woff2);font-weight:400}
 .ps-stage{display:block;padding:16px!important;border-radius:14px;background:repeating-conic-gradient(#8f929c 0 25%,#9da0aa 0 50%) 0 0/20px 20px!important}
 html body.studio .ps-stage:not(#_):not(#__){width:100%!important;max-width:none!important;box-sizing:border-box;background:#8b8e99!important}
 html body.studio .ps-stage #cv{display:block;max-width:none!important;width:100%!important;height:auto}
@@ -18,15 +18,19 @@ html body .ps-side:not(#_):not(#__) .ps-edwrap textarea{height:auto!important;pa
 <section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>환승연애</h2>
 <div class="ps-stage"><canvas id="cv" role="img" aria-label="미리보기"></canvas></div></section>
 <section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>내용 수정</h2><div class="ps-edwrap"><section class="editor">
-<label>종류<select data-k="m"><option value="name">이름 자막</option><option value="box">문구 상자</option></select></label>
+<label>종류<select data-k="m"><option value="name">이름 자막</option><option value="box">문구 상자 검정</option><option value="box2">문구 상자 분홍</option><option value="mail">편지 봉투</option></select></label>
 <label data-on="name">이름<input data-k="a"></label>
 <label data-on="name">대사<input data-k="b"></label>
 <label data-on="name">색<input type="color" data-k="c"></label>
 <label data-on="box">문구<textarea data-k="t" rows="3"></textarea></label>
-<label data-on="box">영상 길이(초)<input type="number" inputmode="decimal" min="0.5" max="60" step="0.5" data-k="sec"></label>
+<label data-on="box2">문구<textarea data-k="t2" rows="3"></textarea></label>
+<label data-on="mail">이름<input data-k="e"></label>
+<label data-on="mail">숫자<input inputmode="numeric" maxlength="3" data-k="n"></label>
+<label data-on="mail">색<input type="color" data-k="c2"></label>
+<label data-on="box box2 mail">영상 길이(초)<input type="number" inputmode="decimal" min="0.5" max="60" step="0.5" data-k="sec"></label>
 </section></div>
-<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="saveVid" type="button" data-on="box">영상 저장</button></div></section>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button><button id="saveVid" type="button" data-on="box box2 mail">영상 저장</button></div></section>
 </div></div>
-<script src="hwan.js?v=3"></script><script src="tvbar.js?v=4"></script><script src="../ios26/lib/ios/mp4-muxer.min.js"></script><script src="../motion/ios/prores.js?v=4"></script><script src="film.js?v=1"></script>
+<script src="hwan-mail.js?v=1"></script><script src="hwan.js?v=4"></script><script src="tvbar.js?v=5"></script><script src="../ios26/lib/ios/mp4-muxer.min.js"></script><script src="../motion/ios/prores.js?v=4"></script><script src="film.js?v=1"></script>
 <script src="../back-anim.js?v=1" defer></script><script src="../save-preview.js"></script><script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=12"><script src="../upl.js?v=7" defer></script>
 </body></html>

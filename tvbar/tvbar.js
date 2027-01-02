@@ -22,14 +22,14 @@ T.trim = function (i) { if (i._t) return i._t; var k = Math.min(1, 900 / Math.ma
   for (y = 0; y < c.height; y++) for (x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) { a = Math.min(a, x); b = Math.min(b, y); e = Math.max(e, x); f = Math.max(f, y); } else n++;
   return i._t = e < a ? null : { c: c, x: a, y: b, w: e - a + 1, h: f - b + 1, cut: n > c.width * c.height * .03 }; };
 /* r=0 이면 영상 크기(폭 1920 안), pose 는 움직이는 그림의 번호 */
-function paint(c, r, pose) { var g = c.getContext('2d'), z = B.size(g, S, T); r = r || Math.min(2, 1920 / z.w); c.width = Math.ceil(z.w * r); c.height = Math.ceil(z.h * r); g.setTransform(r, 0, 0, r, -z.x * r, -z.y * r); g.textBaseline = 'alphabetic'; B.draw(g, S, T, r, pose || 0); return c; }
+function paint(c, r, pose) { var g = c.getContext('2d'), z = B.size(g, S, T); r = r || Math.min(2, 1920 / z.w, 1080 / z.h); if (z.max) r = Math.min(r, z.max); c.width = Math.ceil(z.w * r); c.height = Math.ceil(z.h * r); g.setTransform(r, 0, 0, r, -z.x * r, -z.y * r); g.textBaseline = 'alphabetic'; B.draw(g, S, T, r, pose || 0); return c; }
 var q = 0;
 function draw() { if (q) return; q = requestAnimationFrame(function () { q = 0; paint(cv, R); }); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { S = JSON.parse(JSON.stringify(B.def)); try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {} }
 function fill() { [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { if (e.type !== 'file') e.value = S[e.dataset.k]; }); show(); }
-/* data-on="값": '종류'(m)가 그 값일 때만 보이는 칸 */
-function show() { [].forEach.call(document.querySelectorAll('[data-on]'), function (e) { if (e.dataset.on === S.m) e.style.removeProperty('display'); else e.style.setProperty('display', 'none', 'important'); }); }
+/* data-on="값": '종류'(m)가 그 값(여러 개면 띄어 씀)일 때만 보이는 칸 */
+function show() { [].forEach.call(document.querySelectorAll('[data-on]'), function (e) { if (e.dataset.on.split(' ').indexOf(S.m) >= 0) e.style.removeProperty('display'); else e.style.setProperty('display', 'none', 'important'); }); }
 load();
 [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { var k = e.dataset.k;
   if (e.type === 'file') e.addEventListener('change', function () { var f = e.files[0]; if (!f) { S[k] = ''; save(); draw(); return; } var r = new FileReader(); r.onload = function () { var i = new Image(); i.onload = function () { var m = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * m, i.naturalHeight * m); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); S[k] = c.toDataURL('image/png'); save(); draw(); }; i.src = r.result; }; r.readAsDataURL(f); });

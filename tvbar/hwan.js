@@ -6,7 +6,7 @@ function parts(g, S, T) { var n = T.run(g, S.a || '', NO), t = T.run(g, S.b || '
 function line(h) { var n = parseInt(h.slice(1), 16); return 'rgba(' + [(n >> 16) * .885, (n >> 8 & 255) * .9, (n & 255) * .945].map(Math.round).join() + ',.93)'; }
 /* 문구 상자: 캡처(1290×285)를 잰 것. 테두리는 색연필로 그은 느낌(사용자 요청)이고, 어두운 바탕은 왼쪽·위가 안으로 들어가 있음 */
 var BO = { font: function () { return '700 52px HWB'; }, k: function () { return 1.07; }, sp: 20, ls: 0 };
-function box(g, S, T) { var L = String(S.t || '').split('\n').map(function (t) { return T.run(g, t, BO); }), w = Math.max.apply(0, L.map(function (l) { return l.w; })), W = Math.max(949, w + 270); return { L: L, x: 169, y: 1, W: W, H: 193 + (Math.max(2, L.length) - 2) * 67, up: L.length === 1 ? 33 : 0 }; }
+function box(g, S, T) { var L = String((S.m === 'box2' ? S.t2 : S.t) || '').split('\n').map(function (t) { return T.run(g, t, BO); }), w = Math.max.apply(0, L.map(function (l) { return l.w; })), W = Math.max(949, w + 270); return { L: L, x: 169, y: 1, W: W, H: 193 + (Math.max(2, L.length) - 2) * 67, up: L.length === 1 ? 33 : 0 }; }
 /* 늘 같은 모양이 나오는 난수와 부드러운 흔들림(-1~1) */
 function rnd(n) { var v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }
 function nz(t, k) { var i = Math.floor(t), f = t - i; f = f * f * (3 - 2 * f); return (rnd(i + k * 977) * (1 - f) + rnd(i + 1 + k * 977) * f) * 2 - 1; }
@@ -26,15 +26,15 @@ function pencil(g, b, v) { var P = 2 * (b.W + b.H) - 56 + 14 * Math.PI, k, t, i,
   g.globalAlpha = 1;
   /* 종이 결: 선을 따라 비스듬한 작은 틈을 지움. 가장자리일수록, 살살 그은 곳일수록 많음 */
   g.save(); g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round'; var z = v * 9001; for (i = z; i < z + P * 2.4; i++) { t = rnd(i + .3) * P; o = rim(b, t); h = half(t, o[4]); k = rnd(i + 7.1) * 2 - 1; c = Math.abs(k); if (rnd(i + 3.3) > .05 + c * c * c * .4 + Math.max(0, nz(t / 27, 9) - .25) * .45) continue; A = at(t, mid(t) + k * h * 1.1); var l = .5 + rnd(i + 5.5) * 1.9, e = .75 + rnd(i + 9.9) * .35; g.globalAlpha = .25 + rnd(i + 2.2) * .5; g.lineWidth = .4 + rnd(i + 4.4) * .6; g.beginPath(); g.moveTo(A[0] - Math.cos(e) * l, A[1] + Math.sin(e) * l); g.lineTo(A[0] + Math.cos(e) * l, A[1] - Math.sin(e) * l); g.stroke(); } g.restore(); }
-function drawBox(g, S, T, r, v) { var b = box(g, S, T), x = b.x, y = b.y, X = x + b.W, Y = y + b.H; g.fillStyle = 'rgba(0,0,0,.47)'; g.fillRect(x + 16, y + 14, b.W - 17, b.H - 15);
-  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 5 * r; var c = T.cv(g.canvas.width, g.canvas.height), q = c.getContext('2d'); q.setTransform(g.getTransform()); q.fillStyle = q.strokeStyle = '#e4dfda';
+function drawBox(g, S, T, r, v) { var b = box(g, S, T), x = b.x, y = b.y, X = x + b.W, Y = y + b.H; g.fillStyle = S.m === 'box2' ? 'rgba(214,118,115,.7)' : 'rgba(0,0,0,.47)'; g.fillRect(x + 16, y + 14, b.W - 17, b.H - 15);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 5 * r; var c = T.cv(g.canvas.width, g.canvas.height), q = c.getContext('2d'); q.setTransform(g.getTransform()); q.fillStyle = q.strokeStyle = S.m === 'box2' ? '#f3ede9' : '#e4dfda';
   pencil(q, b, v);
   b.L.forEach(function (l, i) { T.put(q, l, x + (b.W - l.w) / 2 + 1, 82 + b.up + i * 67, function (z, h) { z.fillText(h, 0, 0); z.lineWidth = 1.5; z.lineJoin = 'round'; z.strokeText(h, 0, 0); }); });
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(c, 0, 0); g.restore(); }
-window.BAR = { id: 'hwan', def: { m: 'name', sec: '3', t: '"당신의 X는\n당신을 선택하지 않았습니다"', a: '유식', b: '뭘 알려줘야 되지?', c: '#dae6ea' }, fonts: ['700 81px HWN', '400 77px HWT', '700 52px HWB'],
-  size: function (g, S, T) { if (S.m === 'box') { var b = box(g, S, T); return { x: b.x - 15, y: -14, w: b.W + 30, h: b.H + 30 }; } return { x: 130, y: 6, w: parts(g, S, T).end + 15 - 130, h: 138 }; },
+window.BAR = { id: 'hwan', def: { m: 'name', sec: '3', t2: '"당신의 X는\n당신을 선택했습니다"', e: '창진', n: '1', c2: '#5c8682', t: '"당신의 X는\n당신을 선택하지 않았습니다"', a: '유식', b: '뭘 알려줘야 되지?', c: '#dae6ea' }, fonts: ['700 81px HWN', '400 77px HWT', '700 52px HWB'].concat(HWANMAIL.fonts),
+  size: function (g, S, T) { if (S.m === 'mail') return HWANMAIL.size(); if (/^box/.test(S.m)) { var b = box(g, S, T); return { x: b.x - 15, y: -14, w: b.W + 30, h: b.H + 30 }; } return { x: 130, y: 6, w: parts(g, S, T).end + 15 - 130, h: 138 }; },
   film: { n: 6, fps: 8 },
-  draw: function (g, S, T, r, v) { if (S.m === 'box') return drawBox(g, S, T, r, v); var p = parts(g, S, T), d = p.d;
+  draw: function (g, S, T, r, v) { if (S.m === 'mail') return HWANMAIL.draw(g, S, T, r, v); if (/^box/.test(S.m)) return drawBox(g, S, T, r, v); var p = parts(g, S, T), d = p.d;
     g.strokeStyle = line(S.c); g.lineWidth = 4.6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(145, 24); g.lineTo(274 + d, 24); g.bezierCurveTo(312 + d, 24, 325 + d, 42, 337 + d, 70); g.bezierCurveTo(351 + d, 103, 363 + d, 129, 412 + d, 129); g.lineTo(p.end, 129); g.stroke();
     [[p.n, 171, 109, S.c, 1.6], [p.t, 388 + d, 99, '#fff', 1.1]].forEach(function (t) {
       [[7, .55], [3, .5]].forEach(function (s) { g.save(); g.shadowColor = 'rgba(20,20,28,' + s[1] + ')'; g.shadowBlur = s[0] * r; g.shadowOffsetX = g.shadowOffsetY = 1 * r; T.put(g, t[0], t[1], t[2], function (x, h) { x.fillStyle = t[3]; x.fillText(h, 0, 0); }); g.restore(); });
