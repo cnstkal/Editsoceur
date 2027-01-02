@@ -123,4 +123,3 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 #story.wide .msub{left:6.977cqw!important;top:6.047cqw!important;font-size:1.163cqw!important}
 #story.wide:not(.nofoot) .cmt{bottom:11.628cqw}
 body.studio:has(#story.wide) :is(.ps-stage,.ps-frame,.ps-frame>.phone):not(#_){width:100%!important;max-width:560px!important}
-@media(min-width:1100px){body.studio:has(#story.wide) .ps-wrap:not(#_){max-width:1600px!important}body.studio:has(#story.wide) .ps-grid:not(#_){grid-template-columns:minmax(0,1fr) 420px!important}}
