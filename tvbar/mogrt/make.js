@@ -1,4 +1,4 @@
-/* 환승연애·짝 프리미어 템플릿 묶음 만들기: node tvbar/mogrt/make.js <나갈 폴더>
+/* 환승연애 프리미어 템플릿 묶음 만들기: node tvbar/mogrt/make.js <나갈 폴더>
    선·테두리의 점은 웹 화면(hwan.js·hwan-mail.js)의 그리기 함수를 그대로 돌려서 뽑음 */
 const fs = require('fs'), vm = require('vm'), P = require('path'), here = P.join(__dirname, '..'), out = process.argv[2];
 const win = {}, ctx = vm.createContext({ window: win, Math, Array, String, parseInt });
@@ -24,8 +24,7 @@ const HW = { title: '환승연애', ns: 1.628, bs: 1.3, ms: .95, nameInk: 112.7,
   talk: [{ n: '주황', f: '#eac0a8', l: '#a06c5c', t: '#543210' }, { n: '분홍', f: '#d08599', l: '#b8476c', t: '#4a1428' }, { n: '파랑', f: '#b0c3d9', l: '#6d93ab', t: '#18224a' }],
   boxes: [{ n: '검정', f: '#000000', o: 47, c: '#e4dfda', s: '"당신의 X는\r당신을 선택하지 않았습니다"' }, { n: '분홍', f: '#d67673', o: 70, c: '#f3ede9', s: '"당신의 X는\r당신을 선택했습니다"' }],
   box: { w: B.W, h: B.H, p: six(ring) }, mail: { paper: R(paper), badge: badge(0), lines: [brush(I.RIM, 11, 0), brush(I.FLAP, 31, 0), brush(I.LEG1, 51, 0), brush(I.LEG2, 71, 0)] } };
-const JJ = { title: '짝', fonts: [['NanumGothicExtraBold', '나눔고딕 ExtraBold'], ['Stylish-Regular', '스타일리시'], ['NanumSquareR', '나눔스퀘어 R']] };
 /* 한글이 깨지지 않게 모두 \uXXXX 로 */
 const T = f => fs.readFileSync(P.join(__dirname, f), 'utf8');
 fs.mkdirSync(out, { recursive: true });
-[['hwan', HW], ['jjak', JJ]].forEach(([n, D]) => { const js = T('build.jsx.txt').replace('__SHOW__', () => T(n + '.jsx.txt')).replace('var D = __DATA__', () => 'var D = ' + JSON.stringify(D)).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\/\/.*\n/gm, '').replace(/[^\x00-\x7f]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')); fs.writeFileSync(P.join(out, n + '-mogrt.jsx'), js); console.log(n, js.length); });
+[['hwan', HW]].forEach(([n, D]) => { const js = T('build.jsx.txt').replace('__SHOW__', () => T(n + '.jsx.txt')).replace('var D = __DATA__', () => 'var D = ' + JSON.stringify(D)).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\/\/.*\n/gm, '').replace(/[^\x00-\x7f]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')); fs.writeFileSync(P.join(out, n + '-mogrt.jsx'), js); console.log(n, js.length); });

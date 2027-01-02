@@ -1,4 +1,4 @@
-// 예능 자막 프리미어 템플릿(.mogrt) 만들기: 공용. 프로그램별 그림은 hwan.jsx.txt·jjak.jsx.txt. make.js 가 __DATA__ 를 채워 jsx 로 저장함. 손으로 고치는 곳은 이 파일.
+// 예능 자막 프리미어 템플릿(.mogrt) 만들기: 공용. 프로그램별 그림은 hwan.jsx.txt. make.js 가 __DATA__ 를 채워 jsx 로 저장함. 손으로 고치는 곳은 이 파일.
 // ExtendScript(ES3)라 화살표 함수·let·JSON 을 쓰지 않음. 한글 애프터이펙트에서도 되게 속성은 matchName 이나 번호로만 부름
 (function () {
 var D = __DATA__;
