@@ -21,7 +21,8 @@ T.img = function (u) { if (!u) return null; var i = IM[u]; if (!i) { i = IM[u] =
 T.trim = function (i) { if (i._t) return i._t; var k = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * k, i.naturalHeight * k), g = c.getContext('2d', { willReadFrequently: true }), d, x, y, a = 1e9, b = 1e9, e = -1, f = -1, n = 0; g.drawImage(i, 0, 0, c.width, c.height); d = g.getImageData(0, 0, c.width, c.height).data;
   for (y = 0; y < c.height; y++) for (x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) { a = Math.min(a, x); b = Math.min(b, y); e = Math.max(e, x); f = Math.max(f, y); } else n++;
   return i._t = e < a ? null : { c: c, x: a, y: b, w: e - a + 1, h: f - b + 1, cut: n > c.width * c.height * .03 }; };
-function paint(c, r) { var g = c.getContext('2d'), z = B.size(g, S, T); c.width = Math.ceil(z.w * r); c.height = Math.ceil(z.h * r); g.setTransform(r, 0, 0, r, -z.x * r, -z.y * r); g.textBaseline = 'alphabetic'; B.draw(g, S, T, r); return c; }
+/* r=0 이면 영상 크기(폭 1920 안), pose 는 움직이는 그림의 번호 */
+function paint(c, r, pose) { var g = c.getContext('2d'), z = B.size(g, S, T); r = r || Math.min(2, 1920 / z.w); c.width = Math.ceil(z.w * r); c.height = Math.ceil(z.h * r); g.setTransform(r, 0, 0, r, -z.x * r, -z.y * r); g.textBaseline = 'alphabetic'; B.draw(g, S, T, r, pose || 0); return c; }
 var q = 0;
 function draw() { if (q) return; q = requestAnimationFrame(function () { q = 0; paint(cv, R); }); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -39,5 +40,5 @@ fill(); draw();
 /* 저장해 둔 사진을 카드에도 보여 줌 */
 window.addEventListener('load', function () { setTimeout(function () { [].forEach.call(document.querySelectorAll('.upl'), function (c) { var e = c.querySelector('input[data-k]'), i = c.querySelector('.upl-th img'), s = c.querySelector('.upl-th span'); if (e && S[e.dataset.k] && i) { i.src = S[e.dataset.k]; s.hidden = true; } }); }, 120); });
 if (document.fonts) { Promise.all(B.fonts.map(function (f) { return document.fonts.load(f, '가나다 Mr.?'); })).then(draw, draw); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', draw); }
-window.BARDRAW = draw;
+window.BARDRAW = draw; window.BARPAINT = paint; window.BARSTATE = function () { return S; };
 })();
