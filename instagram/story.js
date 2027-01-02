@@ -82,7 +82,7 @@
   window.storyNew=function(){photo=grad=null;T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';rotSet(0,false);render()};
   $('savePng').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='저장 중...';
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
-      return IGImg.capture($('story'),{scale:8,backgroundColor:null,logging:false})}).then(function(c){
+      return IGImg.capture($('story'),{scale:S.ratio==='16:9'?3440/$('story').offsetWidth:8,backgroundColor:null,logging:false})}).then(function(c){
       c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='instagram-story.png';
         document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent=t},'image/png')
     }).catch(function(){b.disabled=false;b.textContent=t;alert('PNG 저장에 실패했습니다.')})};

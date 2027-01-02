@@ -96,3 +96,31 @@ button{background:none;border:0;font:inherit;letter-spacing:inherit;color:inheri
 #story.wide .mcard{left:34%;top:10%;width:32%}#story.wide .mti,#story.wide .mar{font-size:7px;line-height:9px;margin-top:2px}#story.wide .mlb{font-size:6px;margin-top:4px}#story.wide .msub{left:30px!important;top:26px!important;font-size:5px!important}
 
 .sec-t{font-size:13px;font-weight:700;margin:4px 0 10px;color:#262626}
+
+/* 16:9: 미리보기를 크게, 글씨·아이콘은 폭에 맞춰 같은 비율로. 댓글은 입력창 위에 */
+#story.wide{container-type:inline-size}
+#story.wide .bars{top:1.628cqw;left:1.395cqw;right:1.395cqw;gap:0.698cqw}
+#story.wide .bars span{height:0.349cqw}
+#story.wide .head{top:3.023cqw;left:1.860cqw;right:2.791cqw;gap:1.163cqw}
+#story.wide .av{width:4.651cqw;height:4.651cqw}
+#story.wide .nm,#story.wide .tm{font-size:2.326cqw}
+#story.wide .tm{margin-left:0.465cqw}
+#story.wide .head svg{width:4.186cqw;height:3.256cqw}
+#story.wide .head #vBadge{width:2.326cqw;height:2.326cqw}
+#story.wide .head .hx{margin-left:1.628cqw}
+#story.wide .head .hx svg{height:4.186cqw}
+#story.wide .scrim{height:13.953cqw}
+#story.wide .foot{gap:2.326cqw;padding:1.628cqw 2.326cqw 2.326cqw}
+#story.wide .pill{height:6.512cqw;line-height:6.047cqw;border-radius:3.256cqw;font-size:2.326cqw;padding:0 2.558cqw}
+#story.wide .foot svg{width:4.884cqw;height:4.884cqw}
+#story.wide .cmt{left:1.860cqw;bottom:1.860cqw;gap:1.163cqw}
+#story.wide .cav{width:4.186cqw;height:4.186cqw}
+#story.wide .cbub{padding:0.930cqw 2.093cqw;font-size:2.093cqw;line-height:2.558cqw;border-radius:2.326cqw}
+#story.wide .pid{font-size:1.395cqw;line-height:1.860cqw;margin-top:0.698cqw}
+#story.wide .post svg{width:2.791cqw;height:2.791cqw;top:1.163cqw;right:1.163cqw}
+#story.wide .mti,#story.wide .mar{font-size:1.628cqw;line-height:2.093cqw;margin-top:0.465cqw}
+#story.wide .mlb{font-size:1.395cqw;margin-top:0.930cqw}
+#story.wide .msub{left:6.977cqw!important;top:6.047cqw!important;font-size:1.163cqw!important}
+#story.wide:not(.nofoot) .cmt{bottom:11.628cqw}
+body.studio:has(#story.wide) :is(.ps-stage,.ps-frame,.ps-frame>.phone):not(#_){width:100%!important;max-width:100%!important}
+@media(min-width:1100px){body.studio:has(#story.wide) .ps-wrap:not(#_){max-width:1600px!important}body.studio:has(#story.wide) .ps-grid:not(#_){grid-template-columns:minmax(0,1fr) 420px!important}}
