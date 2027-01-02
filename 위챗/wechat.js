@@ -238,12 +238,33 @@ $('savePng').onclick = function () {
 // 영상(대화 상대): 9:16 고정. 위 제목·아래 탭은 두고 목록만 바닥까지 스크롤. 미리보기에서 빠르기를 고른 뒤 저장
 if ($('anim')) $('anim').onclick = function () {
   var btn = this; btn.disabled = true; $('msg').textContent = '';
+  if (SC === 'chat') { talker().then(function (k) { scrollVideo({ name: 'wechat-chat.mp4', dist: (k.sec - 1) * 130, still: 1, draw: function (x, y) { k.draw(x, y / 130); } }); })
+    .catch(function () { $('msg').textContent = '영상을 만들지 못했어요. 다시 눌러 주세요.'; }).then(function () { btn.disabled = false; }); return; }
   var az = $('wc').querySelector('.w-az'), hh = $('wc').querySelector('.w-hd').offsetHeight, th = $('wc').querySelector('.w-tabs').offsetHeight, fh = $('wc').offsetHeight;
   az.style.visibility = 'hidden';
   capture(1080 / 390).then(function (full) { az.style.visibility = ''; preview(full, full.width / 390, hh, th, fh); })
     .catch(function () { az.style.visibility = ''; $('msg').textContent = '영상을 만들지 못했어요. 다시 눌러 주세요.'; })
     .then(function () { btn.disabled = false; });
 };
+/* 대화방 영상: 글이 하나씩 아래에 붙고, 화면이 차면 대화가 위로 밀려 올라감(위챗은 말풍선이 커지거나 튀지 않음) */
+async function talker() {
+  var wc = $('wc'), t = wc.querySelector('.w-talk'), in0 = wc.querySelector('.w-input'), h = [wc.style.height, t.style.overflow], k = 1080 / 390, top = t.offsetTop, ih = in0.offsetHeight, els = [].slice.call(t.children);
+  t.classList.remove('w-full'); wc.style.height = Math.max(845, top + t.scrollHeight + ih + 20) + 'px'; t.scrollTop = 0; t.style.overflow = 'visible';
+  var B = els.map(function (e) { return { y: e.offsetTop - top, b: e.offsetTop - top + e.offsetHeight, d: e.className === 'w-time' }; }), full, base, H0 = wc.offsetHeight;
+  try { full = await capture(k); els.forEach(function (e) { e.style.visibility = 'hidden'; }); base = await capture(k); }
+  finally { els.forEach(function (e) { e.style.visibility = ''; }); wc.style.height = h[0]; t.style.overflow = h[1]; render(); }
+  var q = full.width / 390, at = .5, T = B.map(function (b) { var a = at; at += b.d ? .35 : 1.05; return a; }), E = function (u) { u = Math.max(0, Math.min(1, u)); return 1 - Math.pow(1 - u, 3); };
+  return { sec: at + 1, draw: function (x, s, H) {
+    var W = x.canvas.width, u = W / 390, VH = x.canvas.height / u, view = VH - top - ih, off = 0, prev = 0;
+    B.forEach(function (b, i) { var need = Math.max(0, b.b + 14 - view); off += (need - prev) * E((s - T[i]) / .28); prev = need; });
+    x.fillStyle = '#ededed'; x.fillRect(0, 0, W, VH * u);
+    x.save(); x.beginPath(); x.rect(0, top * u, W, view * u); x.clip();
+    B.forEach(function (b, i) { if (s < T[i]) return; var e = E((s - T[i]) / .28), y = (i ? B[i - 1].b : 0), hh = b.b + 2 - y; x.globalAlpha = Math.min(1, e * 1.6); x.drawImage(full, 0, (top + y) * q, full.width, hh * q, 0, (top + y - off + (b.d ? 0 : 16 * (1 - e))) * u, W, hh * u); });
+    x.globalAlpha = 1; x.restore();
+    x.drawImage(base, 0, 0, base.width, top * q, 0, 0, W, top * u);
+    x.drawImage(base, 0, (H0 - ih) * q, base.width, ih * q, 0, (VH - ih) * u, W, ih * u);
+  } };
+}
 function preview(full, k, hh, th, fh) { var s = scroller(full, k, hh, th, fh); scrollVideo({ name: 'wechat-contacts.mp4', dist: s.dist, draw: s.draw }); }
 function scroller(full, k, hh, th, fh) {
   var VW = 1080, VH = 1920, u = VW / 390, H = VH / u, view = H - hh - th;
@@ -258,9 +279,10 @@ function scroller(full, k, hh, th, fh) {
     L.forEach(function (c, i) { x.fillText(c, (390 - 8) * u, (top + step * (i + .5)) * u); });
   } };
 }
-/* 이어붙인 영상(pagefilm.js)에서 부름. 채팅·대화방은 멈춘 화면, 대화 상대는 바닥까지 스크롤 */
+/* 이어붙인 영상(pagefilm.js)에서 부름. 채팅은 멈춘 화면, 대화방은 글이 하나씩 올라오고, 대화 상대는 바닥까지 스크롤 */
 window.PF = async function () {
   await document.fonts.ready; await new Promise(function (r) { setTimeout(r, 800); });
+  if (SC === 'chat') { var tk = await talker(), cc = document.createElement('canvas'); cc.width = 1080; cc.height = Math.round(1080 * 845 / 390); return { sec: tk.sec, frame: function (t) { tk.draw(cc.getContext('2d'), t, 0); return cc; } }; }
   if (SC !== 'contacts') { var still = await capture(886 / 390); return { sec: 2.5, frame: function () { return still; } }; }
   var az = $('wc').querySelector('.w-az'), hh = $('wc').querySelector('.w-hd').offsetHeight, th = $('wc').querySelector('.w-tabs').offsetHeight, fh = $('wc').offsetHeight;
   az.style.visibility = 'hidden';

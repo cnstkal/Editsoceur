@@ -46,17 +46,21 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>댓글 수정</h2>
-      <div class="ps-edwrap"><section class="editor">
+      <div class="ps-edwrap"><div class="ps-seg"><button type="button" class="on">기본</button></div><section class="editor">
 <label>내 이름<input id="inMe" value="내 이름"></label>
 <label>댓글<input id="inCnt" value="1"></label>
 <label>작성자<input id="inAu" value="익명"></label>
 <label>시간<input id="inTime" value="1년 전"></label>
 <label>댓글 내용<textarea id="inTxt" rows="3">댓글 내용을 입력하세요.</textarea></label>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button" class="primary">PNG 저장</button></div>
     </section>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="comments.js"></script>
+<script src="film.js?v=1"></script>
+<script src="../pagefilm.js?v=32"></script>
 <script src="../cache-clear.js?v=11"></script>
 <link rel="stylesheet" href="../ps-clean.css?v=12">
 </body>

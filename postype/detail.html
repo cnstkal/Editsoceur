@@ -58,22 +58,26 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>포스타입 상세 수정</h2>
-      <div class="ps-edwrap"><section class="editor">
+      <div class="ps-edwrap"><div class="ps-seg"><button type="button" class="on">기본</button></div><section class="editor">
 <label>채널 이름<input id="inCh" value="채널 이름"></label>
 <label>제목<input id="inTitle" value="제목을 입력하세요"></label>
 <label>작성자<input id="inAu" value="작성자"></label>
 <label>날짜<input id="inDate" value="2026. 00. 00."></label>
-<label>본문 (줄바꿈으로 문단 구분)<textarea id="inBody" rows="6">본문 내용을 입력하세요.
+<label>본문<textarea id="inBody" rows="6">본문 내용을 입력하세요.
 두 번째 문단을 입력하세요.
 세 번째 문단을 입력하세요.</textarea></label>
 <label>좋아요<input id="inLike" value="1"></label>
 <label>다음 글 제목<input id="inNext" value="다음 글 제목"></label>
 <label>이전 글 제목<input id="inPrev" value="이전 글 제목"></label>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button" class="primary">PNG 저장</button></div>
     </section>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="detail.js"></script>
+<script src="film.js?v=1"></script>
+<script src="../pagefilm.js?v=32"></script>
 <script src="../cache-clear.js?v=11"></script>
 <link rel="stylesheet" href="../ps-clean.css?v=12">
 </body>

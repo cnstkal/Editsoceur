@@ -1,7 +1,7 @@
 /* 질문 상세: 질문, 답변, 댓글, 추가 질문·답변, 채택 */
 (function(){
 const{h,ic,b,a}=K,S=K.S,V={},ED={};
-const st=id=>V[id]||(V[id]={sort:'best',f:'all',open:{},full:{},txt:{}});
+const st=id=>V[id]||(V[id]={sort:'best',f:'all',open:{},full:{},txt:{}});K.qv=st; /* 수정창이 댓글을 펼칠 때 씀 */
 K.pages.q=(id,pin)=>{const q=S.q(id);if(!q||!S.see(q))return h('div.empty',h('b','볼 수 없는 질문입니다.'),h('p','삭제되었거나 공개되지 않은 질문이에요.'),a('','.btn.on',null,'홈으로'));
  const v=st(id);if(v.seen!==K.visit){v.seen=K.visit;v.pin=pin||'';v.sort='best';setTimeout(()=>S.view(id))}
  const me=S.me(),mine=me&&q.uid===me.id,A=S.ans(id),u=S.u(q.uid),my2=me&&(S.st().me2[me.id]||[]).includes(id),sc=me&&(S.st().scrap[me.id]||[]).includes(id),qu=me&&(S.st().qup[me.id]||[]).includes(id),me2n=Object.values(S.st().me2).filter(l=>l.includes(id)).length,bs=S.bumpState(q);

@@ -34,7 +34,7 @@ S.ans=id=>Object.values(st.a).filter(a=>a.q===id);
 S.state=q=>{const a=S.ans(q.id);if(a.some(x=>x.ad))return'채택 완료';if(q.closed)return'마감된 질문';return a.length?'답변 완료':'답변 대기'};
 S.nick=q=>q.anon?'비공개':S.u(q.uid).nick;
 S.time=q=>q.bump||q.at;
-S.sort=(a,k)=>{const sc=a=>a.up-a.dn*1.5+(a.ad?6:0);return a.sort(k==='new'?(x,y)=>y.at-x.at:k==='grade'?(x,y)=>S.u(y.uid).g-S.u(x.uid).g||S.u(y.uid).pts-S.u(x.uid).pts:(x,y)=>sc(y)-sc(x)||x.at-y.at)};
+S.sort=(a,k)=>{/* o: 수정창에서 정한 순서 */if(k==='best'&&a.some(x=>x.o!=null))return a.sort((x,y)=>(x.o??999)-(y.o??999)||x.at-y.at);const sc=a=>a.up-a.dn*1.5+(a.ad?6:0);return a.sort(k==='new'?(x,y)=>y.at-x.at:k==='grade'?(x,y)=>S.u(y.uid).g-S.u(x.uid).g||S.u(y.uid).pts-S.u(x.uid).pts:(x,y)=>sc(y)-sc(x)||x.at-y.at)};
 S.hot=q=>q.v/Math.pow((Date.now()-q.at)/H+8,1.1)+q.up*.6+S.ans(q.id).length*3;
 S.mine=(t,uid)=>{uid=uid||st.cur;const Q=Object.values(st.q),A=Object.values(st.a),by=(x,y)=>y.at-x.at;
  return({q:()=>Q.filter(q=>q.uid===uid&&!q.out&&!q.hid).sort(by),a:()=>A.filter(a=>a.uid===uid).sort(by),ad:()=>A.filter(a=>a.uid===uid&&a.ad).sort(by),

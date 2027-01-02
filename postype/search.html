@@ -47,7 +47,7 @@
     <section class="ps-card ps-side">
       <div class="ps-lbl">Edit Panel</div>
       <h2>검색 목록 수정</h2>
-      <div class="ps-edwrap"><section class="editor">
+      <div class="ps-edwrap"><div class="ps-seg"><button type="button" class="on">기본</button></div><section class="editor">
 <label>검색어<input id="inQ" value="검색어"></label>
 <label>작성자<input id="inA" value="작성자"></label>
 <label>채널<input id="inC" value="채널 이름"></label>
@@ -56,10 +56,14 @@
 <label>본문 미리보기<textarea id="inB" rows="3">본문 미리보기가 들어갑니다. 여러 줄로 이어지는 짧은 요약 문장입니다.</textarea></label>
 <label>댓글 미리보기<input id="inCm" value="댓글 미리보기"></label>
       </section></div>
+      <div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button" class="primary">PNG 저장</button></div>
     </section>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="search.js"></script>
+<script src="film.js?v=1"></script>
+<script src="../pagefilm.js?v=32"></script>
 <script src="../cache-clear.js?v=11"></script>
 <link rel="stylesheet" href="../ps-clean.css?v=12">
 </body>

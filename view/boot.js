@@ -2,7 +2,7 @@
    페이지 맨 끝에 <script src="../view/boot.js?v=2" data-v="insta-post"></script> 한 줄.
    아래 표의 그리기 파일을 차례로 받은 뒤 view/p/insta-post.js 를 불러온다. 하나라도 실패하면 원래 미리보기가 그대로 보인다. */
 (function(){
-var me=document.currentScript,V=me.getAttribute('data-v'),R=me.src.replace(/boot\.js.*$/,''),VER='79';
+var me=document.currentScript,V=me.getAttribute('data-v'),R=me.src.replace(/boot\.js.*$/,''),VER='81';
 /*LIB*/
 var BASE='ios/kit.js faceid/base.js home/base.js island/base.js island/acts.js control/base.js calls/base.js keys/base.js maps/base.js safari/base.js safari/parts.js popup/base.js insta/base.js youtube/art.js naver/art.js fromm/art.js fromm/base.js';
 var APP={

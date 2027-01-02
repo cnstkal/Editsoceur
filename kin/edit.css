@@ -1,0 +1,13 @@
+/* 지식iN 수정창: 화면은 왼쪽(아이프레임), 수정창은 오른쪽. 칸 모양은 ps-clean.css 가 맡는다 */
+.kn-stage{position:relative;overflow:hidden;border-radius:12px;background:#fff}.kn-stage iframe{display:block;border:0;transform-origin:0 0}
+@media(min-width:1100px){body.studio{overflow:hidden}body.studio .ps-wrap{max-width:none;height:100dvh;box-sizing:border-box;padding:14px 20px!important;display:flex;flex-direction:column}body.studio .ps-top{margin:0 0 10px!important}
+body.studio .ps-grid{flex:1;min-height:0;display:grid!important;grid-template-columns:minmax(0,1fr) 400px!important;grid-template-rows:minmax(0,1fr);gap:16px!important;align-items:stretch!important}body.studio .ps-main{padding:0!important;min-height:0;background:none!important;box-shadow:none!important;border:0!important}body.studio .ps-main{display:flex;align-items:center;justify-content:center}
+body.studio .ps-side{display:flex!important;flex-direction:column;min-height:0;padding:18px!important;position:static!important;max-height:none!important;overflow:hidden!important}body.studio .ps-edwrap{flex:1;min-height:0;display:flex;flex-direction:column}body.studio .ps-edwrap .editor{flex:1;min-height:0;overflow:auto}body.studio .ps-acts{flex:none}}
+@media(max-width:1099px){body.studio .ps-wrap{padding-left:0!important;padding-right:0!important}body.studio .ps-top{padding:0 14px}body.studio .ps-main{padding:0!important;border-radius:0!important;box-shadow:none!important}.kn-stage{border-radius:0}}
+html body .ps-side:not(#_):not(#__):not(#___) .card>label{width:100%!important}
+html body.studio .ps-grid .ps-main.ps-card{padding:0!important}
+body.studio .ps-side .ps-acts #saveMp4{order:3}
+body[data-k=m] .ps-main{display:flex;justify-content:center}body[data-k=m] .kn-stage{margin:0 auto;border-radius:0}
+html body .ps-side:not(#_):not(#__) .card.it>.ps-tg>.sw{margin-left:auto!important}
+html body .ps-side:not(#_):not(#__):not(#___) .ps-pn>button.xb{width:100%!important;height:42px!important;justify-content:center;background:#fde8ee!important;color:#d6275a!important}
+html body .ps-side:not(#_):not(#__):not(#___) .card.it>.ps-tg{width:100%!important;grid-column:1/-1}
