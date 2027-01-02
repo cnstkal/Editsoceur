@@ -1,4 +1,23 @@
 /* 모든 페이지 공통: 두 번 터치·핀치·텍스트 입력 시 확대 방지 */
+/* 이어붙인 영상의 틀(?pfs=번호): 페이지가 저장된 값을 읽을 때 '담을 때' 값을 대신 돌려줌(pagefilm.js 의 PFSNAP). 쓰기는 이 틀 안에만 남음 */
+(function () {
+  var q = /[?&]pfs=([^&]+)/.exec(location.search), Z = null;
+  try { Z = q && parent !== window && parent.PFSNAP[decodeURIComponent(q[1])]; } catch (e) {}
+  if (!Z) return;
+  var P = Storage.prototype, G = P.getItem, W = P.setItem, D = P.removeItem, mem = {}, has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var mine = function (s, k) { return s === localStorage && !parent.PFLIVE.test(k); };
+  P.getItem = function (k) { k = String(k); return mine(this, k) ? has(mem, k) ? mem[k] : has(Z.ls, k) ? Z.ls[k] : null : G.call(this, k); };
+  P.setItem = function (k, v) { k = String(k); if (mine(this, k)) mem[k] = String(v); else W.call(this, k, v); };
+  P.removeItem = function (k) { k = String(k); if (mine(this, k)) mem[k] = null; else D.call(this, k); };
+  var O = IDBObjectStore.prototype, get = O.get, none = function () { return get.call(this, '\u0000'); };
+  O.get = function (k) {
+    var r = get.call(this, k), d = Z.db[this.transaction.db.name], v;
+    v = d && d[this.name] && d[this.name][String(k)];
+    try { if (v && window.structuredClone) v = structuredClone(v); } catch (e) {}
+    Object.defineProperty(r, 'result', { get: function () { return v; } }); return r;
+  };
+  O.put = O.add = O.delete = O.clear = none;
+})();
 (function () {
   // 1) 뷰포트: 확대/축소 금지
   var want = 'width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';

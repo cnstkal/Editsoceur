@@ -15,5 +15,5 @@ for f,(n,L) in P.items():
     s={'key':'bereal-%s-pieces'%f,'name':'BeReal '+n,'anim':1,'groups':[[n,[[a,t,m,j(a,v,**o)] for a,t,m,v,o in L]]]}
     h=T.replace('src="lib/','src="../pieces/lib/').replace('BeReal 조각','BeReal '+n)
     h=re.sub(r'window\.SCR=.*?</script>',lambda _:'window.SCR='+json.dumps(s,ensure_ascii=False,separators=(',',':'))+'</script>',h,count=1,flags=re.S)
-    h=re.sub(r'(<script src="\.\./kakao/studio\.js[^"]*"></script>)',r'<script src="../pagefilm.js?v=33"></script>\1',h,count=1)
+    h=re.sub(r'(<script src="\.\./kakao/studio\.js[^"]*"></script>)',r'<script src="../pagefilm.js?v=34"></script>\1',h,count=1)
     (R/'bereal'/(f+'.html')).write_text(h,'utf8');print(f)

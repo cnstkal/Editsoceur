@@ -112,7 +112,7 @@
 | `sticker/` | 스티커사진 | `index`(기계 화면·사진 넣기·꾸미기·저장), `js/`, `lib/`(얼굴 찾기) |
 | `memo/` | 메모 | `index` |
 | `logo/` | 로고 | `index` |
-| `gallery/` | 갤러리 | `gallery`(목록), `photos`, `photosfolder`(폴더), `detail`(사진 상세), `studio` |
+| `gallery/` | 갤러리 | `photos`(사진), `detail`(사진 상세), `studio` |
 | `chatgpt/` | ChatGPT | `chat`(채팅, `lib/`는 복사본), `gpt-pc`(PC), `gpt-anim.js`, `back.js` |
 | `animalcrossing/` | 동물의 숲 말풍선 | `animal-crossing` |
 | `etc/` | 기타 | 센티넬로 가는 메뉴 |
