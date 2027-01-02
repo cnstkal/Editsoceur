@@ -1,7 +1,7 @@
 """Edit_video 의 '교체용 부품'을 조각 페이지로 다시 가져온다(pieces/lib 와 pieces/<앱>.html 은 손으로 고치지 않음).
    1) python3 -I pieces/tools/port.py <Edit_video 폴더>
       list.json(앱별 조각 목록)은 tools/scan.js 로 다시 뽑는다."""
-import json, pathlib, shutil, sys, html
+import json, pathlib, re, shutil, sys, html
 src = pathlib.Path(sys.argv[1]).resolve()
 root = pathlib.Path(__file__).resolve().parents[2]
 out = root / 'pieces'
@@ -52,6 +52,7 @@ for app, info in data.items():
     if app in ('cyworld', 'buddy'):
         page = page.replace('</head>', FONT + '</head>')
     page = page.replace('{{SCR}}', json.dumps(scr, ensure_ascii=False, separators=(',', ':')))
+    if app in 'bereal bubble daangn everytime facebook fromm google insta kakao naver netflix notes pinterest safari soundcloud spotify tiktok tinder weverse x youtube'.split(): page = re.sub(r'(<script src="\.\./)cursor\.js([^"]*"></script>)', r'\g<0>\1touch.js?v=1"></script>', page, count=1)  # 폰 화면은 터치 표시
     (out / (app + '.html')).write_text(page, encoding='utf-8')
 want = out / 'tools' / 'assets.txt'
 if want.exists():

@@ -5,7 +5,7 @@ K.O.opt=K.O.opt||{};
 var TOP=44; /* 상단바(시계·배터리) 자리는 잘라 냄(사용자 요청) */
 var cv=document.getElementById('cv'),cx=cv.getContext('2d'),fn=null,wait=0,imgs={};
 cv.height=(852-TOP)*3;cv.style.cssText='display:block;width:100%;max-width:390px;height:auto;margin:0 auto';
-function frame(ctx,bg){K.O.bare=square();K.O.nobar=true;K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){K.clip(0,0,393,852-TOP,square()?0:55,function(){K.G({dy:-TOP},fn)})}},0,{exit:false,bg:bg})}
+function frame(ctx,bg){K.O.touch=!!(KV.anim&&window.TOUCH&&TOUCH.on());K.O.bare=square();K.O.nobar=true;K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){K.clip(0,0,393,852-TOP,square()?0:55,function(){K.G({dy:-TOP},fn)})}},0,{exit:false,bg:bg})}
 function now(){wait=0;if(fn)frame(cx)}
 function redraw(){if(!wait)wait=requestAnimationFrame(now)}
 K.O.opt=K.O.opt||{};

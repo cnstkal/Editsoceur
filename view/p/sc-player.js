@@ -33,4 +33,4 @@ VW.page({el:'.scr',name:'soundcloud-playback',png:'#png',bg:null,vw:1080,vh:808,
   var by=698+(460-698)*kb;K.rr(22,by,349,48,24,'rgba(17,17,17,.85)');var sw=say?d.cut(say,k&&kb>.5?270:185,15,400):'';
   if(sw)K.txt(sw,40,by+29.5,15,400,'#fff');else if(!cu)K.txt('Drop a comment',40,by+29.5,15,400,'#cfcfcf');if(cu)K.rr(41+(sw?K.tw(sw,15,400):0),by+14,2,20,1,OR);
   if(!(k&&kb>.5))['🔥','🤯','❤️'].forEach(function(e,j){FID.mid(e,264+j*42,by+33,24,400,'#fff')});
-  if(kb>0)IG.kb(kb,st);return 834}})})();
+  if(kb>0)IG.kb(kb,st);if(k){d.hit(k.tap,120,722);d.hit(k.close,345,752)}return 834}})})();

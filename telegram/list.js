@@ -162,7 +162,7 @@ $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음�
 window.PF = async function () {
   await fonts(); await new Promise(function (r) { setTimeout(r, 600); });
   var H = 1920 / 1080 * W, tmp = document.createElement('canvas'), dist = Math.max(0, height() - H);
-  return { sec: Math.max(3, dist / 130 + 2), frame: function (t) { paint(tmp, 886 / W, H, Math.min(dist, Math.max(0, t - 1) * 130)); return tmp; } };
+  return { sec: Math.max(3, dist / 130 + 2), frame: function (t) { var y = Math.min(dist, Math.max(0, t - 1) * 130), g = tmp.getContext('2d'); paint(tmp, 886 / W, H, y); if (window.TOUCH) { g.save(); g.setTransform(886 / W, 0, 0, 886 / W, 0, 0); TOUCH.scroll(g, { u: t, a: 1, T: dist / 130, off: y }, W, H, 0); g.restore(); } return tmp; } };
 };
 $('savePng').onclick = function () {
   var b = this; b.disabled = true;

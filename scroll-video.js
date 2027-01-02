@@ -13,7 +13,8 @@ window.scrollVideo = function (o) {
   box.innerHTML = '<div class="sv-card"><canvas width="1080" height="1920"></canvas><p class="sv-info"></p><div class="sv-row"><button type="button" data-s="slow">느리게</button><button type="button" data-s="mid" class="on">보통</button><button type="button" data-s="fast">빠르게</button></div><div class="sv-row"><button type="button" data-x>닫기</button><button type="button" class="on" data-ok>저장</button></div></div>';
   document.body.appendChild(box);
   var cv = box.querySelector('canvas'), x = cv.getContext('2d'), info = box.querySelector('.sv-info'), all = [].slice.call(box.querySelectorAll('button'));
-  var frame = function (t) { o.draw(x, Math.min(o.dist, Math.max(0, t - 1) * SPEED[spd])); };
+  var frame = function (t) { var y = Math.min(o.dist, Math.max(0, t - 1) * SPEED[spd]); o.draw(x, y);
+    if (window.TOUCH) { x.save(); x.setTransform(VW / 393, 0, 0, VW / 393, 0, 0); TOUCH.scroll(x, { u: t, a: 1, T: o.dist / SPEED[spd], off: y }, 393, VH * 393 / VW, 0); x.restore(); } };
   function step(n) { t0 = t0 || n; frame(((n - t0) / 1000) % (dur() + .5)); raf = requestAnimationFrame(step); }
   function play() { cancelAnimationFrame(raf); t0 = 0; info.textContent = '영상 길이 약 ' + dur().toFixed(1) + '초'; raf = requestAnimationFrame(step); }
   function close() { cancelAnimationFrame(raf); box.remove(); }

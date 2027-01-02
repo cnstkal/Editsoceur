@@ -102,6 +102,7 @@
     cx.restore();
     cx.drawImage(L.base, 0, 0, L.base.width, HDR * 3, 0, 0, W, HDR * S);
     cx.drawImage(L.bar || L.base, 0, (L.H - BAR) * 3, L.base.width, BAR * 3, 0, (LH - BAR) * S, W, BAR * S);
+    var ky = tl.keys; if (window.TOUCH && ky.length === 3) { cx.save(); cx.scale(S, S); TOUCH.scroll(cx, { u: t, a: ky[1].t, T: ky[2].t - ky[1].t, off: cam }, LW, MIDH, HDR); cx.restore(); }
   }
 
   // ----- 재생 루프 (미리보기 / 녹화 공용) -----

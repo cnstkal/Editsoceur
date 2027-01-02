@@ -69,6 +69,7 @@
     if (an && S.kb && !typed) caret = KY.blink(t, 0);
     KK.chat(lines, { ti: S.room, nc: !S.comp && !S.kb, ph: S.ctxt != null ? S.ctxt : "메시지 입력", k: S.kb ? 1 : 0, s: typed, on: caret, sk: send, ps: press, over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
     if (S.kb) IG.kb(1, keys);
+    if (an && S.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), t, e.send - .05, 357, IG.KT - 31); });
   }
   /* MP4: 사진을 다 읽은 뒤 만듦 */
   function video() {

@@ -118,6 +118,7 @@
     cx.restore();
     cx.drawImage(b, 0, 0, b.width, HDR * p, 0, 0, W, HDR * S);
     if (BAR && L.bar) cx.drawImage(L.bar, 0, (RH - BAR) * p, L.bar.width, BAR * p, 0, (L.VIEW - BAR) * S, W, BAR * S);   // 하단 입력창은 보이는 화면 맨 아래에 고정
+    var ky = tl.keys; if (window.TOUCH && ky.length === 3) { var up = ky[0].c > ky[2].c; cx.save(); cx.scale(S, S); TOUCH.scroll(cx, { u: t, a: ky[1].t, T: ky[2].t - ky[1].t, off: up ? ky[0].c - cam : cam }, LW, L.VIEW - HDR - BAR, HDR, up); cx.restore(); }
   }
 
   function loop(onEnd) {

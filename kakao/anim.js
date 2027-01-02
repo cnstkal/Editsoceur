@@ -148,6 +148,7 @@
       g.save(); g.translate(sx, sy); g.scale(pr * K, pr * K); g.fillStyle = "#f7f7f7"; g.fillRect(-23, -23, 46, 46);
       g.fillStyle = "#fee500"; g.beginPath(); g.arc(0, 0, 21, 0, 7); g.fill(); g.strokeStyle = "#111"; g.lineWidth = 2.6; g.lineCap = g.lineJoin = "round";
       g.beginPath(); g.moveTo(0, 9); g.lineTo(0, -9); g.moveTo(-7.5, -2); g.lineTo(0, -9.5); g.lineTo(7.5, -2); g.stroke(); g.restore();
+      if (w) TAP = { x: sx, y: sy, at: w.send - .05 };
     }
     g.save(); g.beginPath(); g.rect(b.x * K, y * K, b.w * K, b.h * K); g.clip();
     g.font = b.font + b.size * K + "px " + b.family; g.textBaseline = "middle"; g.fillStyle = "#111";
@@ -335,8 +336,10 @@
     // 상단바(이름·뒤로가기)는 고정하지 않음: 대화가 위까지 차면 함께 밀려 올라가 사라짐
     var headY = shift === null ? 0 : Math.min(0, s.items[0].top + shift - MINGAP - s.head);
     if (headY > -s.head) g.drawImage(s.full, 0, 0, s.full.width, s.head * q, 0, headY * K, W, s.head * K);
-    if (s.bar) drawBar(g, s, tl, t);
+    TAP = null; if (s.bar) drawBar(g, s, tl, t);
+    if (window.TOUCH && TAP) TOUCH.hit(g, t, TAP.at, TAP.x, TAP.y, K);
   }
+  var TAP = null;   // 지금 누를 보내기 단추(터치 표시)
 
   // ----- 저장: WebCodecs(MP4, 빠르고 끊김 없음) 우선, 안 되면 화면 녹화 방식 -----
   function loadMuxer() {

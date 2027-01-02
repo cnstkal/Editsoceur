@@ -122,7 +122,7 @@ function finger(x,i,t){if(S.fing===false)return;var L=plan().L;[L[i],L[i+1]].for
     else if(g.k==='down'){if(u<-.25||u>f*.7)return;X=200;Y=300+420*nav('down',c01(u/f));a=c01((u+.25)/.15)*c01((f*.7-u)/.12)}
     else if(g.k==='scroll'||g.k==='page'||g.k==='sheet'){if(g.k==='sheet'&&!g.sh[1]||u<-.25||u>f*.62)return;var q=g.k==='scroll'?-g.sy:g.k==='page'?-460:430,y0=g.k==='scroll'?(q<0?640:300):g.k==='page'?660:g.sh[0]+22,v=c01(u/f/.62);X=205+6*v;Y=Math.max(110,Math.min(790,y0+q*(.35*v+.65*nav(g.k,v))));a=c01((u+.25)/.15)*c01((f*.62-u)/.12)}
     else{if(!g.tp||u<-.38||u>.16)return;X=g.tp[0];Y=g.tp[1];a=c01((u+.38)/.16)*c01((.16-u)/.14);s=u<-.1?1.18:1.18-.26*c01((u+.1)/.08)+.2*c01(u/.16)}
-    var m=K.base(x.canvas.width,x.canvas.height,g.c,g.vp);x.save();x.setTransform(m.s,0,0,m.s,m.e,m.f);x.globalAlpha=a*.62;x.beginPath();x.arc(X,Y,21*s,0,7);x.fillStyle='rgba(130,132,142,.8)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();x.restore()})}
+    var m=K.base(x.canvas.width,x.canvas.height,g.c,g.vp);x.save();x.setTransform(m.s,0,0,m.s,m.e,m.f);x.globalAlpha=a*.62;x.beginPath();x.arc(X,Y,21*(window.TOUCH?TOUCH.k():1)*s,0,7);x.fillStyle='rgba(130,132,142,.8)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();x.restore()})}
 /* 넘어가는 빠르기: 아이폰처럼 빠르게 출발해 부드럽게 멈춤. 손가락을 따라가는 것은 천천히 출발 */
 function nav(k,u){if(k==='scroll'||k==='page'||k==='sheet'){var j=Math.min(1,u*1.05);return j<.3?j*j*1.9:nav('push',(j-.3)/.7)*.829+.171}if(k==='pop'||k==='down')return u*u*u*(u*(u*6-15)+10);var w=8.5,f=function(v){return 1-(1+w*v)*Math.exp(-w*v)};return f(u)/f(1)}
 function buf(q,w,h){if(q.canvas.width!==w||q.canvas.height!==h){q.canvas.width=w;q.canvas.height=h}return q}

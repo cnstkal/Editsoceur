@@ -18,4 +18,4 @@ draw:function(){var a=d.anim&&d.anim.q?d.anim:null,v=a&&a.q,u=a&&a.u,barOn=on('i
  K.clip(0,156,393,Math.max(0,(barOn?by:bottom-k*336)-156),0,function(){rows.forEach(function(e){if(e.querySelector('.ic')){K.cir(34,y+24,15,'#f1f3f6');q('clock',34,y+24,17,SB)}K.txt(d.cut(d.g(e,'b'),245,16,500),60,y+30,16,500,TX);d.right(d.g(e,'s'),340,y+29,13,400,SB);q('x',362,y+24,13,SB);y+=48})});
  if(barOn)bar(by);
  if(k){var enter=Math.max(0,1-Math.abs(u-v.enter)/.12);IG.kb(k,enter?{h:{ret:enter}}:st)}
- return bottom}})})();
+ if(v){d.hit(v.tap,150,84);if(v.kb)d.hit(v.enter,345,752)}return bottom}})})();

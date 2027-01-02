@@ -40,6 +40,8 @@ function screen(st, o) {
   } else {
     b(58, 'speaker-high', '스피커'); b(150, 'video-camera', '카메라', vid ? WH : null, 0, vid); b(243, 'microphone', '음소거'); b(335, 'phone-disconnect', '종료', '#ff3b30', ps(o.next === 'end'));
   }
+  // 터치 표시(기본 꺼짐)
+  if (window.TOUCH && o.vid && (o.next === 'end' || st === 'ring' && pick)) TOUCH.hit(K.c(), u, o.d - .25, o.next === 'end' ? st === 'ring' ? 92 : 335 : 301, 750);
 }
 function paint(cv, px, at) {
   var x = cv.getContext('2d'), w = Math.round(W * px) & ~1, h = Math.round(852 * px) & ~1;

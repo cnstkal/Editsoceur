@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script src="../nozoom.js?v=5"></script><script src="../cursor.js?v=2"></script>
+<head><script src="../nozoom.js?v=5"></script><script src="../cursor.js?v=2"></script><script src="../touch.js?v=1"></script>
 <meta charset="UTF-8"><script src="../save-name.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사진 상세</title>
@@ -124,7 +124,7 @@ Promise.all(A.map(function(a){return new Promise(function(r,j){var c=svg.cloneNo
 var GAP=60,n=A.length,HD=A.map(function(a){return a.hold*1000}),TR=A.map(function(a){return a.tr*1000}),total=0,ah=B-T-2*G;HD.forEach(function(v,i){total+=v+(i<n-1?TR[i]:0)});
 function ph_(a,ox){if(!a.img)return;var k=Math.min(W/a.w,ah/a.h),w=a.w*k,h=a.h*k;cx.drawImage(a.img,ox+(W-w)/2,T+G+(ah-h)/2,w,h)}
 function frame(t){var i=0,c=t,p=0;while(i<n-1){if(c<HD[i])break;c-=HD[i];if(c<TR[i]){p=c/TR[i];break}c-=TR[i];i++}
-var e=1-Math.pow(1-p,3),d=W+GAP;cx.drawImage(C[i],0,0);if(p>0){cx.globalAlpha=e;cx.drawImage(C[i+1],0,0);cx.globalAlpha=1}cx.save();cx.beginPath();cx.rect(0,T,W,B-T);cx.clip();ph_(A[i],-e*d);if(p>0)ph_(A[i+1],(1-e)*d);cx.restore()}
+var e=1-Math.pow(1-p,3),d=W+GAP;cx.drawImage(C[i],0,0);if(p>0){cx.globalAlpha=e;cx.drawImage(C[i+1],0,0);cx.globalAlpha=1}cx.save();cx.beginPath();cx.rect(0,T,W,B-T);cx.clip();ph_(A[i],-e*d);if(p>0)ph_(A[i+1],(1-e)*d);cx.restore();if(window.TOUCH)TOUCH.swipe(cx,p,W,B-T,T,1,W/393)}
 function run(rec){
 var id=++tok,mr,ch=[],m='video/mp4';my=id;re.disabled=sv.disabled=true;
 if(rec){

@@ -28,7 +28,7 @@ var P={
    else{o.st=time;o.go=1;if(face){o.v=1;o.go=n>2?1:0;o.fc=n>2?1:0}}
    A.call(t,o);if(face&&st==='talk'&&n===2)A.self(t,1);
    /* 걸려 온 전화 영상: 고른 버튼이 눌림(어두워지고 물결이 퍼짐) */
-   if(st==='ring'&&an){var q=A.CP[yes?'yes':'no'],w=(an.u-at)/.55;if(press>.01)K.cir(q[0],q[1],39*(1-.11*press),'rgba(0,0,0,'+.26*press+')');if(w>0&&w<1)K.cir(q[0],q[1],39+30*w,null,'rgba(110,110,118,'+.55*(1-w)+')',4)}}}
+   if(st==='ring'&&an){var q=A.CP[yes?'yes':'no'],w=(an.u-at)/.55;if(press>.01)K.cir(q[0],q[1],39*(1-.11*press),'rgba(0,0,0,'+.26*press+')');if(w>0&&w<1)K.cir(q[0],q[1],39+30*w,null,'rgba(110,110,118,'+.55*(1-w)+')',4);if(window.TOUCH)TOUCH.hit(K.c(),an.u,at+.05,q[0],q[1])}}}
 }[KIND];
 var ed=document.querySelector('.ps-edwrap .editor');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}

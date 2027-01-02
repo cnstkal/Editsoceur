@@ -54,7 +54,7 @@ function film(an){var q=an.q,u=an.u,f=find(q,u),o=f.o,H=NH-CUT,e=f.k<.5?4*f.k*f.
   K.G({dy:dy},function(){if(k<=.001){K.clip(0,0,393,H,0,function(){feed(p,H,{t:t,prog:at(p,t)/L,a:x.like})})}else{mini(p,k,H,268);var see=c.b-c.a-.45;comments(p,k,268,743,t-c.a,clamp((t-c.a-1)/Math.max(.5,see-1.2)));if(k<1&&t<c.a+.4)K.G({a:1-clamp(k*3)},function(){T.q('cmt',RX,RY[2]-CUT,35,W)})}
    if(c){var f1=K.IO(t,c.a-.25,c.a+.1,.08),f2=K.IO(t,c.b-.25,c.b+.1,.08);if(f1>0)K.touch(RX,RY[2]-CUT,f1);if(f2>0)K.touch(365,268+36,f2)}})}
  function opened(x,t){var c=x.cm;return c?Math.max(0,Math.min(1,K.S(t,c.a,.56,1)*(1-K.S(t,c.b,.5,1)))):0}
- K.rr(0,0,393,860,0,'#000');K.clip(0,0,393,opened(o,u-o.a)>.001?743:H,0,function(){one(o,Math.min(u-o.a,o.h),-e*H);if(f.k>0)one(f.next,0,(1-e)*H)});var k=f.k>0?0:opened(o,u-o.a);if(k<.999)K.G({a:1-clamp(k*3)},head);if(k<=.001)nav(o.p,-CUT)}
+ K.rr(0,0,393,860,0,'#000');K.clip(0,0,393,opened(o,u-o.a)>.001?743:H,0,function(){one(o,Math.min(u-o.a,o.h),-e*H);if(f.k>0)one(f.next,0,(1-e)*H)});var k=f.k>0?0:opened(o,u-o.a);if(k<.999)K.G({a:1-clamp(k*3)},head);if(k<=.001)nav(o.p,-CUT);d.swipe(f.k,VH)}
 VW.page({el:'#snap',name:'tiktok',bg:'#000',scroll:'넘기는 속도',vw:1080,vh:VH,video:video,draw:function(){var an=d.anim;
  if(an&&an.q){film(an);return 852}
  var p=TTNOW();p.cms=window.TTCMS?TTCMS():[];K.rr(0,0,393,860,0,'#000');var m=media(p.vid),L=dur(p.vid);

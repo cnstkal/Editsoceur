@@ -129,6 +129,11 @@
     return { starts: starts, total: t };
   }
   function draw(g, imgs, o, t) {
+    shot(g, imgs, o, t);
+    /* 터치 표시(기본 꺼짐): 다음 스토리로 넘어갈 때 오른쪽을 누름. 큐브·밀기는 옆으로 밂 */
+    if (window.TOUCH) { var z = g.canvas.width / 393, w = g.canvas.width, h = g.canvas.height; o.T.starts.forEach(function (at, i) { if (!i) return; var gap = imgs[i - 1].gap; if (o.fx === 1 || o.fx === 2) TOUCH.swipe(g, gap > 0 ? (t - at + gap) / gap : 0, w, h, 0, 1, z); else TOUCH.hit(g, t, o.fx === 3 ? at - gap : at, w * .84, h * .55, z); }); }
+  }
+  function shot(g, imgs, o, t) {
     var W = g.canvas.width, H = g.canvas.height, T = o.T, n = imgs.length, i = 0;
     while (i < n - 1 && t >= T.starts[i + 1]) i++;
     var A = imgs[i], B = imgs[i + 1], holdEnd = T.starts[i] + A.hold, p = 0;

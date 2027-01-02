@@ -266,7 +266,7 @@ window.PF = async function () {
   az.style.visibility = 'hidden';
   var full = await capture(1080 / 390); az.style.visibility = '';
   var s = scroller(full, full.width / 390, hh, th, fh), c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
-  return { sec: Math.max(3, s.dist / 130 + 2), frame: function (t) { s.draw(c.getContext('2d'), Math.min(s.dist, Math.max(0, t - 1) * 130)); return c; } };
+  return { sec: Math.max(3, s.dist / 130 + 2), frame: function (t) { var g = c.getContext('2d'), y = Math.min(s.dist, Math.max(0, t - 1) * 130); s.draw(g, y); if (window.TOUCH) { g.save(); g.setTransform(1080 / 390, 0, 0, 1080 / 390, 0, 0); TOUCH.scroll(g, { u: t, a: 1, T: s.dist / 130, off: y }, 390, 693, 0); g.restore(); } return c; } };
 };
 $('wc').classList.toggle('w-grow', LONG);
 window.addEventListener('resize', fit);

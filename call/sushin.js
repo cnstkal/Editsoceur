@@ -2,7 +2,7 @@
    미리보기·PNG·영상이 같은 그리기 함수를 씀. 단추는 ios26/lib/calls/base.js 의 것 */
 (function(){
 const $=i=>document.getElementById(i),{O,clamp,lerp,E,S,G,cover,rr,grad,clip}=K,{W,GR,RD,BX,R1,R2,head,cb,grid6,slide,call,vm,bub,mm,sec0}=PH,{mid}=FID,{hang}=DI;
-O.lang='ko';O.opt={};O.edit={};O.nobar=true;O.touch=false;
+O.lang='ko';O.opt={};O.edit={};O.nobar=true;O.touch=false;const tap=(u,at,x,y)=>{if(window.TOUCH)TOUCH.hit(K.c(),u,at,x,y)};
 const DEF={st:'r1',ar:'p',rn:'성화',tm:'00:00',ed:'통화 종료',bg:'',ty:'0',tl:'[["r1",2],["0",2],["1",5]]'},IDS={iSt:'st',iAr:'ar',iRn:'rn',iTm:'tm',iEd:'ed',iTy:'ty'},STORE='editsoceur-sushin-v1';
 /* 나중에 알림: 자명종 */
 const alarm=(x,y,s,c)=>{K.cir(x,y+s*.04,s*.34,null,c,s*.08);K.line([[x,y-s*.14],[x,y+s*.06],[x-s*.13,y+s*.06]],c,s*.075);K.line([[x-s*.44,y-s*.24],[x-s*.26,y-s*.42]],c,s*.09);K.line([[x+s*.44,y-s*.24],[x+s*.26,y-s*.42]],c,s*.09)};
@@ -29,7 +29,8 @@ function draw(cv,t,px,vid){const w=WIDTH(),x=cv.getContext('2d'),name=S0.rn,base
   /* 장면 하나. o:{u 장면 안 시간,d 장면 길이,talk 앞선 통화 시간,prev,next} */
   function screen(st,o){const u=o.u,d=o.d,label=s=>s==='0'?'연결 중...':s==='1'?mm(base+o.talk+(st==='1'?u:0)):S0.ed;
     if(isRing(st)){const drag=st==='r2',ans=o.next==='0'||o.next==='1',v=drag&&ans?E(u,d-.8,.7):0;
-      title('휴대전화');bottom(()=>{small(drag,1);if(drag)slide(R2+12,v,o.t);else answer(0,ans?K.press(u,d-.35):0,o.next==='3'?K.press(u,d-.35):0)});return}
+      title('휴대전화');bottom(()=>{small(drag,1);if(drag)slide(R2+12,v,o.t);else answer(0,ans?K.press(u,d-.35):0,o.next==='3'?K.press(u,d-.35):0);
+        if(vid&&window.TOUCH){if(drag&&ans)TOUCH.dot(K.c(),lerp(77.5,315.5,v),R2+12,Math.min(clamp((u-d+1.05)/.16,0,1),clamp((d-u)/.12,0,1)));else if(!drag&&(ans||o.next==='3'))tap(u,d-.3,ans?BX[2]:BX[0],R2)}});return}
     if(isRing(o.prev)&&st!=='3'&&u<1){const drag=o.prev==='r2',k=S(u,0,.6,.84),q=clamp(k,0,1);
       title(q<.5?'휴대전화':label(st));
       bottom(()=>{if(q<1){small(drag,1-clamp(q*3,0,1));if(drag)G({a:1-clamp(q*2.5,0,1)},()=>slide(R2+12,1,o.t))}
@@ -39,7 +40,7 @@ function draw(cv,t,px,vid){const w=WIDTH(),x=cv.getContext('2d'),name=S0.rn,base
     if(end&&isRing(o.prev)&&f<1)G({a:1-f},()=>{const drag=o.prev==='r2';bottom(()=>{small(drag,1);if(drag)slide(R2+12,0,o.t);else answer(0,0,0)})});
     title(label(st));
     const a=end&&o.prev!=null?lerp(1,.4,f):end?.4:1;
-    bottom(()=>G({a:end&&isRing(o.prev)?a*f:a},()=>grid6({},{end:o.next==='3'&&!end?K.press(u,d-.35):0},{off:st==='1'?[]:['ft']})))}
+    bottom(()=>G({a:end&&isRing(o.prev)?a*f:a},()=>grid6({},{end:o.next==='3'&&!end?K.press(u,d-.35):0},{off:st==='1'?[]:['ft']})));if(vid&&!end&&o.next==='3')bottom(()=>tap(u,d-.3,BX[1],R2))}
   function small(drag,a){if(a>0)G({a},()=>[[bub,'메시지'],[drag?alarm:vm,drag?'나중에 알림':'음성 사서함']].forEach((r,i)=>cb(r[0],BX[i*2],drag?646:R1-6,{d:56,z:36,l:r[1]})))}
   /* 거절·응답 단추. k 가 커지면 거절이 가운데 '종료'로 옮겨 감 */
   function answer(k,pa,pd){const q=clamp(k,0,1),ex=lerp(BX[0],BX[1],k);

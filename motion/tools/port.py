@@ -57,3 +57,9 @@ for f in glob.glob(D+'/**/*.html',recursive=True):
     t=open(f,encoding='utf-8').read()
     u,k=re.subn(r'(<script src="[^"]*nozoom\.js[^"]*"></script>)',r'\1<script src="%s?v=2"></script>'%os.path.relpath(os.path.dirname(D)+'/cursor.js',os.path.dirname(f)),t,count=1)
     if k and 'cursor.js' not in t: open(f,'w',encoding='utf-8').write(u)
+# 터치 표시 크기(이 저장소의 touch.js). 켜고 끄기는 원래 있는 '손가락 터치 표시'
+for p,a,b in (('ios/kit.js?v=2','17*lerp(1.3,1,k)','17*(window.TOUCH?TOUCH.k():1)*lerp(1.3,1,k)'),('ios/seq.js?v=2','x.arc(X,Y,21*s,0,7)','x.arc(X,Y,21*(window.TOUCH?TOUCH.k():1)*s,0,7)')):
+    t=open(D+'/'+p,encoding='utf-8').read(); assert a in t,p; open(D+'/'+p,'w',encoding='utf-8').write(t.replace(a,b))
+for f in glob.glob(D+'/*/index.html'):
+    t=open(f,encoding='utf-8').read()
+    if 'id="oTouch"' in t and 'touch.js' not in t: open(f,'w',encoding='utf-8').write(re.sub(r'(<script src=")([^"]*)cursor\.js([^"]*"></script>)',r'\1\2cursor.js\3\1\2touch.js?v=1"></script>',t,count=1))

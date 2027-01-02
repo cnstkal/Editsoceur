@@ -69,6 +69,7 @@ function paint(cv, px, u, P) {
     GM.cb('menu', 38, 82); GM.pill(0);
     if (D.input || D.kb) GM.comp(bottom, { k: D.kb ? 1 : 0, lx: 1, s: typed, ph: D.ph || ' ', cu: D.kb && caret ? 0 : null, act: writing ? 'st' : typed ? 'go' : 'w', ps: press });
     if (D.kb) IG.kb(1, keys);
+    if (an && D.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), u, e.send - .05, 352, bottom - 25); });
   });
 }
 function plan() {

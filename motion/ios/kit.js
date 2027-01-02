@@ -256,7 +256,7 @@ function field(a,b,w,s,ph,t,o){o=o||{};var p=P(),h=o.h||38;glass(a,b,w,h,19,.1);
 function sendBtn(a,b,k,press){G({s:k*(1-.12*(press||0)),x:a,y:b,a:k*2},function(){cir(a,b,14.5,P().blue);ic('arrow',a,b,17,'#fff',2.8)})}
 function type(s,t,a,cps){return Array.from(s).slice(0,Math.floor(clamp((t-a)*(cps||12),0,1e3))).join('')}
 /* 손가락 위치 표시(기본 꺼짐) */
-function touch(a,b,k){if(sunk&&O.nokb&&b>=sunk[0]-14&&b<=KYT+4)b+=sunk[1];if(O.touch&&k>0)G({a:k*.55},function(){cir(a,b,17*lerp(1.3,1,k),'rgba(140,140,150,.75)','rgba(255,255,255,.9)',1.5)})}
+function touch(a,b,k){if(sunk&&O.nokb&&b>=sunk[0]-14&&b<=KYT+4)b+=sunk[1];if(O.touch&&k>0)G({a:k*.55},function(){cir(a,b,17*(window.TOUCH?TOUCH.k():1)*lerp(1.3,1,k),'rgba(140,140,150,.75)','rgba(255,255,255,.9)',1.5)})}
 function press(t,a,d){return S(t,a,.2,1)-S(t,a+(d||.16),.3,.9)}
 /* ── 그림 소재 ── */
 var SK=[['#ff9a6b','#ffd9a0','#5b4a8a'],['#4aa3ff','#c5ecff','#2f8f63'],['#243b72','#8f79c9','#101a38'],['#ffcf5c','#fff0c2','#d9843b'],['#7fd6c2','#e3fbf0','#2a7f86'],['#f48fb1','#ffe3ec','#a34e86'],['#8ec5ff','#fdfbfb','#6a8dc7'],['#b8d86b','#f5fbd7','#4d8a3c'],['#ff7a7a','#ffd0b0','#7a2f4f']];

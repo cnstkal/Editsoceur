@@ -19,7 +19,8 @@
     var me=KV.pic(S.mp);A.hd('',{ic:['find','uaddk','gift','set']});
     K.rr(12,62,40,40,0,A.bgc());if(me)K.clip(15,63,34,34,14,function(){K.cover(me,15,63,34,34)});else K.quiet(function(){A.av(0,32,80,17)});
     K.txt(S.me,57,86.5,18.5,700);
-    A.chips(110,[['친구'],['소식']],0);var un=String(S.unread==null?'12':S.unread).trim();A.nav(0,{a:1,b:{1:un&&un!=='0'?K.T(un):0}})}
+    A.chips(110,[['친구'],['소식']],0);var un=String(S.unread==null?'12':S.unread).trim();A.nav(0,{a:1,b:{1:un&&un!=='0'?K.T(un):0}});
+    var an=KV.anim;if(an&&window.TOUCH)TOUCH.scroll(K.c(),{u:an.u,a:1,T:moving(far(),an.speed),off:offset()},393,620,154)}
   /* 영상은 스크롤만: 처음 1초 멈춤 → 끝까지 내림 → 1초 멈춤. 빠르기는 미리보기 창에서 고름 */
   var SPEED={slow:110,mid:240,fast:460};
   function far(){var h=0;if(S.up&&S.r.some(function(x){return x.up}))h+=136;GR.forEach(function(g){if((g[0]==='f'&&S.fav===false)||(g[0]==='b'&&S.bd===false))return;var n=S.r.filter(function(x){return x.g===g[0]}).length;if(n)h+=44+66*n});return Math.max(0,154+h-760)}

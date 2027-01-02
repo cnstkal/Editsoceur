@@ -23,7 +23,12 @@
     if(e>0)K.rr(0,y,393,900-y,26,'rgba(52,62,82,'+.95*e+')');
     K.rr(0,y,393,900-y,26,'rgba(255,255,255,'+.24*(1-e)+')','rgba(255,255,255,.35)',.8);K.rr(179,y+12,35,4,2,'rgba(255,255,255,.75)');
     K.clip(0,y+26,393,852-y-26,0,function(){for(var i=0,m=an?Math.max(n,3):3;i<m;i++){(function(i){var d=S.g[i],im=d&&KV.pic(d),X=16+(i%3)*121,Y=y+28+Math.floor(i/3)*STEP-off;
-      if(Y>852||Y+159<0)return;if(im)K.clip(X,Y,119,159,10,function(){K.cover(im,X,Y,119,159)});else K.rr(X,Y,119,159,10,'#d9dce1')})(i)}})}
+      if(Y>852||Y+159<0)return;if(im)K.clip(X,Y,119,159,10,function(){K.cover(im,X,Y,119,159)});else K.rr(X,Y,119,159,10,'#d9dce1')})(i)}});
+    /* 터치 표시(기본 꺼짐): 판을 잡고 올리고, 사진을 밀고, 도로 내림 */
+    if(an&&window.TOUCH){var g=K.c(),c=function(v){return Math.min(1,Math.max(0,v))},m=c(p.end&&an.out?(u-p.end)/MOVE:0);
+      if(an.inn)TOUCH.dot(g,196.5,y+24,Math.min(c((u-IN+.25)/.16),c((IN+MOVE*.6-u)/.16)));
+      if(p.sc)TOUCH.scroll(g,{u:u,a:2,T:p.sc,off:p.dist*ease((u-2)/p.sc)},393,700,TOPY);
+      if(an.out)TOUCH.dot(g,196.5,y+24,Math.min(c((u-p.end+.25)/.16),c((.75-m)/.2)))}}
   /* MP4: 누르면 사진을 다 읽은 뒤 만듦. 미리보기 창에서 등장·퇴장을 고름 */
   function video(){if(S.post===false)return{err:"'게시물 칸'이 숨겨져 있어요. '보이기'로 바꿔 주세요."};
     var g=S.g.slice(),me=ME;

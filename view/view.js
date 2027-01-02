@@ -77,8 +77,11 @@ d.dots=function(x,y,t,c){[0,1,2].forEach(function(i){var ph=(((t||0)*1.5-i*.16)%
 /* 대화 줄마다 하나씩 나오는 영상 시간표 */
 d.steps=function(lens){var f={slow:1.35,mid:1,fast:.75}[d.spd()],at=[],t=.5;lens.forEach(function(n){at.push(t);t+=Math.min(2.2,.95+n*.035)*f});return{sec:t+2.2,at:function(u){var n=0;while(n<at.length&&u>=at[n])n++;return{n:n,u:u,at:at}}}};
 var TOP=0;
-function one(ctx,h,bg){var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;if(d.its)d.its=[];
-  K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;ctx.restore()}},0,{exit:false,bg:bg});return bot}
+/* 터치 표시(touch.js, 기본 꺼짐): 영상에서만. 스크롤은 여기서, 누르는 자리는 화면마다 d.hit */
+var SW=null;function tch(){return !!(d.anim&&window.TOUCH&&TOUCH.on())}
+d.hit=function(at,x,y){if(tch())TOUCH.hit(K.c(),d.anim.u,at,x,y)};d.swipe=function(k,h,side){if(tch())TOUCH.swipe(K.c(),k,P.w||393,h,TOP,side)};
+function one(ctx,h,bg){O.touch=tch();var W=P.w||393,s=ctx.canvas.width/W,bot=0;O.dark=P.dark?!!P.dark(d):false;O.key=false;if(d.its)d.its=[];
+  K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;if(SW&&tch())TOUCH.scroll(ctx,SW,W,h,TOP,P.dir&&dir==='up');SW=null;ctx.restore()}},0,{exit:false,bg:bg});return bot}
 var probe=document.createElement('canvas').getContext('2d');
 function now(){wait=0;if(!P)return;if(oldBox)flip(d.v('iR')==='16:9'&&!P.wide||!!(P.off&&P.off(d)));if(OFF)return;try{
   var W=P.w||393,px=W>500?2:3;d.anim=null;
@@ -110,7 +113,7 @@ d.spd=function(){return spd};
 /* 스크롤 방향(P.dir 인 화면): 'down' 위에서 아래로, 'up' 아래에서 위로 */
 var dir='down';d.dir=function(){return dir};
 d.scroll=function(dist){if(!(dist>0))return{sec:3,at:function(){return{off:0}}};var v=SPD[spd],r=Math.min(.4,dist/v),T=dist/v+r,a=.8;
-  return{sec:a+T+1.2,at:function(u){var t=Math.max(0,Math.min(T,u-a)),x=t<r?v*t*t/(2*r):t>T-r?dist-v*(T-t)*(T-t)/(2*r):v*(t-r/2);return{off:x}}}};
+  return{sec:a+T+1.2,at:function(u){var t=Math.max(0,Math.min(T,u-a)),x=t<r?v*t*t/(2*r):t>T-r?dist-v*(T-t)*(T-t)/(2*r):v*(t-r/2);SW={u:u,a:a,T:T,off:x};return{off:x}}}};
 /* 영상 저장을 누르면 뜨는 미리보기: 되풀이해 보여 주고, 빠르기를 여기서 고른 뒤 저장 */
 function preview(){var q0=P.video(d);if(!q0||q0.err){alert(q0&&q0.err||'넣은 대화가 없어요.');return}
   var W=P.w||393,Hh=P.vh||808,box=document.createElement('div'),btn='flex:1;height:48px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;';

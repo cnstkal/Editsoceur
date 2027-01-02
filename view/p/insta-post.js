@@ -27,5 +27,6 @@ VW.page({el:'#post',name:'instagram-post',vw:1080,vh:393*16/9,video:function(){r
  d.all('#vCmts .cm').forEach(function(c){var t=c.querySelector('.cm-t'),b=t.querySelector('b'),n=b?b.textContent:'';B=d.para([[n+' ',{w:600}],[t.textContent.slice(n.length).trim()]],20,B+4,325,14,20,ink);I.q('heart',366,B-26,14,sb)});
  /* 누르는 손가락 */
  if(dbl)big(T-START,196.5,Y+h*.6,hx,A);
- if(an&&!dbl){var f=K.S(T,.8,.2,1)-K.S(T,1.3,.3,1);if(f>.01)K.G({a:Math.min(1,f)*.55},function(){K.cir(hx,A,17*(1.3-.3*Math.min(1,f)),'rgba(140,140,150,.75)','rgba(255,255,255,.9)',1.5)})}
+ if(an&&!dbl){var f=K.S(T,.8,.2,1)-K.S(T,1.3,.3,1);if(f>.01)K.touch(hx,A,Math.min(1,f))}
+ if(dbl)[START-.2,START].forEach(function(b){var f=K.IO(T,b-.08,b+.1,.06);if(f>0)K.touch(196.5,Y+h*.6,f)});
  return B+14}})})();

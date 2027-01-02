@@ -59,10 +59,17 @@ function render(){var run=++shown;box.innerHTML='';
   list();
   (async function(){for(var i=0;i<SCREENS.length;i++){if(run!==shown)return;try{var r=await load(SCREENS[i].k),src=await r.frame(r.sec*.7),cv=cvs[i];cv.width=240;cv.height=Math.round(240*src.height/src.width);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height)}catch(e){console.warn(SCREENS[i].k,e)}}})()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ps-side .ps-seg button');if(!b||b.textContent!=='영상')return;setTimeout(function(){shown++;drop();chain=Promise.resolve();render()},0)},true);
+/* 화면 a 에서 b 로 갈 때 누를 자리(가로·세로 비율) */
+function TAPS(app,a,b){var back=[.07,.05];
+  if(app==='kakao'){if(a==='chats'&&(b==='chat'||b==='voice'||b==='face'))return[.45,.3];if(a==='friends'&&b==='myprofile')return[.15,.05];if(a==='friends'&&b==='profile')return[.4,.5];
+    if(a==='friends'||a==='chats')return b==='friends'?[.1,.935]:b==='chats'?[.3,.935]:[.4,.4];if(a==='voice'||a==='face')return[.5,.909];return back}
+  if(app==='telegram'){if(a==='list')return[.45,.44];if(a==='chat')return b==='call'?[.84,.09]:back;if(a==='call')return[.853,.88]}
+  if(app==='위챗'){if(a==='chat')return back;if(b==='chat')return[.45,.3];return b==='contacts'?[.375,.955]:[.125,.955]}
+  return[.5,.5]}
 /* ── 이어붙이기 ── */
 var PUSH=.4;
 async function build(){
-  var T=[],at=0,L=film();for(var i=0;i<L.length;i++){var r=await load(L[i]),f=await r.frame(0),move=i<L.length-1?PUSH:0;T.push({r:r,at:0,move:move,hold:+(S.hold||[])[i]||0,wait:0,w:f.width,h:f.height})}
+  var T=[],at=0,L=film();for(var i=0;i<L.length;i++){var r=await load(L[i]),f=await r.frame(0),move=i<L.length-1?PUSH:0;T.push({k:L[i],r:r,at:0,move:move,hold:+(S.hold||[])[i]||0,wait:0,w:f.width,h:f.height})}
   var W=886,H=Math.round(886*T[0].h/T[0].w);if(T[0].w>T[0].h){W=1600;H=Math.round(1600*T[0].h/T[0].w)}W&=~1;H&=~1;
   var buf=el('canvas'),bx=buf.getContext('2d');buf.width=W;buf.height=H;
   /* 화면 하나를 W×H 에 꽉 차지 않으면 가장자리 색으로 채워 가운데에 */
@@ -73,8 +80,11 @@ async function build(){
     if(!q.move||u<=q.r.sec+q.wait){await put(x,q,Math.min(u,q.r.sec),0);return}
     var k=(u-q.r.sec-q.wait)/q.move;k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
     await put(x,q,q.r.sec,-W*.3*k);x.fillStyle='rgba(0,0,0,'+.25*k+')';x.fillRect(0,0,W,H);await put(x,T[i+1],0,W*(1-k))}
+  /* 터치 표시(기본 꺼짐): 다음 화면으로 넘어가기 직전에 그 화면으로 가는 곳을 누름 */
+  function tap(x,t){if(!window.TOUCH||!TOUCH.on())return;T.forEach(function(q,i){var n=T[i+1];if(!n||q.w>q.h)return;var at=q.at+q.r.sec+q.wait,u=t-at;if(u<-.5||u>.4)return;var p=(window.PFTAP||TAPS)(APP,q.k,n.k),g=x,z=W/393,k=Math.max(0,Math.min(1,u/q.move));
+      TOUCH.hit(g,t,at-.03,p[0]*W-W*.3*k,p[1]*H,z)})}
   /* 머무는 시간은 빠르기와 상관없이 실제 초 */
-  var F={W:W,H:H,sec:0,draw:draw,use:function(rate){var at=0;T.forEach(function(q){q.wait=q.hold*rate;q.at=at;at+=q.r.sec+q.wait+q.move});F.sec=at}};return F}
+  var F={W:W,H:H,sec:0,draw:async function(x,t){await draw(x,t);tap(x,t)},use:function(rate){var at=0;T.forEach(function(q){q.wait=q.hold*rate;q.at=at;at+=q.r.sec+q.wait+q.move});F.sec=at}};return F}
 async function preview(){
   var pv=el('div','pf-pv'),card=el('div'),cv=el('canvas'),info=el('p','','화면을 불러오는 중...'),spd=el('div','r'),bar=el('div','r'),no=el('button','','닫기'),ok=el('button','on','저장'),rate=S.spd||1,F=null,closed=false,saving=false,t0=0;
   card.append(cv,info,spd,bar);pv.append(card);document.body.append(pv);no.type=ok.type='button';bar.append(no,ok);ok.disabled=true;

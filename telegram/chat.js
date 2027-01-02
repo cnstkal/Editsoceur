@@ -100,6 +100,7 @@ function paint(cv, px, u, P) {
     TGMO.head(D.room, typing ? '입력 중…' : '온라인', { blue: 1, lock: D.secret, av: pic ? 'tgpeer' : 'tg1' });
     if (D.comp || D.kb) TGMO.inbar(b, { s: typed, ph: D.ph || (D.secret ? '비밀 메시지' : ' '), on: caret, kb: D.kb ? 1 : 0, ps: press, sec: D.secret ? 1 : 0 });
     if (D.kb) IG.kb(1, keys);
+    if (an && D.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), u, e.send - .05, 362, b + 29); });
   });
 }
 var cv = $('cv'), store = TGI.store('editsoceur-tg-chat-v1', DEF, function (d) { return Array.isArray(d.items); });

@@ -80,7 +80,12 @@ function geo(){var m=A.key==='buddy'?1.25:1;return[Math.round(P.W*m),Math.round(
 function place(x,cv,T,px){if(T.base!=null){var r=rect(T),pw=off.width*T.k,ph=off.height*T.k,px0=(r.x+r.w/2)*px-pw/2,py0=(r.y+r.h/2)*px-ph/2;x.drawImage(off,px0,py0,pw,ph);return{x:px0,y:py0,w:pw,h:ph}}var k=Math.min(1,cv.width/(T.w*px),cv.height/(T.h*px)),w=off.width*k,h=off.height*k;x.drawImage(off,(cv.width-w)/2,(cv.height-h)/2,w,h);return{x:(cv.width-w)/2,y:(cv.height-h)/2,w:w,h:h}}
 function arrow(x,px,py,k,z){x.save();x.translate(px,py);z*=(window.CURSOR_K?CURSOR_K():1)*(1-.3*Math.max(0,Math.min(1,k||0)));if(k>0&&k<1&&A.key!=='buddy'){x.strokeStyle='rgba(0,0,0,'+(1-k)+')';x.lineWidth=1.4*z;x.beginPath();x.arc(0,0,4*z+14*z*k,0,7);x.stroke()}x.scale(z,z);x.beginPath();(A.key==='buddy'?[[0,0],[0,16.5],[3.8,13],[6.3,19],[9,17.9],[6.5,12],[11.6,12]]:[[0,0],[0,16],[1,16],[4,13],[5,13],[7,18],[9,18],[9,17],[7,12],[11,12],[11,11]]).forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=A.key==='buddy'?1:1.2;x.strokeStyle='#000';x.stroke();x.restore()}
 function ease(v){return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
-function film(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
+/* 터치 표시(touch.js, 기본 꺼짐): 폰 화면은 다음 화면으로 넘어가기 직전에 누름 */
+function tap(a,b){if(A.key==='facetime')return a==='facetime-incoming'?[.8,.87]:[.5,.5];
+  if(A.key==='blind'){if(a==='bl-scroll'&&b==='bl-open')return[.45,.45];if(a==='bl-open'&&b==='bl-comment')return[.45,.93]}return[.5,.5]}
+function film(cv,t,px,bg){film0(cv,t,px,bg);if(!TOUCH[A.key]||A.key==='chollian'||!window.TOUCH||!window.TOUCH.on())return;
+  var x=cv.getContext('2d'),now=Math.min(t*rate(),P.total),g=geo();P.T.forEach(function(q,i){var n=P.T[i+1];if(!n)return;var p=tap(q.s.c.id,n.s.c.id),r=rect(q);window.TOUCH.hit(x,now,q.at+q.d+q.wait-.03,(r.x+r.w*p[0])*px,(r.y+r.h*p[1])*px,px)})}
+function film0(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Math.round(g[1]*px);cv.width=W;cv.height=H;var x=cv.getContext('2d');
   if(bg!=='none'){x.fillStyle=A.key==='buddy'?'#3a6ea5':bg||'#000';x.fillRect(0,0,W,H)}var T=P.T;if(!T.length)return;
   var now=Math.min(t*rate(),P.total),i=0;while(i<T.length-1&&now>=T[i].at+T[i].d+T[i].wait+T[i].move)i++;
   var q=T[i],u=now-q.at,go=GO[A.key],click=mouseOn()&&go,hide=!mouseOn()&&!TOUCH[A.key],from=fromOf(i),size=A.key==='buddy'?1:1.25;

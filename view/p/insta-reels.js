@@ -15,13 +15,13 @@ function video(){if(!list.length)return{err:'담은 화면이 없어요. 「애�
 function clip(o,u,dy){var t=u-o.a,g=K.c(),press=o.c.heart&&t>0?K.press(t,.72):0,v=o.c.heart?(t>.85?K.S(t,.85,.32,.5):0):0;
   K.G({dy:dy},function(){g.drawImage(o.c.im,0,44,393,VH);var y=HY-CUT;
     K.G({s:1-.15*press,x:363,y:y},function(){if(v>0)I.heart(363,y,32,v,W);else I.ib('heart',363,y,32,{c:W})});d.mid(count(o.c,v>.4),363,y+30,12.5,600,W);
-    if(o.c.heart){var f=K.S(t,.55,.2,1)-K.S(t,1.05,.3,1);if(f>.01)K.G({a:Math.min(1,f)*.55},function(){K.cir(363,y,19*(1.3-.3*Math.min(1,f)),'rgba(160,160,170,.8)',W,1.5)})}
+    if(o.c.heart){var f=K.S(t,.55,.2,1)-K.S(t,1.05,.3,1);if(f>.01)K.touch(363,y,Math.min(1,f))}
     var by=756-CUT;K.rr(0,by,393,2,0,'rgba(255,255,255,.3)');K.rr(0,by,393*Math.max(0,Math.min(1,t/o.h)),2,0,W)})}
 function chrome(dy){if(d.shown('#rlTop')){K.txt('릴스',22,92,24,700,W);K.txt('친구',22+K.tw('릴스',24,700)+16,92,24,700,'rgba(255,255,255,.55)');I.ib('cam',361,83,27,{c:W})}
  if(!d.c('iNavOff'))K.G({dy:-dy},function(){I.nav(1,{d:1,bd:0});d.av(d.u('.rlnav .ni:last-child i')||d.u('.rlnav .ni:last-child'),332,802,13)})}
 VW.page({el:'#rl',name:'instagram-reels',cap:'#rl',scroll:'넘기는 속도',vw:1080,vh:VH,bg:'#000',video:video,css:'#rl{height:auto!important;aspect-ratio:393/808!important}#rl .rlpg{position:absolute!important;left:0!important;right:0!important;width:100%!important;top:88.1%!important;bottom:auto!important;height:2px!important;margin:0!important}',draw:function(){var an=d.anim;
  if(an&&an.p){var u=an.u,l=an.p.l,sw=an.p.sw,i=0;while(i<l.length-1&&u>=l[i].a+l[i].h+sw)i++;var o=l[i],k=i<l.length-1?Math.max(0,Math.min(1,(u-o.a-o.h)/sw)):0,e=ease(k);
-   clip(o,u,-e*VH);if(k>0)clip(l[i+1],u,(1-e)*VH);chrome(CUT);return 852}
+   clip(o,u,-e*VH);if(k>0)clip(l[i+1],u,(1-e)*VH);chrome(CUT);d.swipe(k,VH);return 852}
  /* 미리보기(808)와 담기(9:16, 머리·아래 탭·하트·막대는 영상에서 그림) */
  var cap=!!(an&&an.cap),H=cap?VH:808,cut=808-H,u2=d.u('#rlBg')||d.u('#rl');K.rr(0,0,393,860,0,getComputedStyle(d.q('#rl')).backgroundColor);if(u2)d.img(u2,0,44,393,H);
  K.G({dy:-cut},function(){if(u2)K.rr(0,500,393,352,0,K.grad(0,500,0,852,['rgba(0,0,0,0)','rgba(0,0,0,.55)']));
