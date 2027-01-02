@@ -1,7 +1,7 @@
 /* 음악 플레이리스트: music/base.js 의 detail·row */
 (function(){var d=VW.d,K=d.K,PK='#fa2d48',ink='#000',sub='#8a8a8e';
 function im(u,i,x,y,s,r){var p=d.pic(u);if(p)K.clip(x,y,s,s,r,function(){K.cover(p,x,y,s,s)});else MU.art(i%6,x,y,s,r)}
-var VH=393*16/9,end=852;
+var VH=(VW.d.VH||393*16/9),end=852;
 /* 영상: 위 단추와 아래 탭은 두고 곡 목록 끝까지 스크롤(9:16) */
 VW.page({el:'#cap',name:'playlist',scroll:'스크롤 속도',vw:1080,vh:VH,video:function(){return d.scroll(end-(44+VH-83))},
  draw:function(){var an=d.anim,off=an?an.off:0,L=d.all('#vList li');K.rr(0,0,393,20000,0,'#fff');K.G({dy:-off},function(){K.shade(22,8.8,'rgba(0,0,0,.3)',function(){K.rr(81.5,112,230,230,12,'#777')});im(d.src(d.q('#vCv')),4,81.5,112,230,12);

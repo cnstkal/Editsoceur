@@ -1,5 +1,5 @@
 /* 틱톡 LIVE. 영상(9:16): 채팅이 하나씩 올라오고(한 번에 4개까지, 그보다 오래된 것은 흐려지며 사라짐) 하트 수·시청자 수가 늘어남 */
-(function(){var d=VW.d,T=TO,K=d.K,V=TTV,W='#fff',G='rgba(30,30,32,.42)',VH=393*16/9,MAX=4,PHOTO=1;
+(function(){var d=VW.d,T=TO,K=d.K,V=TTV,W='#fff',G='rgba(30,30,32,.42)',VH=(VW.d.VH||393*16/9),MAX=4,PHOTO=1;
 function clamp(k){return Math.max(0,Math.min(1,k))}
 function out(k){return 1-Math.pow(1-clamp(k),3)}
 /* '3.7만', '1,204', '2K' → 숫자 */

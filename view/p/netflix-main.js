@@ -1,5 +1,5 @@
 /* 넷플릭스 홈: netflix/m/scenes.js 의 home(히어로·단추) 과 base.js 의 row·num·dock. 영상은 9:16, 머리·하단 바는 제자리에서 목록만 스크롤 */
-(function(){var d=VW.d,K=d.K,N=NX,n=d.nf,VH=393*16/9,end=852;
+(function(){var d=VW.d,K=d.K,N=NX,n=d.nf,VH=(VW.d.VH||393*16/9),end=852;
  /* 순위 숫자: base.js 의 num 모양. 숫자 아랫선을 포스터 아랫선에 맞추고, 오른쪽 1/3 쯤이 포스터에 가려지게 */
  function rank(s,x,bottom){var g=K.c();g.save();g.font='900 150px Pretendard,sans-serif';var m=g.measureText(s),l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight,dc=m.actualBoundingBoxDescent,w=l+r,bx=x+l,by=bottom-dc-2;g.lineWidth=4.5;g.strokeStyle='#9a9a9a';g.lineJoin='round';g.strokeText(s,bx,by);g.fillStyle='#0b0b0b';g.fillText(s,bx,by);g.restore();return w}
  function wid(s){var g=K.c();g.save();g.font='900 150px Pretendard,sans-serif';var m=g.measureText(s);g.restore();return m.actualBoundingBoxLeft+m.actualBoundingBoxRight}

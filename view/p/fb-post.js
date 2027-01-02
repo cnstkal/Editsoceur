@@ -2,7 +2,7 @@
 (function(){var d=VW.d,F=FB,K=d.K,q=F.q;
 function bg(y,h){K.rr(0,y,393,h,0,O_()?'#111':'#c9ccd1')}function O_(){return K.O.dark}
 /* 영상(9:16): 머리와 아래 댓글 입력칸은 그대로 두고 그 사이를 스크롤(방향·속도는 미리보기 창에서) */
-var VH=393*16/9,end=0;
+var VH=(VW.d.VH||393*16/9),end=0;
 VW.page({el:'#shot',name:'facebook-post',scroll:true,dir:true,vw:1080,vh:VH,
  video:function(){var dist=Math.max(0,end-(d.shown('#commentBar')?44+VH-62:44+VH)),c=d.scroll(dist);return d.dir()==='up'?{sec:c.sec,at:function(u){return{off:dist-c.at(u).off}}}:c},
  draw:function(){var an=d.anim,ik=F.ik(),sb=F.sb();K.rr(0,0,393,20000,0,F.bgc());F.ib('back',26,82,25);d.mid(d.cut(d.t('#vTitle'),270,17,700),196.5,88,17,700,ik);F.ib('find',365,82,24);K.rr(0,110,393,.8,0,F.LN());var y=111;

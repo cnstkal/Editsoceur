@@ -1,13 +1,15 @@
-/* 화면마다 페이지가 따로인 앱(카카오톡·텔레그램·위챗·비리얼)의 '영상' 탭(사용자 요청): 화면을 담아 순서대로 이어붙여 저장.
-   다른 화면은 그 페이지를 안 보이는 틀(iframe, ?pf=1)로 열어 저장해 둔 그대로 그려 온다. 탭 줄을 만드는 스크립트(studio.js·ps-tabs.js) 앞에 불러온다.
-   틀 안에서는 PFOPEN(id) → {sec, frame(t) → 캔버스} 만 내놓음. 페이지가 window.PF(id) 를 두면 그것을, 아니면 카카오(KV)·iOS(IOS26) 것을 씀. */
+/* 화면마다 페이지가 따로인 앱의 '화면' 탭(그림 카드로 화면 고르기)과 '영상' 탭(사용자 요청): 화면을 담아 순서대로 이어붙여 저장.
+   다른 화면은 그 페이지를 안 보이는 틀(iframe, ?pf=1)로 열어 저장해 둔 그대로 그려 온다. 탭은 페이지가 만든 탭 줄(.ps-seg)의 맨 앞·맨 뒤에 나중에 끼운다.
+   틀 안에서는 PFOPEN(id) → {sec, frame(t) → 캔버스} 만 내놓음. window.PF(id) → view 그림(VW.pf) → 카카오(KV) → iOS(IOS26) → html2canvas 사진 순으로 씀.
+   새 앱은 APPS 에 [키, 이름, 페이지, 화면 번호]를 더하고, 카드 그림은 node thumbs/make.js 로 만든다(thumbs/). */
 (function(){
 var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 var fontsReady=function(){return Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),sleep(6000)])};
 if(/[?&]pf=1/.test(location.search)){
   window.PFOPEN=async function(id){
     if(window.PREADY)await window.PREADY;await fontsReady();
-    if(window.PF)return window.PF(id);
+    if(window.PF){await sleep(500);return window.PF(id)}
+    if(document.querySelector('script[data-v]')){for(var w=0;w<150&&!window.VIEW_OK;w++)await sleep(100);if(window.VIEW_OK&&VW.pf){await sleep(900);return VW.pf()}}
     if(window.KV){var c=document.createElement('canvas'),x=c.getContext('2d');c.width=886;c.height=1822;await sleep(400);
       var shot=function(an){KV.anim=an;KV.frame(x,'#fff');KV.anim=null;return c},q=window.PFV&&window.PFV();
       if(!q||q.err){return{sec:2.5,frame:function(){return shot(null)}}}
@@ -15,6 +17,7 @@ if(/[?&]pf=1/.test(location.search)){
       return{sec:m.sec,frame:function(t){return shot(m.anim(Math.min(t,m.sec)))}}}
     if(window.IOS26){var s=IOS26.ALL[+id||0],cv=document.createElement('canvas');await sleep(900);var d=s.c.dur;
       return{sec:d+.6,frame:function(t){s.vid=1;try{IOS26.draw(cv,s,Math.min(t,d),886/393,'#000000')}finally{s.vid=0}return cv}}}
+    if(window.html2canvas){await sleep(700);var e=document.querySelector('#cap,#snap,#shot,.ps-frame,.ps-stage>*'),h=await html2canvas(e,{scale:Math.min(4,1080/e.offsetWidth),useCORS:true,backgroundColor:'#fff',logging:false});return{sec:2.5,frame:function(){return h}}}
     throw new Error('pf')};
   return;
 }
@@ -23,9 +26,35 @@ var APPS={
   kakao:B([['friends','친구 목록','friends.html'],['profile','상대 프로필','profile.html?who=other'],['myprofile','내 프로필','profile.html?who=me'],['chats','채팅 목록','chats.html'],['chat','채팅방','chat.html'],['voice','보이스톡','call.html?mode=v'],['face','페이스톡','call.html?mode=f']]),
   telegram:B([['list','채팅 목록','list.html'],['chat','대화방','chat.html'],['call','통화','call.html'],['pc','PC','pc.html']]),
   '위챗':B([['chats','채팅','chats.html'],['contacts','대화 상대','contacts.html'],['chat','대화방','chat.html']]),
-  bereal:B([['feed0','친구 피드','feed.html',0],['feed1','올려야 볼 수 있는 피드','feed.html',1],['feed2','게시물 자세히','feed.html',2],['time0','잠금 화면 알림','time.html',0],['time1','홈 화면 배너','time.html',1],['time2','2분 카운트다운','time.html',2],['rm0','RealMoji 고르기','realmoji.html',0],['rm1','누가 반응했는지','realmoji.html',1],['cm0','댓글 화면','comments.html',0],['cm1','댓글 쓰기','comments.html',1],['pr0','내 프로필','profile.html',0],['pr1','친구 프로필','profile.html',1],['mem0','추억 달력','memories.html',0],['mem1','그날의 비리얼','memories.html',1],['mem2','올해의 비리얼 모음','memories.html',2]])};
-var APP=decodeURIComponent(location.pathname.split('/').slice(-2)[0]),SCREENS=APPS[APP],ed=document.querySelector('.ps-edwrap .editor')||document.querySelector('.editor');
-if(!SCREENS||!ed)return;
+  bereal:B([['feed0','친구 피드','feed.html',0],['feed1','올려야 볼 수 있는 피드','feed.html',1],['feed2','게시물 자세히','feed.html',2],['time0','잠금 화면 알림','time.html',0],['time1','홈 화면 배너','time.html',1],['time2','2분 카운트다운','time.html',2],['rm0','RealMoji 고르기','realmoji.html',0],['rm1','누가 반응했는지','realmoji.html',1],['cm0','댓글 화면','comments.html',0],['cm1','댓글 쓰기','comments.html',1],['pr0','내 프로필','profile.html',0],['pr1','친구 프로필','profile.html',1],['mem0','추억 달력','memories.html',0],['mem1','그날의 비리얼','memories.html',1],['mem2','올해의 비리얼 모음','memories.html',2]]),
+  instagram:B([['post','게시물','post.html'],['comments','댓글','comments.html'],['story','스토리','story.html'],['live','라이브','live.html'],['dm','DM','dm.html'],['videocall','영상 통화','videocall.html'],['reels','릴스','reels.html'],['profile','프로필','profile.html']]),
+  twitter:B([['timeline','타임라인','timeline.html'],['tweet','트윗 상세','tweet.html'],['profile','프로필','profile.html'],['search','검색','search.html'],['notify','알림','notify.html'],['dm','쪽지','dm.html']]),
+  tiktok:B([['feed','피드','tiktok.html'],['comments','댓글','tiktok-comments.html'],['live','라이브','tiktok-live.html']]),
+  youtube:B([['home','홈 타임라인','timeline.html'],['channel','채널','channel.html'],['detail','영상 상세','detail.html'],['comments','댓글','comments.html']]),
+  'youtube/pc':B([['home','메인 PC','home-pc.html'],['channel','채널 PC','channel-pc.html'],['detail','영상 상세 PC','detail-pc.html']]),
+  netflix:B([['main','메인 화면','main.html'],['detail','상세 화면','detail.html'],['player','재생 화면','player.html']]),
+  'netflix/pc':B([['profile','프로필 선택 PC','profile-pc.html'],['play','재생바 PC','netflix-playback-pc.html']]),
+  music:B([['play','재생','play.html'],['lyrics','가사','lyrics.html'],['home','보관함','music-home.html'],['list','플레이리스트','playlist.html']]),
+  soundcloud:B([['search','검색 화면','SoundCloudMain.html'],['play','재생 화면','SoundCloudPlayback.html']]),
+  sumone:B([['home','홈','home.html'],['reveal','답변 열기','reveal.html'],['cal','썸로그 달력','cal.html'],['anv','기념일','anv.html']]),
+  fromm:B([['list','목록','list.html'],['chat','채팅','fromm.html'],['artist','아티스트 프로필','artist.html']]),
+  bubble:B([['chat','대화방','bubble.html'],['profile','아티스트 프로필','profile.html'],['anniv','기념일','anniv.html']]),
+  weverse:B([['post','게시글','weversepost.html'],['story','스토리','weversestory.html'],['dm','DM','weversedm.html']]),
+  everytime:B([['board','게시판','board.html'],['post','게시물','post.html'],['dm','쪽지','dm.html']]),
+  community:B([['list','카페 게시판','daum-list.html'],['post','카페 게시글','daum-post.html'],['write','카페 글쓰기','daum-write.html']]),
+  dcinside:B([['list','갤러리 목록','list.html'],['post','게시글','post.html'],['write','글쓰기','write.html']]),
+  '네이버블로그':B([['main','메인','main.html'],['my','내 페이지','myblog.html'],['post','게시글','post1.html']]),
+  discord:B([['server','서버 채팅','discord.html'],['dm','DM','dm.html'],['voice','음성·영상 통화','voice.html']]),
+  google:B([['search','검색','google search.html'],['robot','로봇이 아닙니다','recaptcha.html']]),
+  naver:B([['search','검색 기록','search.html'],['profile','인물 프로필','profile.html']]),
+  chatgpt:B([['chat','채팅','chat.html'],['pc','채팅 PC','gpt-pc.html']]),
+  pinterest:B([['home','홈','home.html'],['detail','핀 상세','detail.html']]),
+  daangn:B([['main','메인','main.html'],['detail','상품 상세','detail.html'],['chat','채팅','chat.html']]),
+  webtoon:B([['main','메인','main.html'],['detail','작품 상세','detail.html'],['viewer','뷰어','viewer.html']]),
+  gallery:B([['photos','사진','photos.html'],['gallery','갤러리','gallery.html'],['folder','앨범','photosfolder.html'],['detail','사진 상세','detail.html']])};
+var PATH=decodeURIComponent(location.pathname).split('/'),DIR=PATH[PATH.length-2],FILE=PATH[PATH.length-1],pg=function(s){return s.p.split('?')[0]};
+var APP=Object.keys(APPS).filter(function(k){return k.split('/')[0]===DIR&&APPS[k].some(function(s){return pg(s)===FILE})})[0],SCREENS=APPS[APP];
+if(!SCREENS)return;
 var KEY='pagefilm-'+APP,S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var byKey=function(k){return SCREENS.filter(function(s){return s.k===k})[0]},film=function(){return(S.film||[]).filter(byKey)};
@@ -39,38 +68,79 @@ function load(k){if(frames[k])return frames[k].p;var s=byKey(k),f=document.creat
     var t=setTimeout(function(){no(new Error('timeout'))},30000),who=null;try{who=localStorage.getItem('kakao_profile_who')}catch(e){}
     f.onload=async function(){try{for(var i=0;i<100&&!f.contentWindow.PFOPEN;i++)await sleep(100);var r=await f.contentWindow.PFOPEN(s.id);
         /* 내 프로필을 열어도 프로필 화면에서 고르던 것은 그대로 */if(APP==='kakao'&&who!==null)localStorage.setItem('kakao_profile_who',who);clearTimeout(t);ok(r)}catch(e){clearTimeout(t);no(e)}};
-    f.src=s.p+(s.p.indexOf('?')<0?'?':'&')+'pf=1';document.body.append(f)})});
+    f.src=encodeURI(s.p)+(s.p.indexOf('?')<0?'?':'&')+'pf=1';document.body.append(f)})});
   return o.p}
 /* ── 편집칸 ── */
-var pane=el('div','ps-pn');pane.setAttribute('data-t','영상');var box=el('div','pf');pane.append(box);ed.append(pane);
-var css=el('style');css.textContent='.pf h4{margin:14px 0 8px;font-size:14px}.pf .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pf .pf-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:0;border-radius:12px;background:#f5f6f8;font:inherit;font-size:12px;font-weight:700;color:#222;cursor:pointer}.pf .pf-grid canvas{width:100%;height:110px;object-fit:contain}.pf .pf-card{background:#f5f6f8;border-radius:14px;padding:10px 12px;margin:0 0 8px}.pf .pf-card b{display:block;font-size:13px;margin-bottom:8px}.pf .pf-ops{display:flex;gap:8px}.pf .pf-ops button{flex:1;height:38px;border:0;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#222}.pf .pf-ops button.x{background:#fde8ef;color:#d4285f}.pf .pf-card label{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700}.pf .pf-card input{flex:1;min-width:0;height:38px;border:0;border-radius:10px;padding:0 10px;font:inherit;background:#fff}.pf .pf-card select{flex:1;height:38px;border:0;border-radius:10px;font:inherit;background:#fff}.pf .pf-hint{font-size:12px;color:#8a8f98}.pf .pf-go{width:100%;height:52px;border:0;border-radius:14px;background:#e8457a;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}.pf .pf-go:disabled{opacity:.4}'
+var box=el('div','pf'),menu=el('div','pf');
+var css=el('style');css.textContent='.pf h4{margin:14px 0 8px;font-size:14px}.pf .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pf .pf-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:0;border-radius:12px;background:#f5f6f8;font:inherit;font-size:12px;font-weight:700;color:#222;cursor:pointer}.pf .pf-grid{gap:10px}.pf .pf-grid button{border:2px solid transparent;border-radius:14px;line-height:1.3;word-break:keep-all}.pf .pf-grid button.on{border-color:#e8457a;background:#fff0f5;color:#e8457a}.pf .pf-grid img{display:block;width:100%;height:112px;object-fit:contain}.ps-side .pf-off:not(#_):not(#__):not(#___){display:none!important}.pf{padding:0 0 4px}.pf .pf-card{background:#f7f8fa}.ps-side .pf .pf-card label:not(#_):not(#__):not(#___){display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;width:auto;margin:8px 0 0!important;padding:0!important;white-space:nowrap;font-size:13px!important}.ps-side .pf .pf-card label input:not(#_):not(#__):not(#___){flex:1;width:auto!important;min-width:0;height:42px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:12px!important;background:#fff!important;font-size:16px!important}.pf .pf-card{background:#f5f6f8;border-radius:14px;padding:10px 12px;margin:0 0 8px}.pf .pf-card b{display:block;font-size:13px;margin-bottom:8px}.pf .pf-ops{display:flex;gap:8px}.pf .pf-ops button{flex:1;height:38px;border:0;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#222}.pf .pf-ops button.x{background:#fde8ef;color:#d4285f}.pf .pf-card label{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700}.pf .pf-card input{flex:1;min-width:0;height:38px;border:0;border-radius:10px;padding:0 10px;font:inherit;background:#fff}.pf .pf-card select{flex:1;height:38px;border:0;border-radius:10px;font:inherit;background:#fff}.pf .pf-hint{font-size:12px;color:#8a8f98}.pf .pf-go{width:100%;height:52px;border:0;border-radius:14px;background:#e8457a;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}.pf .pf-go:disabled{opacity:.4}'
   +'.pf-pv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75)}.pf-pv>div{width:min(420px,100%);max-height:100%;overflow:auto;padding:14px;border-radius:18px;background:#fff}.pf-pv canvas{display:block;margin:0 auto;max-width:100%;max-height:56vh;background:#000}.pf-pv p{margin:8px 0;text-align:center;font-size:13px;color:#6f6f76}.pf-pv .r{display:flex;gap:8px;margin-top:8px}.pf-pv button{flex:1;height:46px;border:0;border-radius:14px;font:inherit;font-weight:700;background:#f2f3f5;color:#222;cursor:pointer}.pf-pv button.on{background:#e8457a;color:#fff}';
 document.head.append(css);
-var shown=0;
-function render(){var run=++shown;box.innerHTML='';
+/* ── 카드 그림: 미리 만든 그림(thumbs/), 이 기기에서 고친 화면은 고친 모습 ── */
+var ROOT=(document.currentScript&&document.currentScript.src||'').replace(/pagefilm\.js.*$/,''),TH='pfth:'+APP+':',dirty=false;
+function curKey(){var L=SCREENS.filter(function(s){return pg(s)===FILE});if(L.length<2)return L[0].k;
+  if(APP==='kakao'){var w=null;try{w=localStorage.getItem('kakao_profile_who')}catch(e){}if(FILE==='profile.html')return w==='me'?'myprofile':'profile';
+    var on=[].filter.call(document.querySelectorAll('.ps-seg button'),function(b){return b.textContent==='페이스톡'&&b.classList.contains('on')})[0];return on||/mode=f/.test(location.search)?'face':'voice'}
+  return L[0].k}
+function grab(){if(!dirty||APP==='bereal')return;try{var c=document.querySelector('#vwCv,.ps-stage canvas');if(!c||!c.width||c.width<50)return;var w=c.width,h=w<c.height?Math.min(c.height,w*808/393):Math.min(c.height,w*.63),o=el('canvas');o.width=w<c.height?160:240;o.height=Math.round(o.width*h/w);
+  var x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0,w,h,0,0,o.width,o.height);localStorage.setItem(TH+curKey(),o.toDataURL('image/jpeg',.8));dirty=false}catch(e){}}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.isTrusted&&!(e.target.closest&&e.target.closest('.pf')))dirty=true},true)});
+addEventListener('pagehide',grab);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.closest('.ps-side')&&(b.id==='reset'||/초기화/.test(b.textContent)))setTimeout(function(){dirty=true},0);else if(b&&b.closest('.ops'))dirty=true},true);
+function thumb(k){var i=el('img'),v=null;i.alt='';i.draggable=false;try{v=localStorage.getItem(TH+k)}catch(e){}i.src=v||ROOT+'thumbs/'+encodeURIComponent(APP.replace('/','-'))+'-'+k+'.webp?v=1';return i}
+/* ── 화면 탭 ── */
+function screens(){grab();menu.innerHTML='';var g=el('div','pf-grid'),me=curKey();menu.append(g);
+  SCREENS.forEach(function(s){var b=el('button',s.k===me?'on':'');b.type='button';b.append(thumb(s.k),s.n);b.onclick=function(){if(s.k!==me)location.href=encodeURI(s.p)};g.append(b)})}
+/* ── 영상 탭 ── */
+function render(){grab();box.innerHTML='';
   box.append(el('h4','','화면 담기'));var grid=el('div','pf-grid');box.append(grid);
-  var cvs=SCREENS.map(function(s){var b=el('button'),cv=el('canvas');b.type='button';cv.width=cv.height=2;b.append(cv,'+ '+s.n);b.onclick=function(){var a=(S.hold||[]).slice(0,film().length);a[film().length]=0;S.hold=a;S.film=film().concat(s.k);keep();list()};grid.append(b);return cv});
+  SCREENS.forEach(function(s){var b=el('button');b.type='button';b.append(thumb(s.k),'+ '+s.n);b.onclick=function(){var a=(S.hold||[]).slice(0,film().length);a[film().length]=0;S.hold=a;S.film=film().concat(s.k);keep();list()};grid.append(b)});
   var rest=el('div');box.append(rest);
   function list(){var L=film();rest.innerHTML='';rest.append(el('h4','','영상 순서 ('+L.length+')'));
     L.forEach(function(k,i){var d=el('div','pf-card'),ops=el('div','pf-ops');[['u','↑'],['d','↓'],['x','✕ 삭제']].forEach(function(a){var x=el('button',a[0]==='x'?'x':'',a[1]);x.type='button';
         x.onclick=function(){var n=film();var h=film().map(function(_,q){return +(S.hold||[])[q]||0});if(a[0]==='x'){n.splice(i,1);h.splice(i,1)}else{var j=a[0]==='u'?i-1:i+1;if(j<0||j>=n.length)return;n[i]=n[j];n[j]=k;var t=h[i];h[i]=h[j];h[j]=t}S.film=n;S.hold=h;keep();list()};ops.append(x)});d.append(el('b','',(i+1)+'. '+byKey(k).n),ops);{const hl=el('label','','머무는 시간(초)'),hs=el('input');hs.type='text';hs.inputMode='decimal';hs.autocomplete='off';hs.placeholder='0';hs.setAttribute('data-nokeep','');hs.value=(S.hold||[])[i]||'';hs.oninput=function(){const t=hs.value.replace(/[^\d.]/g,'');if(t!==hs.value)hs.value=t;const a=(S.hold||[]).slice();a[i]=Math.min(600,parseFloat(t)||0);S.hold=a;keep()};hl.append(hs);d.append(hl)};rest.append(d)});
     rest.append(el('p','pf-hint',L.length?'각 화면에서 고쳐 둔 그대로, 위 순서대로 이어져요.':'화면을 눌러 담아 주세요.'));
-    var go=el('button','pf-go','영상 저장');go.type='button';go.disabled=!L.length;go.onclick=preview;rest.append(go)}
-  list();
-  (async function(){for(var i=0;i<SCREENS.length;i++){if(run!==shown)return;try{var r=await load(SCREENS[i].k),src=await r.frame(r.sec*.7),cv=cvs[i];cv.width=240;cv.height=Math.round(240*src.height/src.width);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height)}catch(e){console.warn(SCREENS[i].k,e)}}})()}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ps-side .ps-seg button');if(!b||b.textContent!=='영상')return;setTimeout(function(){shown++;drop();chain=Promise.resolve();render()},0)},true);
+    var go=el('button','pf-go','영상 저장');go.type='button';go.disabled=!L.length;go.onclick=preview;if(!saver())rest.append(go)}
+  list();}
+/* 아래 줄에 영상 저장 단추가 있으면 이 탭에서는 그 단추가 이어붙인 영상을 저장(버디버디와 같음) */
+function saver(){return[].filter.call(document.querySelectorAll('.ps-side .ps-acts button,.ps-side .ps-savers button'),function(b){return /영상|MP4|애니메이션/.test(b.textContent)&&getComputedStyle(b).display!=='none'})[0]}
+window.addEventListener('click',function(e){if(open!=='film')return;var b=e.target.closest&&e.target.closest('button');if(!b||b!==saver())return;e.preventDefault();e.stopImmediatePropagation();if(film().length)preview();else alert('화면을 먼저 담아 주세요.')},true);
+/* ── 탭 끼우기: 페이지가 만든 탭 줄은 그대로 두고 맨 앞에 '화면', 맨 뒤에 '영상'. 줄을 다시 만들어도 다시 끼움 ── */
+var open='menu',bar=null,mine=[];
+function swap(){/* 우리 칸을 보일 때 원래 칸을 가림 */
+  [].forEach.call(document.querySelectorAll('.pf-off'),function(n){n.classList.remove('pf-off')});menu.hidden=open!=='menu';box.hidden=open!=='film';
+  mine.forEach(function(m){m.b.classList.toggle('on',m.k===open)});if(!open)return;
+  var side=bar.closest('.ps-side'),n=bar,skip=function(e){return e===menu||e===box||e.matches('script,style,.ps-acts,.acts,.ps-savers')||e.querySelector('.ps-acts,.ps-savers,#savePng,#anim')&&!e.querySelector('input,select,textarea')};
+  while(n&&n!==side){var q=n;while(q=q.nextElementSibling){if(skip(q))continue;if(q.querySelector('.ps-acts')){[].forEach.call(q.children,function(c){if(!skip(c)&&!c.contains(bar))c.classList.add('pf-off')});continue}q.classList.add('pf-off')}n=n.parentNode}
+  [].forEach.call(bar.children,function(b){if(!mine.some(function(m){return m.b===b}))b.classList.remove('on')});
+  open==='menu'?screens():render()}
+function fit(){var side=document.querySelector('.ps-side');if(!side)return;
+  var b=bar&&side.contains(bar)?bar:side.querySelector('.ps-seg');
+  if(!b){var e=side.querySelector('.ps-edwrap .editor,.editor,.ed');if(!e)return;b=el('div','ps-seg');var one=el('button','on','기본');one.type='button';b.append(one);e.parentNode.insertBefore(b,e)}
+  if(b!==bar){bar=b;var own=function(e){var t=e.target.closest('button');return t&&!mine.some(function(m){return m.b===t})?t:null};
+    /* 먼저 우리 칸을 닫고(줄을 다시 만드는 페이지도 있음), 페이지가 탭을 바꾼 뒤 고른 표시를 맞춤 */
+    b.addEventListener('click',function(e){if(own(e))open=''},true);
+    b.addEventListener('click',function(e){var t=own(e);if(!t)return;swap();if(t.parentNode===bar)[].forEach.call(bar.children,function(c){c.classList.toggle('on',c===t)})})}
+  var txt=[].filter.call(bar.children,function(c){return!mine.some(function(m){return m.b===c})}).map(function(c){return c.textContent}),want=[];
+  if(!side.querySelector('.sc-grid')&&SCREENS.length>1)want.push(['menu',txt.indexOf('화면')<0?'화면':'화면 고르기']);want.push(['film',txt.indexOf('영상')<0?'영상':'이어붙이기']);
+  if(!mine.length){mine=want.map(function(w){var b=el('button','',w[1]);b.type='button';b.onclick=function(){open=w[0];swap()};return{k:w[0],b:b}});if(want.length<2)open=''}
+  var moved=false;mine.forEach(function(m){if(m.b.parentNode!==bar){moved=true;m.k==='menu'?bar.prepend(m.b):bar.append(m.b)}});
+  if(bar.nextElementSibling!==menu){bar.after(menu,box);moved=true}
+  if(moved)swap()}
+function start(){fit();var side=document.querySelector('.ps-side');if(side)new MutationObserver(function(){if(!bar||!side.contains(bar)||mine.some(function(m){return m.b.parentNode!==bar}))fit()}).observe(side,{childList:true,subtree:true})}
+if(document.readyState==='complete')start();else document.addEventListener('DOMContentLoaded',start);
 /* 화면 a 에서 b 로 갈 때 누를 자리(가로·세로 비율) */
 function TAPS(app,a,b){var back=[.07,.05];
   if(app==='kakao'){if(a==='chats'&&(b==='chat'||b==='voice'||b==='face'))return[.45,.3];if(a==='friends'&&b==='myprofile')return[.15,.05];if(a==='friends'&&b==='profile')return[.4,.5];
     if(a==='friends'||a==='chats')return b==='friends'?[.1,.935]:b==='chats'?[.3,.935]:[.4,.4];if(a==='voice'||a==='face')return[.5,.909];return back}
   if(app==='telegram'){if(a==='list')return[.45,.44];if(a==='chat')return b==='call'?[.84,.09]:back;if(a==='call')return[.853,.88]}
   if(app==='위챗'){if(a==='chat')return back;if(b==='chat')return[.45,.3];return b==='contacts'?[.375,.955]:[.125,.955]}
-  return[.5,.5]}
+  /* 그 밖의 앱: 목록에서 앞쪽 화면으로 가면 뒤로 버튼, 아니면 가운데 */
+  var at=function(k){return SCREENS.indexOf(byKey(k))};return at(b)<at(a)?back:[.5,.45]}
 /* ── 이어붙이기 ── */
 var PUSH=.4;
 async function build(){
   var T=[],at=0,L=film();for(var i=0;i<L.length;i++){var r=await load(L[i]),f=await r.frame(0),move=i<L.length-1?PUSH:0;T.push({k:L[i],r:r,at:0,move:move,hold:+(S.hold||[])[i]||0,wait:0,w:f.width,h:f.height})}
-  var W=886,H=Math.round(886*T[0].h/T[0].w);if(T[0].w>T[0].h){W=1600;H=Math.round(1600*T[0].h/T[0].w)}W&=~1;H&=~1;
+  var W=886,H=Math.round(886*Math.max.apply(null,T.map(function(q){return q.h>q.w*1.6?Math.min(2.2,q.h/q.w):0}).concat(T[0].h/T[0].w>1.6?[]:[T[0].h/T[0].w])));if(T[0].w>T[0].h){W=1600;H=Math.round(1600*T[0].h/T[0].w)}W&=~1;H&=~1;
   var buf=el('canvas'),bx=buf.getContext('2d');buf.width=W;buf.height=H;
   /* 화면 하나를 W×H 에 꽉 차지 않으면 가장자리 색으로 채워 가운데에 */
   async function put(x,q,t,dx){var src=await q.r.frame(t),k=Math.min(W/src.width,H/src.height),w=src.width*k,h=src.height*k;
@@ -88,7 +158,7 @@ async function build(){
 async function preview(){
   var pv=el('div','pf-pv'),card=el('div'),cv=el('canvas'),info=el('p','','화면을 불러오는 중...'),spd=el('div','r'),bar=el('div','r'),no=el('button','','닫기'),ok=el('button','on','저장'),rate=S.spd||1,F=null,closed=false,saving=false,t0=0;
   card.append(cv,info,spd,bar);pv.append(card);document.body.append(pv);no.type=ok.type='button';bar.append(no,ok);ok.disabled=true;
-  no.onclick=function(){if(saving){closed=true}closed=true;pv.remove()};
+  no.onclick=function(){if(saving){closed=true}closed=true;pv.remove();drop()};
   [[.75,'느리게'],[1,'보통'],[1.35,'빠르게']].forEach(function(p){var b=el('button',rate===p[0]?'on':'',p[1]);b.type='button';b.onclick=function(){if(saving)return;rate=S.spd=p[0];if(F)F.use(rate);keep();t0=0;[].forEach.call(spd.children,function(q){q.className=q===b?'on':''});say()};spd.append(b)});
   function say(){if(F)info.textContent='영상 길이 약 '+(F.sec/rate).toFixed(1)+'초'}
   try{drop();chain=Promise.resolve();F=await build();F.use(rate)}catch(e){console.error(e);info.textContent='화면을 불러오지 못했어요. 닫고 다시 눌러 주세요.';return}
@@ -104,7 +174,7 @@ async function preview(){
       enc=new VideoEncoder({output:function(a,b){mux.addVideoChunk(a,b)},error:function(e){bad=e}});enc.configure(cfg);
       for(var i=0;i<n;i++){if(closed)throw new Error('stop');if(bad)throw bad;await F.draw(cx,Math.min(F.sec,i/fps*rate));var f=new VideoFrame(c,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(f,{keyFrame:i%(fps*2)===0});f.close();
         if(i%5===0)info.textContent='영상 만드는 중... '+Math.round(i/n*100)+'%';do{await sleep(0)}while(enc.encodeQueueSize>6&&!bad)}
-      await enc.flush();if(bad)throw bad;mux.finalize();var a=el('a');a.spvDone=1;a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download=APP+'-film.mp4';document.body.append(a);a.click();a.remove();closed=true;pv.remove()}
+      await enc.flush();if(bad)throw bad;mux.finalize();var a=el('a');a.spvDone=1;a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download=APP.replace('/','-')+'-film.mp4';document.body.append(a);a.click();a.remove();closed=true;pv.remove();drop()}
     catch(e){if(e.message!=='stop'){console.error(e);info.textContent='영상을 만들지 못했어요. 다시 눌러 주세요.';saving=false;ok.disabled=false}}
     if(enc&&enc.state!=='closed')enc.close()}}
 })();

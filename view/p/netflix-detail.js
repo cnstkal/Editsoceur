@@ -2,7 +2,7 @@
 (function(){var d=VW.d,K=d.K,N=NX,n=d.nf,W='#fff',SB=N.SB;/* 올린 영상: 지금 보이는 장면을 그림 */
  function frame(v,x,y,w,h){var s=Math.max(w/v.videoWidth,h/v.videoHeight),W2=v.videoWidth*s,H2=v.videoHeight*s;K.clip(x,y,w,h,0,function(){K.c().drawImage(v,x+(w-W2)/2,y+(h-H2)/2,W2,H2)})}
  function seek(v,t){return new Promise(function(r){if(Math.abs(v.currentTime-t)<.001){r();return}var done=function(){v.removeEventListener('seeked',done);r()};v.addEventListener('seeked',done);v.currentTime=t;setTimeout(done,1500)})}
- VW.page({el:'#nf',name:'netflix-detail',vw:1080,vh:393*16/9,
+ VW.page({el:'#nf',name:'netflix-detail',vw:1080,vh:(VW.d.VH||393*16/9),
  video:function(){var v=window.NFDV;if(!v||!v.videoWidth)return{err:'썸네일에 영상을 넣어 주세요.'};v.pause();var L=Math.min(120,v.duration||1);
   return{sec:L,live:function(){if(v.paused&&!v.seeking)v.play().catch(function(){})},prep:function(u){v.pause();return seek(v,Math.min(u,L-.001))},at:function(){return{}}}},
  draw:function(){var v=window.NFDV;if(v&&v.paused&&!d.anim&&!document.querySelector('.vw-an'))v.play().catch(function(){});K.rr(0,0,393,20000,0,'#141414');K.rr(0,0,393,56,0,'#000');if(v&&v.videoWidth)frame(v,0,56,393,219);else n.pic(d.u('#nV'),0,0,56,393,219);

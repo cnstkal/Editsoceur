@@ -1,7 +1,7 @@
 /* 인스타 프로필 */
 (function(){var d=VW.d,I=IG,K=d.K;
 /* 영상(9:16): 위 머리는 그대로, 아래로 스크롤. 사진 탭은 머리 아래에 붙음 */
-var VH=393*16/9,end=0,tabY=0;
+var VH=(VW.d.VH||393*16/9),end=0,tabY=0;
 VW.page({el:'#prof',name:'instagram-profile',scroll:true,vw:1080,vh:VH,video:function(){return d.scroll(end-(44+VH))},draw:function(){I.bg();var ink=PH.ink(),u=d.t('#vUn'),an=d.anim,off=an?an.off:0;
  function tabs(y){['grid','reel','rep','tag'].forEach(function(e,i){I.q(e,49+i*98.25,y+22,24,i?I.sb():ink)});K.rr(16,y+43,66,2,1,ink)}
  function head(){I.ib('back',28,82,26);K.txt(u,54,89,20,700,ink);if(d.shown('#vBadge'))I.vb(54+K.tw(u,20,700)+16,82.5,17);I.ib('bell',319,82,26);I.ib('more',363,82,26)}

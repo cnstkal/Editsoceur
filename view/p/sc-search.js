@@ -1,5 +1,5 @@
 /* 사운드클라우드 검색 화면: soundcloud/m/screens.js 의 srch('res'). 영상: 검색창·칩·아래 탭은 두고 끝까지 스크롤(9:16) */
-(function(){var d=VW.d,K=d.K,Q=SC,P=Q.P,q=Q.q,VH=393*16/9,end=852;
+(function(){var d=VW.d,K=d.K,Q=SC,P=Q.P,q=Q.q,VH=(VW.d.VH||393*16/9),end=852;
 function row(e,y,im){d.img(e.img,18,y,56,56,4,{no:function(){var m=d.pic(d.art(im));if(m)K.cover(m,18,y,56,56)}});K.txt(d.cut(e.t,250,15.5,600),86,y+19,15.5,600,P.tx());K.txt(d.cut(e.a,250,13.5,400),86,y+36.5,13.5,400,P.sb());q('playf',91,y+48.5,9,P.sb());K.txt(e.p+' · '+e.d,99,y+52.5,12,400,P.sb());q('dots',366,y+28,20)}
 VW.page({el:'.scr',name:'soundcloud-search',png:'#png',min:780,vw:1080,vh:VH,scroll:'스크롤 속도',dark:function(){return window.S.D.theme==='black'},
  video:function(){return d.scroll(end-(44+VH-66))},

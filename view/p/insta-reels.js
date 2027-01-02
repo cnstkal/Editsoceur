@@ -1,5 +1,5 @@
 /* 인스타 릴스. 화면을 담아 두고 위로 넘기며 이어 붙이는 영상(9:16): 머무는 시간·하트 누르기는 담은 화면마다, 넘기는 속도는 전체 */
-(function(){var d=VW.d,I=IG,K=d.K,W='#fff',VH=393*16/9,CUT=808-VH,HY=396;
+(function(){var d=VW.d,I=IG,K=d.K,W='#fff',VH=(VW.d.VH||393*16/9),CUT=808-VH,HY=396;
 var list=[],$=function(i){return document.getElementById(i)};
 function prep(c){c.im=new Image();c.im.src=c.img;return c}
 function db(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open('es_reels_list',1);o.onupgradeneeded=function(){o.result.createObjectStore('a')};o.onerror=function(){no(o.error)};

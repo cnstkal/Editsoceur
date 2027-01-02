@@ -1,6 +1,6 @@
 /* 틱톡 메인 화면: Edit_video 틱톡(tiktok/base.js 의 scene·nav)과 같은 배치에 편집칸 값을 넣어 그림. 팔로잉 옆 빨간 점은 없음.
    영상(9:16): 담은 화면을 머무는 시간만큼 보여 주고 위로 넘김. 좋아요 누르기, 재생바는 정한 %에서 시작해 흐름 */
-(function(){var d=VW.d,T=TO,K=d.K,W='#fff',RX=T.RX,RY=T.RY,NH=T.NH,VH=393*16/9,CUT=808-VH,PHOTO=15; /* 사진의 재생바는 15초짜리로 침 */
+(function(){var d=VW.d,T=TO,K=d.K,W='#fff',RX=T.RX,RY=T.RY,NH=T.NH,VH=(VW.d.VH||393*16/9),CUT=808-VH,PHOTO=15; /* 사진의 재생바는 15초짜리로 침 */
 var V=TTV,media=V.media,isv=V.isv,cover=V.cover,circle=V.circle,seek=V.seek,ready=V.ready,stop=V.stop;
 function dur(m){if(!isv(m))return PHOTO;var v=media(m);return isFinite(v.duration)&&v.duration>0?v.duration:PHOTO}
 /* 화면이 나타난 뒤 t 초일 때 재생 자리(초). 끝까지 가면 처음부터 */

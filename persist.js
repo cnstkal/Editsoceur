@@ -4,7 +4,7 @@
    window.psState.get/set/del 로 페이지 코드가 직접 상태(예: 사진 목록)를 저장할 수도 있음. */
 (function(){
 if(window.psState)return;
-var PAGE=location.pathname+(/[?&](who|k)=/.test(location.search)?location.search:''),KEY='ps-keep:'+PAGE,restoring=true; /* 복원이 끝나기 전에는 저장하지 않음 */
+var PAGE=location.pathname+(/[?&](who|k)=/.test(location.search)?location.search:''),KEY='ps-keep:'+PAGE,restoring=true,PF=/[?&]pf=1/.test(location.search); /* pf: 이어붙인 영상용 틀 안에서는 읽기만 함. 복원이 끝나기 전에는 저장하지 않음 */
 
 /* ---- IndexedDB (사진 등 큰 데이터) ---- */
 var dbp=null;
@@ -45,7 +45,7 @@ function fields(){
   }));
 }
 function snapshot(){
-  if(restoring)return;
+  if(restoring||PF)return;
   var o={};
   fields().forEach(function(el){
     var t=(el.type||'').toLowerCase();

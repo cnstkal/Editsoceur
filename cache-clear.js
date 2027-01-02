@@ -6,7 +6,7 @@
   // 모바일 저장 미리보기(save-preview.js)와 새로고침 내용 유지(persist.js)를 같은 폴더에서 함께 불러옴
   (function () {
     var me = document.currentScript, base = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/Editsoceur/";
-    ["save-preview.js?v=5", "persist.js?v=3", "ps-organize.js?v=12"].forEach(function (f) { var t = document.createElement("script"); t.src = base + f; (document.head || document.documentElement).appendChild(t); });
+    ["save-preview.js?v=5", "persist.js?v=4", "ps-organize.js?v=12"].forEach(function (f) { var t = document.createElement("script"); t.src = base + f; (document.head || document.documentElement).appendChild(t); });
   })();
   var KEY = "cc-sig:" + location.pathname;
 
@@ -32,7 +32,7 @@
   }
 
   function check() {
-    if (location.protocol === "file:") return;   // 파일로 열었을 때는 확인할 수 없음
+    if (location.protocol === "file:" || /[?&]pf=1/.test(location.search)) return;   // 파일로 열었을 때는 확인할 수 없음
     signature().then(function (sig) {
       var old = localStorage.getItem(KEY);
       localStorage.setItem(KEY, sig);

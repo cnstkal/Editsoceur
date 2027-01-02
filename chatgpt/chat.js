@@ -123,6 +123,12 @@ function load() {
 }
 $('reset').onclick = function () { if (!confirm('바꾼 내용을 모두 처음으로 되돌릴까요?')) return; store.clear(); load(); };
 $('savePng').onclick = function () { TGI.png(this, fonts, function (c) { paint(c, 3); }, 'chatgpt-chat.png'); };
+/* 이어붙인 영상(pagefilm.js)에서 부름 */
+window.PF = async function () {
+  await fonts(); await new Promise(function (r) { setTimeout(r, 600); });
+  var P = plan(), c = document.createElement('canvas');
+  return { sec: P.sec, frame: function (t) { paint(c, 886 / W, t, P); return c; } };
+};
 $('anim').onclick = function () {
   var b = this;
   fonts().then(function () {

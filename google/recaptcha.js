@@ -56,6 +56,13 @@ function setFrame(P,time){
  cur.style.transform='translate('+x+'px,'+y+'px) scale('+(pressed?.85:1)+')';
  P.ok.classList.toggle('pr',btnDown);
 }
+/* 이어붙인 영상(pagefilm.js)에서 부름: 누를 때마다 바뀌는 모습만 찍어 두고 화살표는 따로 그림 */
+window.PF=async function(){
+ var cap=$('cap'),P=plan(),A=[0],L=[],Z=3,c=document.createElement('canvas'),x=c.getContext('2d'),p=new Path2D('M5 3l14 8-6 1.5L16 21l-3 1.3L10 14.8 5.8 19z');
+ P.steps.forEach(function(s){A.push(s.click+.001);if(s.btn)A.push(s.click+.26)});cur.hidden=true;
+ for(var i=0;i<A.length;i++){setFrame(P,A[i]);L.push(await html2canvas(cap,{scale:Z,backgroundColor:'#fff',useCORS:true,logging:false}))}
+ return{sec:P.end,frame:function(t){setFrame(P,t);var k=0;A.forEach(function(a,i){if(t>=a)k=i});c.width=L[k].width;c.height=L[k].height;x.drawImage(L[k],0,0);
+  var m=cur.style.transform.match(/-?[\d.]+/g).map(Number),w=(cur.offsetWidth||24)/24;x.setTransform(Z,0,0,Z,m[0]*Z,m[1]*Z);x.scale(m[2]*w*(window.CURSOR_K?CURSOR_K():1),m[2]*w*(window.CURSOR_K?CURSOR_K():1));x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=1.2;x.lineJoin='round';x.fill(p);x.stroke(p);x.setTransform(1,0,0,1,0,0);return c}}};
 var MUX='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js';
 function loadMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var s=document.createElement('script');s.src=MUX;s.onload=ok;s.onerror=function(){s.remove();no(new Error('mp4-muxer 로딩 실패'))};document.head.appendChild(s)})}
 $('anim').onclick=function(){

@@ -19,7 +19,7 @@ D.head=function(w,cafe,board){var x=w-393,g=K.c();K.rr(0,0,w,99,0,CR);g.save();g
 D.page=function(o){var p={el:o.el,name:o.name,wide:true,get w(){return D.wide()?720:393},get min(){return D.wide()?405:808},draw:function(){var c=document.getElementById('vwCv');if(c)c.style.maxWidth=D.wide()?'720px':'390px';return o.draw(D.wide()?720:393)}};
  for(var k in o)if(k!=='el'&&k!=='name'&&k!=='draw')Object.defineProperty(p,k,Object.getOwnPropertyDescriptor(o,k));VW.page(p)};
 /* 머리는 두고 아래만 넘어가는 영상이 있는 화면 */
-D.scroller=function(name,top,body,head){var end=0;function H(){return D.wide()?405:393*16/9}
+D.scroller=function(name,top,body,head){var end=0;function H(){return D.wide()?405:(VW.d.VH||393*16/9)}
  D.page({el:'#cap',name:name,scroll:true,dir:true,get vw(){return D.wide()?1920:1080},get vh(){return H()},
   video:function(){var dist=Math.max(0,end+12-(44+H())),q=d.scroll(dist);return d.dir()==='up'?{sec:q.sec,at:function(u){return{off:dist-q.at(u).off}}}:q},
   draw:function(w){var an=d.anim,B;K.rr(0,0,w,20000,0,W);if(an){B=44+H();K.clip(0,top,w,Math.max(1,B-top),0,function(){K.G({dy:-an.off},function(){body(top,w)})})}else{end=body(top,w);B=Math.max(end+12,D.wide()?449:852)}head(w);return B}})};

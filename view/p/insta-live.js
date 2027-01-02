@@ -1,5 +1,5 @@
 /* 인스타 라이브. 영상(9:16): 댓글이 하나씩 올라오기 · 시청자 수 늘고 줄기, 하나만 또는 둘 다 */
-(function(){var d=VW.d,I=IG,K=d.K,W='#fff',VH=393*16/9;
+(function(){var d=VW.d,I=IG,K=d.K,W='#fff',VH=(VW.d.VH||393*16/9);
 /* '1,020'·'1.2만' 같은 시청자 수 읽고 같은 모양으로 쓰기 */
 function num(s){var m=String(s).replace(/,/g,'').match(/^\s*([\d.]+)\s*(만|천|K|M)?/i);if(!m)return NaN;return Math.round(+m[1]*({'만':1e4,'천':1e3,k:1e3,m:1e6}[(m[2]||'').toLowerCase()]||1))}
 function fmt(n,s){var u=(String(s).match(/(만|천|K|M)\s*$/i)||[])[1];if(!u)return n.toLocaleString('en-US');return(n/({'만':1e4,'천':1e3,k:1e3,m:1e6}[u.toLowerCase()])).toFixed(1).replace(/\.0$/,'')+u}

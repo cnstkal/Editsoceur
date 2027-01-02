@@ -1,5 +1,5 @@
 /* 프롬 목록. 영상(9:16): 위 제목과 아래 탭은 그대로 두고 목록만 스크롤 */
-(function(){var d=VW.d,F=FO,K=d.K,TX='#3c3b42',SB='#a4a4ab',VH=393*16/9,TOP=44,HEAD=112;
+(function(){var d=VW.d,F=FO,K=d.K,TX='#3c3b42',SB='#a4a4ab',VH=(VW.d.VH||393*16/9),TOP=44,HEAD=112;
 /* 목록 그리기 → 맨 아래 y */
 function list(){var v=FRLIST(),y=HEAD;
  function row(c,r){d.av(c.img,46,y+34,26);K.txt(d.cut(c.n,r?190:290,16.5,600),86,y+(c.s?31:40),16.5,600,TX);if(c.s)K.txt(d.cut(c.s,r?190:290,13.5),86,y+51,13.5,400,SB);if(r){var w=K.tw(r,14,600);d.fq('heart',361-w-10,y+35,15,F.PK,{f:F.PK});d.right(r,373,y+40,14,600,F.PK)}y+=68}

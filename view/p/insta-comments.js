@@ -1,7 +1,7 @@
 /* 인스타 댓글 */
 (function(){var d=VW.d,I=IG,K=d.K;
 /* 영상은 9:16 고정: 머리와 아래 입력칸은 그대로 두고 댓글만 스크롤 */
-var VH=393*16/9,BAR=110,end=0;
+var VH=(VW.d.VH||393*16/9),BAR=110,end=0;
 VW.page({el:'#cap',name:'instagram-comments',top:0,min:700,scroll:true,vw:1080,vh:VH,video:function(){return d.scroll(end-(VH-BAR))},draw:function(){I.bg();var ink=PH.ink(),sb=I.sb(),an=d.anim,y=72;
  function list(){
  d.all('#list .cm').forEach(function(c){y=d.it(y,function(){var g=function(s){var e=c.querySelector(s);return e?e.textContent.trim():''},hd=c.querySelector('.hd'),u=(hd.childNodes[0]||{}).textContent||'',a=c.querySelector('.av'),i=c.querySelector('.av'),x=64;u=u.trim()||(hd.querySelector('b')||{textContent:''}).textContent;

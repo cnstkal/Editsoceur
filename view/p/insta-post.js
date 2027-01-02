@@ -9,13 +9,13 @@ function big(u,x,y,tx,ty){if(u<=0||u>=.56)return;var p;if(u<.333){for(var i=1;BI
   var gr=g.createLinearGradient(3,20,21,6);gr.addColorStop(0,'#ff0844');gr.addColorStop(1,'#ff0099');g.fillStyle=gr;g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=10;
   g.fill(new Path2D('M12 21s-8.5-5.2-8.5-11A4.8 4.8 0 0 1 12 7.2 4.8 4.8 0 0 1 20.5 10c0 5.8-8.5 11-8.5 11z'));g.restore()}
 function less(s){return/^[\d,]+$/.test(s)&&+s.replace(/,/g,'')>0?(+s.replace(/,/g,'')-1).toLocaleString('en-US'):s}
-VW.page({el:'#post',name:'instagram-post',vw:1080,vh:393*16/9,video:function(){return{sec:3.2,at:function(u){return{t:u}}}},draw:function(){var an=d.anim,T=an?an.t:0,dbl=an&&d.v('likeHow')!=='btn',START=.9;I.bg();var u=d.t('#vName'),y=112,sb=I.sb();
+VW.page({el:'#post',name:'instagram-post',vw:1080,vh:(VW.d.VH||393*16/9),video:function(){return{sec:3.2,at:function(u){return{t:u}}}},draw:function(){var an=d.anim,T=an?an.t:0,dbl=an&&d.v('likeHow')!=='btn',START=.9;I.bg();var u=d.t('#vName'),y=112,sb=I.sb();
  I.top(d.t('.title strong')||'게시물',{z:17});K.quiet?0:0;d.mid(u,196.5,103,12.5,400,sb);
  d.av(d.u('#vAvatar'),30,y+28,16);K.txt(u,56,y+(d.shown('#vMusic')?25:33),14.5,600,I.bg&&PH.ink());var w=K.tw(u,14.5,600);if(d.shown('#vBadge'))I.vb(56+w+12,y+(d.shown('#vMusic')?20:28),14);
  if(d.shown('#vMusic')){I.q('mus',62,y+37.5,12,PH.ink(),{w:2.3});K.txt(d.cut(d.t('#vMusicTxt'),250,12),72,y+42,12,400,PH.ink())}I.ib('more',363,y+28,24);
  var Y=y+56,m=d.q('#media'),h=m&&m.offsetWidth?Math.min(700,Math.max(200,393*m.offsetHeight/m.offsetWidth)):491,sl=d.all('.slide'),dt=[].slice.call(d.q('#dots').children),pg=Math.max(0,dt.findIndex(function(e){return/\bon\b/.test(e.className)}));
  /* 9:16 영상에서 좋아요 줄까지 보이게 사진 높이만 살짝 줄임 */
- if(an)h=Math.min(h,393*16/9+44-30-(Y+28+36+(dt.length>1?8:0)));
+ if(an)h=Math.min(h,(VW.d.VH||393*16/9)+44-30-(Y+28+36+(dt.length>1?8:0)));
  d.img(sl[pg]?d.u('#slides .slide:nth-child('+(pg+1)+')'):'',0,Y,393,h,0,{no:function(){K.rr(0,Y,393,h,0,K.grad(0,Y,393,Y+h,['#cdb196','#7e5a40']))}});
  if(d.shown('#counter')){var s=d.t('#counter'),cw=K.tw(s,12.5,500)+20;K.rr(381-cw,Y+14,cw,26,13,'rgba(20,20,22,.7)');d.mid(s,381-cw/2,Y+31.5,12.5,500,'#fff')}
  var A=Y+h+28;if(d.shown('#dots')&&dt.length>1)dt.forEach(function(_,i){K.cir(196.5+(i-(dt.length-1)/2)*11,Y+h+9,i===pg?3.3:2.6,i===pg?'#4a5df9':'#d0d0d4')});if(dt.length>1)A+=8;
