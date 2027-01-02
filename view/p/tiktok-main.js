@@ -33,7 +33,7 @@ function mini(p,u,H,top){var m=media(p.vid),h=H+(top-H)*u,y0=44*u,hh=h-y0,w=393+
 /* 위 탭·아래 탭(고정) */
 function head(){T.live(30,78);var z=17,A='팔로잉',B='추천',wa=K.tw(A,z,700),wb=K.tw(B,z,700),x0=196.5-(wa+wb+20)/2,xb=x0+wa+20;
  K.txt(A,x0,84,z,600,'rgba(255,255,255,.62)');K.txt(B,xb,84,z,700,W);K.rr(xb+wb/2-13,92,26,3,1.5,W);T.ib('find',363,78,27,{})}
-function nav(p,dy){T.nav(0,{bd:p.ib||0,dy:dy||0})}
+function nav(p,dy){T.nav(0,{bd:p.ib||0,dy:dy||0});K.rr(120,837+(dy||0),153,9,0,'#000')}
 /* 시간표 */
 function plan(){var sw={slow:.7,mid:.45,fast:.3}[d.spd()],l=TTLIST().length?TTLIST():[TTNOW()],t=0;
  return{sw:sw,l:l.map(function(p){var h=Math.max(1,Math.min(60,+p.hold||4));if(p.like)h=Math.max(h,2);var like=p.like?Math.min(1.4,h*.4):null,c=null;

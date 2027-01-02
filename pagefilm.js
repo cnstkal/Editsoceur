@@ -33,7 +33,7 @@ var APPS={
   instagram:B([['home','홈','home.html'],['search','검색','search.html'],['dmlist','DM 목록','dmlist.html'],['post','게시물','post.html'],['comments','댓글','comments.html'],['story','스토리','story.html'],['live','라이브','live.html'],['dm','DM','dm.html'],['videocall','영상 통화','videocall.html'],['reels','릴스','reels.html'],['profile','프로필','profile.html']]),
   facebook:B([['home','홈','home.html'],['post','게시물','facebook-new.html'],['story','스토리','story.html'],['profile','프로필','profile.html'],['dmlist','메신저 목록','dmlist.html'],['dm','메신저 대화방','dm.html']]),
   twitter:B([['timeline','타임라인','timeline.html'],['tweet','트윗 상세','tweet.html'],['profile','프로필','profile.html'],['search','검색','search.html'],['notify','알림','notify.html'],['dm','쪽지','dm.html']]),
-  tiktok:B([['feed','피드','tiktok.html'],['comments','댓글','tiktok-comments.html'],['live','라이브','tiktok-live.html']]),
+  tiktok:B([['feed','피드','tiktok.html'],['comments','댓글','tiktok-comments.html'],['share','공유','share.html'],['search','검색','search.html'],['profile','프로필','profile.html'],['inbox','받은 편지함','inbox.html'],['dm','대화방','dm.html'],['live','라이브','tiktok-live.html']]),
   youtube:B([['home','홈 타임라인','timeline.html'],['channel','채널','channel.html'],['detail','영상 상세','detail.html'],['comments','댓글','comments.html']]),
   'youtube/pc':B([['home','메인 PC','home-pc.html'],['channel','채널 PC','channel-pc.html'],['detail','영상 상세 PC','detail-pc.html']]),
   netflix:B([['main','메인 화면','main.html'],['detail','상세 화면','detail.html'],['player','재생 화면','player.html']]),
@@ -41,9 +41,9 @@ var APPS={
   music:B([['play','재생','play.html'],['lyrics','가사','lyrics.html'],['home','보관함','music-home.html'],['list','플레이리스트','playlist.html']]),
   soundcloud:B([['search','검색 화면','SoundCloudMain.html'],['play','재생 화면','SoundCloudPlayback.html']]),
   sumone:B([['home','홈','home.html'],['reveal','답변 열기','reveal.html'],['cal','썸로그 달력','cal.html'],['anv','기념일','anv.html']]),
-  fromm:B([['list','목록','list.html'],['chat','채팅','fromm.html'],['artist','아티스트 프로필','artist.html']]),
-  bubble:B([['chat','대화방','bubble.html'],['profile','아티스트 프로필','profile.html'],['anniv','기념일','anniv.html']]),
-  weverse:B([['post','게시글','weversepost.html'],['story','스토리','weversestory.html'],['dm','DM','weversedm.html']]),
+  fromm:B([['list','목록','list.html'],['chats','채팅 목록','chats.html'],['chat','대화방','fromm.html'],['artist','아티스트 프로필','artist.html'],['media','크게 보기','media.html']]),
+  bubble:B([['list','채팅 목록','list.html'],['chat','대화방','bubble.html'],['media','크게 보기','media.html'],['box','콘텐츠','box.html'],['profile','아티스트 프로필','profile.html'],['anniv','기념일','anniv.html']]),
+  weverse:B([['home','홈','home.html'],['community','커뮤니티','community.html'],['artist','아티스트','artist.html'],['post','게시글','weversepost.html'],['live','라이브','live.html'],['story','스토리','weversestory.html'],['dmlist','DM 목록','dmlist.html'],['dm','DM','weversedm.html']]),
   everytime:B([['board','게시판','board.html'],['post','게시물','post.html'],['dm','쪽지','dm.html']]),
   community:B([['list','카페 게시판','daum-list.html'],['post','카페 게시글','daum-post.html'],['write','카페 글쓰기','daum-write.html']]),
   dcinside:B([['list','갤러리 목록','list.html'],['post','게시글','post.html'],['write','글쓰기','write.html']]),
@@ -158,7 +158,7 @@ var MO={
   instagram:{home:[0,'pager',[.165,.936]],reels:[0,'pager',[.33,.936]],dmlist:[0,'pager',[.5,.936]],search:[0,'pager',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'call',[.928,.046]]},
   facebook:{home:[0,'cut',[.083,.93]],profile:[1,'push',[.085,.117]],post:[2,'push',[.25,.9]],dmlist:[1,'push',[.921,.047]],dm:[3,'push',[.5,.34]],story:[3,'zoom',[.46,.29]]},
   twitter:{timeline:[0,'tab',[.157,.925]],search:[0,'tab',[.328,.925]],notify:[0,'tab',[.672,.925]],tweet:[1,'push',[.5,.4]],profile:[1,'push',[.1,.25]],dm:[1,'push',[.842,.925]]},
-  tiktok:{feed:[0,'cut',[.1,.94]],comments:[1,'sheet',[.93,.6]],live:[1,'push',[.08,.05]]},
+  tiktok:{feed:[0,'cut',[.11,.94]],profile:[0,'cut',[.89,.94]],inbox:[0,'cut',[.695,.94]],search:[1,'push',[.924,.042]],live:[1,'push',[.08,.05]],dm:[2,'push',[.5,.52],{profile:[.67,.35]}],comments:[3,'sheet',[.914,.6]],share:[3,'sheet',[.914,.766]]},
   youtube:{home:[0,'cut',[.1,.94]],channel:[1,'push',[.08,.5]],detail:[2,'modal',[.5,.3]],comments:[3,'part',[.5,.52]]},
   'youtube/pc':{home:[0,'load',[.05,.03]],channel:[1,'load',[.3,.6]],detail:[1,'load',[.4,.3]]},
   netflix:{main:[0,'cut',[.1,.94]],detail:[1,'modal',[.3,.6]],player:[2,'fade',[.5,.47]]},
@@ -166,9 +166,9 @@ var MO={
   music:{home:[0,'cut',[.6,.94]],list:[1,'push',[.3,.3]],play:[2,'modal',[.4,.86]],lyrics:[3,'fade',[.13,.93]]},
   soundcloud:{search:[0,'cut',[.7,.94]],play:[1,'modal',[.4,.55]]},
   sumone:{home:[0,'cut',[.1,.95]],cal:[0,'cut',[.3,.95]],anv:[0,'cut',[.9,.95]],reveal:[1,'push',[.5,.87]]},
-  fromm:{list:[0,'cut',[.1,.94]],artist:[1,'modal',[.12,.3]],chat:[1,'push',[.4,.3]]},
-  bubble:{profile:[0,'modal',[.09,.5]],chat:[1,'push',[.5,.93]],anniv:[2,'modal',[.5,.5]]},
-  weverse:{post:[0,'push',[.5,.3]],story:[1,'modal',[.1,.1]],dm:[1,'push',[.9,.05]]},
+  fromm:{list:[0,'cut',[.145,.94]],chats:[0,'cut',[.323,.94]],artist:[1,'modal',[.12,.3]],chat:[2,'push',[.5,.143],{artist:[.5,.922]}],media:[3,'zoom',[.44,.6]]},
+  bubble:{list:[0,'cut',[.07,.05]],profile:[1,'modal',[.13,.187]],chat:[2,'push',[.5,.187],{profile:[.5,.914]}],media:[3,'zoom',[.44,.6]],box:[3,'push',[.905,.053]],anniv:[3,'modal',[.5,.113]]},
+  weverse:{home:[0,'cut',[.153,.936]],community:[0,'cut',[.326,.936]],artist:[1,'push',[.265,.24]],dmlist:[1,'push',[.674,.936]],post:[2,'push',[.5,.85]],dm:[2,'push',[.4,.285]],story:[3,'modal',[.1,.1]],live:[3,'modal',[.5,.74]]},
   everytime:{board:[0,'push',[.1,.05]],post:[1,'push',[.5,.2]],dm:[2,'push',[.9,.05]]},
   community:{list:[0,'push',[.1,.05]],post:[1,'push',[.5,.3]],write:[2,'modal',[.9,.05]]},
   dcinside:{list:[0,'cut',[.1,.15]],post:[1,'cut',[.4,.4]],write:[1,'cut',[.9,.15]]},
@@ -190,7 +190,7 @@ function how(k){return(MO[APP]||{})[k]||[0,'fade',[.5,.5]]}
 /* 지나온 화면(stack)을 보고 여는 것인지 닫는 것인지 정함 */
 function moves(L){var st=[];return L.map(function(k,i){var h=how(k).slice();if(i&&h[3]&&h[3][L[i-1]])h[2]=h[3][L[i-1]];var m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
       if(a===k);
-      else if(j>=0){m={kind:st[j+1].m.kind,back:true,same:st[j].i,at:st[j+1].m.at};own=st[j].m;st.length=j}
+      else if(j>=0){var tp=st[APP==='bubble'?st.length-1:j+1].m;/* 버블 프로필은 대화방에 들어가면 닫혀 있음 */m={kind:tp.kind,back:true,same:st[j].i,at:tp.at};own=st[j].m;st.length=j}
       else if(h[0]<g[0]&&!(APP==='instagram'&&h[0]&&g[0]<4)){m={kind:g[1],back:true,same:-1,at:g[2]};own={kind:h[1],at:h[2]};st=[]}
       else if(!h[0]&&!g[0]){m.kind=h[1]==='load'||h[1]==='fade'||/pager|tab/.test(h[1])&&g[1]===h[1]?h[1]:'cut';st=[]}
       else m.kind=h[1];

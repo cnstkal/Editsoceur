@@ -1,0 +1,19 @@
+/* 버블 채팅 목록·크게 보기·콘텐츠. 목록은 Edit_video 버블 그림의 자리, 동영상 막대와 콘텐츠는 앱스토어 공식 화면(2026년 12월)을 잰 것. 값은 window.SPV */
+(function(){var d=VW.d,B=BU,K=d.K,W='#fff',TX=B.TX,SB=B.SB,PU=B.PU,VH=d.VH||393*16/9;
+function S(){return window.SPV}
+function t(s,x,y,z,w,c){K.txt(String(s==null?'':s),x,y,z,w||400,c||TX)}
+function ring(u,x,y,r){K.cir(x,y,r+3.5,K.grad(x-r,y-r,x+r,y+r,['#a78fe6','#c9b3cf','#e6e0ad']));K.cir(x,y,r+1.8,W);d.av(u||'',x,y,r)}
+function page(id,bg,body,fix,pad){var L=0;VW.page({el:'#cap',cap:'#cap',name:'bubble-'+id,bg:bg,scroll:true,vw:1080,vh:VH,video:function(){return d.scroll(L-VH-44)},draw:function(){var a=d.anim,end=0;K.rr(0,0,393,2e4,0,bg);K.G({dy:a?-(a.off||0):0},function(){end=body(S())});L=end+pad;var H=a?44+VH:Math.max(852,L);fix(S(),H);return H}})}
+/* '07:32' → 초 */
+function secs(s){return String(s).split(':').reduce(function(a,b){return a*60+(+b||0)},0)}
+({list:function(){page('list',W,function(s){t('구독 중인 아티스트',22,138,14,400,'#7d7d85');t(s.ls.length,27+K.tw('구독 중인 아티스트',14),138,14,700,PU);
+  s.ls.forEach(function(e,i){var y=195+i*92,n=d.cut(e.n,150,16.5,600),x;ring(e.img,51,y,29);B.bdg(97,y-15);t(n,150,y-14,16.5,600);t(e.g,97,y+6,12.5,400,SB);x=e.g?105+K.tw(e.g,12.5):97;B.ht(x+5,y+1.5,12);t('+ '+e.d,x+15,y+6,12.5,600,'#e98478');t(d.cut(e.t,225,14),97,y+27,14,400,'#5e5d66');d.right(e.tm,375,y-14,12.5,400,'#b0b0b7');if(e.un){var w=Math.max(20,K.tw(String(e.un),12,700)+12);K.rr(375-w,y+1,w,20,10,PU);d.mid(String(e.un),375-w/2,y+15.3,12,700,W)}});
+  var Y=195+s.ls.length*92-1;if(!s.mo.length)return Y;t('구독할 수 있는 아티스트',22,Y,14,400,'#7d7d85');t(s.mo.length,27+K.tw('구독할 수 있는 아티스트',14),Y,14,700,PU);s.mo.forEach(function(e,i){var x=58+(i%4)*92,y=Y+54+Math.floor(i/4)*112;ring(e.img,x,y,31);d.mid(d.cut(e.n,86,14,600),x,y+56,14,600,TX);d.mid(d.cut(e.g,86,11.5),x,y+73,11.5,400,SB)});return Y+Math.ceil(s.mo.length/4)*112+30},
+ function(s){K.rr(0,0,393,112,0,W);d.fib('menu',28,81,24,{c:TX});B.logo('the',112,81,23);d.fib('bell',282,81,24,{c:TX});d.fib('bag',322,81,24,{c:TX});d.fib('gear',362,81,24,{c:TX});if(s.dot){K.cir(289,73,5.5,W);K.cir(289,73,3.5,PU)}},0)},
+box:function(){page('box',W,function(s){var y=44;s.po.forEach(function(e){var m=d.pic(e.img||''),h=m?Math.max(160,Math.min(560,393*m.naturalHeight/m.naturalWidth)):262;d.img(e.img||'',0,y,393,h,0,{bg:'#e9e8ee'});y+=h+4});return y-4},function(){},0)},
+media:function(){function dur(){return Math.max(1,Math.min(120,+S().sec||6))}VW.page({el:'#cap',cap:'#cap',name:'bubble-media',bg:'#222',dark:function(){return true},vbtn:'#anim',vw:1080,vh:VH,video:function(){return{sec:S().k==='v'?dur():3,at:function(u){return{u:u}}}},draw:function(){var s=S(),a=d.anim,o=(a?44+VH:852)-852,v=s.k==='v';
+  K.rr(0,0,393,900,0,v?'#222':'#000');if(v)d.img(s.img||'',0,44,393,713+o,0,{bg:'#3a3744'});else{var m=d.pic(s.img||''),h=m?Math.min(808+o,393*m.naturalHeight/m.naturalWidth):520;d.img(s.img||'',0,44+(808+o-h)/2,393,h,0,{bg:'#3a3744'})}
+  K.rr(0,44,393,80,0,K.grad(0,44,0,124,['rgba(0,0,0,.35)','rgba(0,0,0,0)']));d.fib(v?'lt':'x',29,85,25,{c:W});t(d.cut(s.n,v?270:280,16),56,90.5,16,400,W);[-6,0,6].forEach(function(y){K.cir(364,85+y,1.6,W)});
+  if(v){var L=secs(s.len)||1,k=Math.max(0,Math.min(1,(+s.pg||0)/100+(a&&a.u||0)/L)),y=757+o;d.right(s.len,380,y-12,14,400,W);K.rr(0,y-1.5,393,3,0,'rgba(255,255,255,.38)');K.rr(0,y-1.5,393*k,3,0,'#2fe3e3');K.cir(Math.max(7.5,Math.min(385.5,393*k)),y,7.5,'#2fe3e3');var c=y+34;
+   if(a){K.rr(189,c-10,5,20,1.5,W);K.rr(199,c-10,5,20,1.5,W)}else d.path('M7 4.500v15l13-7.500z',196.5,c,25,{f:W,c:W,w:1.5});d.path('M5 5.500v13l10.500-6.500zM19 5.500v13',318,c,22,{c:W,w:1.7});K.rr(360,c-10.5,21,21,4,'rgba(255,255,255,.35)');d.path('M14 4.500h5.500V10M10 19.500H4.500V14M19 5l-5.500 5.500M5 19l5.500-5.500',370.5,c,17,{c:'#222',w:2})}
+  return 852}})}})[document.body.dataset.p]()})();
