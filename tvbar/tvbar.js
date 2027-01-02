@@ -21,11 +21,13 @@ var q = 0;
 function draw() { if (q) return; q = requestAnimationFrame(function () { q = 0; paint(cv, R); }); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { S = JSON.parse(JSON.stringify(B.def)); try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {} }
-function fill() { [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { if (e.type !== 'file') e.value = S[e.dataset.k]; }); }
+function fill() { [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { if (e.type !== 'file') e.value = S[e.dataset.k]; }); show(); }
+/* data-on="값": '종류'(m)가 그 값일 때만 보이는 칸 */
+function show() { [].forEach.call(document.querySelectorAll('[data-on]'), function (e) { if (e.dataset.on === S.m) e.style.removeProperty('display'); else e.style.setProperty('display', 'none', 'important'); }); }
 load();
 [].forEach.call(document.querySelectorAll('[data-k]'), function (e) { var k = e.dataset.k;
   if (e.type === 'file') e.addEventListener('change', function () { var f = e.files[0]; if (!f) { S[k] = ''; save(); draw(); return; } var r = new FileReader(); r.onload = function () { var i = new Image(); i.onload = function () { var m = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * m, i.naturalHeight * m); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); S[k] = c.toDataURL('image/png'); save(); draw(); }; i.src = r.result; }; r.readAsDataURL(f); });
-  else e.addEventListener('input', function () { S[k] = e.value; save(); draw(); }); });
+  else e.addEventListener('input', function () { S[k] = e.value; if (k === 'm') show(); save(); draw(); }); });
 $('reset').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} load(); fill(); [].forEach.call(document.querySelectorAll('input[type=file]'), function (e) { e.value = ''; }); draw(); });
 $('savePng').addEventListener('click', function () { paint(T.cv(1, 1), 3).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = B.id + '.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 6e4); }); });
 fill(); draw();
