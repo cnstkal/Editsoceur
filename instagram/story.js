@@ -48,8 +48,11 @@
       for(var i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}return'rgb('+Math.round(r/k)+','+Math.round(g/k)+','+Math.round(b/k)+')'}
     grad=[avg(0),avg(h-n)];render()};im.src=src}
   function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
-  $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){av=d;render()})};
-  $('iCav').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){cav=d;render()})};
+  /* 16:9 저장(html2canvas)은 object-fit 을 몰라 사진이 늘어남 → 넣을 때 가운데 정사각형으로 자름 */
+  function square(src,cb){var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,n=Math.min(w,h);if(w===h)return cb(src);
+    var c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,(w-n)/2,(h-n)/2,n,n,0,0,n,n);cb(c.toDataURL('image/png'))};im.onerror=function(){cb(src)};im.src=src}
+  $('iAv').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){square(d,function(s){av=s;render()})})};
+  $('iCav').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){square(d,function(s){cav=s;render()})})};
   $('iPimg').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){pimg=d;render()})};
   $('iMimg').onchange=function(){if(this.files[0])IGImg.read(this.files[0],function(d){mimg=d;render()})};
   $('iPhoto').onchange=function(){if(this.files[0])rd(this.files[0],function(d){var im=new Image();im.onload=function(){ratio=im.width/im.height;photo=d;T={x:0,y:0,s:1};$('iZoom').value=100;colors(d);render()};im.src=d})};
