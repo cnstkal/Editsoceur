@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><script src="../save-name.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>짝</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../instagram/studio.css?ig=1">
+<link rel="stylesheet" href="../ps-editor.css?v=15">
+<style>@font-face{font-family:JJG;src:url(font/NanumGothicExtraBold.woff2?v=2);font-weight:800}@font-face{font-family:JJS;src:url(font/Stylish.woff2)}@font-face{font-family:JJL;src:url(font/NanumSquareR.woff2)}
+.ps-stage{display:block;padding:16px!important;border-radius:14px;background:#8b8e99!important}
+html body.studio .ps-stage:not(#_):not(#__){width:100%!important;max-width:none!important;box-sizing:border-box}
+html body.studio .ps-stage #cv{display:block;max-width:none!important;width:100%!important;height:auto}</style>
+<script src="../nozoom.js?v=5"></script><script src="../cursor.js?v=2"></script></head>
+<body class="studio"><div class="ps-wrap">
+<header class="ps-top"><a class="ps-back" href="../logo/index.html">‹ 뒤로</a></header>
+<div class="ps-grid">
+<section class="ps-card ps-main"><div class="ps-lbl">Live Preview</div><h2>짝</h2>
+<div class="ps-stage"><canvas id="cv" role="img" aria-label="미리보기"></canvas></div></section>
+<section class="ps-card ps-side"><div class="ps-lbl">Edit Panel</div><h2>내용 수정</h2><div class="ps-edwrap"><section class="editor">
+<label>종류<select data-k="m"><option value="talk">인터뷰</option><option value="photo">인터뷰 + 사진</option><option value="call">전화 통화</option></select></label>
+<label data-on="talk photo">이름<input data-k="a"></label>
+<label data-on="talk photo">소개<input data-k="b"></label>
+<label data-on="call">이름<input data-k="c1"></label>
+<label data-on="call">괄호<input data-k="c2"></label>
+<label data-on="call">내용<input data-k="c3"></label>
+<label>색 글자<input data-k="p"></label>
+<label>대사<input data-k="t"></label>
+<label data-on="photo">사진 이름<input data-k="n"></label>
+<div data-on="photo"><label>사진<input type="file" accept="image/*" id="iPh" data-k="ph"></label></div>
+</section></div>
+<div class="ps-acts"><button id="reset" type="button">초기화</button><button id="savePng" type="button">PNG 저장</button></div></section>
+</div></div>
+<script src="jjak.js?v=1"></script><script src="tvbar.js?v=5"></script>
+<script src="../back-anim.js?v=1" defer></script><script src="../save-preview.js"></script><script src="../cache-clear.js?v=9"></script><link rel="stylesheet" href="../ps-clean.css?v=12"><script src="../upl.js?v=7" defer></script>
+</body></html>
