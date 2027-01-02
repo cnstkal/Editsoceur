@@ -106,6 +106,12 @@ function film0(cv,t,px,bg){if(!P)P=plan();var g=geo(),W=Math.round(g[0]*px),H=Ma
     paint(q,q.d,px,bg,from,click||hide);x.globalAlpha=Math.max(0,1-m1*2);place(x,cv,q,px);
     paint(n,0,px,bg,null,click||hide);var z=.86+.14*e;x.save();x.globalAlpha=Math.min(1,m1*1.6);x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);place(x,cv,n,px);x.restore();x.globalAlpha=1;
     if(at)arrow(x,at[0]*px,at[1]*px,0,size*px);return}
+  /* 아이폰 앱(블라인드·캘린더): 글은 오른쪽에서 밀려 들어오고 목록으로는 반대로 돌아가며, 아래 탭은 바로 바뀜(사용자 요청: 실제 앱의 움직임) */
+  if(!click&&(A.key==='blind'||A.key==='calendar')){var ia=q.s.c.id,ib=n.s.c.id,root=function(k){return/^bl-(scroll|corp|alarm)$/.test(k)},all=screens(),rk=all.indexOf(n.s)<all.indexOf(q.s),bk=A.key==='blind'?root(ib):rk;
+    if(!(ia==='bl-open'&&ib==='bl-comment')){if(A.key==='blind'&&root(ia)&&root(ib)){paint(q,q.d,px,bg,from,hide);if(v>=q.move)paint(n,0,px,bg,null,hide);place(x,cv,v>=q.move?n:q,px);return}
+      var g1=Math.min(1,v/q.move),k1=g1===1?1:1-(1+9*g1)*Math.exp(-9*g1),e1=bk?1-k1:k1,lo=bk?n:q,hi=bk?q:n;
+      paint(lo,bk?0:lo.d,px,bg,null,hide);x.save();x.translate(-W*.3*e1,0);place(x,cv,lo,px);x.restore();x.fillStyle='rgba(0,0,0,'+.12*e1+')';x.fillRect(0,0,W,H);
+      paint(hi,bk?hi.d:0,px,bg,null,hide);x.save();x.translate(W*(1-e1),0);place(x,cv,hi,px);x.restore();return}}
   if(!click){paint(q,q.d,px,bg,from,hide);place(x,cv,q,px);var a=Math.min(1,v/q.move);paint(n,0,px,bg,null,hide);x.globalAlpha=a;place(x,cv,n,px);x.globalAlpha=1;return}
   /* 앞 화면의 마우스가 멈춘 자리를 알아낸 뒤, 마우스 없는 끝 모습 위에서 다음 곳을 누름 */
   var cap={},end=q.d;paint(q,end,px,bg,from,false,cap);var ow=off.width,oh=off.height,st=cap.p?[(cap.p.x-(cap.p.cw-ow)/2)/ow,(cap.p.y-(cap.p.ch-oh)/2)/oh]:from||[.55,.7];

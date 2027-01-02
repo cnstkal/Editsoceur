@@ -84,9 +84,9 @@ function one(ctx,h,bg){O.touch=tch();var W=P.w||393,s=ctx.canvas.width/W,bot=0;O
   K.render(ctx,{id:'v',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){ctx.setTransform(s,0,0,s,0,-TOP*s);ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,h);ctx.clip();bot=P.draw(d)||0;if(SW&&tch())TOUCH.scroll(ctx,SW,W,h,TOP,P.dir&&dir==='up');SW=null;ctx.restore()}},0,{exit:false,bg:bg});return bot}
 var probe=document.createElement('canvas').getContext('2d');
 /* 이어붙인 영상(pagefilm.js)의 틀 안: 폰 화면은 모두 393×808 로 맞춰 그림 */
-var PFM=/[?&]pf=1/.test(location.search);if(PFM)d.VH=808;
+var PFM=/[?&]pf=1/.test(location.search);var OVER=/[?&]pfover=1/.test(location.search);if(PFM)d.VH=OVER?756:808;
 function now(){wait=0;if(!P)return;if(oldBox&&!PFM)flip(d.v('iR')==='16:9'&&!P.wide||!!(P.off&&P.off(d)));if(OFF)return;try{
-  var W=P.w||393,px=W>500?2:3;d.anim=null;
+  var W=P.w||393,px=PFM?.5:W>500?2:3;d.anim=null;
   probe.canvas.width=W>500?300:393;probe.canvas.height=probe.canvas.width;var b=one(probe,20000);H=Math.max(P.min==null?808:P.min,Math.ceil(b-TOP));
   var w=Math.round(W*px),h=Math.min(16000,Math.round(H*px));if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;one(cx,H,P.bg===null?undefined:P.bg)}catch(e){console.error('view',e)}}
 function redraw(){if(!wait)wait=requestAnimationFrame(now)}
@@ -149,14 +149,14 @@ function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;El
 var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
 window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
 var mo;
-async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getContext('2d'),q,Hh,bg=P.bg||'#fff',p=null;now();
+async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getContext('2d'),q,Hh,bg=OVER?undefined:P.bg||'#fff',p=null;now();
   for(i=0;i<60&&Object.keys(pics).some(function(k){return!pics[k].complete});i++)await new Promise(function(r){setTimeout(r,100)});now();
   q=P.video&&P.video(d);if(q&&q.err)q=null;Hh=W>500?P.vh||Math.min(H,W*9/16):P.vh||808;if(W>500&&!q&&!P.vh)Hh=Math.round(W*9/16);
   if(!q&&W<=500&&H<Hh-40)Hh=H;if(!q&&P.hdr!=null&&H>Hh+40&&(p=parts()))q=d.scroll(H-Hh);
   c.width=W>500?1600:886;c.height=Math.round(c.width*Hh/W/2)*2;
-  return{sec:q?q.sec:2.5,frame:async function(t){var an=null;if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
+  return{sec:q?q.sec:2.5,frame:async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
     if(p){var s=p.full.width/W,z=c.width/W,hd=p.hdr,b=p.bar,o=an.off;x.drawImage(p.full,0,(hd+o)*s,W*s,(Hh-hd)*s,0,hd*z,c.width,(Hh-hd)*z);if(hd)x.drawImage(p.full,0,0,W*s,hd*s,0,0,c.width,hd*z);if(b)x.drawImage(p.full,0,(H-b)*s,W*s,b*s,0,(Hh-b)*z,c.width,b*z);return c}
-    d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c}}}
+    d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null&&!OVER){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c}}}
 window.VW={pf:pf,d:d,redraw:redraw,save:save,cv:cv,hush:function(){mo&&mo.takeRecords()},
  /* 지금 모습 한 장 + 줄(d.it) 자리 */
  snap:function(w){if(!P||OFF)return null;d.its=[];var c=shot(w),its=d.its;d.its=null;return{c:c,H:H,its:its,TOP:TOP,W:P.w||393}},
