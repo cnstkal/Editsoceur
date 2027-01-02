@@ -8,9 +8,14 @@ var T = {};
 T.run = function (g, t, o) { var x = 0, a = []; Array.from(t).forEach(function (h) { g.font = o.font(h); var k = o.k ? o.k(h) : 1, w = h === ' ' ? o.sp : g.measureText(h).width * k; a.push({ h: h, x: x, k: k, f: g.font }); x += w + (o.ls || 0); }); if (o.cell) o.cell(a, g, t, function (e) { x = e; }); return { a: a, w: Math.max(0, x - (o.ls || 0)) }; };
 T.put = function (g, r, x, y, how) { r.a.forEach(function (c) { if (c.h === ' ') return; g.save(); g.translate(x + c.x, y); g.scale(c.k, 1); g.font = c.f; how(g, c.h); g.restore(); }); };
 T.cv = function (w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
-/* 그림 둘레에 두께 r 의 테두리: 색칠한 그림을 둥글게 여러 번 찍음 */
-T.ring = function (src, r, col) { var c = T.cv(src.width, src.height), g = c.getContext('2d'), m = T.cv(src.width, src.height), q = m.getContext('2d'), i, n = Math.max(60, Math.ceil(r * 2.2)), k; q.drawImage(src, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, m.width, m.height);
-  for (k = r; k > 0; k -= r / 7) for (i = 0; i < n; i++) g.drawImage(m, Math.cos(i / n * Math.PI * 2) * k, Math.sin(i / n * Math.PI * 2) * k); g.drawImage(m, 0, 0); return c; };
+/* 그림 둘레에 두께 r 의 테두리: 점마다 그림까지의 거리를 재서 r 안쪽을 칠함(겹쳐 찍으면 느리고 가장자리가 톱니가 됨) */
+T.ring = function (src, r, col) { var w = src.width, h = src.height, A = src.getContext('2d').getImageData(0, 0, w, h).data, c = T.cv(w, h), g = c.getContext('2d'), I, n = Math.max(w, h), F = new Float32Array(w * h), f = new Float32Array(n), v = new Int32Array(n), z = new Float32Array(n + 1), x, y, i, rgb;
+  g.fillStyle = col; g.fillRect(0, 0, w, h); I = g.getImageData(0, 0, w, h); rgb = I.data;
+  for (x = 0; x < w; x++) { var d = 1e4; for (y = 0; y < h; y++) { i = y * w + x; d = A[i * 4 + 3] > 127 ? 0 : d + 1; F[i] = d; } d = 1e4; for (y = h - 1; y >= 0; y--) { i = y * w + x; d = F[i] === 0 ? 0 : d + 1; if (d < F[i]) F[i] = d; } }
+  for (y = 0; y < h; y++) { var k = 0, q, s, o = y * w; for (x = 0; x < w; x++) f[x] = F[o + x] * F[o + x]; v[0] = 0; z[0] = -1e9; z[1] = 1e9;
+    for (q = 1; q < w; q++) { s = (f[q] + q * q - f[v[k]] - v[k] * v[k]) / (2 * (q - v[k])); while (k > 0 && s <= z[k]) { k--; s = (f[q] + q * q - f[v[k]] - v[k] * v[k]) / (2 * (q - v[k])); } k++; v[k] = q; z[k] = s; z[k + 1] = 1e9; }
+    for (k = 0, q = 0; q < w; q++) { while (z[k + 1] < q) k++; rgb[(o + q) * 4 + 3] = Math.max(0, Math.min(1, r + .5 - Math.sqrt((q - v[k]) * (q - v[k]) + f[v[k]]))) * 255; } }
+  g.putImageData(I, 0, 0); return c; };
 T.img = function (u) { if (!u) return null; var i = IM[u]; if (!i) { i = IM[u] = new Image(); i.onload = draw; i.src = u; } return i.complete && i.naturalWidth ? i : null; };
 /* 누끼 사진: 투명한 가장자리를 잘라 냄. 투명한 곳이 없으면 cut=false */
 T.trim = function (i) { if (i._t) return i._t; var k = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = T.cv(i.naturalWidth * k, i.naturalHeight * k), g = c.getContext('2d', { willReadFrequently: true }), d, x, y, a = 1e9, b = 1e9, e = -1, f = -1, n = 0; g.drawImage(i, 0, 0, c.width, c.height); d = g.getImageData(0, 0, c.width, c.height).data;
