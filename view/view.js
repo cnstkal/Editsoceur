@@ -71,7 +71,7 @@ d.talk=function(o){var RISE=.5;
   VW.page({el:o.el,name:o.name,wide:true,scroll:'채팅 속도',
     get w(){return W()},get min(){return H()},get vh(){return H()},get vw(){return wide()?1920:886},
     video:function(){var q=plan({slow:1.35,mid:1,fast:.75}[d.spd()]);return q.rows.length?{sec:q.sec,at:function(u){return{u:u,q:q}}}:{err:'넣은 대화가 없어요.'}},
-    draw:function(){var c=document.getElementById('vwCv');if(c)c.style.maxWidth=wide()?'720px':'390px';var a=d.anim;return scene(a&&a.q?a:null)}})};
+    draw:function(){var c=document.getElementById('vwCv');if(c)c.style.maxWidth=wide()?'720px':'430px';var a=d.anim;return scene(a&&a.q?a:null)}})};
 /* 입력중 점 세 개 */
 d.dots=function(x,y,t,c){[0,1,2].forEach(function(i){var ph=(((t||0)*1.5-i*.16)%1+1)%1,v=Math.sin(ph*Math.PI);K.G({a:.35+.65*v},function(){K.cir(x+20+i*13,y+20.5-v*2.2,3.6*(.85+.25*v),c)})})};
 /* 대화 줄마다 하나씩 나오는 영상 시간표 */
@@ -146,10 +146,10 @@ function touch(sel){var ids={};try{var sp=Element.prototype.setPointerCapture;El
     var a=cv.getBoundingClientRect(),b=t.getBoundingClientRect(),k=b.width/a.width;t.dispatchEvent(new PointerEvent(n,{bubbles:false,pointerId:e.pointerId,pointerType:e.pointerType,clientX:b.left+(e.clientX-a.left)*k,clientY:b.top+(e.clientY-a.top)*k}));redraw()})});
   cv.addEventListener('wheel',function(e){var t=q(sel);if(!t||OFF)return;e.preventDefault();t.dispatchEvent(new WheelEvent('wheel',{deltaY:e.deltaY,cancelable:true}));redraw()},{passive:false})}
 /* 비율 칸(iR)이 16:9 이거나 P.off(d) 가 참이면 원래 미리보기를 그대로 보여 줌 */
-var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
+var OFF=false,oldBox=null;function flip(v){if(v===OFF)return;OFF=v;document.body.classList.toggle('vw-on',!v);cv.style.display=v?'none':'block';/* 원래 자리로 되돌렸다가 다시 넣음 */if(v)oldBox.parentNode.insertBefore(host,oldBox);else oldBox.appendChild(host);window.dispatchEvent(new Event('resize'))}
 window.KV={get anim(){return d.anim},set anim(v){d.anim=v},redraw:redraw,square:function(){return true},frame:function(ctx,bg){one(ctx,P.vh||808,bg)}};
 var mo;
-async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getContext('2d'),q,Hh,bg=OVER?undefined:P.bg||'#fff',p=null;now();
+async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getContext('2d'),q,Hh,bg=OVER?undefined:P.bg||'#fff',p=null,act=null;now();
   for(i=0;i<60&&Object.keys(pics).some(function(k){return!pics[k].complete});i++)await new Promise(function(r){setTimeout(r,100)});now();
   q=P.video&&P.video(d);if(q&&q.err)q=null;Hh=W>500?P.vh||Math.min(H,W*9/16):P.vh||808;if(W>500&&!q&&!P.vh)Hh=Math.round(W*9/16);
   if(!q&&W<=500&&H<Hh-40)Hh=H;if(!q&&P.hdr!=null&&H>Hh+40&&(p=parts()))q=d.scroll(H-Hh);
@@ -158,8 +158,8 @@ async function pf(){var i,W=P.w||393,c=document.createElement('canvas'),x=c.getC
   var out={sec:q?q.sec:2.5};if(P.tab!=null&&W<=500)out.tab={at:P.tab,bare:async function(t){VW.bare=1;try{var r=await out.frame(t);return{c:r,k:VW.navk||0}}finally{VW.bare=0}},
     /* 릴스의 막대도 홈의 내 사진·안읽은 DM 을 씀(넘어갈 때 바뀌어 보이지 않게) */give:function(){return window.IGM?{me:IGM.me,bd:IGM.bd}:null},take:async function(s){VW.tabS=s;for(var n=0;n<30&&s.me&&!d.pic(s.me);n++)await new Promise(function(r){setTimeout(r,50)})},
     mix:function(m){VW.mix=m;try{one(x,Hh,bg)}finally{VW.mix=null}return c}};
-  /* DM → 영상 통화: 상대 이름·사진을 넘겨 '전화 거는 중'부터 */if(P.who)out.who=P.who;if(P.dial)out.dial=function(w,more){q=P.dial(w,more);out.sec=q.sec};
-  out.frame=async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
+  /* DM → 영상 통화: 상대 이름·사진을 넘겨 '전화 거는 중'부터 */if(P.who)out.who=P.who;/* 홈에서 사람을 골라 누르기 · 스토리 주인 바꾸기(pagefilm.js 의 crowd) */if(P.people){out.people=P.people;out.act=function(f){act=f}}if(P.as)out.as=function(w){if(w&&w.img)d.pic(w.img);P.as(w)};out.pic=function(u){return d.pic(u)};if(P.dial)out.dial=function(w,more){q=P.dial(w,more);out.sec=q.sec};
+  out.frame=async function(t){var an=null;if(OVER)x.clearRect(0,0,c.width,c.height);if(act)an=act(t);else if(q){t=Math.min(t,q.sec);if(q.prep)await q.prep(t);an=q.at(t)}
     if(p){var s=p.full.width/W,z=c.width/W,hd=p.hdr,b=p.bar,o=an.off;x.drawImage(p.full,0,(hd+o)*s,W*s,(Hh-hd)*s,0,hd*z,c.width,(Hh-hd)*z);if(hd)x.drawImage(p.full,0,0,W*s,hd*s,0,0,c.width,hd*z);if(b)x.drawImage(p.full,0,(H-b)*s,W*s,b*s,0,(Hh-b)*z,c.width,b*z);/* 떠 있는 단추 P.fl=[왼쪽, 아래에서, 폭, 높이, 둥글기] */var f=P.fl;if(f){x.save();x.beginPath();x.roundRect(f[0]*z,(Hh-f[1])*z,f[2]*z,f[3]*z,f[4]*z);x.clip();x.drawImage(p.full,f[0]*s,(H-f[1])*s,f[2]*s,f[3]*s,f[0]*z,(Hh-f[1])*z,f[2]*z,f[3]*z);x.restore()}return c}
     d.anim=an;try{one(x,Hh,bg)}finally{d.anim=null}/* 사진을 안 넣은 빈 자리(투명)는 검정 */if(P.bg===null&&!OVER){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.restore()}return c};return out}
 window.VW={pf:pf,d:d,redraw:redraw,save:save,cv:cv,hush:function(){mo&&mo.takeRecords()},
@@ -167,7 +167,9 @@ window.VW={pf:pf,d:d,redraw:redraw,save:save,cv:cv,hush:function(){mo&&mo.takeRe
  snap:function(w){if(!P||OFF)return null;d.its=[];var c=shot(w),its=d.its;d.its=null;return{c:c,H:H,its:its,TOP:TOP,W:P.w||393}},
  parts:parts,page:function(p){P=p;host=q(p.el);if(!host)return console.error('view: 미리보기 없음',p.el);TOP=p.top==null?44:p.top;
   try{O.dark=p.dark?!!p.dark(d):false;P.draw&&one(probe,808)}catch(e){console.error('view',e);return} /* 못 그리면 원래 미리보기 */
-  cv.id='vwCv';cv.style.cssText='display:block;width:100%;max-width:'+(p.max||(p.w>500?'none':'390px'))+';height:auto;margin:0 auto;border-radius:0;'+(p.bg===null?'background:repeating-conic-gradient(#8c8c8c 0 25%,#7d7d7d 0 50%) 0 0/20px 20px;':'')+'touch-action:pan-y';
+  cv.id='vwCv';cv.style.cssText='display:block;width:100%;max-width:'+(p.max||(p.w>500?'none':'430px'))+';height:auto;margin:0 auto;border-radius:0;'+(p.bg===null?'background:repeating-conic-gradient(#8c8c8c 0 25%,#7d7d7d 0 50%) 0 0/20px 20px;':'')+'touch-action:pan-y';
+  /* 미리보기 그림 바깥(좌우)에 투명 무늬가 보이지 않게(사용자 요청) */
+  var nb=document.createElement('style');nb.textContent='html body.vw-on:not(#_):not(#__) :is(.ps-stage,.ps-frame,.phone,.wrap):has(#vwCv){background:none!important}';document.head.appendChild(nb);document.body.classList.add('vw-on');
   var box=document.createElement('div');box.className='vw-old';box.setAttribute('aria-hidden','true');box.style.cssText='position:absolute;left:-12000px;top:0;width:'+Math.max(320,host.offsetWidth||390)+'px;pointer-events:none';
   host.parentNode.insertBefore(cv,host);host.parentNode.insertBefore(box,host);box.appendChild(host);box.dataset.w=parseInt(box.style.width);oldBox=box;if(p.css){var st=document.createElement('style');st.textContent=p.css;document.head.appendChild(st)}if(p.touch)touch(p.touch);hooks();setTimeout(hooks,1500);
   (mo=new MutationObserver(redraw)).observe(host,{subtree:true,childList:true,characterData:true,attributes:true});

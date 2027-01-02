@@ -2,7 +2,6 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, FPS = 30, list = [];
   var MUXER = "https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js";
-  var GAPS = [0.5, 1, 2];
 
   // ----- 저장소(사진이 커서 IndexedDB 사용) -----
   function db(mode, run) {
@@ -50,12 +49,11 @@
 
   function render() {
     $("stList").innerHTML = list.map(function (it, i) {
-      var opts = function (vals, cur) { return vals.map(function (v) { return '<option value="' + v + '"' + (+cur === v ? " selected" : "") + ">" + v + "초</option>"; }).join(""); };
       // 머무름: 직접 입력(기본 11초). 이 시간 동안 막대가 0에서 끝까지 차오름
-      return '<div class="st-item" data-i="' + i + '"><img src="' + full(it) + '" alt=""><b>' + (i + 1) + '</b>' +
-        '<div class="st-btn"><button type="button" data-a="l">←</button><button type="button" data-a="r">→</button><button type="button" data-a="x">✕</button></div>' +
-        '<label>머무름<input type="number" data-f="hold" min="1" max="30" step="0.5" value="' + it.hold + '">초</label>' +
-        (i < list.length - 1 ? '<label>다음까지<select data-f="gap">' + opts(GAPS, it.gap) + "</select></label>" : "") + "</div>";
+      return '<div class="st-item pf-card" data-i="' + i + '"><div class="pf-hd"><img src="' + full(it) + '" alt=""><b>스토리 ' + (i + 1) + '</b></div>' +
+        '<div class="pf-ops"><button type="button" data-a="l">↑</button><button type="button" data-a="r">↓</button><button type="button" class="x" data-a="x">✕ 삭제</button></div>' +
+        '<label>머무는 시간(초)<input type="text" inputmode="decimal" autocomplete="off" data-nokeep data-f="hold" value="' + it.hold + '"></label>' +
+        (i < list.length - 1 ? '<label>넘기는 시간(초)<input type="text" inputmode="decimal" autocomplete="off" data-nokeep data-f="gap" value="' + it.gap + '"></label>' : "") + "</div>";
     }).join("") || '<p class="hint">아직 담은 스토리가 없어요.</p>';
     $("stPlay").disabled = list.length < 2;
   }
@@ -76,7 +74,7 @@
   };
   $("stList").onchange = function (e) {
     var f = e.target.dataset.f; if (!f) return;
-    var v = +e.target.value; if (f === "hold") v = Math.max(1, Math.min(30, v || 11));
+    var v = parseFloat(e.target.value); v = f === "hold" ? Math.max(1, Math.min(30, v || 11)) : Math.max(0.1, Math.min(5, v || 1));
     list[+e.target.closest(".st-item").dataset.i][f] = v; persist(); render();
   };
 

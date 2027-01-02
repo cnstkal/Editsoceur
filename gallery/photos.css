@@ -1,21 +1,6 @@
+#gv{display:block;width:100%;height:auto;margin-top:12px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
 *{font-family:Pretendard,-apple-system,sans-serif!important;letter-spacing:-.02em}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
-#pf{position:relative;min-height:100vw;height:auto;overflow:visible;background:#fff;border-radius:14px;margin-top:12px;color:#000;container-type:inline-size;-webkit-user-select:none;user-select:none}
-.pt{position:absolute;left:4.2cqw;top:15cqw;line-height:11cqw;font-size:9.3cqw;font-weight:700;white-space:nowrap}
-.pn{position:absolute;left:4.2cqw;top:25.9cqw;line-height:5.6cqw;font-size:4.4cqw;font-weight:700;white-space:nowrap}
-.pbt{position:absolute;display:flex;align-items:center;justify-content:center;height:11.2cqw;border-radius:5.6cqw;background:#fff;border:1px solid #e7e7ea;box-shadow:0 .8cqw 2.5cqw rgba(0,0,0,.1);box-sizing:border-box;font-style:normal;z-index:2}
-.pf1{left:64.9cqw;top:15cqw;width:11.5cqw}
-.pf2{left:79.3cqw;top:15cqw;width:16.7cqw;font-size:4.6cqw;font-weight:500}
-.pg{position:relative;left:0;right:0;top:auto;height:auto;overflow:visible;background:#fff;padding-top:34.3cqw;padding-bottom:24cqw}
-.pgi{display:grid;grid-template-columns:repeat(3,1fr);gap:.42cqw}
-.cut .pgi{margin-top:-5.77cqw}
-.pgi i{display:block;aspect-ratio:1;background:#e5e5ea center/cover no-repeat}
-.ptb{position:absolute;left:5.3cqw;bottom:3cqw;top:auto;width:68cqw;height:15.5cqw;border-radius:7.75cqw;background:#fff;border:1px solid #e6e6e9;box-shadow:0 .8cqw 2.6cqw rgba(0,0,0,.1);box-sizing:border-box;padding:1cqw;display:flex;z-index:2}
-.pti{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1.9cqw;height:100%;box-sizing:border-box;border-radius:6.7cqw;color:#000;flex:1}
-.pti.on{flex:none;width:23.9cqw;background:#eeeef0;color:#1a7cf5}
-.pti svg{display:block;height:auto;max-height:6.4cqw}
-.pti em{font-style:normal;margin-top:1.1cqw;font-size:3.6cqw;line-height:3.8cqw;font-weight:500;color:#000;white-space:nowrap}
-.pti.on em{color:#1a7cf5}
 
 .pk{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dbdbdb;border-radius:12px;padding:8px;margin-bottom:8px}
 .pk i{flex:none;width:56px;height:56px;border-radius:8px;background:#e5e5ea center/cover}
@@ -25,38 +10,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .pk button{flex:none;width:40px;height:38px;border:1px solid #dbdbdb;border-radius:8px;background:#f6f6f6;font-weight:700}
 .xk{display:flex!important;align-items:center;gap:8px;white-space:nowrap}.xk input{width:20px;height:20px}
 
-.pgi i{display:block;aspect-ratio:1/1;background-size:cover;background-position:center}
-.pgi i.ph{background:#d9d9de}
 
 /* 항목 수 문구·제목이 그리드 뒤에 가려지지 않도록 */
-.pt,.pn{z-index:3}
 
 /* ===== 16:9 가로 (1920x1080) ===== */
 .ps-frame .phone.wide{width:100%!important;max-width:960px!important}
-#pf.wide{width:100%;aspect-ratio:auto;min-height:56.25cqw;height:auto;overflow:visible}
-#pf.wide .pt{left:2cqw;top:2.4cqw;line-height:4.4cqw;font-size:3.7cqw}
-#pf.wide .pn{left:2cqw;top:7cqw;line-height:2.3cqw;font-size:1.8cqw}
-#pf.wide .pbt{top:2.8cqw;height:4.4cqw;border-radius:2.2cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.1)}
-#pf.wide .pf1{left:87.2cqw;width:4.4cqw}
-#pf.wide .pf2{left:92.4cqw;width:6.2cqw;font-size:1.8cqw}
-#pf.wide .pf1 svg{width:2.4cqw!important}
-#pf.wide .pg{padding:10.6cqw 0 10cqw}
-#pf.wide .pgi{grid-template-columns:repeat(7,1fr);gap:.16cqw}
-#pf.wide .ptb{left:50%;transform:translateX(-50%);bottom:1.4cqw;width:27cqw;height:6.2cqw;border-radius:3.1cqw;padding:.4cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.1)}
-#pf.wide .pti{padding-top:.75cqw;border-radius:2.7cqw}
-#pf.wide .pti.on{width:9.5cqw}
-#pf.wide .pti svg{max-height:2.55cqw}
-#pf.wide .pA svg,#pf.wide #pA svg{width:2.9cqw!important}
-#pf.wide #pB svg{width:2.5cqw!important}
-#pf.wide #pC svg{width:2.3cqw!important}
-#pf.wide .pti em{margin-top:.45cqw;font-size:1.45cqw;line-height:1.55cqw}
 
 /* 즐겨찾기 하트 (썸네일 오른쪽 아래) */
-.pgi i{position:relative}
-.pgi i .fv{position:absolute;right:6%;bottom:6%;width:17%;height:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));pointer-events:none}
-#pf.wide .pgi i .fv{width:15%}
 .pk button.fb{flex:none;width:40px;color:#e8457a;font-size:18px}
 .pk button.fb.on{background:#fde8ef;border-color:#f8c9d9}
 
 /* 미리보기에서 탭으로 이동: 선택된 칸 표시 */
-.pgi i.sel{outline:3px solid #e8457a;outline-offset:-3px}

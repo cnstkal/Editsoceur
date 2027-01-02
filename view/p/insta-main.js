@@ -5,12 +5,13 @@ function seen(y,h){return y+h>0&&y<1e5}
 /* 스토리 링: 왼쪽 아래 노랑 → 오른쪽 위 보라 */
 function ring(x,y,r,s,w){var g=K.c(),a=g.createLinearGradient(x-r*.7,y+r*.7,x+r*.7,y-r*.7);[['#fbcb3c',0],['#f7802a',.25],['#ee2f3c',.55],['#d52bc0',1]].forEach(function(e){a.addColorStop(e[1],e[0])});g.save();g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=s?1:w;g.strokeStyle=s?'#d5d8dd':a;g.stroke();g.restore()}
 /* 화면 한 장: 내용을 그린 뒤 막대. body(off) → 내용 맨 아래, head 는 늘 위에 붙어 있는 것 */
-function page(id,el,at,body,head){VW.page({el:el,tab:at,name:'instagram-'+id,cap:el,scroll:true,vw:1080,vh:VH,video:function(){return d.scroll(LAST-VH-44)},
+function page(id,el,at,body,head){VW.page({people:id==='home'?function(){return window.IGM.st.map(function(s){return{img:s.img,n:s.n}})}:null,el:el,tab:at,name:'instagram-'+id,cap:el,scroll:true,vw:1080,vh:VH,video:function(){return d.scroll(LAST-VH-44)},
   draw:function(){var S=window.IGM,an=d.anim;if(VW.mix)return IGN.mix(S);var off=an&&an.off||0,B;K.rr(0,0,393,an?900:2e4,0,'#fff');K.G({dy:-off},function(){B=body(S,off)});if(head)head(S);B=Math.max(852,B+96);if(!an)LAST=B;IGN.put(S,at,off/46,an?44+VH:B,0);return B}})}
 function home(S){var i;ic('pen',-99,0,1);K.rr(28,83.2,20,2.2,1.1,INK);K.rr(36.900,74.300,2.200,20,1.100,INK);
   var lg=d.pic(R+'wordmark.webp');if(lg)K.c().drawImage(lg,126,70.700,122.700,33.300);d.path('m5 9 7 7 7-7',258.300,86,14.500,{c:INK,w:3.300});ic('heart',355,84.600,29.500,{w:2});if(S.hd){K.cir(364,76.200,6.300,'#fff');K.cir(364,76.200,4.100,RED)}
-  S.st.reduce(function(x,s,i){if(x<460){ring(x,158.600,44.800,s.seen,3.200);face(s.img,x,158.600,39.700);d.mid(d.cut(s.n,97,14),x,223,14,400,s.seen?SB:INK)}return x+104.700},157);
-  face(S.me,52.300,158.600,39.700);K.cir(80.300,186.600,14.700,'#fff');K.cir(80.300,186.600,12,'#1c2127');K.rr(74.300,185.500,12,2.300,1.100,'#fff');K.rr(79.150,180.700,2.300,12,1.100,'#fff');d.mid('내 스토리',52.300,223,13.300,400,INK);
+  /* 이어붙인 영상에서: row 스토리 줄을 옆으로 민 만큼, seen 이미 본 사람, hit·down 누르고 있는 사람과 눌린 정도 */var an=d.anim||{},rw=an.row||0;
+  S.st.reduce(function(x,s,i){if(x<460&&x>-60){var sn=s.seen||an.seen&&an.seen.indexOf(i)>=0;K.G({s:an.hit===i?1-.08*an.down:1,x:x,y:158.600},function(){ring(x,158.600,44.800,sn,3.200);face(s.img,x,158.600,39.700)});d.mid(d.cut(s.n,97,14),x,223,14,400,sn?SB:INK)}return x+104.700},157-rw);
+  K.G({dx:-rw},function(){face(S.me,52.300,158.600,39.700);K.cir(80.300,186.600,14.700,'#fff');K.cir(80.300,186.600,12,'#1c2127');K.rr(74.300,185.500,12,2.300,1.100,'#fff');K.rr(79.150,180.700,2.300,12,1.100,'#fff');d.mid('내 스토리',52.300,223,13.300,400,INK)});
   var y=264.600;S.po.forEach(function(p){y=post(p,y)});return y-26}
 function post(p,c){var ow=p.rec?93:22,x=52.300,y;
   if(p.ring){ring(26.700,c,18.700,0,1.900);face(p.av,26.700,c,16)}else face(p.av,26.700,c,16);

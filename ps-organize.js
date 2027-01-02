@@ -62,7 +62,7 @@ function css(){
 }
 function organize(pn){
   if(pn.__pso||pn.getAttribute('data-t')==='테마')return;
-  if(pn.querySelector('h2,h3,.ec,.pso'))return;            /* 이미 나뉜 탭 */
+  if(pn.querySelector('h2,h3,.ec,.pso,.st-btns'))return;            /* 이미 나뉜 탭 */
   var blocks=[];
   [].slice.call(pn.children).forEach(function(b){
     if(b.matches('script,style,template,.ps-acts'))return;
