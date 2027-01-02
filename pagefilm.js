@@ -152,10 +152,10 @@ if(document.readyState==='complete')start();else document.addEventListener('DOMC
 /* ── 앱마다 실제로 화면이 바뀌는 모습(사용자 요청: 아무 모션이나 넣지 않는다) ──
    화면: [깊이, 여는 모습, 누를 자리(가로·세로 비율)]. 깊이 0 은 아래 탭이라 바로 바뀌고, 얕은 화면으로 가면 연 모습을 거꾸로 해서 닫힘.
    push 오른쪽에서 밀려 들어옴 / sheet 아래에서 올라와 뒤 화면이 비치는 창 / modal 아래에서 올라와 다 덮음 / part 윗부분(재생 중인 영상)은 그대로 두고 아래만 올라옴
-   zoom 누른 자리에서 커짐 / call 제자리에서 0.2초 겹쳐 바뀜(인스타 영상 통화, 사용자 녹화를 잰 것) / pager 아래 탭끼리 옆으로 이어져 밀리고 유리 막대는 제자리에서 표시만 미끄러짐(인스타) / soft 폰 앱의 나머지 아래 탭: 짧게 겹치며 바뀜 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
+   zoom 누른 자리에서 커짐 / call 제자리에서 0.2초 겹쳐 바뀜(인스타 영상 통화, 사용자 녹화를 잰 것) / pager 아래 탭끼리 옆으로 이어져 밀리고 유리 막대는 제자리에서 표시만 미끄러짐(인스타) / tab 유리 탭바는 제자리, 아이콘만 바뀌고 화면은 짧게 겹침(X) / soft 폰 앱의 나머지 아래 탭: 짧게 겹치며 바뀜 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
 var MO={
   instagram:{home:[0,'pager',[.165,.936]],reels:[0,'pager',[.33,.936]],dmlist:[0,'pager',[.5,.936]],search:[0,'pager',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'call',[.928,.046]]},
-  twitter:{timeline:[0,'cut',[.1,.94]],search:[0,'cut',[.3,.94]],notify:[0,'cut',[.7,.94]],tweet:[1,'push',[.5,.4]],profile:[1,'push',[.1,.25]],dm:[1,'push',[.9,.94]]},
+  twitter:{timeline:[0,'tab',[.157,.925]],search:[0,'tab',[.328,.925]],notify:[0,'tab',[.672,.925]],tweet:[1,'push',[.5,.4]],profile:[1,'push',[.1,.25]],dm:[1,'push',[.842,.925]]},
   tiktok:{feed:[0,'cut',[.1,.94]],comments:[1,'sheet',[.93,.6]],live:[1,'push',[.08,.05]]},
   youtube:{home:[0,'cut',[.1,.94]],channel:[1,'push',[.08,.5]],detail:[2,'modal',[.5,.3]],comments:[3,'part',[.5,.52]]},
   'youtube/pc':{home:[0,'load',[.05,.03]],channel:[1,'load',[.3,.6]],detail:[1,'load',[.4,.3]]},
@@ -181,14 +181,14 @@ var MO={
   telegram:{list:[0,'push',[.1,.05]],chat:[1,'push',[.45,.44]],call:[2,'fade',[.84,.09]],pc:[0,'cut',[.5,.5]]},
   '위챗':{chats:[0,'cut',[.125,.955]],contacts:[0,'cut',[.375,.955]],chat:[1,'push',[.45,.3]]},
   bereal:{time0:[0,'fade',[.5,.8]],time1:[0,'fade',[.5,.08]],time2:[1,'zoom',[.5,.08]],feed0:[2,'push',[.1,.05]],feed1:[2,'push',[.1,.05]],feed2:[3,'push',[.5,.4]],rm0:[3,'cut',[.8,.62]],rm1:[3,'cut',[.8,.62]],cm0:[4,'push',[.2,.65]],cm1:[4,'push',[.2,.65]],pr0:[3,'push',[.93,.05]],pr1:[3,'push',[.1,.13]],mem0:[4,'push',[.5,.6]],mem1:[5,'zoom',[.5,.4]],mem2:[5,'modal',[.5,.9]]}};
-var DUR={push:.5,sheet:.5,modal:.5,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24,call:.2},REST=.35;
+var DUR={push:.5,sheet:.5,modal:.5,part:.45,zoom:.42,fade:.3,load:.55,cut:0,pager:.5,soft:.24,call:.2,tab:.24},REST=.35;
 function how(k){return(MO[APP]||{})[k]||[0,'fade',[.5,.5]]}
 /* 지나온 화면(stack)을 보고 여는 것인지 닫는 것인지 정함 */
 function moves(L){var st=[];return L.map(function(k,i){var h=how(k).slice();if(i&&h[3]&&h[3][L[i-1]])h[2]=h[3][L[i-1]];var m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
       if(a===k);
       else if(j>=0){m={kind:st[j+1].m.kind,back:true,same:st[j].i,at:st[j+1].m.at};own=st[j].m;st.length=j}
       else if(h[0]<g[0]&&!(APP==='instagram'&&h[0]&&g[0]<4)){m={kind:g[1],back:true,same:-1,at:g[2]};own={kind:h[1],at:h[2]};st=[]}
-      else if(!h[0]&&!g[0]){m.kind=h[1]==='load'||h[1]==='fade'||h[1]==='pager'&&g[1]==='pager'?h[1]:'cut';st=[]}
+      else if(!h[0]&&!g[0]){m.kind=h[1]==='load'||h[1]==='fade'||/pager|tab/.test(h[1])&&g[1]===h[1]?h[1]:'cut';st=[]}
       else m.kind=h[1];
       if(m.back)m.tap=m.kind==='sheet'||m.kind==='part'?[.93,.05]:[.07,.05]}
     /* 창으로 올라올 화면은 바로 앞 화면 위에만 */
@@ -204,8 +204,8 @@ async function build(step){
   for(var i=0;i<L.length;i++){var m=M[i],o=m.same>=0?T[m.same]:null,r=o?o.r:rs[i],f=await r.frame(0);
     /* 닫고 돌아온 화면은 떠날 때 모습 그대로 */
     T.push({k:L[i],r:r,m:m,still:!!o,sec:o?1.2:r.sec,sheet:o?o.sheet:i&&m.kind==='sheet'&&!m.back,under:o?o.under:i-1,hold:+(S.hold||[])[i]||0,w:f.width,h:f.height})}
-  T.forEach(function(q,i){var n=T[i+1];if(n){if(n.m.kind==='pager'&&!(q.r.tab&&n.r.tab))n.m.kind='cut';/* 폰에서는 툭 끊기지 않게 */if(n.m.kind==='cut'&&q.k!==n.k&&q.h>q.w&&n.h>n.w)n.m.kind='soft'}
-    q.move=n?DUR[n.m.kind]:0;q.rest=n&&(!q.move||/pager|soft/.test(n.m.kind))?REST:0});
+  T.forEach(function(q,i){var n=T[i+1];if(n){if(/pager|tab/.test(n.m.kind)&&!(q.r.tab&&n.r.tab))n.m.kind='cut';/* 폰에서는 툭 끊기지 않게 */if(n.m.kind==='cut'&&q.k!==n.k&&q.h>q.w&&n.h>n.w)n.m.kind='soft'}
+    q.move=n?DUR[n.m.kind]:0;q.rest=n&&(!q.move||/pager|soft|tab/.test(n.m.kind))?REST:0});
   var tall=T.filter(function(q){return!q.sheet&&q.h>q.w*1.6}).map(function(q){return Math.min(2.2,q.h/q.w)}),W=886,H;
   if(T[0].w>T[0].h){W=1600;H=Math.round(1600*T[0].h/T[0].w)}else H=Math.round(886*(tall.length?Math.max.apply(null,tall):T[0].h/T[0].w));W&=~1;H&=~1;
   var mk=function(){var c=el('canvas');c.width=W;c.height=H;return c},A=mk(),B=mk(),M=null,U=null,ui=-1;
@@ -221,6 +221,8 @@ async function build(step){
   async function scene(c,q,t){if(q.sheet)await sheet(c,q,t,1);else await full(c,q,t)}
   async function change(x,q,n,u){var kind=n.m.kind,bk=n.m.back,k=spring(u),e=bk?1-k:k;
     if(kind==='sheet'&&(bk?q.sheet:n.sheet)){if(bk){await sheet(A,q,1e9,e);x.drawImage(A,0,0)}else{await sheet(A,n,0,e);x.drawImage(A,0,0)}return}
+    if(kind==='tab'){var pa=q.r.tab,nb=n.r.tab,f0=await pa.bare(q.r.sec),k0=f0.k;await full(A,q,0,f0.c);var f1=await nb.bare(0);await full(B,n,0,f1.c);M=M||mk();var my=M.getContext('2d'),s1=u*u*(3-2*u);my.globalAlpha=1;my.drawImage(A,0,0);my.globalAlpha=s1;my.drawImage(B,0,0);my.globalAlpha=1;
+      x.drawImage(nb.mix({src:M,at:nb.at,k:k0+(f1.k-k0)*s1,pr:[nb.at,Math.sin(Math.PI*Math.min(1,u*1.2)),pa.at,Math.min(1,u*2.5)]}),0,0,W,H);return}
     if(kind==='pager'){var qa=q.r.tab,na=n.r.tab,dir=na.at>qa.at?1:-1,a=await qa.bare(q.r.sec),ka=a.k;await full(A,q,0,a.c);var b=await na.bare(0),kb=b.k;await full(B,n,0,b.c);M=M||mk();var mx=M.getContext('2d'),sl=1-Math.pow(1-u,4)*(1+3*u);
       mx.drawImage(A,-dir*W*sl,0);mx.drawImage(B,dir*W*(1-sl),0);
       /* 표시는 화면보다 조금 먼저 움직이고 살짝 지나쳤다가 멈춤 */var pu=Math.min(1,u*1.15),ps=pu>=1?1:1-Math.exp(-7.5*pu)*Math.cos(6.2*pu)*(1-pu*pu*pu),dk=function(t){return t.at===1?1:0},own=qa.at===1?na:qa;

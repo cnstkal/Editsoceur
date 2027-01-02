@@ -1,6 +1,6 @@
 /* X 알림 */
 (function(){var d=VW.d,A=XA,K=d.K,W='#fff';
-d.xpage({el:'#capture',name:'x-notify',
+d.xpage({el:'#capture',name:'x-notify',tab:3,
  head:function(){d.av(d.src(d.q('.top .av img')),31,80,16);d.mid('알림',196.5,86,18,700,A.ik());A.ib('set',365,80,22);var ts=d.all('.tabs span');return d.tabrow(ts.map(function(e){return e.textContent.trim()}),Math.max(0,ts.findIndex(function(e){return/on/.test(e.className)})),104)},
  body:function(y){ d.all('.items > *').forEach(function(e){if(/\bmn\b/.test(e.className)){var p=e.querySelector('.pb'),to=e.querySelector('.to');y=d.xpost({av:d.src(e,'.av img'),n:d.g(e,'.ph b'),lock:!!e.querySelector('.ph svg'),m:d.g(e,'.ph .m')+' '+d.g(e,'.ph .tm'),s:(to?to.textContent.trim()+'\n':'')+d.g(e,'.tt'),c:[].slice.call(e.querySelectorAll('.ac span'),0,4).map(function(s){return s.textContent.trim()})},y);return}
   var hrt=e.querySelector('.hrt').innerHTML,k=/M12 20|M12 21|heart|f91880|ff[0-9a-f]{4}/i.test(hrt)&&!/00ba7c|00b/i.test(hrt)?'ht':'rt';if(k==='rt')d.xrt(38,y+30,28,A.GN);else A.q(k,38,y+30,27,A.PK,{f:A.PK});
