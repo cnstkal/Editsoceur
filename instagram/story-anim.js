@@ -238,7 +238,7 @@
       .then(function () { b.disabled = false; });
   };
   // 미리보기 창에서 확인한 뒤 "영상 저장"을 눌러야 저장됨
-  function previewBar(cv, frame, total) {
+  function previewBar(cv, frame, total, name) {
     var box = document.createElement("div"); box.className = "st-an";
     box.innerHTML = '<div class="st-box"><p class="st-info"></p><div class="st-row"><button type="button" class="st-close">닫기</button><button type="button" class="st-re">다시 보기</button><button type="button" class="st-save">영상 저장</button></div></div>';
     var q = function (s) { return box.querySelector(s); }, raf, alive = true, info = q(".st-info");
@@ -253,12 +253,52 @@
     q(".st-save").onclick = function () {
       cancelAnimationFrame(raf); lock(true);
       encode(cv, frame, total, function (p) { info.textContent = "영상 만드는 중... " + Math.floor(p * 100) + "%"; }, function () { return alive; })
-        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "instagram-story-bar-" + Date.now() + ".mp4"; document.body.appendChild(a); a.spvDone=1;a.click(); a.remove(); info.textContent = "저장 완료!"; })
+        .then(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = (name || "instagram-story-bar-") + Date.now() + ".mp4"; document.body.appendChild(a); a.spvDone=1;a.click(); a.remove(); info.textContent = "저장 완료!"; })
         .catch(function (e) { console.error(e); info.textContent = "저장에 실패했어요. 최신 크롬이나 사파리에서 시도해 주세요."; })
         .then(function () { lock(false); });
     };
     play();
   }
+  /* 16:9 댓글 영상: 스토리만 먼저 보이고 조금 뒤 댓글이 뿅 올라옴(9:16 은 view/p/insta-story.js) */
+  function cmtShot() {
+    var el = $("story"), cmt = $("vCmt"), R = el.getBoundingClientRect(), s = 1920 / R.width;
+    function box(n) { var r = n.getBoundingClientRect(); return { x: (r.left - R.left) * s, y: (r.top - R.top) * s, w: r.width * s, h: r.height * s }; }
+    var av = box($("vCav")), bub = box($("vCtx")), cs = getComputedStyle($("vCtx")), pad = parseFloat(cs.paddingLeft) * s,
+      font = cs.fontWeight + " " + parseFloat(cs.fontSize) * s + "px " + cs.fontFamily, space = (parseFloat(cs.letterSpacing) || 0) * s,
+      text = $("vCtx").textContent, src = $("vCav").querySelector("img"), face = new Image();
+    if (src) face.src = src.src;
+    cmt.style.visibility = "hidden";
+    return Promise.all([IGImg.capture(el, { scale: 1920 / el.offsetWidth, backgroundColor: null, logging: false }), src ? face.decode().catch(function () {}) : 0]).then(function (r) {
+      var base = r[0], cv = document.createElement("canvas"), g = cv.getContext("2d");
+      cv.width = 1920; cv.height = 1080;
+      function draw(t) {
+        g.fillStyle = "#000"; g.fillRect(0, 0, 1920, 1080); g.drawImage(base, 0, 0, 1920, 1080);
+        var e = t - 1.3; if (e < 0) return;
+        var x = Math.max(0, Math.min(1, e / .45)) - 1, b = 1 + 2.4 * x * x * x + 1.4 * x * x, z = .55 + .45 * b, oy = bub.y + bub.h;
+        g.save(); g.globalAlpha = Math.min(1, e / .16);
+        g.translate(av.x, oy + (bub.h / 2) * (1 - b)); g.scale(z, z); g.translate(-av.x, -oy);
+        g.save(); g.beginPath(); g.arc(av.x + av.w / 2, av.y + av.h / 2, av.w / 2, 0, 7); g.clip();
+        g.fillStyle = "#8d8d8d"; g.fillRect(av.x, av.y, av.w, av.h);
+        if (face.naturalWidth) g.drawImage(face, av.x, av.y, av.w, av.h);
+        g.restore();
+        g.fillStyle = "rgba(244,244,240,.95)"; g.beginPath(); g.roundRect(bub.x, bub.y, bub.w, bub.h, bub.h / 2); g.fill();
+        g.font = font; if ("letterSpacing" in g) g.letterSpacing = space + "px"; g.fillStyle = "#111"; g.textBaseline = "middle";
+        var s2 = text, max = bub.w - pad * 2 + 2;
+        if (g.measureText(s2).width > max) { var a = Array.from(s2); while (a.length && g.measureText(a.join("") + "…").width > max) a.pop(); s2 = a.join("") + "…"; }
+        g.fillText(s2, bub.x + pad, bub.y + bub.h / 2);
+        g.restore();
+      }
+      return { cv: cv, draw: draw };
+    }).finally(function () { cmt.style.visibility = ""; });
+  }
+  $("cmtFilm").addEventListener("click", function () {
+    if ($("iRatio").value !== "16:9") return;   // 9:16 은 view.js 가 처리
+    if (!$("iCmt").checked) return alert("'댓글 표시'를 켜 주세요.");
+    if (!$("iCtx").value.trim()) return alert("댓글 내용을 적어 주세요.");
+    var b = this; b.disabled = true;
+    document.fonts.ready.then(cmtShot).then(function (o) { previewBar(o.cv, o.draw, 4.5, "instagram-story-comment-"); })
+      .catch(function (e) { console.error(e); alert("미리보기를 만들지 못했어요."); }).then(function () { b.disabled = false; });
+  });
   $("stPlay").onclick = function () {
     var loadImg = function (src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); };
     Promise.all(list.map(function (it) {

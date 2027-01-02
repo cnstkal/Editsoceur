@@ -2,8 +2,12 @@
 (function(){var who=null,d=VW.d,I=IG,K=d.K,W='#fff',vis=function(s){var e=d.q(s);return e&&e.style.visibility!=='hidden'};
 /* 댓글 직접 치기(사용자 요청): 입력칸 누름 → 키보드 올라옴 → 치기 → 보내기 → 키보드 내려감 → 댓글 말풍선 */
 var UP=1.1,TY=1.6;function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-function plan(){if(d.v('iCmtIn')!=='type')return{err:"'영상에서'를 '직접 치고 보내기'로 골라 주세요."};if(!d.c('iCmt'))return{err:"'댓글 표시'를 켜 주세요."};
- var t=d.v('iCtx');if(!t.trim())return{err:'댓글 내용을 적어 주세요.'};var ks=KY.strokes(t),rate={slow:8,mid:12,fast:18}[d.spd()],te=TY+ks.length/rate,send=te+.6,q={t:t,ks:ks,rate:rate,te:te,send:send,down:send+.25,pop:send+.65};
+/* 뿅: 0.45초, 살짝 넘쳤다가 제자리 */
+function back(x){x=Math.max(0,Math.min(1,x))-1;return 1+2.4*x*x*x+1.4*x*x}
+function plan(){var m=d.v('iCmtIn');if(m!=='type'&&m!=='late')return{err:"'영상에서'를 골라 주세요."};if(!d.c('iCmt'))return{err:"'댓글 표시'를 켜 주세요."};
+ var t=d.v('iCtx');if(!t.trim())return{err:'댓글 내용을 적어 주세요.'};
+ if(m==='late')return{sec:4.5,at:function(u){return{u:u,q:{late:true,pop:1.3}}}};
+ var ks=KY.strokes(t),rate={slow:8,mid:12,fast:18}[d.spd()],te=TY+ks.length/rate,send=te+.6,q={t:t,ks:ks,rate:rate,te:te,send:send,down:send+.25,pop:send+.65};
  return{sec:q.pop+2,at:function(u){return{u:u,q:q}}}}
 /* 입력칸·키보드. 좌표는 아래 끝 852 */
 function typing(a){var q=a.q,u=a.u,k=ease((u-UP)/.35)*(1-ease((u-q.down)/.35)),text='',hits={},sh=0;
@@ -29,7 +33,7 @@ VW.page({as:function(w){who=w},el:'#story',name:'instagram-story',cap:'#story',t
   if(vis('.head')&&!bare&&has)K.rr(0,Y,393,120,0,K.grad(0,Y,0,Y+120,['rgba(0,0,0,.34)','rgba(0,0,0,0)']));
   if(/post-on/.test(c)){d.img(d.u('#vPost'),51,Y+165,291,364,9,{bg:'#e3e3e3'});if(d.shown('#vPmi'))I.q('img',322,Y+186,20,W);K.txt(d.t('#vPid'),51,Y+547,12,600,W)}
   if(/mus-on/.test(c)){K.rr(47,Y+162,295,392,9,W);d.img(d.u('#vMart'),58,Y+173,273,273,7,{bg:'#e3e3e3'});K.txt(d.cut(d.t('#vMti'),270,15,700),58,Y+474,15,700,'#000');K.txt(d.cut(d.t('#vMar'),270,14),58,Y+495,14,400,'#000');I.q('mus',65,Y+521,14,'#000',{w:2.4});K.txt(d.t('#vMlb'),76,Y+526,13,700,'#000');d.mid(d.t('#vMsub'),196.5,Y+580,13,500,W)}
-  if(/cmt-on/.test(c)&&(!a||a.u>=a.q.pop)){var pop=a?ease((a.u-a.q.pop)/.3):1;K.G({a:pop,dy:12*(1-pop)},function(){d.av(d.u('#vCav'),30,Y+H-30,16);var s=d.cut(d.t('#vCtx'),270,14.5,500),bw=K.tw(s,14.5,500)+30;K.rr(54,Y+H-47,bw,34,17,'rgba(244,244,240,.95)');K.txt(s,69,Y+H-25,14.5,500,'#111')})}});
+  if(/cmt-on/.test(c)&&(!a||a.u>=a.q.pop)){var e=a?a.u-a.q.pop:1,z=.55+.45*back(e/.45),g=K.c();K.G({a:Math.min(1,e/.16)},function(){g.save();g.translate(14,Y+H-13+16*(1-back(e/.45)));g.scale(z,z);g.translate(-14,-(Y+H-13));d.av(d.u('#vCav'),30,Y+H-30,16);var s=d.cut(d.t('#vCtx'),270,14.5,500),bw=K.tw(s,14.5,500)+30;K.rr(54,Y+H-47,bw,34,17,'rgba(244,244,240,.95)');K.txt(s,69,Y+H-25,14.5,500,'#111');g.restore()})}});
  if(vis('#bars')){var l=d.all('#bars > *'),n=l.length,bw2=(373-(n-1)*4)/n;l.forEach(function(b,j){var i=b.firstElementChild,x=10+j*(bw2+4),f=i?(parseFloat(i.style.width)||0)/100:0;K.rr(x,64,bw2,2.5,1.3,'rgba(255,255,255,.38)');if(f>0)K.rr(x,64,Math.max(2.5,bw2*Math.min(1,f)),2.5,1.3,W)})}
  if(vis('.head')){d.av(who?who.img:d.u('#vAv'),30,92,16);var nm=who?who.n:d.t('#vNm'),x=54+K.tw(nm,14.5,600);K.txt(nm,54,97,14.5,600,W);if(d.shown('#vBadge')){I.vb(x+12,92,14,W);x+=18}K.txt(d.t('#vTm'),x+8,97,14.5,400,'rgba(255,255,255,.75)');I.ib('more',335,92,22,{c:W});I.ib('x',367,92,22,{c:W,w:2.2})}
- if(a)typing(a);else if(!/nofoot/.test(c)&&vis('.foot')){K.rr(14,785,265,46,23,null,'rgba(255,255,255,.45)',1.2);K.txt(d.cut(d.t('#vPh'),225,15.5),32,813.5,15.5,400,W);I.ib('heart',309,808,28,{c:W});I.ib('send',357,808,27,{c:W})}return 852}})})();
+ if(a&&!a.q.late)typing(a);else if(!/nofoot/.test(c)&&vis('.foot')){K.rr(14,785,265,46,23,null,'rgba(255,255,255,.45)',1.2);K.txt(d.cut(d.t('#vPh'),225,15.5),32,813.5,15.5,400,W);I.ib('heart',309,808,28,{c:W});I.ib('send',357,808,27,{c:W})}return 852}})})();

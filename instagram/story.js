@@ -78,8 +78,7 @@
   document.querySelectorAll('.editor input:not([type=file]):not([type=range]),#iRatio').forEach(function(e){
     e.addEventListener('input',function(){read();render()});e.addEventListener('change',function(){read();render()})});
 
-  $('iCmtIn').addEventListener('change',function(){$('cmtFilm').hidden=this.value!=='type'});
-  $('cmtFilm').addEventListener('click',function(){if(S.ratio==='16:9')alert('9:16에서만 돼요.')});
+  $('iCmtIn').addEventListener('change',function(){$('cmtFilm').hidden=this.value==='show'});
   $('reset').onclick=load;
   // 프로필·아이디는 두고 사진만 비움(스토리 목록의 "새 스토리")
   window.storyNew=function(){photo=grad=null;T={x:0,y:0,s:1};$('iZoom').value=100;$('iPhoto').value='';rotSet(0,false);render()};
