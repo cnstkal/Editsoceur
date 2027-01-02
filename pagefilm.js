@@ -30,7 +30,7 @@ var APPS={
   telegram:B([['list','채팅 목록','list.html'],['chat','대화방','chat.html'],['call','통화','call.html'],['pc','PC','pc.html']]),
   '위챗':B([['chats','채팅','chats.html'],['contacts','대화 상대','contacts.html'],['chat','대화방','chat.html']]),
   bereal:B([['feed0','친구 피드','feed.html',0],['feed1','올려야 볼 수 있는 피드','feed.html',1],['feed2','게시물 자세히','feed.html',2],['time0','잠금 화면 알림','time.html',0],['time1','홈 화면 배너','time.html',1],['time2','2분 카운트다운','time.html',2],['rm0','RealMoji 고르기','realmoji.html',0],['rm1','누가 반응했는지','realmoji.html',1],['cm0','댓글 화면','comments.html',0],['cm1','댓글 쓰기','comments.html',1],['pr0','내 프로필','profile.html',0],['pr1','친구 프로필','profile.html',1],['mem0','추억 달력','memories.html',0],['mem1','그날의 비리얼','memories.html',1],['mem2','올해의 비리얼 모음','memories.html',2]]),
-  instagram:B([['post','게시물','post.html'],['comments','댓글','comments.html'],['story','스토리','story.html'],['live','라이브','live.html'],['dm','DM','dm.html'],['videocall','영상 통화','videocall.html'],['reels','릴스','reels.html'],['profile','프로필','profile.html']]),
+  instagram:B([['home','홈','home.html'],['search','검색','search.html'],['dmlist','DM 목록','dmlist.html'],['post','게시물','post.html'],['comments','댓글','comments.html'],['story','스토리','story.html'],['live','라이브','live.html'],['dm','DM','dm.html'],['videocall','영상 통화','videocall.html'],['reels','릴스','reels.html'],['profile','프로필','profile.html']]),
   twitter:B([['timeline','타임라인','timeline.html'],['tweet','트윗 상세','tweet.html'],['profile','프로필','profile.html'],['search','검색','search.html'],['notify','알림','notify.html'],['dm','쪽지','dm.html']]),
   tiktok:B([['feed','피드','tiktok.html'],['comments','댓글','tiktok-comments.html'],['live','라이브','tiktok-live.html']]),
   youtube:B([['home','홈 타임라인','timeline.html'],['channel','채널','channel.html'],['detail','영상 상세','detail.html'],['comments','댓글','comments.html']]),
@@ -137,7 +137,7 @@ if(document.readyState==='complete')start();else document.addEventListener('DOMC
    push 오른쪽에서 밀려 들어옴 / sheet 아래에서 올라와 뒤 화면이 비치는 창 / modal 아래에서 올라와 다 덮음 / part 윗부분(재생 중인 영상)은 그대로 두고 아래만 올라옴
    zoom 누른 자리에서 커짐 / fade 겹쳐 바뀜 / cut 바로 바뀜(웹·탭) / load 위쪽 빨간 줄이 차고 바로 바뀜(유튜브 PC) */
 var MO={
-  instagram:{profile:[0,'push',[.1,.12]],reels:[0,'cut',[.3,.94]],post:[1,'push',[.17,.75]],dm:[1,'push',[.92,.05]],comments:[2,'sheet',[.33,.745]],story:[1,'zoom',[.158,.153]],live:[1,'zoom',[.158,.153]],videocall:[2,'modal',[.93,.05]]},
+  instagram:{home:[0,'cut',[.165,.936]],reels:[0,'cut',[.33,.936]],dmlist:[0,'cut',[.5,.936]],search:[0,'cut',[.667,.936]],profile:[1,'push',[.07,.27]],post:[2,'push',[.17,.75],{search:[.17,.2]}],dm:[3,'push',[.6,.3],{dmlist:[.4,.446]}],comments:[4,'sheet',[.33,.745],{reels:[.92,.58]}],story:[3,'zoom',[.158,.153],{home:[.4,.14]}],live:[3,'zoom',[.158,.153],{home:[.4,.14]}],videocall:[5,'modal',[.93,.05]]},
   twitter:{timeline:[0,'cut',[.1,.94]],search:[0,'cut',[.3,.94]],notify:[0,'cut',[.7,.94]],tweet:[1,'push',[.5,.4]],profile:[1,'push',[.1,.25]],dm:[1,'push',[.9,.94]]},
   tiktok:{feed:[0,'cut',[.1,.94]],comments:[1,'sheet',[.93,.6]],live:[1,'push',[.08,.05]]},
   youtube:{home:[0,'cut',[.1,.94]],channel:[1,'push',[.08,.5]],detail:[2,'modal',[.5,.3]],comments:[3,'part',[.5,.52]]},
@@ -167,10 +167,10 @@ var MO={
 var DUR={push:.5,sheet:.5,modal:.5,part:.45,zoom:.42,fade:.3,load:.55,cut:0},REST=.35;
 function how(k){return(MO[APP]||{})[k]||[0,'fade',[.5,.5]]}
 /* 지나온 화면(stack)을 보고 여는 것인지 닫는 것인지 정함 */
-function moves(L){var st=[];return L.map(function(k,i){var h=how(k),m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
+function moves(L){var st=[];return L.map(function(k,i){var h=how(k).slice();if(i&&h[3]&&h[3][L[i-1]])h[2]=h[3][L[i-1]];var m={kind:'cut',back:false,same:-1,tap:h[2],at:h[2]},own=null;if(i){var a=L[i-1],g=how(a),j=-1;st.forEach(function(q,n){if(q.k===k&&n<st.length-1)j=n});
       if(a===k);
       else if(j>=0){m={kind:st[j+1].m.kind,back:true,same:st[j].i,at:st[j+1].m.at};own=st[j].m;st.length=j}
-      else if(h[0]<g[0]&&!(APP==='instagram'&&k==='profile')){m={kind:g[1],back:true,same:-1,at:g[2]};own={kind:h[1],at:h[2]};st=[]}
+      else if(h[0]<g[0]&&!(APP==='instagram'&&h[0]&&g[0]<4)){m={kind:g[1],back:true,same:-1,at:g[2]};own={kind:h[1],at:h[2]};st=[]}
       else if(!h[0]&&!g[0]){m.kind=h[1]==='load'||h[1]==='fade'?h[1]:'cut';st=[]}
       else m.kind=h[1];
       if(m.back)m.tap=m.kind==='sheet'||m.kind==='part'?[.93,.05]:[.07,.05]}
