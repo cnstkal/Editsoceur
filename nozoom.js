@@ -3,7 +3,7 @@
 (function () {
   var q = /[?&]pfs=([^&]+)/.exec(location.search), Z = null;
   try { Z = q && parent !== window && parent.PFSNAP[decodeURIComponent(q[1])]; } catch (e) {}
-  if (!Z) return;
+  if (!Z) { if (!/[?&]pf=1/.test(location.search)) room(); return; }
   var P = Storage.prototype, G = P.getItem, W = P.setItem, D = P.removeItem, mem = {}, has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   var mine = function (s, k) { return s === localStorage && !parent.PFLIVE.test(k); };
   P.getItem = function (k) { k = String(k); return mine(this, k) ? has(mem, k) ? mem[k] : has(Z.ls, k) ? Z.ls[k] : null : G.call(this, k); };
@@ -17,6 +17,59 @@
     Object.defineProperty(r, 'result', { get: function () { return v; } }); return r;
   };
   O.put = O.add = O.delete = O.clear = none;
+
+  /* localStorage 는 모든 앱이 5MB 를 나눠 써서, 꽉 차면 저장이 조용히 실패했다(담은 화면·넣은 사진이 사라짐).
+     지금 화면이 안 쓰는 큰 값은 IndexedDB(es-room)로 옮기고 자리에는 표시(MARK)만 남긴다. 그 값을 읽는 화면을 열면 되돌려 놓고 한 번 새로고침 */
+  function room() {
+    var P = Storage.prototype, G = P.getItem, W = P.setItem, D = P.removeItem, LS, MARK = '\u0001es-room', BIG = 20000, FULL = 1800000, GOAL = 1000000;
+    try { LS = localStorage; G.call(LS, 'x'); } catch (e) { return; }
+    var used = {}, pend = window.LSPEND = {}, busy = null, want = [], away = /^(pf|cc-sig)/, keep = /^(kin|pagefilm-)/, dbp = null;
+    var raw = window.LSRAW = function (k) { return k in pend ? pend[k] : G.call(LS, k); };
+    function db() { return dbp || (dbp = new Promise(function (ok, no) { var r = indexedDB.open('es-room', 1); r.onupgradeneeded = function () { r.result.createObjectStore('v'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; })); }
+    function tx(mode, fn) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction('v', mode), q = fn(t.objectStore('v')); t.oncomplete = function () { ok(q.result); }; t.onerror = t.onabort = function () { no(t.error); }; }); }); }
+    window.LSPARKED = function (k) { return tx('readonly', function (s) { return s.get(k); }); };
+    window.LSMARK = MARK;
+    function size() { var n = 0; for (var i = 0; i < LS.length; i++) { var k = LS.key(i); n += k.length + G.call(LS, k).length; } return n; }
+    /* 다시 만들 수 있는 작은 그림·기록 */
+    function dust() { var n = 0; Object.keys(LS).forEach(function (k) { if (away.test(k)) { n++; D.call(LS, k); } }); return n; }
+    function flush() { var left = false; Object.keys(pend).forEach(function (k) { try { W.call(LS, k, pend[k]); delete pend[k]; } catch (e) { left = true; } }); return left; }
+    function clear() {
+      return busy || (busy = (async function () {
+        var L = Object.keys(LS).filter(function (k) { return !used[k] && !keep.test(k) && G.call(LS, k).length > BIG; }).sort(function (a, b) { return G.call(LS, b).length - G.call(LS, a).length; });
+        for (var i = 0; i < L.length && size() > GOAL; i++) {
+          var k = L[i], v = G.call(LS, k); await tx('readwrite', function (s) { return s.put(v, k); });
+          if (!used[k] && G.call(LS, k) === v) W.call(LS, k, MARK);
+        }
+        flush();
+      })().catch(function (e) { console.warn('저장 공간을 비우지 못함', e); }).then(function () { busy = null; }));
+    }
+    async function bring() {
+      var bad = false;
+      for (var i = 0; i < want.length; i++) {
+        var k = want[i], v = await tx('readonly', function (s) { return s.get(k); });
+        if (v === undefined) { D.call(LS, k); continue; }
+        try { W.call(LS, k, v); } catch (e) { dust(); await clear(); try { W.call(LS, k, v); } catch (e2) { bad = true; continue; } }
+        await tx('readwrite', function (s) { return s.delete(k); });
+      }
+      if (bad) { document.documentElement.style.visibility = ''; return; }
+      location.reload();
+    }
+    P.getItem = function (k) {
+      if (this !== LS) return G.call(this, k); k = String(k); used[k] = 1;
+      var v = raw(k); if (v !== MARK) return v;
+      if (want.indexOf(k) < 0) { want.push(k); if (want.length === 1) { document.documentElement.style.visibility = 'hidden'; setTimeout(function () { bring().catch(function (e) { console.error(e); document.documentElement.style.visibility = ''; }); }, 0); } }
+      return null;
+    };
+    P.setItem = function (k, v) {
+      if (this !== LS) return W.call(this, k, v); k = String(k); v = String(v); used[k] = 1;
+      if (want.length) return; /* 되돌리는 중: 처음 값으로 덮어쓰지 않게 */
+      try { W.call(LS, k, v); delete pend[k]; return; } catch (e) {}
+      if (away.test(k)) return;
+      pend[k] = v; if (dust() && !flush()) return; clear();
+    };
+    P.removeItem = function (k) { if (this !== LS) return D.call(this, k); k = String(k); if (want.length) return; delete pend[k]; D.call(LS, k); };
+    addEventListener('load', function () { setTimeout(function () { if (!want.length && size() > FULL) clear(); }, 800); });
+  }
 })();
 (function () {
   // 1) 뷰포트: 확대/축소 금지

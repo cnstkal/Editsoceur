@@ -84,8 +84,9 @@ function unpack(v,bl){if(Array.isArray(v))return v.map(function(x){return unpack
 /* 사진을 뺀 기록만 저장 */
 async function putRec(id){var z=SN[id];try{var d=await snapDb();await rq(d.transaction('s','readwrite').objectStore('s').put({ls:z.ls,pk:z.pk,bk:z.bk,th:z.th,sig:z.sig,geo:z.geo,ths:z.ths,own:z.own,op:z.op,tp:z.tp},id))}catch(e){console.warn('담은 화면 저장 실패',e)}}
 function capture(it){var id=it.s=APP+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),u=new URL(encodeURI(byKey(it.k).p),location.href),page=u.pathname+(/[?&](who|k)=/.test(u.search)?u.search:''),z=SN[id]={ls:{},db:{}};
-  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!LIVE.test(k)&&(k.indexOf('ps-keep:')||k==='ps-keep:'+page))z.ls[k]=localStorage.getItem(k)}
-  return wait[id]=(async function(){var bl={};z.db['ps-keep']=await dump('ps-keep',page+'|');for(var n of DBS[APP]||[])z.db[n]=await dump(n);
+  var raw=window.LSRAW||function(k){return localStorage.getItem(k)},away=[];
+  Object.keys(Object.assign({},window.LSPEND,localStorage)).forEach(function(k){if(LIVE.test(k)||!k.indexOf('ps-keep:')&&k!=='ps-keep:'+page)return;z.ls[k]=raw(k);if(window.LSMARK&&z.ls[k]===LSMARK)away.push(k)});
+  return wait[id]=(async function(){var bl={};for(var w of away){var pv=await LSPARKED(w);if(pv===undefined)delete z.ls[w];else z.ls[w]=pv}z.db['ps-keep']=await dump('ps-keep',page+'|');for(var n of DBS[APP]||[])z.db[n]=await dump(n);
     z.pk=await pack(z.db,bl);z.bk=Object.keys(bl);try{var d=await snapDb();for(var h of z.bk){if(await rq(d.transaction('b').objectStore('b').getKey(h))===undefined)await rq(d.transaction('b','readwrite').objectStore('b').put(bl[h],h))}}catch(e){console.warn('담은 사진 저장 실패',e)}await putRec(id)})().catch(function(e){console.error(e)})}
 /* 담은 것들을 모두 읽어 둠. 예전에 담은 것은 지금 모습으로 담음 */
 async function ready(){await Promise.all(items().map(async function(it){if(it.s&&!SN[it.s]){try{var d=await snapDb(),z=await rq(d.transaction('s').objectStore('s').get(it.s));if(z){var bl={};for(var h of z.bk)bl[h]=await rq(d.transaction('b').objectStore('b').get(h));z.db=unpack(z.pk,bl);SN[it.s]=z}}catch(e){console.error(e)}}
@@ -146,6 +147,7 @@ function grab(){if(!dirty||APP==='bereal')return;try{var c=document.querySelecto
   var x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0,w,h,0,0,o.width,o.height);localStorage.setItem(TH+curKey(),o.toDataURL('image/jpeg',.8));dirty=false}catch(e){}}
 ['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.isTrusted&&!(e.target.closest&&e.target.closest('.pf')))dirty=true},true)});
 addEventListener('pagehide',grab);
+/* 뒤로 가기로 되살아난 화면은 옛 목록을 들고 있으니 다시 읽음 */addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.closest('.ps-side')&&(b.id==='reset'||/초기화/.test(b.textContent)))setTimeout(function(){dirty=true},0);else if(b&&b.closest('.ops'))dirty=true},true);
 function thumb(k){var i=el('img'),v=null;i.alt='';i.draggable=false;try{v=localStorage.getItem(TH+k)}catch(e){}i.src=v||ROOT+'thumbs/'+encodeURIComponent(APP.replace('/','-'))+'-'+k+'.webp?v=1';return i}
 /* ── 화면 탭 ── */
