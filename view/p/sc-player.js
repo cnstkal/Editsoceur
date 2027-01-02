@@ -25,12 +25,12 @@ VW.page({el:'.scr',name:'soundcloud-playback',png:'#png',bg:null,vw:1080,vh:808,
   var L=d.flow([[D.t,{w:700}]],285,18).map(function(l){return l.map(function(e){return e.t}).join('').trim()}),y=72;L.forEach(function(s){Q.tag(s,20,y,18,700);y+=31});if(D.s){Q.tag(d.cut(D.s,300,16,700),20,y,16,700);y+=29}Q.tag(D.a,20,y,16,400);y+=34;Q.tag('Behind the track',20,y,12,600,{ic:'wave'});
   K.cir(352,93,21,'#111');q('down',352,94,24,'#fff');q('uadd',352,140,24,'#fff');var k=a&&a.k,kb=0;if(k){var up=Math.max(0,Math.min(1,(u-k.tap)/.35)),dn=Math.max(0,Math.min(1,(u-k.close)/.35));kb=(1-Math.pow(1-up,3))*(1-dn*dn)}
   /* 키보드가 올라오면 주파수는 그 위로 비켜 감 */
-  var wy=634-250*kb;wave(t,r.len||1,D.wv,u,wy);
+  var cut=(window.KEYSUG?KEYSUG.cut():0),wy=634-(250-cut)*kb;wave(t,r.len||1,D.wv,u,wy);
   var s1=tm(t),s2=' | '+tm(r.len),w=K.tw(s1,12.5,700)+K.tw(s2,12.5,400)+14;K.rr(196.5-w/2,wy-13,w,21,0,'#111');K.txt(s1,203.5-w/2,wy+2,12.5,700,'#fff');K.txt(s2,203.5-w/2+K.tw(s1,12.5,700),wy+2,12.5,400,'#bbb');
   q('heart',32,790,23);K.txt(D.likes,50,795,14,600,P.tx());var x=Math.max(122,50+K.tw(D.likes,14,600)+26);q('cmt',x,790,23);K.txt(D.cmts,x+18,795,14,600,P.tx());q('rep',Math.max(206,x+44+K.tw(D.cmts,14,600)),790,23);q('share',256,790,23);q('queue',308,790,23);q('dots',359,790,23);
   var st={s:'',h:{}},say=D.cm,cu=false;
   if(k){if(u>=k.start)st=KY.ty(u,k.start,KY.strokes(k.w),k.rate);say=u>=k.close?k.w:st.s;cu=kb>.5&&(u<k.end||(u-k.tap)%1<.55)}
-  var by=698+(460-698)*kb;K.rr(22,by,349,48,24,'rgba(17,17,17,.85)');var sw=say?d.cut(say,k&&kb>.5?270:185,15,400):'';
+  var by=698+(460+cut-698)*kb;K.rr(22,by,349,48,24,'rgba(17,17,17,.85)');var sw=say?d.cut(say,k&&kb>.5?270:185,15,400):'';
   if(sw)K.txt(sw,40,by+29.5,15,400,'#fff');else if(!cu)K.txt('Drop a comment',40,by+29.5,15,400,'#cfcfcf');if(cu)K.rr(41+(sw?K.tw(sw,15,400):0),by+14,2,20,1,OR);
   if(!(k&&kb>.5))['🔥','🤯','❤️'].forEach(function(e,j){FID.mid(e,264+j*42,by+33,24,400,'#fff')});
-  if(kb>0)IG.kb(kb,st);if(k){d.hit(k.tap,120,722);d.hit(k.close,345,752)}return 834}})})();
+  if(kb>0){if(window.KEYSUG)KEYSUG.fit=1;IG.kb(kb,st)}if(k){d.hit(k.tap,120,722);d.hit(k.close,345,752)}return 834}})})();

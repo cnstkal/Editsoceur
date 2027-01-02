@@ -34,9 +34,15 @@
     else if (k !== "space") { g.font = '400 ' + (k === "123" ? 19 : 24) + 'px -apple-system,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(k, x, y + 1); }
   }
   /* y = 키보드 윗변, key = 지금 누른 글쇠(없으면 null). g 는 960 폭 좌표로 맞춰져 있어야 함 */
-  function draw(g, y, key) {
+  var ROW = 40;   // 자동완성 줄
+  function bar() { return window.KEYSUG && KEYSUG.on() ? ROW : 0; }
+  function draw(g, y, key, text, full) {
     var base = SH[key] || key, up = !!SH[key], U = 88, GAP = 8, pop = null;
-    g.save(); g.fillStyle = "#d1d3da"; g.fillRect(0, y, 960, H);
+    g.save(); g.fillStyle = "#d1d3da"; g.fillRect(0, y, 960, H + bar());
+    if (bar()) {
+      g.fillStyle = "#b9bcc6"; g.fillRect(324, y + 10, 1, 24); g.fillRect(636, y + 10, 1, 24); g.fillStyle = "#111"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '400 19px -apple-system,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif';
+      KEYSUG.words(text, full, "ko").forEach(function (w, i) { g.fillText(w, 168 + i * 312, y + 22); }); y += ROW;
+    }
     ROWS.forEach(function (row, r) {
       var w = row.map(function (k) { return (WD[k] || 1) * U + ((WD[k] || 1) - 1) * GAP; }), total = w.reduce(function (a, b) { return a + b; }, 0) + GAP * (row.length - 1),
         x = (960 - total) / 2, top = y + 10 + r * 51;
@@ -53,5 +59,5 @@
       g.fillStyle = "#111"; g.font = '400 34px -apple-system,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(pop.t, px, pop.y - 26); }
     g.restore();
   }
-  window.KBW = { H: H, draw: draw, strokes: strokes };
+  window.KBW = { get H() { return H + bar(); }, draw: draw, strokes: strokes };
 })();

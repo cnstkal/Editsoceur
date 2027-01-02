@@ -125,7 +125,7 @@ if($('saveMp4')){var encode=async function(sp){if(busy)return;halt();var me=sp||
 addEventListener('resize',function(){if(!play&&cur)show()});
 /* 그림을 늦게 받는 앱(조각): 다 받으면 다시 그림 */
 if(window.PREADY)PREADY.then(function(){fields();thumbs();run()});
-window.IOS26={ALL:ALL,draw:draw,pick:pick,S:S,clip:function(s){if($('saveMp4')&&!busy)fonts.then(function(){clipPreview(s)})}};
+window.IOS26={show:show,ALL:ALL,draw:draw,pick:pick,S:S,clip:function(s){if($('saveMp4')&&!busy)fonts.then(function(){clipPreview(s)})}};
 cur=ALL.find(function(s){return s.k===S.cur})||ALL[0];common();list();pick(cur);
 fonts.then(function(){thumbs();run()});
 db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').openCursor(),w=[];q.onsuccess=function(){var c=q.result;if(c){w.push([c.key,c.value]);c.continue()}else if(w.length)Promise.all(w.map(function(p){names[p[0]]=p[1].n;return load(p[1].b).then(function(v){O.img[p[0]]=v},function(){})})).then(function(){fields();later()})}});

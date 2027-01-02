@@ -59,7 +59,7 @@ function paint(cv, px, u, P) {
     }
   });
   if (an && D.kb && !typed) caret = KY.blink(u, 0);
-  var bottom = D.kb ? KT - 6 : 846, lines = typed ? K.wrap(typed, 320, 17, 400).length : 1;
+  var bottom = D.kb ? KT - 6 + (window.KEYSUG ? KEYSUG.cut() : 0) : 846, lines = typed ? K.wrap(typed, 320, 17, 400).length : 1;
   var top = D.input || D.kb ? bottom - (D.kb ? 92 + (lines - 1) * 24 : 50) : 852;
   K.on(x, function () {
     GM.bg();
@@ -68,7 +68,7 @@ function paint(cv, px, u, P) {
     IG.lb(function () { var g = K.c(), v = g.createLinearGradient(0, 44, 0, 126); v.addColorStop(0, GM.P.bg()); v.addColorStop(.4, GM.P.bg()); v.addColorStop(1, 'rgba(255,255,255,0)'); rr(-2, 44, 397, 82, 0, v); });
     GM.cb('menu', 38, 82); GM.pill(0);
     if (D.input || D.kb) GM.comp(bottom, { k: D.kb ? 1 : 0, lx: 1, s: typed, ph: D.ph || ' ', cu: D.kb && caret ? 0 : null, act: writing ? 'st' : typed ? 'go' : 'w', ps: press });
-    if (D.kb) IG.kb(1, keys);
+    if (D.kb) { if (window.KEYSUG) KEYSUG.fit = 1; IG.kb(1, keys); }
     if (an && D.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), u, e.send - .05, 352, bottom - 25); });
   });
 }

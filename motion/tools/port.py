@@ -62,4 +62,4 @@ for p,a,b in (('ios/kit.js?v=2','17*lerp(1.3,1,k)','17*(window.TOUCH?TOUCH.k():1
     t=open(D+'/'+p,encoding='utf-8').read(); assert a in t,p; open(D+'/'+p,'w',encoding='utf-8').write(t.replace(a,b))
 for f in glob.glob(D+'/*/index.html'):
     t=open(f,encoding='utf-8').read()
-    if 'id="oTouch"' in t and 'touch.js' not in t: open(f,'w',encoding='utf-8').write(re.sub(r'(<script src=")([^"]*)cursor\.js([^"]*"></script>)',r'\1\2cursor.js\3\1\2touch.js?v=1"></script>',t,count=1))
+    if 'id="oTouch"' in t and 'touch.js' not in t: open(f,'w',encoding='utf-8').write(re.sub(r'(<script src=")([^"]*)cursor\.js([^"]*"></script>)',r'\1\2cursor.js\3\1\2touch.js?v=1"></script>\1\2keysug.js?v=1"></script>',t,count=1))

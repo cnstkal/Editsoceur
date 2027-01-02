@@ -41,7 +41,7 @@ S.panels=[
   S.box(el,'배경',function(b){S.sel(b,'바탕',D,'bgMode',[['green','그린스크린'],['transparent','투명']]);
    var i=document.createElement('input');i.type='file';i.accept='image/*,video/*';if(D.img)i.dataset.cur=D.img;
    i.onchange=function(){var f=i.files[0];D.img='';video('');delete i.dataset.cur;if(!f){S.render();return}if(/^video\//.test(f.type)){video(URL.createObjectURL(f));S.render();return}var r=new FileReader();r.onload=function(){D.img=r.result;S.render()};r.readAsDataURL(f)};S.row(b,'배경 사진·영상',i)});
-  S.box(el,'드롭 코멘트',function(b){S.text(b,'코멘트',D,'cm');S.sel(b,'영상에서',D,'kb',[['','적어 두기'],['1','키보드로 치기']])})}},
+  S.box(el,'드롭 코멘트',function(b){S.text(b,'코멘트',D,'cm');S.sel(b,'영상에서',D,'kb',[['','적어 두기'],['1','키보드로 치기']],function(){S.build()});if(D.kb&&window.KEYSUG)b.appendChild(KEYSUG.row())})}},
  {t:'곡',build:function(el){var D=S.D;
   S.box(el,'곡 정보',function(b){S.text(b,'곡 제목',D,'t');S.text(b,'부제목',D,'s');S.text(b,'아티스트',D,'a')});
   S.box(el,'시간',function(b){S.text(b,'러닝타임',D,'len');S.text(b,'영상 시작',D,'from');S.text(b,'영상 끝',D,'to')});

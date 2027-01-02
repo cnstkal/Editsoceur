@@ -52,7 +52,7 @@ for app, info in data.items():
     if app in ('cyworld', 'buddy'):
         page = page.replace('</head>', FONT + '</head>')
     page = page.replace('{{SCR}}', json.dumps(scr, ensure_ascii=False, separators=(',', ':')))
-    if app in 'bereal bubble daangn everytime facebook fromm google insta kakao naver netflix notes pinterest safari soundcloud spotify tiktok tinder weverse x youtube'.split(): page = re.sub(r'(<script src="\.\./)cursor\.js([^"]*"></script>)', r'\g<0>\1touch.js?v=1"></script>', page, count=1)  # 폰 화면은 터치 표시
+    if app in 'bereal bubble daangn everytime facebook fromm google insta kakao naver netflix notes pinterest safari soundcloud spotify tiktok tinder weverse x youtube'.split(): page = re.sub(r'(<script src="\.\./)cursor\.js([^"]*"></script>)', r'\g<0>\1touch.js?v=1"></script>\1keysug.js?v=1"></script>', page, count=1)  # 폰 화면은 터치 표시
     (out / (app + '.html')).write_text(page, encoding='utf-8')
 want = out / 'tools' / 'assets.txt'
 if want.exists():

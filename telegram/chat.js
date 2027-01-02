@@ -79,7 +79,7 @@ function paint(cv, px, u, P) {
   if (an && D.kb && !typed) caret = KY.blink(u, 0);
   K.on(x, function () {
     TGMO.wall();
-    var b = D.kb ? 452 : D.comp ? 768 : 828, z = TGMO.layout(l, b);
+    var b = D.kb ? 452 + (window.KEYSUG ? KEYSUG.cut() : 0) : D.comp ? 768 : 828, z = TGMO.layout(l, b);
     l.forEach(function (m, i) {
       var y = z.P[i], s = z.Z[i];
       if (y + s.h < 40 || m.gone) return;
@@ -99,7 +99,7 @@ function paint(cv, px, u, P) {
     if (pic) MM.IM.tgpeer = pic;
     TGMO.head(D.room, typing ? '입력 중…' : '온라인', { blue: 1, lock: D.secret, av: pic ? 'tgpeer' : 'tg1' });
     if (D.comp || D.kb) TGMO.inbar(b, { s: typed, ph: D.ph || (D.secret ? '비밀 메시지' : ' '), on: caret, kb: D.kb ? 1 : 0, ps: press, sec: D.secret ? 1 : 0 });
-    if (D.kb) IG.kb(1, keys);
+    if (D.kb) { if (window.KEYSUG) KEYSUG.fit = 1; IG.kb(1, keys); }
     if (an && D.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), u, e.send - .05, 362, b + 29); });
   });
 }

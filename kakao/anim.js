@@ -133,13 +133,13 @@
   }
   function drawBar(g, s, tl, t, height) {
     var b = s.bar, q = s.ratio, y = (height || H / K) - b.h - (s.kbH || 0), n = 0;
-    var key = null, live = null;
-    (tl.types || []).forEach(function (w) { if (t >= w.a && t < w.send) { var i = Math.floor((t - w.a) / w.step); live = w.keys[Math.min(w.keys.length - 1, i)].s; if (i < w.keys.length && (t - w.a) % w.step < w.step * .75) key = w.keys[i].k; } });
+    var key = null, live = null, goal = "";
+    (tl.types || []).forEach(function (w) { if (t >= w.a && t < w.send) { var i = Math.floor((t - w.a) / w.step); live = w.keys[Math.min(w.keys.length - 1, i)].s; goal = w.keys[w.keys.length - 1].s; if (i < w.keys.length && (t - w.a) % w.step < w.step * .75) key = w.keys[i].k; } });
     if (tl.keys && t >= tl.typeAt) n = Math.min(tl.keys.length - 1, Math.floor((t - tl.typeAt) / tl.step) + 1);
     var str = live !== null ? live : tl.keys ? tl.keys[n] : "", img = str && b.typing ? b.typing : b.empty;
     if (s.kbH) {
       if (tl.fk && live === null && n > 0 && t < tl.typeAt + (n - 1) * tl.step + tl.step * .75) key = tl.fk[n - 1].k;
-      g.save(); g.scale(K, K); KBW.draw(g, y + b.h, key); g.restore();
+      g.save(); g.scale(K, K); KBW.draw(g, y + b.h, key, str, live !== null ? goal : tl.keys && n ? tl.keys[tl.keys.length - 1] : ""); g.restore();
     }
     g.drawImage(img, 0, b.top * q, img.width, b.h * q, 0, y * K, W, b.h * K);
     if (!str) return;

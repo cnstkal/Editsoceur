@@ -45,7 +45,7 @@
   // ===== 미리보기 렌더링 (영상일 때는 KV.anim.u 초의 모습) =====
   function paint() {
     KV.img("kav1", S.av);
-    var an = KV.anim, t = an ? an.u : 0, P = an ? an.P : null, lines = [], typed = "", keys = { h: {} }, send = 0, press = 0, caret = S.kb ? 1 : 0;
+    var cut = window.KEYSUG ? KEYSUG.cut() : 0, an = KV.anim, t = an ? an.u : 0, P = an ? an.P : null, lines = [], typed = "", keys = { h: {} }, send = 0, press = 0, caret = S.kb ? 1 : 0;
     S.items.forEach(function (m, i) {
       var e = P && P.L[i], k = 1;
       if (e) {
@@ -67,9 +67,9 @@
       lines.push([q, k, { ta: m.tm || q.rd ? 1 : 0, n: S.room }]);
     });
     if (an && S.kb && !typed) caret = KY.blink(t, 0);
-    KK.chat(lines, { ti: S.room, nc: !S.comp && !S.kb, ph: S.ctxt != null ? S.ctxt : "메시지 입력", k: S.kb ? 1 : 0, s: typed, on: caret, sk: send, ps: press, over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
-    if (S.kb) IG.kb(1, keys);
-    if (an && S.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), t, e.send - .05, 357, IG.KT - 31); });
+    KK.chat(lines, { ti: S.room, nc: !S.comp && !S.kb, ph: S.ctxt != null ? S.ctxt : "메시지 입력", k: S.kb ? 1 - cut / 314 : 0, s: typed, on: caret, sk: send, ps: press, over: function () { if (S.un) K.txt(S.un, 66, 86, 16, 500, null); } });
+    if (S.kb) { if (window.KEYSUG) KEYSUG.fit = 1; IG.kb(1, keys); }
+    if (an && S.kb && window.TOUCH) P.L.forEach(function (e) { if (e && e.ty != null) TOUCH.hit(K.c(), t, e.send - .05, 357, IG.KT - 31 + cut); });
   }
   /* MP4: 사진을 다 읽은 뒤 만듦 */
   function video() {

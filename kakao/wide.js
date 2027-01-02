@@ -51,7 +51,7 @@
     var typed = String(S.typing || "").replace(/\s*\n\s*/g, " "), bar = $("ibar");
     bar.hidden = !S.bar && !S.kb; bar.dataset.text = typed; bar.classList.toggle("has", !!typed);
     $("cap").classList.toggle("withbar", !!(S.bar || S.kb));
-    var kb = $("kbd"); kb.hidden = !S.kb; if (S.kb) { var kg = kb.getContext("2d"); kg.setTransform(2, 0, 0, 2, 0, 0); KBW.draw(kg, 0, null); }
+    var kb = $("kbd"); kb.hidden = !S.kb; if (S.kb) { kb.height = KBW.H * 2; kb.style.height = KBW.H + "px"; var kg = kb.getContext("2d"); kg.setTransform(2, 0, 0, 2, 0, 0); KBW.draw(kg, 0, null); }
     $("iPlus").innerHTML = IC.plus; $("iSmile").innerHTML = IC.smile; $("iHash").innerHTML = IC.hash;
     var box = $("iText"); box.firstChild.textContent = typed || "메시지 입력"; box.classList.remove("long");
     box.classList.toggle("long", box.firstChild.offsetWidth > box.clientWidth);   // 길면 끝부분이 보이게

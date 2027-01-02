@@ -69,11 +69,11 @@ function plan(shots,speed){var rate={slow:8,mid:12,fast:18}[speed],seg=[],t=.8,k
 function frame(ctx,shots,P,u){var s=ctx.canvas.width/393,o=null,i;for(i=0;i<P.seg.length;i++)if(u>=P.seg[i].a)o=P.seg[i];
   var kb=0,text='',k=0,typing=false,pressed=0,hits={},sh=0,fade=1,prevEnd=null;
   if(o){kb=ease((u-o.up)/.35)*(1-ease((u-o.down)/.35));k=o.k;
-    if(u>=o.ty&&u<o.te){var r=KY.ty(u,o.ty,o.ks,P.rate);text=r.s;hits=r.hits||{};sh=r.sh}else if(u>=o.te)text=o.t;
+    if(u>=o.ty&&u<o.te){var r=KY.ty(u,o.ty,o.ks,P.rate);text=r.s;hits=r.h||{};sh=r.sh}else if(u>=o.te)text=o.t;
     if(o.end==='del'){if(u>=o.da){var left=Math.max(0,o.chars.length-Math.floor((u-o.da)/((o.de-o.da)/o.chars.length))-(u<o.de?1:0));text=o.chars.slice(0,u>=o.de?0:left).join('');if(u<o.de)hits={del:1}}}
     else{pressed=u>=o.press&&u<o.down;if(u>=o.down){k=o.k+1;text='';fade=ease((u-o.down)/.45);prevEnd=shots[o.k].end}}
     typing=u>=o.up&&u<o.down}
-  var q=shots[k],end=prevEnd==null?q.end:prevEnd+(q.end-prevEnd)*fade,kh=KY.KH*kb,bot=BAR+kh;
+  var q=shots[k],end=prevEnd==null?q.end:prevEnd+(q.end-prevEnd)*fade,cut=(window.KEYSUG?KEYSUG.cut():0),kh=(KY.KH-cut)*kb,bot=BAR+kh;
   var off=Math.max(0,end-(VH-bot));if(!o||u<o.a)off*=1;off*=P.sd?ease((u-P.T0)/P.sd):1;
   var O=K.O;O.dark=A.P.dark?!!A.P.dark(VW.d):false;O.key=false;O.nokb=false;
   K.render(ctx,{id:'mc',box:[393,852],full:1,dur:1,own:true,hold:null,draw:function(){var g=K.c(),hdr=q.hdr,is=q.c.width/393;g.setTransform(s,0,0,s,0,0);
@@ -87,8 +87,8 @@ function frame(ctx,shots,P,u){var s=ctx.canvas.width/393,o=null,i;for(i=0;i<P.se
     if(text)K.txt(vis,68,y0+34.5,15,400,d?'#fff':'#111');else if(!typing)K.txt('댓글 추가…',68,y0+34.5,15,400,'#9a9aa2');
     if(typing&&(u*2|0)%2===0)K.rr(68+(text?tw+1:0),y0+19,1.6,20,0,'#2f7cf6');
     K.G({a:text?1:.4},function(){K.rr(327,y0+12,56,34,17,A.c);if(pressed)K.rr(327,y0+12,56,34,17,'rgba(0,0,0,.25)');VW.d.mid(A.btn,355,y0+34,14,700,'#fff')});
-    if(kh>0)KY.kb(VH-kh,{hits:hits,sh:sh,nosug:1});
-    if(window.TOUCH){if(P.sd)TOUCH.scroll(g,{u:u,a:P.T0,T:P.sd,off:Math.max(0,shots[0].end-(VH-BAR))*ease((u-P.T0)/P.sd)},393,VH-hdr-BAR,hdr);P.seg.forEach(function(v){TOUCH.hit(g,u,v.up,150,VH-BAR+29);if(v.press!=null)TOUCH.hit(g,u,v.press,355,VH-BAR-KY.KH+29)})}}},0,{exit:false,bg:'#fff'})}
+    if(kh>0){if(window.KEYSUG)KEYSUG.fit=1;KY.kb(VH-kh-cut,{hits:hits,sh:sh,tx:text,full:o&&o.t})};
+    if(window.TOUCH){if(P.sd)TOUCH.scroll(g,{u:u,a:P.T0,T:P.sd,off:Math.max(0,shots[0].end-(VH-BAR))*ease((u-P.T0)/P.sd)},393,VH-hdr-BAR,hdr);P.seg.forEach(function(v){TOUCH.hit(g,u,v.up,150,VH-BAR+29);if(v.press!=null)TOUCH.hit(g,u,v.press,355,VH-BAR-KY.KH+cut+29)})}}},0,{exit:false,bg:'#fff'})}
 async function film(){var list=S.l.filter(function(c){return c.t.trim()});if(!list.length){alert('댓글을 적어 주세요.');return}
   if(V==='youtube-detail'){var cl=document.querySelector('#cList'),df=document.querySelector('#df');if(cl&&cl.hidden&&!/cmode/.test(df.className)){alert('\'다음 영상 끄고 댓글 창\'을 먼저 켜 주세요.');return}}
   if(A.list&&!document.querySelector(A.list)){alert('원래 댓글을 하나 이상 남겨 두세요.');return}
