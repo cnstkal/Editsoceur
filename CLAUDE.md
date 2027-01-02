@@ -214,6 +214,9 @@
 - 지식iN 조각도 같은 방법: `pieces/kin-parts.js`.
 - 조각의 문구 칸은 고른 화면에서 실제로 보이는 것만(`ios26/shell.js`의 `seen`, 사용자 요청).
 
+## 아이메시지 (`imessage/`, 사용자 요청)
+- 아래 입력창은 사용자가 준 실제 아이폰 캡처를 잰 것(`view/p/imessage.js`의 `bar`): 동그란 +, 흰 알약, 오른쪽 음성 막대 5개. 안내 글은 고정(아이폰 상대 `iMessage`, 안드로이드 상대 `문자 메시지 • SMS`). 기본 탭에서 켜고 끔.
+
 ## 지식iN (`kin/`, 사용자 요청)
 - 수정창이 아니라 **실제로 움직이는 시뮬레이터**. 네이버 목록의 카드 → `kin/index.html`(PC `pc.html`·모바일 `m.html`·조각). 두 화면은 같은 파일(`data/`·`js/`)과 같은 저장소(localStorage `kin-sim-1`, 사진·파일은 IndexedDB `kin-sim`)를 쓰고 `storage` 이벤트로 바로 맞춰진다. 화면별로 다른 것은 `css/pc.css`·`css/m.css`와 `js/app.js`의 머리·탭뿐(`K.M`이 모바일).
 - 파일: `data/rules.js` 등급·내공·끌어올리기 규칙, `data/cats.js` 19개 분야, `data/users.js`·`seed.js` 지어낸 사람과 글, `js/store.js` 자료와 모든 동작, `js/search.js` 검색·추천·요약, `js/ui.js` 조각과 편집기, `js/detail.js` 질문 상세, `write.js` 질문 쓰기, `home.js`·`lists.js`·`my.js`·`expert.js` 나머지. 고치면 두 페이지의 `?v=`를 올린다.

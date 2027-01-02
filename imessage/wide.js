@@ -34,7 +34,7 @@
 
   // ===== 미리보기 렌더링 =====
   function render() {
-    var cap = $("cap"); cap.classList.toggle("green", S.mode === "android"); cap.dataset.ratio = S.ratio || "wide";
+    var cap = $("cap"); cap.classList.toggle("green", S.mode === "android"); cap.classList.toggle("nobar", !!S.nobar); cap.dataset.ratio = S.ratio || "wide";
     $("back").innerHTML = IC.back + (S.un ? "<b>" + esc(S.un) + "</b>" : "");
     var ti = $("title"); ti.innerHTML = "";
     var av = el("div", "av", S.av ? null : String(S.room).charAt(0));
@@ -96,13 +96,14 @@
   function load(reset) {
     if (reset) { try { localStorage.removeItem(STORE); localStorage.removeItem("editsoceur-imessage-v1"); } catch (e) {} S = JSON.parse(JSON.stringify(DEF)); }
     else { try { var v = localStorage.getItem(STORE); S = v ? JSON.parse(v) : old() || JSON.parse(JSON.stringify(DEF)); if (!S || !Array.isArray(S.items)) throw 0; } catch (e) { S = JSON.parse(JSON.stringify(DEF)); } }
-    $("iRoom").value = S.room; $("iUn").value = S.un; $("iMode").value = S.mode; $("iRatio").value = S.ratio || "wide"; list(); render();
+    $("iRoom").value = S.room; $("iUn").value = S.un; $("iMode").value = S.mode; $("iRatio").value = S.ratio || "wide"; $("iComp").checked = !S.nobar; list(); render();
     if (S.av && !S.avSq) cropSq(S.av, function (u) { S.av = u; S.avSq = 1; persist(); render(); });
   }
   $("iRoom").oninput = function () { S.room = this.value; persist(); render(); };
   $("iUn").oninput = function () { S.un = this.value; persist(); render(); };
   $("iRatio").onchange = function () { S.ratio = this.value; persist(); render(); };
   $("iMode").onchange = function () { S.mode = this.value; persist(); render(); };
+  $("iComp").onchange = function () { S.nobar = !this.checked; persist(); render(); };
   $("iAv").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cropSq(r.result, function (u) { S.av = u; S.avSq = 1; persist(); render(); }); }; r.readAsDataURL(f); };
   $("list").addEventListener("input", function (e) {
     var pe = e.target.closest(".pe"), f = e.target.dataset.f; if (!pe || !f) return;
